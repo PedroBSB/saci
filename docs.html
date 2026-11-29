@@ -102,7 +102,7 @@
   <p class="lead">Everything SACI can do, with examples, in plain language. No technical background is needed.</p>
 </div>
 <div class="layout">
-  <aside class="toc"><a href="#goal">What SACI is</a><a href="#who">Who it is for</a><a href="#start">Getting started</a><a href="#ways">Three ways to use it</a><a href="#ask">Ask questions</a><a href="#docs">Work with documents</a><a href="#tasks">Get tasks done</a><a href="#teach">Teach and correct</a><a href="#share">Keep and share what it learned</a><a href="#tools">Connect other tools</a><a href="#models">Models</a><a href="#web">The browser chat</a><a href="#privacy">Privacy: what stays and what leaves</a><a href="#ref">Command reference</a><a href="#limits">Limits to keep in mind</a><a href="#help">Troubleshooting</a></aside>
+  <aside class="toc"><a href="#goal">What SACI is</a><a href="#who">Who it is for</a><a href="#scenarios">Business scenarios</a><a href="#start">Getting started</a><a href="#ways">Three ways to use it</a><a href="#ask">Ask questions</a><a href="#docs">Work with documents</a><a href="#tasks">Get tasks done</a><a href="#teach">Teach and correct</a><a href="#share">Keep and share what it learned</a><a href="#tools">Connect other tools</a><a href="#models">Models</a><a href="#web">The browser chat</a><a href="#privacy">Privacy: what stays and what leaves</a><a href="#ref">Command reference</a><a href="#limits">Limits to keep in mind</a><a href="#help">Troubleshooting</a></aside>
   <main class="doc"><section id="goal"><h2>What SACI is</h2>
 <p class="lead">SACI is an AI assistant that runs on your own computer. Its goal is simple: give you the help of a modern AI model for your daily work, without sending your information to anyone and without paying for each question.</p>
 <p>You talk to it in plain language. It can answer questions, read documents of any length and answer questions about them, write text and code, and carry out tasks on your computer such as creating files or analysing a spreadsheet export.</p>
@@ -113,7 +113,38 @@
 </div>
 <p class="note" style="margin-top:16px">Like every AI model, SACI can be wrong. Treat its answers as a capable assistant's draft, and check anything important against the source.</p></section><section id="who"><h2>Who it is for</h2>
 <p>Anyone who works with documents and cannot, or would rather not, upload them to a cloud service. Some examples by field:</p>
-<div class="tablewrap"><table><thead><tr><th>Field</th><th>A typical use</th><th>What you would type</th></tr></thead><tbody><tr><td>Legal</td><td>Find clauses and dates across a folder of contracts</td><td><code>/read contracts/</code> then <code>Which contracts renew automatically, and when?</code></td></tr><tr><td>Finance</td><td>Question a long annual report or a ledger export</td><td><code>/read annual-report.txt</code> then <code>What were the three largest cost increases?</code></td></tr><tr><td>Healthcare</td><td>Summarise guidelines or internal protocols that must stay on site</td><td><code>/read protocols/</code> then <code>What is the procedure after a needle-stick injury?</code></td></tr><tr><td>Engineering</td><td>Understand a codebase or a maintenance log</td><td><code>/read src/</code> then <code>Where is the invoice total calculated?</code></td></tr><tr><td>Operations</td><td>Turn a data export into a result</td><td><code>Read orders.csv, sum the units per region and write totals.csv</code></td></tr><tr><td>Sales and support</td><td>Answer from product manuals and past replies</td><td><code>/read manuals/</code> then <code>Does model X200 support 240 volts?</code></td></tr><tr><td>Research and education</td><td>Work through long papers and notes</td><td><code>/read thesis.txt</code> then <code>Summarise chapter 3 in five points</code></td></tr><tr><td>Management</td><td>Draft and rewrite</td><td><code>Write a polite email declining the meeting and proposing next week</code></td></tr></tbody></table></div></section><section id="start"><h2>Getting started</h2>
+<div class="tablewrap"><table><thead><tr><th>Field</th><th>A typical use</th><th>What you would type</th></tr></thead><tbody><tr><td>Legal</td><td>Find clauses and dates across a folder of contracts</td><td><code>/read contracts/</code> then <code>Which contracts renew automatically, and when?</code></td></tr><tr><td>Finance</td><td>Question a long annual report or a ledger export</td><td><code>/read annual-report.txt</code> then <code>What were the three largest cost increases?</code></td></tr><tr><td>Healthcare</td><td>Summarise guidelines or internal protocols that must stay on site</td><td><code>/read protocols/</code> then <code>What is the procedure after a needle-stick injury?</code></td></tr><tr><td>Engineering</td><td>Understand a codebase or a maintenance log</td><td><code>/read src/</code> then <code>Where is the invoice total calculated?</code></td></tr><tr><td>Operations</td><td>Turn a data export into a result</td><td><code>Read orders.csv, sum the units per region and write totals.csv</code></td></tr><tr><td>Sales and support</td><td>Answer from product manuals and past replies</td><td><code>/read manuals/</code> then <code>Does model X200 support 240 volts?</code></td></tr><tr><td>Research and education</td><td>Work through long papers and notes</td><td><code>/read thesis.txt</code> then <code>Summarise chapter 3 in five points</code></td></tr><tr><td>Management</td><td>Draft and rewrite</td><td><code>Write a polite email declining the meeting and proposing next week</code></td></tr></tbody></table></div></section><section id="scenarios"><h2>Business scenarios, step by step</h2>
+<p>Five common ways organisations use SACI, each as a short recipe.</p>
+<h3>1. A private desk for sensitive documents</h3>
+<p><strong>For:</strong> legal, healthcare, finance, public sector. <strong>Goal:</strong> question documents that may not leave the building.</p>
+<pre><code>saci read case-files/ --save case.smem
+saci ask &quot;List every deadline mentioned and the document it comes from&quot; --mem case.smem
+saci ask &quot;Which documents mention the indemnity cap?&quot; --mem case.smem</code></pre>
+<p>The saved reading (<code>case.smem</code>) can be reused for as many questions as you like, by you only, with no internet connection.</p>
+<h3>2. An assistant that learns your verified answers</h3>
+<p><strong>For:</strong> support desks, compliance, HR, any team with "the official answer". <strong>Goal:</strong> stop answering the same question twice.</p>
+<pre><code>/learn-from-experts human
+What is our refund window for enterprise customers?
+/teach 45 days from invoice date, approved by the account director</code></pre>
+<p>From then on SACI gives the taught answer, including when the question is worded differently. With <code>human</code> you are the expert and nothing leaves the device. With an outside expert service, SACI asks only when it is unsure, so you pay for a consultation once and reuse the answer for free. It learns the specific facts you teach it. It does not work out new facts on its own from related ones.</p>
+<h3>3. A knowledge library for the team</h3>
+<p><strong>For:</strong> any team. <strong>Goal:</strong> everyone gets the answers one person verified.</p>
+<pre><code>/knowledge export support-answers.sacik        (the person who taught SACI)
+/knowledge import support-answers.sacik        (each colleague)
+/knowledge list</code></pre>
+<p>A pack adds to what a colleague already has. Their own corrections keep priority, and <code>/knowledge remove</code> takes a pack out again without disturbing anything else. Put the file on a shared drive and you have a team library.</p>
+<h3>4. Manuals in the field</h3>
+<p><strong>For:</strong> equipment makers, maintenance, inspection. <strong>Goal:</strong> answers from the manual where there is no signal.</p>
+<pre><code>saci read manuals/pump-x200/ --save x200.smem          (once, at the office)
+saci ask &quot;What torque for the housing bolts?&quot; --mem x200.smem   (on site, offline)
+saci correct &quot;What is the service interval?&quot; &quot;Every 90 days&quot; --mem x200.smem</code></pre>
+<p>A maker can ship the manuals together with a knowledge pack of its own verified answers.</p>
+<h3>5. "What changed since last time?"</h3>
+<p><strong>For:</strong> consultants, account managers, auditors. <strong>Goal:</strong> catch up on a client folder quickly.</p>
+<pre><code>saci read client-acme/ --question &quot;What decisions and open actions are recorded?&quot; --save acme.smem
+saci ask &quot;What changed in the March notes compared with February?&quot; --mem acme.smem
+saci do &quot;Read the notes in client-acme and write open-actions.md with one line per open action and its owner.&quot; </code></pre>
+</section><section id="start"><h2>Getting started</h2>
 <h3>What you need</h3>
 <p>A computer with 8 GB of memory or more and about 6 GB of free disk space during installation. SACI runs on Apple Silicon Macs, Linux, Windows 10 or 11, and Android phones through the Termux app.</p>
 <h3>Install</h3>
