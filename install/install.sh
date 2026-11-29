@@ -47,5 +47,12 @@ fi
 export PATH="$HOME_DIR/bin:$PATH"
 say "Downloading the model $MODEL (one time)"
 "$HOME_DIR/bin/saci" pull "$MODEL"
+# A script cannot change the terminal it was started from, so when a person is at the keyboard the
+# installer ends by opening a fresh shell in this same window, where saci already works.
+# Scripts and automated installs (or SACI_NO_SHELL=1) skip this.
+if [ -z "${SACI_NO_SHELL:-}" ] && [ -t 1 ] && [ -n "${SHELL:-}" ] && (: < /dev/tty) 2>/dev/null; then
+  say "Done. SACI is ready in this terminal. Type:  saci"
+  exec "$SHELL" < /dev/tty
+fi
 if [ -n "$added" ]; then say "Done. Open a new terminal and run:  saci"
 else say "Done. Run it with:  $HOME_DIR/bin/saci   (to type just saci, add $HOME_DIR/bin to your PATH)"; fi
