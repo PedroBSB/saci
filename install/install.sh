@@ -28,7 +28,7 @@ say "Installing SACI for $target into $HOME_DIR"
 command -v curl >/dev/null || { echo "curl is required (Termux: pkg install curl)"; exit 1; }
 mkdir -p "$HOME_DIR/bin"
 tmp=$(mktemp -d)
-curl -fsSL "$url" -o "$tmp/saci.tgz"
+curl -fsSL "$url" -o "$tmp/saci.tgz" || { echo "No SACI build is published for $target yet. See https://github.com/$REPO/releases"; exit 1; }
 tar -xzf "$tmp/saci.tgz" -C "$HOME_DIR/bin"
 chmod +x "$HOME_DIR/bin/saci"
 rm -rf "$tmp"
