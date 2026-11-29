@@ -66,6 +66,10 @@
   .cta { background: var(--soft); border: 1px solid var(--line); border-radius: 18px; padding: 40px; text-align: center; }
   footer { padding: 36px 0 60px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
   a { color: var(--accent); }
+  .barcell { display: flex; align-items: center; gap: 10px; min-width: 190px; }
+  .barcell span { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .bar { height: 12px; border-radius: 6px; flex: 0 0 auto; max-width: calc(100% - 80px); }
+  .bar.std { background: var(--muted); } .bar.saci { background: var(--accent); }
   .logo { width: 30px; height: auto; vertical-align: middle; margin-right: 10px; }
   .brand { display: flex; align-items: center; }
   .herogrid { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
@@ -97,6 +101,7 @@
     <a href="#solution">Solution</a>
     <a href="#how">How it works</a>
     <a href="#uses">Uses</a>
+    <a href="#shared">Shared memory</a>
     <a href="#legend">Who is SACI?</a>
     <a href="#numbers">Numbers</a>
     <a href="#install">Install</a>
@@ -196,6 +201,18 @@
   <p class="note" style="margin-top:18px"><strong>On the roadmap:</strong> a marketplace where specialists publish knowledge packs for others to license, and larger models for desktop workstations and servers.</p>
 </section>
 
+<section id="shared">
+  <div class="eyebrow">Shared memory</div>
+  <h2>One person teaches it. Everyone benefits.</h2>
+  <p class="lead">With most AI tools, what one person works out stays in that person's chat history. SACI turns what it learns into files your team can pass around, so every improvement is made once and used by all.</p>
+  <div class="grid g3" style="margin-top:28px">
+    <div class="card"><h3>Share what it read</h3><p>Read a contract archive or a set of manuals once and save the reading. A colleague loads the file and asks questions straight away, with no re-reading and no access to the original system needed.</p></div>
+    <div class="card"><h3>Share what it learned</h3><p>Corrections and expert answers are exported as a knowledge pack. Colleagues import it in one command, keep their own corrections on top, and can remove it cleanly at any time.</p></div>
+    <div class="card"><h3>Improve together</h3><p>Each team member fixes the mistakes they meet. Merge the packs and the whole team's SACI gets better every week, across Mac, Windows, Linux and Android, without retraining a model or sending data anywhere.</p></div>
+  </div>
+  <p class="note" style="margin-top:18px">Sharing is by file, under your control: a shared drive, an email attachment or a USB stick. Nothing is uploaded to us.</p>
+</section>
+
 <section id="numbers">
   <div class="eyebrow">Numbers</div>
   <h2>Empirical results</h2>
@@ -207,6 +224,19 @@
   </div>
 
   <p style="margin-top:22px"><strong>More models are coming soon.</strong> These figures are for the first SACI model, sized for laptops. Larger models for servers and a lighter one for phones are on the way, and you will be able to switch between them with one command.</p>
+
+
+  <h3 style="margin-top:44px">Memory: flat, however long the document</h3>
+  <p class="note">A standard AI model keeps every word of a document in memory, so the memory it needs grows with the document and stops at a fixed context limit. SACI keeps a selection of fixed size, so its memory stays the same and there is no limit on length.</p>
+  <div class="tablewrap">
+  <table class="mem">
+    <thead><tr><th>Document length</th><th>Same model, the standard way</th><th>SACI</th></tr></thead>
+    <tbody><tr><td>13,000 tokens (about 20 pages)</td><td><div class="barcell"><div class="bar std" style="width:1.3%"></div><span>1.8 GB</span></div></td><td class="us"><div class="barcell"><div class="bar saci" style="width:0.6%"></div><span>0.28 GB</span></div></td></tr><tr><td>52,000 tokens (about 80 pages)</td><td><div class="barcell"><div class="bar std" style="width:5.3%"></div><span>7.2 GB</span></div></td><td class="us"><div class="barcell"><div class="bar saci" style="width:0.6%"></div><span>0.28 GB</span></div></td></tr><tr><td>256,000 tokens (about 400 pages)</td><td><div class="barcell"><div class="bar std" style="width:25.7%"></div><span>35 GB</span></div></td><td class="us"><div class="barcell"><div class="bar saci" style="width:0.6%"></div><span>0.28 GB</span></div></td></tr><tr><td>1,000,000 tokens (about 1,500 pages)</td><td><div class="barcell"><div class="bar std" style="width:100.0%"></div><span>136 GB</span></div></td><td class="us"><div class="barcell"><div class="bar saci" style="width:0.6%"></div><span>0.28 GB</span></div></td></tr>
+      <tr><td>Longer still</td><td>Stops at the model's context limit</td><td class="us">0.28 GB, no limit</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note" style="margin-top:14px">Memory used to hold the document, in addition to the model itself. SACI: measured with the laptop model at 13,000 and 52,000 tokens, where it used the same 0.28 GB; on the phone setting it uses 0.035 GB. Standard way: calculated from the 136 KB per token that this model stores.</p>
 
   <h3 style="margin-top:44px">What a team would spend</h3>
   <p class="note">A team asking 1,000 questions a day about documents of roughly 150 pages each.</p>
@@ -251,7 +281,7 @@
   <h2>What buyers usually ask</h2>
   <details><summary>Is anything sent to the internet?</summary><p>No. Questions, documents and answers stay on the device. SACI only goes online when you ask it to, for example to search the web, or when you connect it to an outside service yourself.</p></details>
   <details><summary>Do we need special hardware?</summary><p>No. It runs on a recent laptop. A graphics chip makes it faster, and it uses the one in Apple Silicon Macs automatically.</p></details>
-  <details><summary>Is it as good as the big cloud models?</summary><p>On everyday tasks it comes close: 8.7 against 9.4 out of 10 in our comparison. On general knowledge and the hardest reasoning, the big cloud models are ahead. Many teams use SACI for private and high-volume work, and keep a cloud model for the rest.</p></details>
+  <details><summary>Is it as good as the big cloud models?</summary><p>On everyday tasks it comes close: 8.7 against 9.4 out of 10 in our comparison. On general knowledge and the hardest reasoning, the big cloud models are ahead. Many teams use SACI for private and high-volume work, and keep a cloud model for the rest. Research is in progress to close that gap: our goal is for SACI to beat the frontier models.</p></details>
   <details><summary>How is it different from running an open model ourselves?</summary><p>An open model on its own runs out of memory or slows down as documents grow. SACI's reading method keeps memory small and speed steady, and it adds the assistant around the model: document handling, task execution, tool connections and learning from corrections.</p></details>
   <details><summary>Can it be adapted to our company?</summary><p>Yes. It learns from corrections and from experts you choose, and that knowledge can be shared across a team as a single file. Tailored versions are part of a commercial license.</p></details>
   <details><summary>Is the context really infinite?</summary><p>There is no fixed limit on how much SACI can read: reading time grows with the document, and memory does not. It keeps a selection of what it reads, so for a very fine detail in a very long document it may need to go back and reread the relevant pages, which it does on request.</p></details>
