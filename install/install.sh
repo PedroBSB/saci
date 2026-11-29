@@ -1,0 +1,42 @@
+#!/bin/sh
+# SACI installer: macOS (Apple Silicon / Intel), Linux (x86_64 / arm64, incl. Raspberry Pi),
+# Android (Termux). No administrator rights needed. Installs into ~/.saci.
+#   curl -fsSL https://raw.githubusercontent.com/PedroBSB/saci/main/install/install.sh | sh
+set -e
+REPO="${SACI_REPO:-PedroBSB/saci}"
+VER="${SACI_VERSION:-latest}"
+HOME_DIR="${SACI_HOME:-$HOME/.saci}"
+MODEL="${SACI_MODEL:-saci-4b-base}"
+say() { printf '\033[38;2;255;90;95m●\033[0m %s\n' "$*"; }
+os=$(uname -s); arch=$(uname -m)
+case "$os-$arch" in
+  Darwin-arm64)            target=aarch64-apple-darwin ;;          # Metal GPU
+  Darwin-x86_64)           target=x86_64-apple-darwin ;;
+  Linux-x86_64)            target=x86_64-unknown-linux-gnu ;;      # CPU (+ Vulkan GPU build: SACI_GPU=vulkan)
+  Linux-aarch64|Linux-arm64)
+    if [ -n "$PREFIX" ] && echo "$PREFIX" | grep -q com.termux; then target=aarch64-linux-android   # Android / Termux
+    else target=aarch64-unknown-linux-gnu; fi ;;
+  *) echo "unsupported platform $os-$arch (Windows: use install.ps1)"; exit 1 ;;
+esac
+[ -n "$SACI_GPU" ] && target="$target-$SACI_GPU"
+if [ -n "$SACI_DOWNLOAD_BASE" ]; then base="$SACI_DOWNLOAD_BASE"           # mirrors / tests
+elif [ "$VER" = latest ]; then base="https://github.com/$REPO/releases/latest/download"
+else base="https://github.com/$REPO/releases/download/$VER"; fi
+url="$base/saci-$target.tar.gz"
+export SACI_REGISTRY="${SACI_REGISTRY:-$base}"
+say "Installing SACI for $target into $HOME_DIR"
+command -v curl >/dev/null || { echo "curl is required (Termux: pkg install curl)"; exit 1; }
+mkdir -p "$HOME_DIR/bin"
+tmp=$(mktemp -d)
+curl -fsSL "$url" -o "$tmp/saci.tgz"
+tar -xzf "$tmp/saci.tgz" -C "$HOME_DIR/bin"
+chmod +x "$HOME_DIR/bin/saci"
+rm -rf "$tmp"
+for rc in "$HOME/.zshrc" "$HOME/.bashrc" "$HOME/.profile"; do
+  [ -f "$rc" ] || continue
+  grep -q '.saci/bin' "$rc" || printf '\nexport PATH="$HOME/.saci/bin:$PATH"\n' >> "$rc"
+done
+export PATH="$HOME_DIR/bin:$PATH"
+say "Downloading the model $MODEL (one time)"
+"$HOME_DIR/bin/saci" pull "$MODEL"
+say "Done. Open a new terminal and run:  saci"
