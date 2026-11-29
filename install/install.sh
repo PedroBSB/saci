@@ -32,11 +32,20 @@ curl -fsSL "$url" -o "$tmp/saci.tgz" || { echo "No SACI build is published for $
 tar -xzf "$tmp/saci.tgz" -C "$HOME_DIR/bin"
 chmod +x "$HOME_DIR/bin/saci"
 rm -rf "$tmp"
+# Add SACI to the PATH of new terminals. A start-up file that cannot be changed must not stop the install.
+added=""
 for rc in "$HOME/.zshrc" "$HOME/.bashrc" "$HOME/.profile"; do
   [ -f "$rc" ] || continue
-  grep -q '.saci/bin' "$rc" || printf '\nexport PATH="$HOME/.saci/bin:$PATH"\n' >> "$rc"
+  if grep -q '.saci/bin' "$rc" 2>/dev/null; then added=yes
+  elif [ -w "$rc" ] && printf '\nexport PATH="$HOME/.saci/bin:$PATH"\n' 2>/dev/null >> "$rc"; then added=yes; fi
 done
+if [ -z "$added" ]; then
+  # no start-up file could be changed: create the one this user's shell reads
+  case "${SHELL:-}" in */zsh) rc="$HOME/.zprofile" ;; *) rc="$HOME/.profile" ;; esac
+  if (printf '\nexport PATH="$HOME/.saci/bin:$PATH"\n' >> "$rc") 2>/dev/null; then added=yes; fi
+fi
 export PATH="$HOME_DIR/bin:$PATH"
 say "Downloading the model $MODEL (one time)"
 "$HOME_DIR/bin/saci" pull "$MODEL"
-say "Done. Open a new terminal and run:  saci"
+if [ -n "$added" ]; then say "Done. Open a new terminal and run:  saci"
+else say "Done. Run it with:  $HOME_DIR/bin/saci   (to type just saci, add $HOME_DIR/bin to your PATH)"; fi
