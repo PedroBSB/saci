@@ -22,13 +22,14 @@ irm https://raw.githubusercontent.com/PedroBSB/saci/main/install/install.ps1 | i
 
 Then run `saci`. Type `/help` to see what it can do and `/about` for a short description.
 
-The installer downloads the program and one model package (about 2.5 GB) into `~/.saci`. It needs
+The installer downloads the program and one model package (about 2.6 GB) into `~/.saci`. It needs
 about 6 GB of free disk space during installation and a computer with 8 GB of memory or more.
 
 ## Models
 
 ```sh
-saci pull saci-4b-base     # download a model package and make it the default
+saci pull saci-4b-rot64-qkv8   # the default since 0.1.2 (about 20% faster; needs SACI 0.1.2+)
+saci pull saci-4b-base         # the previous default, still available
 saci                       # then, inside the chat: /model lists and switches models
 ```
 

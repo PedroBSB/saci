@@ -165,7 +165,7 @@ saci do &quot;Read the notes in client-acme and write open-actions.md with one l
 <pre><code>curl -fsSL https://raw.githubusercontent.com/PedroBSB/saci/main/install/install.sh | sh</code></pre>
 <p class="os">Windows (PowerShell)</p>
 <pre><code>irm https://raw.githubusercontent.com/PedroBSB/saci/main/install/install.ps1 | iex</code></pre>
-<p>The installer downloads the program and one model (about 2.5 GB) into a folder named <code>.saci</code> in your home folder. This happens once.</p>
+<p>The installer downloads the program and one model (about 2.6 GB) into a folder named <code>.saci</code> in your home folder. This happens once.</p>
 <h3>First run</h3>
 <p>When the installer finishes, SACI is ready in the same terminal window. Type:</p>
 <pre><code>saci</code></pre>
@@ -257,9 +257,10 @@ saci mcp add files -- npx -y @modelcontextprotocol/server-filesystem &quot;$PWD&
 saci mcp add-remote learn https://learn.microsoft.com/api/mcp
 saci do &quot;Use the files connector to list the folders it may access.&quot; </code></pre>
 <p>In the chat, <code>/mcp</code>, <code>/mcp tools &lt;name&gt;</code> and <code>/mcp suggest &lt;task&gt;</code> do the same. In auto mode, SACI uses a connector's read-only tools without asking and asks before any other action.</p></section><section id="models"><h2>Models</h2>
-<p>A model is the "brain" SACI uses. The first release ships one model, sized for laptops. More models are coming soon: larger ones for servers and a lighter one for phones.</p>
+<p>A model is the "brain" SACI uses. Two models sized for laptops are published. <code>saci-4b-rot64-qkv8</code> is the default since 0.1.2: it decodes about 20% faster than <code>saci-4b-base</code> and stays as close to the original model, at 2.8 GB instead of 2.5 GB. It needs SACI 0.1.2 or newer. <code>saci-4b-base</code> remains available. More models are coming soon: larger ones for servers and a lighter one for phones.</p>
 <div class="tablewrap"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>saci pull &lt;name&gt;</code></td><td>Downloads a model and makes it the default. The download is verified</td></tr><tr><td><code>/model</code></td><td>In the chat, lists the installed models</td></tr><tr><td><code>/model &lt;name or number&gt;</code></td><td>Switches to another installed model</td></tr><tr><td><code>saci --model &lt;name&gt; ...</code></td><td>Uses a given model for one command only</td></tr></tbody></table></div>
-<pre><code>saci pull saci-4b-base
+<pre><code>saci pull saci-4b-rot64-qkv8
+saci pull saci-4b-base
 /model
 /model 2</code></pre></section><section id="web"><h2>The browser chat</h2>
 <pre><code>saci web
@@ -282,7 +283,7 @@ saci web --page my-chat.html</code></pre>
 <li><strong>Phones.</strong> The first model is sized for laptops and is slow on most phones. A lighter phone model is coming. On a phone, read long documents with <code>--cache</code> so SACI can go back to the pages when it answers.</li>
 <li><strong>Actions on your computer.</strong> In auto mode SACI can create and change files in the folder where it runs. Use ask mode or plan mode when you want to approve each step.</li>
 </ul></section><section id="help"><h2>Troubleshooting</h2>
-<div class="tablewrap"><table><thead><tr><th>Problem</th><th>What to do</th></tr></thead><tbody><tr><td><code>saci</code> is not found after installing</td><td>Open a new terminal window, so it picks up the new setting. This can happen when the install ran from a script or another program instead of your own terminal</td></tr><tr><td>The model download stopped</td><td>Run <code>saci pull saci-4b-base</code> again</td></tr><tr><td>"The download is damaged"</td><td>The file did not arrive intact. Run the same command again</td></tr><tr><td>Answers are slow</td><td>Close other heavy programs. A computer with a graphics chip is faster</td></tr><tr><td>An answer missed something in a long document</td><td>Ask more specifically, or read again with <code>--question</code></td></tr><tr><td>SACI is doing something you did not want</td><td>Press Ctrl+C. Switch to ask mode with Shift+Tab</td></tr><tr><td>You want to start clean</td><td><code>/clear</code> forgets the documents of the conversation. <code>saci context forget</code> deletes everything it learned</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>Problem</th><th>What to do</th></tr></thead><tbody><tr><td><code>saci</code> is not found after installing</td><td>Open a new terminal window, so it picks up the new setting. This can happen when the install ran from a script or another program instead of your own terminal</td></tr><tr><td>The model download stopped</td><td>Run <code>saci pull saci-4b-rot64-qkv8</code> again</td></tr><tr><td>"The download is damaged"</td><td>The file did not arrive intact. Run the same command again</td></tr><tr><td>Answers are slow</td><td>Close other heavy programs. A computer with a graphics chip is faster</td></tr><tr><td>An answer missed something in a long document</td><td>Ask more specifically, or read again with <code>--question</code></td></tr><tr><td>SACI is doing something you did not want</td><td>Press Ctrl+C. Switch to ask mode with Shift+Tab</td></tr><tr><td>You want to start clean</td><td><code>/clear</code> forgets the documents of the conversation. <code>saci context forget</code> deletes everything it learned</td></tr></tbody></table></div>
 <p>For a commercial license or support, write to <a href="mailto:pedro.melo.albuquerque@gmail.com?subject=SACI">pedro.melo.albuquerque@gmail.com</a>. SACI is free for noncommercial use. See the <a href="https://github.com/PedroBSB/saci/blob/main/LICENSE.md">license agreement</a>.</p></section></main>
 </div>
 <footer><p>© 2026 SACI. All rights reserved.</p></footer>
