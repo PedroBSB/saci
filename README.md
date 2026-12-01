@@ -28,9 +28,10 @@ about 6 GB of free disk space during installation and a computer with 8 GB of me
 ## Models
 
 ```sh
-saci pull saci-4b-rot64-qkv8   # the default since 0.1.2 (about 20% faster; needs SACI 0.1.2+)
-saci pull saci-4b-base         # the previous default, still available
-saci                       # then, inside the chat: /model lists and switches models
+saci pull                      # list the published models: size, accuracy loss, speed, everyday-task score
+saci pull --max-loss 2         # install the smallest model within 2% accuracy loss (SACI 0.1.3+)
+saci pull saci-4b-q5           # or a model by name: saci-4b-small, saci-4b-q4, saci-4b-rot64-qkv8 (default), saci-4b-q5, saci-4b-base
+saci                           # then, inside the chat: /model lists and switches models
 ```
 
 ## License
