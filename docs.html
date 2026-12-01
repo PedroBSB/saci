@@ -165,7 +165,7 @@ saci do &quot;Read the notes in client-acme and write open-actions.md with one l
 <pre><code>curl -fsSL https://raw.githubusercontent.com/PedroBSB/saci/main/install/install.sh | sh</code></pre>
 <p class="os">Windows (PowerShell)</p>
 <pre><code>irm https://raw.githubusercontent.com/PedroBSB/saci/main/install/install.ps1 | iex</code></pre>
-<p>The installer downloads the program and one model (about 2.6 GB) into a folder named <code>.saci</code> in your home folder. This happens once.</p>
+<p>The installer downloads the program and one model (about 2.4 GB) into a folder named <code>.saci</code> in your home folder. This happens once.</p>
 <h3>First run</h3>
 <p>When the installer finishes, SACI is ready in the same terminal window. Type:</p>
 <pre><code>saci</code></pre>
@@ -257,12 +257,13 @@ saci mcp add files -- npx -y @modelcontextprotocol/server-filesystem &quot;$PWD&
 saci mcp add-remote learn https://learn.microsoft.com/api/mcp
 saci do &quot;Use the files connector to list the folders it may access.&quot; </code></pre>
 <p>In the chat, <code>/mcp</code>, <code>/mcp tools &lt;name&gt;</code> and <code>/mcp suggest &lt;task&gt;</code> do the same. In auto mode, SACI uses a connector's read-only tools without asking and asks before any other action.</p></section><section id="models"><h2>Models</h2>
-<p>A model is the "brain" SACI uses. Five versions of the laptop model are published. They are the same model stored with different precision: fewer bits make the download smaller, more bits keep it closer to the original. <code>saci pull</code> with no name lists them. The default, <code>saci-4b-rot64-qkv8</code>, is the best balance on everyday tasks. The <code>saci-4b-q4</code>, <code>saci-4b-small</code> and <code>saci-4b-q5</code> versions need SACI 0.1.3 or newer; the rotated ones (all but <code>saci-4b-base</code>) need 0.1.2 or newer. Larger models for servers and a lighter one for phones are coming.</p>
+<p>A model is the "brain" SACI uses. Six versions of the laptop model are published. They are the same model stored with different precision: fewer bits make the download smaller, more bits keep it closer to the original. <code>saci pull</code> with no name lists them. The default since 0.1.4, <code>saci-4b-q4-qkv5</code>, is smaller and faster than the earlier default with the same everyday-task quality. It needs SACI 0.1.4 or newer; the <code>saci-4b-q4</code>, <code>saci-4b-small</code> and <code>saci-4b-q5</code> versions need 0.1.3 or newer; the rotated ones (all but <code>saci-4b-base</code>) need 0.1.2 or newer. Larger models for servers and a lighter one for phones are coming.</p>
 <div class="tablewrap"><table><thead><tr><th>Model</th><th>Size</th><th>Accuracy loss</th><th>Speed</th><th>Everyday tasks</th><th>When to choose it</th></tr></thead><tbody>
 <tr><td><code>saci-4b-small</code></td><td>2.0 GB</td><td>5.8%</td><td>43 words/s</td><td>7.2 / 10</td><td>Little disk space</td></tr>
 <tr><td><code>saci-4b-q4</code></td><td>2.5 GB</td><td>1.6%</td><td>63 words/s</td><td>7.4 / 10</td><td>Fastest; reading and chat more than tasks</td></tr>
 <tr><td><code>saci-4b-base</code></td><td>2.5 GB</td><td>2.5%</td><td>45 words/s</td><td>8.1 / 10</td><td>The 0.1.1 model</td></tr>
-<tr><td><code>saci-4b-rot64-qkv8</code> (default)</td><td>2.8 GB</td><td>1.7%</td><td>57 words/s</td><td>8.2 / 10</td><td>Best balance</td></tr>
+<tr><td><code>saci-4b-q4-qkv5</code> (default)</td><td>2.6 GB</td><td>2.0%</td><td>60 words/s</td><td>8.4 / 10</td><td>Best balance</td></tr>
+<tr><td><code>saci-4b-rot64-qkv8</code></td><td>2.8 GB</td><td>1.7%</td><td>57 words/s</td><td>8.2 / 10</td><td>The 0.1.2 and 0.1.3 model</td></tr>
 <tr><td><code>saci-4b-q5</code></td><td>3.0 GB</td><td>0.8%</td><td>41 words/s</td><td>8.2 / 10</td><td>Closest to the original model</td></tr>
 </tbody></table></div>
 <p class="note">Accuracy loss: how much more uncertain the model is than the original on a standard text benchmark (WikiText-2 perplexity), worst of two samples. Speed: words (tokens) written per second on an Apple M1 Max. Everyday tasks: our 18-task comparison, judged out of 10.</p>

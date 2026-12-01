@@ -147,7 +147,7 @@
   <h2>The same kind of AI, running on the computers you already own</h2>
   <p class="lead">SACI moves the assistant from the data center to the device. That one change answers all three problems, and adds something the cloud cannot offer.</p>
   <div class="grid g4" style="margin-top:28px">
-    <div class="card"><h3>Local, with similar performance</h3><p>It runs on an ordinary laptop, with no GPU bill. On everyday tasks it scores 8.2 out of 10, against 9.4 for a leading cloud model.</p></div>
+    <div class="card"><h3>Local, with similar performance</h3><p>It runs on an ordinary laptop, with no GPU bill. On everyday tasks it scores 8.4 out of 10, against 9.4 for a leading cloud model.</p></div>
     <div class="card"><h3>Full privacy</h3><p>Questions, documents and answers never leave the device. There is nothing to upload, so there is nothing to leak.</p></div>
     <div class="card"><h3>Knowledge shared between users</h3><p>What one person teaches SACI can be saved as a knowledge pack and loaded by colleagues. The whole team gets better together, without retraining anything.</p></div>
     <div class="card"><h3>Infinite context</h3><p>There is no limit on document length. SACI reads a 10-page memo and a 10,000-page archive the same way, with the same small memory.</p></div>
@@ -225,8 +225,8 @@
   <h2>Empirical results</h2>
   <div class="grid g4" style="margin-top:28px">
     <div class="card stat"><div class="num">$0</div><div class="lbl">per question</div><p>No usage fees. The same question about a long document costs $0.10 to $0.39 on a leading cloud model.</p></div>
-    <div class="card stat"><div class="num">8.2 / 10</div><div class="lbl">on everyday tasks</div><p>Against 9.4 for a leading cloud model, across websites, apps, code, data and writing.</p></div>
-    <div class="card stat"><div class="num">2.6 GB</div><div class="lbl">one-time download</div><p>Fits on a standard laptop. No special hardware to buy.</p></div>
+    <div class="card stat"><div class="num">8.4 / 10</div><div class="lbl">on everyday tasks</div><p>Against 9.4 for a leading cloud model, across websites, apps, code, data and writing.</p></div>
+    <div class="card stat"><div class="num">2.4 GB</div><div class="lbl">one-time download</div><p>Fits on a standard laptop. No special hardware to buy.</p></div>
     <div class="card stat"><div class="num">0.1 s</div><div class="lbl">to the first words</div><p>About 27 tokens per second on an Apple M1 Max laptop.</p></div>
   </div>
 
@@ -280,7 +280,7 @@
   <p class="note">Type a question, or <code>/read</code> followed by a file or folder to load documents. <code>/help</code> lists everything it can do. <code>saci web</code> opens the same assistant in your browser. The <a href="docs.html">documentation</a> explains every option with examples.</p>
 
   <h3 style="margin-top:28px">Choosing a model</h3>
-  <p class="note">Five versions of the laptop model are published, from 2.0 GB to 3.0 GB: smaller ones save space, larger ones stay closer to the original model. <code>saci pull</code> lists them with their size, speed and scores; <code>saci pull --max-loss 2</code> installs the smallest one within the accuracy you choose. Switch inside the chat with <code>/model</code>. Larger models for servers and a lighter one for phones are coming.</p>
+  <p class="note">Six versions of the laptop model are published, from 2.0 GB to 3.0 GB: smaller ones save space, larger ones stay closer to the original model. <code>saci pull</code> lists them with their size, speed and scores; <code>saci pull --max-loss 2</code> installs the smallest one within the accuracy you choose. Switch inside the chat with <code>/model</code>. Larger models for servers and a lighter one for phones are coming.</p>
 </section>
 
 <section>
@@ -288,7 +288,7 @@
   <h2>What buyers usually ask</h2>
   <details><summary>Is anything sent to the internet?</summary><p>No. Questions, documents and answers stay on the device. SACI only goes online when you ask it to, for example to search the web, or when you connect it to an outside service yourself.</p></details>
   <details><summary>Do we need special hardware?</summary><p>No. It runs on a recent laptop. A graphics chip makes it faster, and it uses the one in Apple Silicon Macs automatically.</p></details>
-  <details><summary>Is it as good as the big cloud models?</summary><p>On everyday tasks it comes close: 8.2 against 9.4 out of 10 in our comparison. On general knowledge and the hardest reasoning, the big cloud models are ahead. Many teams use SACI for private and high-volume work, and keep a cloud model for the rest. Research is in progress to close that gap: our goal is for SACI to beat the frontier models.</p></details>
+  <details><summary>Is it as good as the big cloud models?</summary><p>On everyday tasks it comes close: 8.4 against 9.4 out of 10 in our comparison. On general knowledge and the hardest reasoning, the big cloud models are ahead. Many teams use SACI for private and high-volume work, and keep a cloud model for the rest. Research is in progress to close that gap: our goal is for SACI to beat the frontier models.</p></details>
   <details><summary>How is it different from running an open model ourselves?</summary><p>An open model on its own runs out of memory or slows down as documents grow. SACI's reading method keeps memory small and speed steady, and it adds the assistant around the model: document handling, task execution, tool connections and learning from corrections.</p></details>
   <details><summary>Can it be adapted to our company?</summary><p>Yes. It learns from corrections and from experts you choose, and that knowledge can be shared across a team as a single file. Tailored versions are part of a commercial license.</p></details>
   <details><summary>Is the context really infinite?</summary><p>There is no fixed limit on how much SACI can read: reading time grows with the document, and memory does not. It keeps a selection of what it reads, so for a very fine detail in a very long document it may need to go back and reread the relevant pages, which it does on request.</p></details>

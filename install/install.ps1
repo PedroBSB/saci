@@ -4,7 +4,7 @@ $ErrorActionPreference = "Stop"
 $repo = if ($env:SACI_REPO) { $env:SACI_REPO } else { "PedroBSB/saci" }
 $ver = if ($env:SACI_VERSION) { $env:SACI_VERSION } else { "latest" }
 $home_ = if ($env:SACI_HOME) { $env:SACI_HOME } else { "$env:USERPROFILE\.saci" }
-$model = if ($env:SACI_MODEL) { $env:SACI_MODEL } else { "saci-4b-rot64-qkv8" }
+$model = if ($env:SACI_MODEL) { $env:SACI_MODEL } else { "saci-4b-q4-qkv5" }
 $target = "x86_64-pc-windows-msvc" + $(if ($env:SACI_GPU) { "-$env:SACI_GPU" } else { "" })
 # SACI_DOWNLOAD_BASE points at a mirror or a local folder (file:///C:/release) for tests
 $base = if ($env:SACI_DOWNLOAD_BASE) { $env:SACI_DOWNLOAD_BASE }

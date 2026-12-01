@@ -6,7 +6,7 @@ set -e
 REPO="${SACI_REPO:-PedroBSB/saci}"
 VER="${SACI_VERSION:-latest}"
 HOME_DIR="${SACI_HOME:-$HOME/.saci}"
-MODEL="${SACI_MODEL:-saci-4b-rot64-qkv8}"
+MODEL="${SACI_MODEL:-saci-4b-q4-qkv5}"
 say() { printf '\033[38;2;255;90;95m●\033[0m %s\n' "$*"; }
 os=$(uname -s); arch=$(uname -m)
 case "$os-$arch" in
