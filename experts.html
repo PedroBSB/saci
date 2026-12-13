@@ -107,6 +107,11 @@
   .expert h3 { margin: 0 0 6px; }
   .expert .meta { color: var(--muted); font-size: 15px; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
   .expert code { font-size: 14px; }
+  .search { margin: 22px 0 4px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .search input { flex: 1 1 320px; font: inherit; font-size: 17px; padding: 12px 14px; border: 1px solid var(--line);
+                  border-radius: 10px; background: var(--soft); color: inherit; }
+  .search .count { color: var(--muted); font-size: 15px; }
+  .expert[hidden], .group[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -125,138 +130,169 @@ Each plugs into the SACI model it was trained for; SACI uses an expert only for 
 else, and the speed, stays as it was. When a request (or a failed attempt) needs an expert you do not have, SACI offers it. Type <code>/search-model</code> followed by what you need, and SACI recommends
 the experts that match (from SACI 0.1.6). These expert add-ons are different from <code>/learn-from-experts</code>,
 which consults an outside expert (Claude, ChatGPT or a person); see the <a href="docs.html#models">documentation</a>.</p>
-<p class="meta">Catalog updated 2026-12-06.</p>
+<p class="meta">Catalog updated 2026-12-09.</p>
+<div class="search" role="search">
+  <input id="q" type="search" placeholder="Search experts: tax, Simples Nacional, Excel, PDF, git, database..." aria-label="Search experts" autocomplete="off">
+  <span class="count" id="count" aria-live="polite"></span>
+</div>
+<p id="none" class="meta" hidden>No expert matches yet. In SACI, <code>/search-model</code> followed by what you need also suggests experts as they are published.</p>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var fold = function (t) { return t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); };
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".expert"));
+  cards.forEach(function (c) { c.dataset.text = fold(c.textContent + " " + c.id + " " + (c.dataset.k || "")); });
+  var q = document.getElementById("q"), count = document.getElementById("count"), none = document.getElementById("none");
+  function run() {
+    var words = fold(q.value).split(/\s+/).filter(Boolean), shown = 0;
+    cards.forEach(function (c) {
+      var ok = words.every(function (w) { return c.dataset.text.indexOf(w) >= 0; });
+      c.hidden = !ok; if (ok) shown++;
+    });
+    document.querySelectorAll(".group").forEach(function (g) { g.hidden = !g.querySelector(".expert:not([hidden])"); });
+    count.textContent = words.length ? shown + " of " + cards.length + " experts" : cards.length + " experts";
+    none.hidden = shown > 0;
+    var u = new URL(location); if (q.value) u.searchParams.set("q", q.value); else u.searchParams.delete("q");
+    history.replaceState(null, "", u);
+  }
+  q.value = new URLSearchParams(location.search).get("q") || "";
+  q.addEventListener("input", run); run();
+});
+</script>
 <section class="experts">
-<p>No experts are published yet.</p>
+<div class="expert" id="git-operator" data-k="">
+  <h3>Git Operator</h3>
+  <p>Commits, branches, undoes commits and writes .gitignore files the way a developer would, and answers questions about the repository&#x27;s history.</p>
+  <p class="meta"><span>Parameters: 33M added to the 4.4B base model (saci-4b-q4-qkv5)</span>
+  <span>Last update: 2026-12-08</span><span>Version 1.0.0</span>
+  <span>Download: 47 MB</span><span>Tasks solved: 70% (base model 30%)</span></p>
+  <p class="meta"><span>In SACI: <code>/search-model git</code></span></p>
+</div>
 </section>
-<h2>In training</h2>
+<div class="group"><h2>In training</h2>
 <p>These experts are being trained and evaluated. Each one is published here, and offered by SACI when a request needs it, once it passes the release test.</p>
 <section class="experts">
-<div class="expert" id="code-editor">
+<div class="expert" id="code-editor" data-k="">
   <h3>Code Editor</h3>
   <p>Edits existing code without losing anything: adds and changes functions in place, keeps every other definition, and runs the project&#x27;s tests afterwards.</p>
   <p class="meta"><span>Trained on SACI&#39;s own successful tool runs</span><span>Status: in training</span></p>
 </div>
-<div class="expert" id="config-writer">
+<div class="expert" id="config-writer" data-k="">
   <h3>Config and File Formats</h3>
   <p>Writes infrastructure and structured files that validate: Terraform, Docker Compose with .env, Kubernetes and GitHub Actions YAML, OpenAPI, Jupyter notebooks, Excel and Word files.</p>
   <p class="meta"><span>Trained on SACI&#39;s own successful tool runs</span><span>Status: in training</span></p>
 </div>
-<div class="expert" id="data-in-code">
+<div class="expert" id="data-in-code" data-k="">
   <h3>Data File Analyst</h3>
   <p>Answers questions about log, CSV, JSON and text files by writing code that reads the files from disk and computes exact counts, totals and averages.</p>
   <p class="meta"><span>Trained on SACI&#39;s own successful tool runs</span><span>Status: in training</span></p>
 </div>
-<div class="expert" id="db-operator">
+<div class="expert" id="db-operator" data-k="">
   <h3>Database Operator</h3>
   <p>Runs SQL on PostgreSQL and SQLite databases for you: updates, deletes, inserts, views, reports and Python scripts that connect with the configured credentials instead of placeholders.</p>
   <p class="meta"><span>Trained on SACI&#39;s own successful tool runs</span><span>Status: in training</span></p>
 </div>
-<div class="expert" id="debugger">
+<div class="expert" id="debugger" data-k="">
   <h3>Debugger</h3>
   <p>Goes from an error or a wrong result to the cause: runs the code, reads the traceback or the failing test, fixes the bug and confirms the fix.</p>
   <p class="meta"><span>Trained on SACI&#39;s own successful tool runs</span><span>Status: in training</span></p>
 </div>
-<div class="expert" id="crypto">
+<div class="expert" id="crypto" data-k="">
   <h3>Elliptic Curves, Cryptocurrencies &amp; Bitcoin</h3>
   <p>Elliptic-curve cryptography and Bitcoin, computed exactly: curve arithmetic, secp256k1 keys, ECDSA signing and verification, ECDH, Bitcoin addresses (P2PKH, Bech32) and WIF keys, raw transactions and txids, Merkle roots and proof of work.</p>
   <p class="meta"><span>Trained on SACI&#39;s own successful tool runs</span><span>Status: in training</span></p>
 </div>
-<div class="expert" id="email">
+<div class="expert" id="email" data-k="">
   <h3>Email</h3>
   <p>Sends and organizes email: messages and attachments through your SMTP account, one personal email per row of a list, proper reply drafts, answers and CSV lists from a mailbox (.mbox/.eml), saving attachments, and sorting a Maildir into folders.</p>
   <p class="meta"><span>Trained on SACI&#39;s own successful tool runs</span><span>Status: in training</span></p>
 </div>
-<div class="expert" id="form-filler">
+<div class="expert" id="form-filler" data-k="">
   <h3>Form Filler</h3>
   <p>Fills in forms from your data: web forms (logins, hidden tokens, multi-step pages) and offline forms (fillable PDF, Word and Excel, including Google Docs downloads), one person or a whole list.</p>
   <p class="meta"><span>Trained on SACI&#39;s own successful tool runs</span><span>Status: in training</span></p>
 </div>
-<div class="expert" id="git-operator">
-  <h3>Git Operator</h3>
-  <p>Commits, branches, undoes commits and writes .gitignore files the way a developer would, and answers questions about the repository&#x27;s history.</p>
-  <p class="meta"><span>Trained on SACI&#39;s own successful tool runs</span><span>Status: in training</span></p>
-</div>
-<div class="expert" id="google-workspace">
+<div class="expert" id="google-workspace" data-k="">
   <h3>Google Sheets &amp; Forms</h3>
   <p>Works with Google Sheets through the Sheets API (append, look up and update rows, add summary sheets, download a sheet as CSV or JSON) and fills in and submits Google Forms, for one person or a whole list. Needs your Google access token for your own files.</p>
   <p class="meta"><span>Trained on SACI&#39;s own successful tool runs</span><span>Status: in training</span></p>
 </div>
-<div class="expert" id="math-intro-01">
+<div class="expert" id="math-intro-01" data-k="">
   <h3>Math Introduction: Arithmetic, fractions, decimals, percentages</h3>
   <p>Introduction-level math help on Arithmetic, fractions, decimals, percentages, including counting and whole numbers, place value, reading and writing whole numbers, comparing and ordering whole numbers.</p>
   <p class="meta"><span>Trained on worked answers</span><span>Status: in training</span></p>
 </div>
-<div class="expert" id="excel">
+<div class="expert" id="excel" data-k="">
   <h3>Microsoft Excel</h3>
   <p>Builds and edits Excel workbooks: formulas instead of pasted numbers, totals, computed columns, formatting, frozen headers and filters, charts, conditional formatting, dropdown lists, one sheet per group with SUMIF summaries.</p>
   <p class="meta"><span>Trained on SACI&#39;s own successful tool runs</span><span>Status: in training</span></p>
 </div>
-<div class="expert" id="powerpoint">
+<div class="expert" id="powerpoint" data-k="">
   <h3>Microsoft PowerPoint</h3>
   <p>Builds and edits PowerPoint decks: slides from an outline, table and chart slides from your data, speaker notes, replacing text and removing slides while keeping the rest, and the deck&#x27;s text as Markdown.</p>
   <p class="meta"><span>Trained on SACI&#39;s own successful tool runs</span><span>Status: in training</span></p>
 </div>
-<div class="expert" id="word">
+<div class="expert" id="word" data-k="">
   <h3>Microsoft Word</h3>
   <p>Builds and edits Word documents: reports from an outline with real headings and lists, tables from your data, replacing text everywhere while keeping the rest, mail merge (one letter per row), headers and page numbers, pictures with captions, page layout, and a document&#x27;s text as Markdown.</p>
   <p class="meta"><span>Trained on SACI&#39;s own successful tool runs</span><span>Status: in training</span></p>
 </div>
-<div class="expert" id="multi-file-builder">
+<div class="expert" id="multi-file-builder" data-k="">
   <h3>Multi-file Project Builder</h3>
   <p>Builds small Python packages of several modules with tests: writes every module it imports, lays out packages and runs the tests until they pass.</p>
   <p class="meta"><span>Trained on SACI&#39;s own successful tool runs</span><span>Status: in training</span></p>
 </div>
-<div class="expert" id="pdf">
+<div class="expert" id="pdf" data-k="">
   <h3>PDF Documents</h3>
   <p>Works with PDF files: merges them in the order you give, extracts or rotates pages, pulls tables and numbers out (to CSV or as answers), creates PDF reports from your data, adds passwords, stamps every page and sets the title and author.</p>
   <p class="meta"><span>Trained on SACI&#39;s own successful tool runs</span><span>Status: in training</span></p>
 </div>
-<div class="expert" id="python-basics">
+<div class="expert" id="python-basics" data-k="">
   <h3>Python Basics Tutor</h3>
   <p>Teaches beginner Python and fixes beginner programs: variables, types, input and output, conditions, loops, functions, lists and dictionaries, files and paths, error messages, and running scripts from the terminal.</p>
   <p class="meta"><span>Trained on worked answers</span><span>Status: in training</span></p>
 </div>
-<div class="expert" id="code-intro-03">
+<div class="expert" id="code-intro-03" data-k="">
   <h3>Python Files and Terminal (Intro)</h3>
   <p>Introduction-level code help on Files, errors and the command line, including what a file is, files, folders, and directories, file names and extensions, text files vs binary files.</p>
   <p class="meta"><span>Trained on worked answers</span><span>Status: in training</span></p>
 </div>
-<div class="expert" id="extractor">
+<div class="expert" id="extractor" data-k="">
   <h3>Structured Extractor</h3>
   <p>Turns messy text (emails, notes, orders, events) into clean JSON or CSV with exactly the fields and formats asked for, such as dates as YYYY-MM-DD.</p>
   <p class="meta"><span>Trained on SACI&#39;s own successful tool runs</span><span>Status: in training</span></p>
 </div>
-<div class="expert" id="tech-writer">
+<div class="expert" id="tech-writer" data-k="">
   <h3>Technical Writer</h3>
   <p>Writes READMEs and documentation from the project&#x27;s real files: only commands, files and functions that exist, with working usage examples.</p>
   <p class="meta"><span>Trained on SACI&#39;s own successful tool runs</span><span>Status: in training</span></p>
 </div>
-<div class="expert" id="terminal-reader">
+<div class="expert" id="terminal-reader" data-k="">
   <h3>Terminal Output Reader</h3>
   <p>Reads command output correctly: line counts, file sizes, file and folder counts, git history, and answers with the exact numbers the commands printed.</p>
   <p class="meta"><span>Trained on SACI&#39;s own successful tool runs</span><span>Status: in training</span></p>
 </div>
-<div class="expert" id="test-writer">
+<div class="expert" id="test-writer" data-k="">
   <h3>Test Writer</h3>
   <p>Writes pytest tests in the project&#x27;s style that pass on the real code and catch broken versions of it, and runs them the project&#x27;s way.</p>
   <p class="meta"><span>Trained on SACI&#39;s own successful tool runs</span><span>Status: in training</span></p>
 </div>
-<div class="expert" id="tributos-mpe">
+<div class="expert" id="tributos-mpe" data-k="tax taxes Brazil Brazilian small business micro company tributos impostos Simples Nacional MEI ME EPP CTN reforma tributária IBS CBS ICMS ISS nota fiscal DAS PGDAS contador contabilidade">
   <h3>Tributos para Micro e Pequenas Empresas (Brasil)</h3>
   <p>Ajuda microempresas, empresas de pequeno porte e MEIs com tributos no Brasil: Código Tributário Nacional, Simples Nacional e MEI (LC 123/2006), reforma tributária do consumo (IBS, CBS, LC 214/2025), ICMS, ISS, obrigações acessórias, prazos, exclusão do Simples, parcelamento e processo administrativo, sempre citando o artigo da lei em que se baseia.</p>
   <p class="meta"><span>Trained on worked answers</span><span>Status: in training</span></p>
 </div>
-<div class="expert" id="web-api-builder">
+<div class="expert" id="web-api-builder" data-k="">
   <h3>Web API Builder</h3>
   <p>Builds FastAPI services with SQLite: correct status codes (201, 404, 422), Pydantic validation, tables created at start-up, and TestClient tests that pass.</p>
   <p class="meta"><span>Trained on SACI&#39;s own successful tool runs</span><span>Status: in training</span></p>
 </div>
-<div class="expert" id="scraper">
+<div class="expert" id="scraper" data-k="">
   <h3>Web Scraper</h3>
   <p>Scrapes web pages with requests and BeautifulSoup: follows categories and pages, extracts the fields asked for and saves them as CSV or JSON.</p>
   <p class="meta"><span>Trained on SACI&#39;s own successful tool runs</span><span>Status: in training</span></p>
 </div>
+</section></div>
+<section>
 </section>
 </main>
 <footer><p>© 2026 SACI. All rights reserved.</p></footer>
