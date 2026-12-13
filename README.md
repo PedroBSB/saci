@@ -1,4 +1,4 @@
-# SACI
+# SACI — Superior Automaton for Collaborative Intelligence
 
 Private AI that runs on your own computers. SACI reads long documents, answers questions about
 them, writes code and text, and carries out tasks, with no bill per question and no data leaving
