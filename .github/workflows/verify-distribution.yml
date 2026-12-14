@@ -171,7 +171,7 @@ jobs:
           grep -Fx "saci ${SACI_TAG#v}" android-smoke.txt
           grep -F -- --disk-index android-smoke.txt
       - name: Stage the selected model for the Windows installer
-        if: matrix.target == 'x86_64-pc-windows-msvc' && needs.downloads.outputs.channel == 'draft'
+        if: startsWith(matrix.target, 'x86_64-pc-windows-msvc') && needs.downloads.outputs.channel == 'draft'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -184,12 +184,13 @@ jobs:
           gh release download $tag --repo $env:GITHUB_REPOSITORY --dir packages --pattern "$model.tar.gz*" --pattern "$model.sha256"
           if ($LASTEXITCODE -or -not (Test-Path "packages/$model.sha256")) { throw "Model download failed" }
       - name: Install on Windows and reopen an offline reading after moving the USB folder
-        if: matrix.target == 'x86_64-pc-windows-msvc'
+        if: startsWith(matrix.target, 'x86_64-pc-windows-msvc')
         shell: pwsh
         env:
           RELEASE_CHANNEL: ${{ needs.downloads.outputs.channel }}
         run: |
           $env:SACI_HOME = Join-Path $env:RUNNER_TEMP 'saci-install'
+          if ($env:ASSET.EndsWith('-vulkan.zip')) { $env:SACI_GPU = 'vulkan' }
           if ($env:RELEASE_CHANNEL -ne 'latest') { $env:SACI_VERSION = $env:SACI_TAG }
           if ($env:RELEASE_CHANNEL -eq 'draft') {
             $env:SACI_DOWNLOAD_BASE = ([uri](Resolve-Path packages).Path).AbsoluteUri.TrimEnd('/')
@@ -211,44 +212,27 @@ jobs:
           $answer = & (Join-Path $moved 'saci.cmd') ask 'What is the service interval?' --mem manual.smem
           if ($LASTEXITCODE -or ($answer -join ' ') -notmatch '\b47\b') { throw "Offline answer failed: $answer" }
       - name: Check local calculations after relocating a Windows kit
-        if: matrix.target == 'x86_64-pc-windows-msvc'
+        if: startsWith(matrix.target, 'x86_64-pc-windows-msvc')
         shell: python
         run: |
           import os
           from pathlib import Path
-          import shutil
           import subprocess
-          import sys
 
           kit = Path(os.environ["RUNNER_TEMP"]) / "Moved USB"
-          env = dict(os.environ, SACI_HOME=str(kit / "data"), SACI_NO_DOWNLOAD="1", SACI_NO_UPDATE_CHECK="1")
-          host_python = shutil.which("python3") or sys.executable
-          def capture(args):
-              return subprocess.run(args, env=env, cwd=kit / "work", capture_output=True, timeout=240)
-
-          probe = capture([host_python, "-I", "-c", "import sys; print(sys.stdout.encoding)"])
-          print("Isolated Python output encoding:", probe.stdout.decode("ascii").strip())
-          probe = capture([host_python, "-I", "-c", "print(chr(247), chr(8722))"])
-          print("UTF-8 calculator symbols from Python:", probe.stdout.strip() == "÷ −".encode())
-          shell = shutil.which("sh")
-          if shell:
-              probe = capture([shell, "-c", """python3 -c 'import sqlite3; print(sqlite3.connect(":memory:").execute("SELECT 47").fetchone()[0])'"""])
-              print("SQLite through Git Bash:", probe.returncode == 0 and probe.stdout.strip() == b"47")
-          questions = [
-              ("shared bill", "Four friends split a 120 dollar bill equally. One friend already paid 7 dollars. What does each owe?", ("$23", "$30", "$113"), ("÷", "−")),
-              ("binary units", "Convert 1.5 GiB to MiB.", ("1536", "MiB"), ("×",)),
+          env = dict(os.environ, SACI_HOME=str(kit / "data"), SACI_PORTABLE_ROOT=str(kit),
+                     SACI_OFFLINE="1", SACI_NO_DOWNLOAD="1", SACI_NO_UPDATE_CHECK="1", SACI_NO_DAILY="1")
+          examples = [
+              ("shared bill", "Four friends split a 120 dollar bill equally. One friend already paid 7 dollars. What does each owe?", ("$23", "$30", "$113", "÷", "−")),
+              ("binary units", "Convert 1.5 GiB to MiB.", ("1536 MiB", "×")),
           ]
-          failures = []
-          for name, question, amounts, signs in questions:
-              answer = capture([str(kit / "bin/saci.exe"), "do", question])
-              text = answer.stdout.decode("utf-8", errors="replace")
-              numbers_ok = answer.returncode == 0 and all(value in text for value in amounts)
-              signs_ok = all(value in text for value in signs)
-              print(f"{name}: correct quantities={numbers_ok}, exact calculation symbols={signs_ok}")
-              if not numbers_ok or not signs_ok:
-                  failures.append(name)
-          if failures:
-              raise SystemExit("Calculation check failed for " + ", ".join(failures))
+          for name, question, expected in examples:
+              answer = subprocess.run([kit / "bin/saci.exe", "do", question], cwd=kit / "work",
+                                      env=env, capture_output=True, check=True, timeout=150)
+              text = answer.stdout.decode("utf-8")
+              if not all(value in text for value in expected):
+                  raise SystemExit(f"{name} returned an incorrect value or calculation symbol")
+              print(f"Verified {name}")
       - name: Upgrade the previous Windows executable through the public channel
         if: matrix.target == 'x86_64-pc-windows-msvc' && needs.downloads.outputs.channel == 'latest' && inputs.upgrade_from != ''
         shell: pwsh
