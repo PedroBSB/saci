@@ -114,7 +114,7 @@
   <p class="lead">Everything SACI can do, with examples, in plain language. No technical background is needed.</p>
 </div>
 <div class="layout">
-  <aside class="toc"><a href="#goal">What SACI is</a><a href="#who">Who it is for</a><a href="#scenarios">Business scenarios</a><a href="#start">Getting started</a><a href="#ways">Three ways to use it</a><a href="#ask">Ask questions</a><a href="#docs">Work with documents</a><a href="#tasks">Get tasks done</a><a href="#teach">Teach and correct</a><a href="#share">Keep and share what it learned</a><a href="#tools">Connect other tools</a><a href="#models">Models</a><a href="#web">The browser chat</a><a href="#privacy">Privacy: what stays and what leaves</a><a href="#ref">Command reference</a><a href="#limits">Limits to keep in mind</a><a href="#help">Troubleshooting</a></aside>
+  <aside class="toc"><a href="#goal">What SACI is</a><a href="#who">Who it is for</a><a href="#scenarios">Business scenarios</a><a href="#start">Getting started</a><a href="#usb">Run from a USB drive</a><a href="#ways">Three ways to use it</a><a href="#ask">Ask questions</a><a href="#docs">Work with documents</a><a href="#tasks">Get tasks done</a><a href="#teach">Teach and correct</a><a href="#share">Keep and share what it learned</a><a href="#tools">Connect other tools</a><a href="#models">Models</a><a href="#web">The browser chat</a><a href="#privacy">Privacy: what stays and what leaves</a><a href="#ref">Command reference</a><a href="#limits">Limits to keep in mind</a><a href="#help">Troubleshooting</a></aside>
   <main class="doc"><section id="goal"><h2>What SACI is</h2>
 <p class="lead">SACI is an AI assistant that runs on your own computer. Its goal is simple: give you the help of a modern AI model for your daily work, without sending your information to anyone and without paying for each question.</p>
 <p>You talk to it in plain language. It can answer questions, read documents of any length and answer questions about them, write text and code, and carry out tasks on your computer such as creating files or analysing a spreadsheet export.</p>
@@ -176,7 +176,41 @@ saci do &quot;Read the notes in client-acme and write open-actions.md with one l
 <p>When a newer version is published, SACI tells you the next time you start it and asks whether to update now, later, or skip that version. You can also update whenever you like: type <code>/update</code> in the chat, or run <code>saci update</code> in the terminal. Your models, your memory and your settings are kept. To switch the check off, set <code>SACI_NO_UPDATE_CHECK=1</code>.</p>
 <h3>Check the installation</h3>
 <pre><code>saci doctor</code></pre>
-<p>This prints the version, where SACI keeps its files, which model is installed and whether it is ready.</p></section><section id="ways"><h2>Three ways to use it</h2>
+<p>This prints the version, where SACI keeps its files, which model is installed and whether it is ready.</p></section>
+<section id="usb"><h2>Run SACI from a USB drive</h2>
+<p>Carry the program, model and documents together. Plug the drive into a running computer that supports the same SACI build (operating system, processor architecture and any required GPU runtime). Use Python 3 to prepare the drive once. The launcher runs SACI directly for offline chat and document questions.</p>
+<h3>Prepare the drive once</h3>
+<ol>
+<li>On the preparation computer, install SACI and run <code>saci doctor</code>. Check that the selected model is installed and the backend says <code>llama.cpp (native)</code>.</li>
+<li>Plug in a writable drive that permits running programs. Allow at least 3 GB free for the default model and program, plus room for your documents and saved readings. For a model file of 4 GiB or larger, use exFAT or a native filesystem that supports large files.</li>
+<li>Save the <a href="prepare-usb.py" download>USB preparation script</a> in Downloads. In a terminal, open that folder and run the line for your system. Replace <code>FIELD</code> or <code>E:</code> with the actual drive location. Choose a new folder on the drive.</li>
+</ol>
+<p class="os">macOS</p>
+<pre><code>cd "$HOME/Downloads"
+python3 prepare-usb.py "/Volumes/FIELD/SACI"</code></pre>
+<p class="os">Linux</p>
+<pre><code>cd "$HOME/Downloads"
+python3 prepare-usb.py "/media/$USER/FIELD/SACI"</code></pre>
+<p class="os">Windows PowerShell</p>
+<pre><code>cd "$HOME\Downloads"
+py -3 .\prepare-usb.py "E:\SACI"</code></pre>
+<p>The script copies the installed executable, its notices and one model, then checks the copy. The USB profile starts fresh. To choose another installed package, add <code>--model PACKAGE</code>. For another operating system or processor, prepare a separate folder on a matching computer.</p>
+<h3>Start SACI on another computer</h3>
+<p>Open a terminal in the drive’s <code>SACI</code> folder. Run <code>doctor</code> and check that <code>home</code> points to <code>data</code> on this drive. Run the same launcher without arguments for chat.</p>
+<pre><code># macOS or Linux
+./saci.sh doctor
+./saci.sh</code></pre>
+<pre><code># Windows PowerShell
+.\saci.cmd doctor
+.\saci.cmd</code></pre>
+<h3>Check an offline reading</h3>
+<p>In the drive’s <code>work</code> folder, create <code>manual.txt</code> containing “The service interval for the field pump is 47 days.” From the <code>SACI</code> folder, run the two commands below. On Windows, use <code>.\saci.cmd</code> in place of <code>./saci.sh</code>.</p>
+<pre><code>./saci.sh read manual.txt --question "What is the service interval?" --save manual.smem
+./saci.sh ask "What is the service interval?" --mem manual.smem</code></pre>
+<p>The answer should include <strong>47 days</strong>. Relative file names start in <code>work</code> even if you launched SACI from another folder. Keep <code>manual.smem</code> and <code>manual.scache</code> together. On another compatible computer, the second command reopens the reading.</p>
+<p>The launcher keeps models, settings and conversations in <code>data</code> and skips automatic update checks and downloads of private Python. Web searches and remote connectors need a connection. In the published SACI 0.2.0, use <code>/resume</code> to pick an older conversation after the drive letter or mount point changes. Use <code>correct</code> with <code>--mem manual.smem</code> to attach a correction to a reading you will move. Before ejecting, leave chat with <code>/exit</code> and stop any SACI server you started.</p>
+<p>If Windows reports a missing <code>MSVCP140</code> or <code>VCRUNTIME140</code> DLL, install the x64 runtime on that computer before taking it offline. <a href="https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist">Microsoft Visual C++ Redistributable</a></p>
+</section><section id="ways"><h2>Three ways to use it</h2>
 <div class="tablewrap"><table><thead><tr><th>Way</th><th>How to start</th><th>Best for</th></tr></thead><tbody><tr><td>The chat</td><td><code>saci</code></td><td>Everyday use: questions, documents and tasks in one conversation</td></tr><tr><td>The browser</td><td><code>saci web</code> then open the address it prints</td><td>People who prefer a web page to a terminal. It runs on your computer only</td></tr><tr><td>Office, Google and the browser</td><td><code>saci plugins install</code> once, then <code>saci plugins serve</code></td><td>Working on a document, spreadsheet, presentation or web page without leaving it</td></tr><tr><td>Single commands</td><td><code>saci read</code>, <code>saci ask</code>, <code>saci do</code></td><td>Repeating the same job, or running SACI from a script</td></tr></tbody></table></div></section><section id="ask"><h2>Ask questions</h2>
 <p>In the chat, anything that does not start with a slash is a question or a request.</p>
 <pre><code>What is the difference between revenue and profit?
