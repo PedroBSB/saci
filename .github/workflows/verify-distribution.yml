@@ -86,6 +86,19 @@ jobs:
           docker run --rm --platform linux/arm64 --network none -v "$PWD/packages/bin:/release:ro" \
             -e SACI_TAG termux/termux-docker@sha256:23c8657859853c973cf574b5596c98261098b894a45cca131423d53024c0fd21 \
             bash -ec 'test "$(/release/saci --version)" = "saci ${SACI_TAG#v}"; /release/saci read --help | grep -F -- --disk-index'
+      - name: Stage the selected model for the Windows installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $models = @((Get-Content packages/models.json -Raw | ConvertFrom-Json).models | Where-Object default)
+          if ($models.Count -ne 1) { throw "Expected one default model" }
+          $model = $models[0].name
+          $tag = $models[0].tag
+          if ($model -notmatch '^[A-Za-z0-9][A-Za-z0-9._-]*$' -or $tag -notmatch '^v[0-9]+\.[0-9]+\.[0-9]+$') { throw "Invalid model catalog entry" }
+          gh release download $tag --repo $env:GITHUB_REPOSITORY --dir packages --pattern "$model.tar.gz*" --pattern "$model.sha256"
+          if ($LASTEXITCODE -or -not (Test-Path "packages/$model.sha256")) { throw "Model download failed" }
       - name: Install on Windows and reopen an offline reading after moving the USB folder
         if: runner.os == 'Windows'
         shell: pwsh
