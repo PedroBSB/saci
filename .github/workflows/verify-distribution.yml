@@ -7,6 +7,10 @@ on:
         description: SACI release tag
         required: true
         default: v0.2.1
+      upgrade_from:
+        description: Earlier public version for a Windows self-update to the latest release
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -17,16 +21,31 @@ jobs:
     runs-on: ubuntu-22.04
     outputs:
       matrix: ${{ steps.targets.outputs.matrix }}
+      channel: ${{ steps.fetch.outputs.channel }}
+      previous_digest: ${{ steps.fetch.outputs.previous_digest }}
     permissions:
       contents: write # GitHub restricts access to draft releases to collaborators with push access.
     steps:
       - name: Download the archives and checksums
+        id: fetch
         env:
           GH_TOKEN: ${{ github.token }}
           SACI_TAG: ${{ inputs.tag }}
+          UPGRADE_FROM: ${{ inputs.upgrade_from }}
         run: |
           set -euo pipefail
           [[ "$SACI_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          draft=$(gh release view "$SACI_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+          channel=pinned
+          if [[ "$draft" == true ]]; then channel=draft; elif [[ "$SACI_TAG" == "$latest" ]]; then channel=latest; fi
+          echo "channel=$channel" >> "$GITHUB_OUTPUT"
+          if [[ -n "$UPGRADE_FROM" ]]; then
+            [[ "$UPGRADE_FROM" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ && "$UPGRADE_FROM" != "$SACI_TAG" ]]
+            previous_digest=$(gh release view "$UPGRADE_FROM" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | select(.name == "saci-x86_64-pc-windows-msvc.zip") | .digest')
+            [[ "$previous_digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+            echo "previous_digest=${previous_digest#sha256:}" >> "$GITHUB_OUTPUT"
+          fi
           gh release download "$SACI_TAG" --repo "$GITHUB_REPOSITORY" --dir packages \
             --pattern 'saci-*-apple-darwin.tar.gz' --pattern 'saci-*-unknown-linux-gnu*.tar.gz' \
             --pattern 'saci-*-pc-windows-msvc*.zip' --pattern 'saci-*-linux-android.tar.gz' \
@@ -152,7 +171,7 @@ jobs:
           grep -Fx "saci ${SACI_TAG#v}" android-smoke.txt
           grep -F -- --disk-index android-smoke.txt
       - name: Stage the selected model for the Windows installer
-        if: matrix.target == 'x86_64-pc-windows-msvc'
+        if: matrix.target == 'x86_64-pc-windows-msvc' && needs.downloads.outputs.channel == 'draft'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -167,13 +186,19 @@ jobs:
       - name: Install on Windows and reopen an offline reading after moving the USB folder
         if: matrix.target == 'x86_64-pc-windows-msvc'
         shell: pwsh
+        env:
+          RELEASE_CHANNEL: ${{ needs.downloads.outputs.channel }}
         run: |
-          $env:SACI_VERSION = $env:SACI_TAG
           $env:SACI_HOME = Join-Path $env:RUNNER_TEMP 'saci-install'
-          $env:SACI_DOWNLOAD_BASE = ([uri](Resolve-Path packages).Path).AbsoluteUri.TrimEnd('/')
+          if ($env:RELEASE_CHANNEL -ne 'latest') { $env:SACI_VERSION = $env:SACI_TAG }
+          if ($env:RELEASE_CHANNEL -eq 'draft') {
+            $env:SACI_DOWNLOAD_BASE = ([uri](Resolve-Path packages).Path).AbsoluteUri.TrimEnd('/')
+          }
           $env:SACI_NO_UPDATE_CHECK = '1'
           & ./install/install.ps1
           if ($LASTEXITCODE) { throw "Installer failed" }
+          $installed = Join-Path $env:SACI_HOME 'bin/saci.exe'
+          if ((Get-FileHash $installed).Hash -ne (Get-FileHash packages/bin/saci.exe).Hash) { throw "Installed executable differs from the checked archive" }
           $kit = Join-Path $env:RUNNER_TEMP 'SACI USB'
           $helper = if (Test-Path "packages/prepare-usb.py") { "packages/prepare-usb.py" } else { "./prepare-usb.py" }
           python $helper $kit
@@ -185,3 +210,26 @@ jobs:
           Move-Item -LiteralPath $kit -Destination $moved
           $answer = & (Join-Path $moved 'saci.cmd') ask 'What is the service interval?' --mem manual.smem
           if ($LASTEXITCODE -or ($answer -join ' ') -notmatch '\b47\b') { throw "Offline answer failed: $answer" }
+      - name: Upgrade the previous Windows executable through the public channel
+        if: matrix.target == 'x86_64-pc-windows-msvc' && needs.downloads.outputs.channel == 'latest' && inputs.upgrade_from != ''
+        shell: pwsh
+        env:
+          UPGRADE_FROM: ${{ inputs.upgrade_from }}
+          PREVIOUS_DIGEST: ${{ needs.downloads.outputs.previous_digest }}
+        run: |
+          $env:SACI_HOME = Join-Path $env:RUNNER_TEMP 'saci-update'
+          $bin = Join-Path $env:SACI_HOME 'bin'
+          New-Item -ItemType Directory -Path $bin -Force | Out-Null
+          $archive = Join-Path $env:RUNNER_TEMP 'previous-windows.zip'
+          $url = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/$env:UPGRADE_FROM/saci-x86_64-pc-windows-msvc.zip"
+          curl.exe -fsSL --retry 3 $url -o $archive
+          if ($LASTEXITCODE -or (Get-FileHash $archive).Hash -ne $env:PREVIOUS_DIGEST) { throw "Previous archive download or digest failed" }
+          Expand-Archive $archive -DestinationPath $bin
+          $exe = Join-Path $bin 'saci.exe'
+          if ((& $exe --version) -ne "saci $($env:UPGRADE_FROM.Substring(1))") { throw "Unexpected starting version" }
+          $settings = Join-Path $env:SACI_HOME 'settings.json'
+          Set-Content -LiteralPath $settings -Value '{"journal":true}'
+          $saved = (Get-FileHash $settings).Hash
+          & $exe update
+          if ($LASTEXITCODE -or (Get-FileHash $exe).Hash -ne (Get-FileHash packages/bin/saci.exe).Hash) { throw "Self-update did not install the release executable" }
+          if ((& $exe --version) -ne "saci $($env:SACI_TAG.Substring(1))" -or (Get-FileHash $settings).Hash -ne $saved) { throw "Version or saved settings changed unexpectedly" }
