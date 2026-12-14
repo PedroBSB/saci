@@ -1,0 +1,108 @@
+name: Verify release downloads
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: SACI release tag
+        required: true
+        default: v0.2.1
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, target: aarch64-apple-darwin, extension: tar.gz }
+          - { os: macos-15-intel, target: x86_64-apple-darwin, extension: tar.gz }
+          - { os: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu, extension: tar.gz }
+          - { os: ubuntu-22.04, target: x86_64-unknown-linux-gnu, extension: tar.gz }
+          - { os: windows-2022, target: x86_64-pc-windows-msvc, extension: zip }
+          - { os: ubuntu-22.04-arm, target: aarch64-linux-android, extension: tar.gz }
+    runs-on: ${{ matrix.os }}
+    name: ${{ matrix.target }}
+    timeout-minutes: 45
+    env:
+      SACI_TAG: ${{ inputs.tag }}
+      ASSET: saci-${{ matrix.target }}.${{ matrix.extension }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Download the archive and release checksums
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$SACI_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh release download "$SACI_TAG" --repo "$GITHUB_REPOSITORY" --dir packages \
+            --pattern "$ASSET" --pattern SHA256SUMS --pattern models.json
+      - name: Verify the checksum, executable and notices
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib, os, shutil, tarfile, zipfile
+          root = Path("packages")
+          name = os.environ["ASSET"]
+          sums = dict(line.split("  ", 1)[::-1] for line in (root / "SHA256SUMS").read_text().splitlines())
+          for asset in (name, "models.json"):
+              actual = hashlib.sha256((root / asset).read_bytes()).hexdigest()
+              if actual != sums[asset]:
+                  raise SystemExit("SHA-256 mismatch for " + asset)
+          windows = name.endswith(".zip")
+          program = "saci.exe" if windows else "saci"
+          expected = {program, "LICENSE.md", "NOTICE.md"}
+          output = root / "bin"
+          output.mkdir()
+          with (zipfile.ZipFile(root / name) if windows else tarfile.open(root / name)) as archive:
+              names = archive.namelist() if windows else archive.getnames()
+              if sorted(names) != sorted(expected):
+                  raise SystemExit(f"Unexpected archive contents: {names}")
+              for member in expected:
+                  with (archive.open(member) if windows else archive.extractfile(member)) as source:
+                      with (output / member).open("wb") as dest:
+                          shutil.copyfileobj(source, dest)
+          (output / program).chmod(0o755)
+          PY
+      - name: Check the desktop executable
+        if: matrix.target != 'aarch64-linux-android'
+        shell: bash
+        run: |
+          exe=packages/bin/saci
+          if [[ "$RUNNER_OS" == Windows ]]; then exe="$exe.exe"; fi
+          actual=$("$exe" --version)
+          [[ "${actual%$'\r'}" == "saci ${SACI_TAG#v}" ]]
+          "$exe" read --help | grep -F -- --disk-index
+      - name: Check the Android executable in Termux
+        if: matrix.target == 'aarch64-linux-android'
+        shell: bash
+        run: |
+          docker run --rm --platform linux/arm64 --network none -v "$PWD/packages/bin:/release:ro" \
+            -e SACI_TAG termux/termux-docker@sha256:23c8657859853c973cf574b5596c98261098b894a45cca131423d53024c0fd21 \
+            bash -ec 'test "$(/release/saci --version)" = "saci ${SACI_TAG#v}"; /release/saci read --help | grep -F -- --disk-index'
+      - name: Install on Windows and reopen an offline reading after moving the USB folder
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $env:SACI_VERSION = $env:SACI_TAG
+          $env:SACI_HOME = Join-Path $env:RUNNER_TEMP 'saci-install'
+          $env:SACI_DOWNLOAD_BASE = ([uri](Resolve-Path packages).Path).AbsoluteUri.TrimEnd('/')
+          $env:SACI_NO_UPDATE_CHECK = '1'
+          & ./install/install.ps1
+          if ($LASTEXITCODE) { throw "Installer failed" }
+          $kit = Join-Path $env:RUNNER_TEMP 'SACI USB'
+          python ./prepare-usb.py $kit
+          if ($LASTEXITCODE) { throw "USB preparation failed" }
+          Set-Content (Join-Path $kit 'work/manual.txt') 'The service interval for the field pump is 47 days.'
+          & (Join-Path $kit 'saci.cmd') read manual.txt --disk-index --save manual.smem
+          if ($LASTEXITCODE) { throw "Document read failed" }
+          $moved = Join-Path $env:RUNNER_TEMP 'Moved USB'
+          Move-Item -LiteralPath $kit -Destination $moved
+          $answer = & (Join-Path $moved 'saci.cmd') ask 'What is the service interval?' --mem manual.smem
+          if ($LASTEXITCODE -or ($answer -join ' ') -notmatch '\b47\b') { throw "Offline answer failed: $answer" }
