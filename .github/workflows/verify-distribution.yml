@@ -105,8 +105,10 @@ jobs:
         shell: bash
         run: |
           docker run --rm --platform linux/arm64 --network none -v "$PWD/packages/bin:/release:ro" \
-            -e SACI_TAG termux/termux-docker@sha256:23c8657859853c973cf574b5596c98261098b894a45cca131423d53024c0fd21 \
-            bash -ec 'test "$(/release/saci --version)" = "saci ${SACI_TAG#v}"; /release/saci read --help | grep -F -- --disk-index'
+            termux/termux-docker@sha256:23c8657859853c973cf574b5596c98261098b894a45cca131423d53024c0fd21 \
+            bash -ec '/release/saci --version; /release/saci read --help' > android-smoke.txt
+          grep -Fx "saci ${SACI_TAG#v}" android-smoke.txt
+          grep -F -- --disk-index android-smoke.txt
       - name: Stage the selected model for the Windows installer
         if: runner.os == 'Windows'
         shell: pwsh
