@@ -15,6 +15,8 @@ jobs:
   downloads:
     name: Fetch release packages
     runs-on: ubuntu-22.04
+    outputs:
+      matrix: ${{ steps.targets.outputs.matrix }}
     permissions:
       contents: write # GitHub restricts access to draft releases to collaborators with push access.
     steps:
@@ -28,7 +30,32 @@ jobs:
           gh release download "$SACI_TAG" --repo "$GITHUB_REPOSITORY" --dir packages \
             --pattern 'saci-*-apple-darwin.tar.gz' --pattern 'saci-*-unknown-linux-gnu*.tar.gz' \
             --pattern 'saci-*-pc-windows-msvc*.zip' --pattern 'saci-*-linux-android.tar.gz' \
-            --pattern SHA256SUMS --pattern models.json
+            --pattern SHA256SUMS --pattern models.json --pattern prepare-usb.py
+      - name: Select the platform tests
+        id: targets
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          hosts = {
+              "aarch64-apple-darwin": "macos-15",
+              "x86_64-apple-darwin": "macos-15-intel",
+              "aarch64-unknown-linux-gnu": "ubuntu-22.04-arm",
+              "x86_64-unknown-linux-gnu": "ubuntu-22.04",
+              "x86_64-pc-windows-msvc": "windows-2022",
+              "aarch64-linux-android": "ubuntu-22.04-arm",
+          }
+          rows = []
+          for target, host in hosts.items():
+              extension = "zip" if host.startswith("windows") else "tar.gz"
+              names = [target]
+              if Path(f"packages/saci-{target}-vulkan.{extension}").is_file():
+                  names.append(target + "-vulkan")
+              for name in names:
+                  rows.append(dict(os=host, target=name, extension=extension))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("matrix=" + json.dumps({"include": rows}), file=out)
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: release-downloads
@@ -41,14 +68,7 @@ jobs:
     needs: downloads
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - { os: macos-15, target: aarch64-apple-darwin, extension: tar.gz }
-          - { os: macos-15-intel, target: x86_64-apple-darwin, extension: tar.gz }
-          - { os: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu, extension: tar.gz }
-          - { os: ubuntu-22.04, target: x86_64-unknown-linux-gnu, extension: tar.gz }
-          - { os: windows-2022, target: x86_64-pc-windows-msvc, extension: zip }
-          - { os: ubuntu-22.04-arm, target: aarch64-linux-android, extension: tar.gz }
+      matrix: ${{ fromJSON(needs.downloads.outputs.matrix) }}
     runs-on: ${{ matrix.os }}
     name: ${{ matrix.target }}
     timeout-minutes: 45
@@ -72,7 +92,10 @@ jobs:
           root = Path("packages")
           name = os.environ["ASSET"]
           sums = dict(line.split("  ", 1)[::-1] for line in (root / "SHA256SUMS").read_text().splitlines())
-          for asset in (name, "models.json"):
+          inputs = [name, "models.json"]
+          if (root / "prepare-usb.py").exists():
+              inputs.append("prepare-usb.py")
+          for asset in inputs:
               actual = hashlib.sha256((root / asset).read_bytes()).hexdigest()
               if actual != sums[asset]:
                   raise SystemExit("SHA-256 mismatch for " + asset)
@@ -91,6 +114,25 @@ jobs:
                           shutil.copyfileobj(source, dest)
           (output / program).chmod(0o755)
           PY
+      - name: Locate a Windows Vulkan loader
+        if: matrix.target == 'x86_64-pc-windows-msvc-vulkan'
+        shell: pwsh
+        run: |
+          if (Test-Path "$env:WINDIR/System32/vulkan-1.dll") { exit 0 }
+          $locations = @(
+            "$env:ProgramFiles/Google/Chrome/Application/*/vulkan-1.dll",
+            "${env:ProgramFiles(x86)}/Microsoft/Edge/Application/*/vulkan-1.dll"
+          )
+          $loader = Get-ChildItem -Path $locations -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $loader) { throw "The test host needs an x64 Vulkan loader" }
+          $loader.DirectoryName | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+      - name: Check the Linux Vulkan loader
+        if: matrix.target == 'x86_64-unknown-linux-gnu-vulkan'
+        shell: bash
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libvulkan1
+          ldd packages/bin/saci | grep -E 'libvulkan\.so[^ ]* => /'
       - name: Check the desktop executable
         if: matrix.target != 'aarch64-linux-android'
         shell: bash
@@ -110,7 +152,7 @@ jobs:
           grep -Fx "saci ${SACI_TAG#v}" android-smoke.txt
           grep -F -- --disk-index android-smoke.txt
       - name: Stage the selected model for the Windows installer
-        if: runner.os == 'Windows'
+        if: matrix.target == 'x86_64-pc-windows-msvc'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -123,7 +165,7 @@ jobs:
           gh release download $tag --repo $env:GITHUB_REPOSITORY --dir packages --pattern "$model.tar.gz*" --pattern "$model.sha256"
           if ($LASTEXITCODE -or -not (Test-Path "packages/$model.sha256")) { throw "Model download failed" }
       - name: Install on Windows and reopen an offline reading after moving the USB folder
-        if: runner.os == 'Windows'
+        if: matrix.target == 'x86_64-pc-windows-msvc'
         shell: pwsh
         run: |
           $env:SACI_VERSION = $env:SACI_TAG
@@ -133,7 +175,8 @@ jobs:
           & ./install/install.ps1
           if ($LASTEXITCODE) { throw "Installer failed" }
           $kit = Join-Path $env:RUNNER_TEMP 'SACI USB'
-          python ./prepare-usb.py $kit
+          $helper = if (Test-Path "packages/prepare-usb.py") { "packages/prepare-usb.py" } else { "./prepare-usb.py" }
+          python $helper $kit
           if ($LASTEXITCODE) { throw "USB preparation failed" }
           Set-Content (Join-Path $kit 'work/manual.txt') 'The service interval for the field pump is 47 days.'
           & (Join-Path $kit 'saci.cmd') read manual.txt --disk-index --save manual.smem
