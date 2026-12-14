@@ -114,7 +114,7 @@
   <p class="lead">Everything SACI can do, with examples, in plain language. No technical background is needed.</p>
 </div>
 <div class="layout">
-  <aside class="toc"><a href="#goal">What SACI is</a><a href="#who">Who it is for</a><a href="#scenarios">Business scenarios</a><a href="#start">Getting started</a><a href="#usb">Run from a USB drive</a><a href="#ways">Three ways to use it</a><a href="#ask">Ask questions</a><a href="#docs">Work with documents</a><a href="#tasks">Get tasks done</a><a href="#teach">Teach and correct</a><a href="#share">Keep and share what it learned</a><a href="#tools">Connect other tools</a><a href="#models">Models</a><a href="#web">The browser chat</a><a href="#privacy">Privacy: what stays and what leaves</a><a href="#ref">Command reference</a><a href="#limits">Limits to keep in mind</a><a href="#help">Troubleshooting</a></aside>
+  <aside class="toc"><a href="#goal">What SACI is</a><a href="#who">Who it is for</a><a href="#scenarios">Business scenarios</a><a href="#start">Getting started</a><a href="#release-0-2-1">0.2.1 preview</a><a href="#usb">Run from a USB drive</a><a href="#ways">Three ways to use it</a><a href="#ask">Ask questions</a><a href="#docs">Work with documents</a><a href="#tasks">Get tasks done</a><a href="#teach">Teach and correct</a><a href="#share">Keep and share what it learned</a><a href="#tools">Connect other tools</a><a href="#models">Models</a><a href="#web">The browser chat</a><a href="#privacy">Privacy: what stays and what leaves</a><a href="#ref">Command reference</a><a href="#limits">Limits to keep in mind</a><a href="#help">Troubleshooting</a></aside>
   <main class="doc"><section id="goal"><h2>What SACI is</h2>
 <p class="lead">SACI is an AI assistant that runs on your own computer. Its goal is simple: give you the help of a modern AI model for your daily work, without sending your information to anyone and without paying for each question.</p>
 <p>You talk to it in plain language. It can answer questions, read documents of any length and answer questions about them, write text and code, and carry out tasks on your computer such as creating files or analysing a spreadsheet export.</p>
@@ -160,12 +160,12 @@ saci do &quot;Read the notes in client-acme and write open-actions.md with one l
 <h3>What you need</h3>
 <p>A computer with 8 GB of memory or more and about 6 GB of free disk space during installation. SACI runs on Macs (Apple Silicon and Intel), Linux (x86_64 and arm64), Windows 10 or 11, and Android phones through the Termux app.</p>
 <h3>Install</h3>
-<p>Open a terminal (on Windows: PowerShell) and paste one line. No administrator rights are needed.</p>
+<p>The standard installer downloads the latest published version. Open a terminal (PowerShell on Windows) and run the command for your system. <a href="https://github.com/PedroBSB/saci/releases/tag/v0.2.0">SACI 0.2.0 release notes and downloads</a>.</p>
 <p class="os">macOS, Linux and Android (Termux)</p>
 <pre><code>curl -fsSL https://raw.githubusercontent.com/PedroBSB/saci/main/install/install.sh | sh</code></pre>
 <p class="os">Windows (PowerShell)</p>
 <pre><code>irm https://raw.githubusercontent.com/PedroBSB/saci/main/install/install.ps1 | iex</code></pre>
-<p>The installer downloads the program and one model (about 2.6 GB) into a folder named <code>.saci</code> in your home folder. This happens once.</p>
+<p>The installer reads the release catalog and installs its default model, <code>saci-4b-q4-qkv5-abl</code> (about 2.6 GB), under <code>.saci</code> in your home folder. Set <code>SACI_MODEL</code> before installation to choose another package. For an existing installation, <code>saci doctor</code> shows the active model and <code>saci pull saci-4b-q4-qkv5-abl</code> installs and selects the catalog default.</p>
 <h3>First run</h3>
 <p>When the installer finishes, SACI is ready in the same terminal window. Type:</p>
 <pre><code>saci</code></pre>
@@ -177,6 +177,20 @@ saci do &quot;Read the notes in client-acme and write open-actions.md with one l
 <h3>Check the installation</h3>
 <pre><code>saci doctor</code></pre>
 <p>This prints the version, where SACI keeps its files, which model is installed and whether it is ready.</p></section>
+<section id="release-0-2-1"><h2>SACI 0.2.1 preview</h2>
+<p>0.2.1 is in preparation. The installer and <code>saci update</code> currently deliver 0.2.0. Run <code>saci --version</code> to check your copy.</p>
+<ul>
+<li><strong>Moving a USB drive.</strong> The preview recognizes the same work folder after its mount path or drive letter changes. You can reopen its folder conversation and reuse corrections recorded with the preview. With 0.2.0, use <code>/resume</code> after moving the drive. <a href="#usb">Prepare and test a USB drive</a>.</li>
+<li><strong>Importing personal context.</strong> The preview validates the archive before replacing your settings, profile or journal. A successful import keeps a backup of the previous files. <a href="#personal-context">Export and import commands</a>.</li>
+<li><strong>Checking a copied model.</strong> In the preview, <code>saci doctor</code> names missing or empty model, selector and configuration files. Restore the complete model on the preparation computer before making a fresh USB copy.</li>
+<li><strong>Follow-up edits and experts.</strong> The preview checks which file a correction refers to and can report versions of an installed expert. <code>saci expert merge --help</code> describes how to combine compatible experts. Automatic merging is off by default.</li>
+</ul>
+<details><summary>Trying a merged expert in the preview</summary>
+<p>Set up the learner’s Python environment as directed by <code>saci doctor</code>. Install at least two compatible experts for the same base model. Use <code>saci expert merge ID1 ID2</code> to build a single adapter from them, or add <code>--wait</code> to watch the result. The default TIES method keeps a fraction of each expert’s weight changes and combines changes that agree. Use <code>saci expert info ID</code> to inspect the source versions and the check result.</p>
+<p>SACI checks the merge against held-back work before enabling it. It keeps the merge disabled when there are too few examples. <code>saci expert update ID</code> can also carry a locally learned version onto a newer release of that expert. Automatic merging and carrying updates forward require learning to be enabled and <code>SACI_MERGE=1</code>.</p>
+</details>
+<p>Platform builds and the planned comparisons with 0.2.0 are still being verified. Published versions and their packages are listed on the <a href="https://github.com/PedroBSB/saci/releases">releases page</a>.</p>
+</section>
 <section id="usb"><h2>Run SACI from a USB drive</h2>
 <p>Carry the program, model and documents together. Plug the drive into a running computer that supports the same SACI build (operating system, processor architecture and any required GPU runtime). Use Python 3.7 or later to prepare the drive once. The launcher runs SACI directly for offline chat and document questions.</p>
 <h3>Prepare the drive once</h3>
@@ -314,12 +328,13 @@ saci mcp add files -- npx -y @modelcontextprotocol/server-filesystem &quot;$PWD&
 saci mcp add-remote learn https://learn.microsoft.com/api/mcp
 saci do &quot;Use the files connector to list the folders it may access.&quot; </code></pre>
 <p>In the chat, <code>/mcp</code>, <code>/mcp tools &lt;name&gt;</code> and <code>/mcp suggest &lt;task&gt;</code> do the same. In auto mode, SACI uses a connector's read-only tools without asking and asks before any other action.</p></section><section id="models"><h2>Models</h2>
-<p>A model is the "brain" SACI uses. Six versions of the laptop model are published. They are the same model stored with different precision: fewer bits make the download smaller, more bits keep it closer to the original. <code>saci pull</code> with no name lists them. The default since 0.1.4, <code>saci-4b-q4-qkv5</code>, is smaller and faster than the earlier default with the same everyday-task quality. It needs SACI 0.1.4 or newer; the <code>saci-4b-q4</code>, <code>saci-4b-small</code> and <code>saci-4b-q5</code> versions need 0.1.3 or newer; the rotated ones (all but <code>saci-4b-base</code>) need 0.1.2 or newer. On a device short of memory, <code>SACI_KV=q8_0</code> (0.1.5 and newer) keeps what SACI reads in an 8-bit memory store: about a third less memory while running, with slightly weaker results on complex tasks in our tests. Larger models for servers and a lighter one for phones are coming.</p>
+<p>The release catalog lists seven 4B model packages. Run <code>saci pull</code> to compare them. The default since 0.1.8 is <code>saci-4b-q4-qkv5-abl</code>. Git Operator 1.0.1 requires <code>saci-4b-q4-qkv5</code>, the earlier default. To use that expert, install its matching model and select it in chat with <code>/model</code>. <a href="experts.html#git-operator">Git Operator details</a>.</p>
+<p>On a device short of memory, <code>SACI_KV=q8_0</code> (0.1.5 and newer) keeps what SACI reads in an 8-bit memory store: about a third less memory while running, with slightly weaker results on complex tasks in our tests. Larger models for servers and a lighter one for phones are coming.</p>
 <div class="tablewrap"><table><thead><tr><th>Model</th><th>Size</th><th>Accuracy loss</th><th>Speed</th><th>Everyday tasks</th><th>When to choose it</th></tr></thead><tbody>
 <tr><td><code>saci-4b-small</code></td><td>2.0 GB</td><td>5.8%</td><td>43 words/s</td><td>7.2 / 10</td><td>Little disk space</td></tr>
 <tr><td><code>saci-4b-q4</code></td><td>2.5 GB</td><td>1.6%</td><td>63 words/s</td><td>7.4 / 10</td><td>Fastest; reading and chat more than tasks</td></tr>
 <tr><td><code>saci-4b-base</code></td><td>2.5 GB</td><td>2.5%</td><td>45 words/s</td><td>8.1 / 10</td><td>The 0.1.1 model</td></tr>
-<tr><td><code>saci-4b-q4-qkv5-abl</code> (default since 0.1.8)</td><td>2.6 GB</td><td>5.6%</td><td>60 words/s</td><td>not measured</td><td>The default: the model below with its refusals removed, so SACI does not refuse requests</td></tr><tr><td><code>saci-4b-q4-qkv5</code></td><td>2.6 GB</td><td>2.0%</td><td>60 words/s</td><td>8.4 / 10</td><td>The default from 0.1.4 to 0.1.7</td></tr>
+<tr><td><code>saci-4b-q4-qkv5-abl</code> (default since 0.1.8)</td><td>2.6 GB</td><td>5.6%</td><td>60 words/s</td><td>not measured</td><td>Default package for local chat and reading</td></tr><tr><td><code>saci-4b-q4-qkv5</code></td><td>2.6 GB</td><td>2.0%</td><td>60 words/s</td><td>8.4 / 10</td><td>The default from 0.1.4 to 0.1.7</td></tr>
 <tr><td><code>saci-4b-rot64-qkv8</code></td><td>2.8 GB</td><td>1.7%</td><td>57 words/s</td><td>8.2 / 10</td><td>The 0.1.2 and 0.1.3 model</td></tr>
 <tr><td><code>saci-4b-q5</code></td><td>3.0 GB</td><td>0.8%</td><td>41 words/s</td><td>8.2 / 10</td><td>Closest to the original model</td></tr>
 </tbody></table></div>

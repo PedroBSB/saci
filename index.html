@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SACI: private AI that runs on your own computers</title>
-<meta name="description" content="SACI is an AI assistant that runs entirely on your own computers. It reads long documents, answers questions and carries out tasks, with no bill per question and no data leaving the device.">
+<meta name="description" content="SACI is an AI assistant that runs entirely on your own computers. It reads long documents, answers questions and carries out tasks, with offline document reading and no bill per question.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' shape-rendering='crispEdges'%3E%3Crect x='30' y='4' width='2' height='1' fill='%23E3262E'/%3E%3Crect x='29' y='5' width='2' height='1' fill='%23E3262E'/%3E%3Crect x='28' y='6' width='3' height='1' fill='%23E3262E'/%3E%3Crect x='24' y='7' width='6' height='1' fill='%23E3262E'/%3E%3Crect x='13' y='8' width='8' height='1' fill='%239E1520'/%3E%3Crect x='21' y='8' width='8' height='1' fill='%23E3262E'/%3E%3Crect x='9' y='9' width='2' height='1' fill='%239E1520'/%3E%3Crect x='11' y='9' width='16' height='1' fill='%23E3262E'/%3E%3Crect x='8' y='10' width='1' height='1' fill='%239E1520'/%3E%3Crect x='9' y='10' width='16' height='1' fill='%23E3262E'/%3E%3Crect x='6' y='11' width='1' height='1' fill='%239E1520'/%3E%3Crect x='7' y='11' width='18' height='1' fill='%23E3262E'/%3E%3Crect x='5' y='12' width='1' height='1' fill='%239E1520'/%3E%3Crect x='6' y='12' width='20' height='1' fill='%23E3262E'/%3E%3Crect x='4' y='13' width='1' height='1' fill='%239E1520'/%3E%3Crect x='5' y='13' width='21' height='1' fill='%23E3262E'/%3E%3Crect x='26' y='13' width='1' height='1' fill='%239E1520'/%3E%3Crect x='4' y='14' width='1' height='1' fill='%239E1520'/%3E%3Crect x='5' y='14' width='22' height='1' fill='%23E3262E'/%3E%3Crect x='3' y='15' width='1' height='1' fill='%239E1520'/%3E%3Crect x='4' y='15' width='23' height='1' fill='%23E3262E'/%3E%3Crect x='27' y='15' width='1' height='1' fill='%239E1520'/%3E%3Crect x='3' y='16' width='1' height='1' fill='%239E1520'/%3E%3Crect x='4' y='16' width='24' height='1' fill='%23E3262E'/%3E%3Crect x='2' y='17' width='1' height='1' fill='%239E1520'/%3E%3Crect x='3' y='17' width='25' height='1' fill='%23E3262E'/%3E%3Crect x='28' y='17' width='1' height='1' fill='%239E1520'/%3E%3Crect x='2' y='18' width='1' height='1' fill='%239E1520'/%3E%3Crect x='3' y='18' width='25' height='1' fill='%23E3262E'/%3E%3Crect x='28' y='18' width='1' height='1' fill='%239E1520'/%3E%3Crect x='2' y='19' width='1' height='1' fill='%239E1520'/%3E%3Crect x='3' y='19' width='26' height='1' fill='%23E3262E'/%3E%3Crect x='2' y='20' width='11' height='1' fill='%23E3262E'/%3E%3Crect x='13' y='20' width='3' height='1' fill='%239E1520'/%3E%3Crect x='16' y='20' width='13' height='1' fill='%23E3262E'/%3E%3Crect x='1' y='21' width='1' height='1' fill='%239E1520'/%3E%3Crect x='2' y='21' width='6' height='1' fill='%23E3262E'/%3E%3Crect x='8' y='21' width='2' height='1' fill='%239E1520'/%3E%3Crect x='19' y='21' width='2' height='1' fill='%239E1520'/%3E%3Crect x='21' y='21' width='8' height='1' fill='%23E3262E'/%3E%3Crect x='1' y='22' width='1' height='1' fill='%239E1520'/%3E%3Crect x='2' y='22' width='4' height='1' fill='%23E3262E'/%3E%3Crect x='6' y='22' width='1' height='1' fill='%239E1520'/%3E%3Crect x='22' y='22' width='1' height='1' fill='%239E1520'/%3E%3Crect x='23' y='22' width='6' height='1' fill='%23E3262E'/%3E%3Crect x='1' y='23' width='1' height='1' fill='%239E1520'/%3E%3Crect x='2' y='23' width='3' height='1' fill='%23E3262E'/%3E%3Crect x='24' y='23' width='5' height='1' fill='%23E3262E'/%3E%3Crect x='1' y='24' width='1' height='1' fill='%239E1520'/%3E%3Crect x='2' y='24' width='2' height='1' fill='%23E3262E'/%3E%3Crect x='25' y='24' width='1' height='1' fill='%239E1520'/%3E%3Crect x='26' y='24' width='3' height='1' fill='%23E3262E'/%3E%3Crect x='1' y='25' width='1' height='1' fill='%239E1520'/%3E%3Crect x='2' y='25' width='1' height='1' fill='%23E3262E'/%3E%3Crect x='26' y='25' width='3' height='1' fill='%23E3262E'/%3E%3Crect x='1' y='26' width='2' height='1' fill='%239E1520'/%3E%3Crect x='27' y='26' width='2' height='1' fill='%239E1520'/%3E%3C/svg%3E">
 <style>
   :root {
@@ -116,7 +116,7 @@
 <div>
   <div class="eyebrow">Private AI on your own computers and phones</div>
   <h1>Your documents. Your machine.<br>No bill per question.</h1>
-  <p class="lead">SACI (Superior Automaton for Collaborative Intelligence) is an AI assistant that runs entirely on the laptop, server or mobile phone you already own. It reads long documents, answers questions about them, writes code and text, and carries out tasks. Nothing you type or load is sent to anyone.</p>
+  <p class="lead">SACI (Superior Automaton for Collaborative Intelligence) is an AI assistant that runs entirely on the laptop, server or mobile phone you already own. It reads long documents, answers questions about them, writes code and text, and carries out tasks. Local chat and document reading work offline. You choose whether to use an online tool or an external teacher.</p>
   <div class="buttons">
     <a class="btn primary" href="#install">Get the hat: install SACI</a>
     <a class="btn ghost" href="docs.html">Read the documentation</a>
@@ -149,7 +149,7 @@
   <p class="lead">SACI moves the assistant from the data center to the device. That one change answers all three problems, and adds something the cloud cannot offer.</p>
   <div class="grid g4" style="margin-top:28px">
     <div class="card"><h3>Local, with similar performance</h3><p>It runs on an ordinary laptop, with no GPU bill. On everyday tasks it scores 8.4 out of 10, against 9.4 for a leading cloud model.</p></div>
-    <div class="card"><h3>Full privacy</h3><p>Questions, documents and answers never leave the device. There is nothing to upload, so there is nothing to leak.</p></div>
+    <div class="card"><h3>Full privacy</h3><p>The reader processes your files on your device. You can disconnect the network and keep asking questions about a saved reading.</p></div>
     <div class="card"><h3>Knowledge shared between users</h3><p>What one person teaches SACI can be saved as a knowledge pack and loaded by colleagues. The whole team gets better together, without retraining anything.</p></div>
     <div class="card"><h3>Infinite context</h3><p>There is no limit on document length. SACI reads a 10-page memo and a 10,000-page archive the same way, with the same small memory.</p></div>
   </div>
@@ -188,10 +188,10 @@
     <div class="card"><h3>Reads long documents</h3><p>Point it at files or whole folders. Ask questions in plain language and save what it read for later.</p></div>
     <div class="card"><h3>Does the work, not only the talking</h3><p>It plans multi-step tasks, then creates files, runs code and searches the web, showing each step. It checks the result and fixes what fails, shows every file it changes, and <code>/undo</code> puts them back. You choose whether it asks before acting.</p></div>
     <div class="card"><h3>Learns from you</h3><p>Correct an answer once and it remembers. It can also consult an outside expert you choose (Claude, ChatGPT or a colleague) when it is unsure, and keep what it learns on your device.</p></div>
-    <div class="card"><h3>Works offline</h3><p>After a one-time download it needs no internet connection. On a plane, on a factory floor, or inside a locked-down network.</p></div>
+    <div class="card"><h3>Works offline</h3><p>Carry the program, its model and your documents on a USB drive. Plug it into a compatible computer and read or reopen documents offline. <a href="docs.html#usb">USB setup and launch commands</a></p></div>
     <div class="card"><h3>Connects to your tools</h3><p>It speaks MCP, the open standard for AI tool connections, so it can use browsers, file systems, documentation search and your own systems.</p></div>
     <div class="card"><h3>Office files, PDFs, forms and email</h3><p>It fills in web forms (including Google Forms) and PDF, Word and Excel forms, builds spreadsheets with formulas and charts, makes PowerPoint decks, merges and splits PDFs and sends email with attachments.</p></div>
-    <div class="card"><h3>Expert add-ons</h3><p>Optional add-ons trained for one kind of work, such as databases, spreadsheets, PDFs or debugging. SACI uses at most one per request and says which one answered. The first ones are in training; <code>/search-model</code> lists them.</p></div>
+    <div class="card"><h3>Expert add-ons</h3><p>Git Operator is available for Git tasks on its matching 4B model. The catalog lists the model each add-on needs and the tests it passed. <a href="experts.html">Browse the expert catalog</a></p></div>
     <div class="card"><h3>Travels with you</h3><p>Everything it has learned exports to a single file. Move it to a new machine, or share a knowledge pack with your team.</p></div>
   </div>
 </section>
@@ -233,7 +233,7 @@
     <div class="card stat"><div class="num">0.1 s</div><div class="lbl">to the first words</div><p>About 60 tokens per second on an Apple M1 Max laptop with the default model.</p></div>
   </div>
 
-  <p style="margin-top:22px"><strong>More models are coming soon.</strong> These figures are for the default laptop model (<code>saci-4b-q4-qkv5</code>); six versions are published and <code>saci pull</code> switches between them with one command. Larger models for servers and a lighter one for phones are on the way.</p>
+  <p style="margin-top:22px">The model used for these task scores was <code>saci-4b-q4-qkv5</code>. The current default is <code>saci-4b-q4-qkv5-abl</code>. The catalog gives measurements for each package. <a href="docs.html#models">Model comparison</a></p>
 
 
   <h3 style="margin-top:44px">Memory: flat, however long the document</h3>
@@ -267,7 +267,7 @@
 <section id="install">
   <div class="eyebrow">Install</div>
   <h2>One line, a few minutes</h2>
-  <p class="lead">No administrator rights and no account. The installer downloads the program and the model once, then everything runs locally.</p>
+  <p class="lead">The installer downloads the program and the model for local use. The current release is <a href="https://github.com/PedroBSB/saci/releases/tag/v0.2.0">SACI 0.2.0</a>. <a href="docs.html#release-0-2-1">See what is being tested for 0.2.1</a>.</p>
 
   <p class="os" style="margin-top:28px">macOS and Linux</p>
   <div class="install"><code>curl -fsSL https://raw.githubusercontent.com/PedroBSB/saci/main/install/install.sh | sh</code><button type="button">Copy</button></div>
@@ -278,12 +278,13 @@
   <p class="os">Android (in the Termux app)</p>
   <div class="install"><code>curl -fsSL https://raw.githubusercontent.com/PedroBSB/saci/main/install/install.sh | sh</code><button type="button">Copy</button></div>
 
-  <h3 style="margin-top:20px">Then</h3>
+  <h3 style="margin-top:20px">Check the installation and start chat</h3>
+  <div class="install"><code>saci doctor</code><button type="button">Copy</button></div>
   <div class="install"><code>saci</code><button type="button">Copy</button></div>
   <p class="note">Type a question, or <code>/read</code> followed by a file or folder to load documents. <code>/help</code> lists everything it can do. <code>saci web</code> opens the same assistant in your browser. The <a href="docs.html">documentation</a> explains every option with examples.</p>
 
   <h3 style="margin-top:28px">Choosing a model</h3>
-  <p class="note">Six versions of the laptop model are published, from 2.0 GB to 3.0 GB: smaller ones save space, larger ones stay closer to the original model. <code>saci pull</code> lists them with their size, speed and scores; <code>saci pull --max-loss 2</code> installs the smallest one within the accuracy you choose. Switch inside the chat with <code>/model</code>. Larger models for servers and a lighter one for phones are coming.</p>
+  <p class="note">The catalog lists seven 4B packages. The standard installation downloads <code>saci-4b-q4-qkv5-abl</code> (about 2.6 GB). Use <code>saci pull</code> to see sizes and measurements, and <code>/model</code> in chat to switch between installed packages. <a href="docs.html#models">Compare the models</a>.</p>
 </section>
 
 <section>

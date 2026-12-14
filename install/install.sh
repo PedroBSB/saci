@@ -6,7 +6,7 @@ set -e
 REPO="${SACI_REPO:-PedroBSB/saci}"
 VER="${SACI_VERSION:-latest}"
 HOME_DIR="${SACI_HOME:-$HOME/.saci}"
-MODEL="${SACI_MODEL:-saci-4b-q4-qkv5}"
+MODEL="${SACI_MODEL:-}"
 say() { printf '\033[38;2;255;90;95m●\033[0m %s\n' "$*"; }
 os=$(uname -s); arch=$(uname -m)
 case "$os-$arch" in
@@ -45,6 +45,20 @@ if [ -z "$added" ]; then
   if (printf '\nexport PATH="$HOME/.saci/bin:$PATH"\n' >> "$rc") 2>/dev/null; then added=yes; fi
 fi
 export PATH="$HOME_DIR/bin:$PATH"
+if [ -z "$MODEL" ]; then
+  case "$VER" in
+    # These releases predate the model catalog.
+    v0.1.0|v0.1.1) MODEL=saci-4b-base ;;
+    v0.1.2) MODEL=saci-4b-rot64-qkv8 ;;
+    *)
+      packages=$("$HOME_DIR/bin/saci" pull)
+      MODEL=$(printf '%s\n' "$packages" | awk '
+        /^[[:alnum:]]/ && $NF == "(default)" { name=$1; count++ }
+        END { if (count != 1) exit 1; print name }
+      ') || { echo "The release catalog must mark one default model. Set SACI_MODEL to choose a package." >&2; exit 1; }
+      ;;
+  esac
+fi
 say "Downloading the model $MODEL (one time)"
 "$HOME_DIR/bin/saci" pull "$MODEL"
 # A script cannot change the terminal it was started from, so when a person is at the keyboard the
