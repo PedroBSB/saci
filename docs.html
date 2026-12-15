@@ -114,7 +114,7 @@
   <p class="lead">Everything SACI can do, with examples, in plain language. No technical background is needed.</p>
 </div>
 <div class="layout">
-  <aside class="toc"><a href="#goal">What SACI is</a><a href="#who">Who it is for</a><a href="#scenarios">Business scenarios</a><a href="#start">Getting started</a><a href="#release-0-2-1">0.2.1 release</a><a href="#usb">Run from a USB drive</a><a href="#ways">Three ways to use it</a><a href="#ask">Ask questions</a><a href="#docs">Work with documents</a><a href="#tasks">Get tasks done</a><a href="#teach">Teach and correct</a><a href="#share">Keep and share what it learned</a><a href="#tools">Connect other tools</a><a href="#models">Models</a><a href="#web">The browser chat</a><a href="#privacy">Privacy: what stays and what leaves</a><a href="#ref">Command reference</a><a href="#limits">Limits to keep in mind</a><a href="#help">Troubleshooting</a></aside>
+  <aside class="toc"><a href="#goal">What SACI is</a><a href="#who">Who it is for</a><a href="#scenarios">Business scenarios</a><a href="#start">Getting started</a><a href="#release-0-3-1">What's new in 0.3.1</a><a href="#marketplace">Experts Marketplace &amp; Packs</a><a href="#plugins">Office, Google, Browser &amp; Hardware Plugins</a><a href="#usb">Universal USB &amp; Mobile</a><a href="#ways">Three ways to use it</a><a href="#ask">Ask questions</a><a href="#docs">Work with documents</a><a href="#tasks">Get tasks done</a><a href="#teach">Teach and correct</a><a href="#share">Keep and share what it learned</a><a href="#tools">Connect other tools</a><a href="#models">Models</a><a href="#web">The browser chat</a><a href="#privacy">Privacy: what stays and what leaves</a><a href="#ref">Command reference</a><a href="#limits">Limits to keep in mind</a><a href="#help">Troubleshooting</a></aside>
   <main class="doc"><section id="goal"><h2>What SACI is</h2>
 <p class="lead">SACI is an AI assistant that runs on your own computer. Its goal is simple: give you the help of a modern AI model for your daily work, without sending your information to anyone and without paying for each question.</p>
 <p>You talk to it in plain language. It can answer questions, read documents of any length and answer questions about them, write text and code, and carry out tasks on your computer such as creating files or analysing a spreadsheet export.</p>
@@ -160,7 +160,7 @@ saci do &quot;Read the notes in client-acme and write open-actions.md with one l
 <h3>What you need</h3>
 <p>A computer with 8 GB of memory or more and about 6 GB of free disk space during installation. SACI runs on Macs (Apple Silicon and Intel), Linux (x86_64 and arm64), Windows 10 or 11, and Android phones through the Termux app.</p>
 <h3>Install</h3>
-<p>The standard installer downloads the latest published version. Open a terminal (PowerShell on Windows) and run the command for your system. <a href="https://github.com/PedroBSB/saci/releases/tag/v0.2.1">SACI 0.2.1 release notes and downloads</a>.</p>
+<p>The standard installer downloads the latest published version. Open a terminal (PowerShell on Windows) and run the command for your system. <a href="https://github.com/PedroBSB/saci/releases/tag/v0.3.1">SACI 0.3.1 release notes and downloads</a>.</p>
 <p class="os">macOS, Linux and Android (Termux)</p>
 <pre><code>curl -fsSL https://raw.githubusercontent.com/PedroBSB/saci/main/install/install.sh | sh</code></pre>
 <p class="os">Windows (PowerShell)</p>
@@ -177,59 +177,68 @@ saci do &quot;Read the notes in client-acme and write open-actions.md with one l
 <h3>Check the installation</h3>
 <pre><code>saci doctor</code></pre>
 <p>This prints the version, where SACI keeps its files, which model is installed and whether it is ready.</p></section>
-<section id="release-0-2-1"><h2>SACI 0.2.1</h2>
-<p>Install SACI or run <code>saci update</code> to get 0.2.1. Run <code>saci --version</code> to check your installation.</p>
+<section id="release-0-3-1"><h2>What's new in SACI 0.3.1</h2>
+<p>SACI 0.3.1 ships the native <strong>360°-JEPA Growing MoE (<code>.smoe</code>)</strong> runtime, automatic multi-step complexity escalation, one-command business packs, the Hugging Face-style <a href="experts.html">Experts Marketplace</a>, and universal cross-OS USB boot.</p>
 <ul>
-<li><strong>Moving a USB drive.</strong> SACI recognizes the same work folder after its mount path or drive letter changes. Reopen your conversation and reuse corrections recorded on the drive. <a href="#usb">Prepare and test a USB drive</a>.</li>
-<li><strong>Importing personal context.</strong> SACI validates the archive before replacing your settings, profile or journal. A successful import keeps a backup of the previous files. <a href="#personal-context">Export and import commands</a>.</li>
-<li><strong>Large saved readings.</strong> On a memory-constrained computer, <code>saci read manual.txt --disk-index --save manual.smem</code> writes the search index to local SQLite. Keep <code>manual.smem</code> and <code>manual.scache</code> together. Reopen the reading with <code>saci ask "What is the service interval?" --mem manual.smem</code> on 0.2.1 or later. The index grows with the document and matches passages by the words in the question.</li>
-<li><strong>Checking a copied model.</strong> <code>saci doctor</code> names missing or empty model, selector and configuration files. Restore the complete model on the preparation computer before making a fresh USB copy.</li>
-<li><strong>Queued prompts.</strong> Submit prompts while SACI is working. In the terminal, <code>/queue</code> shows their numbers, <code>/queue edit 2 new text</code> changes a waiting prompt and <code>/queue cancel 2</code> removes it. The browser chat also lets you edit and cancel waiting prompts.</li>
-<li><strong>Checking generated applications.</strong> SACI can exercise a browser page, run a command-line program on fresh inputs, and check a SQLite report against rows and expected results you supply. When a CSV needs regenerating, SACI reads its source and preserves existing column names. Python test checks reread changed modules even when a quick edit leaves the file size and timestamp unchanged.</li>
-<li><strong>Follow-up edits and experts.</strong> SACI checks which file a correction refers to. It loads one matching expert at a time and reuses its weights for later requests. Each expert requires the base model it was trained for. Git Operator 1.0.1 is the only expert available in the release catalog. <code>saci expert merge --help</code> describes how to combine compatible experts. Automatic merging is off by default.</li>
+<li><strong>Native Cross-OS <code>.smoe</code> Experts:</strong> Runs 4-bit stochastic (<code>SMOE04ST</code>) and 8-bit (<code>SMOE0001</code>) experts in-place on stock <code>llama.cpp</code> across macOS, Linux, Windows, and Android with multi-core CPU parallelism, Zero-Expert gating (<code>0%</code> everyday drift), and <code>0.00%</code> overhead when no expert is installed.</li>
+<li><strong>Automatic <code>L1 → L2 → L3</code> Escalation:</strong> With <code>SACI_EXPERT_ESCALATE=1</code>, failed verification retries automatically climb installed Basic → Intermediate → Advanced experts in RAM without reloading the base model.</li>
+<li><strong>Proactive Marketplace Suggestions:</strong> SACI syncs directly with the live <a href="experts.html">Experts Marketplace</a> (<code>experts.json</code>) and suggests matching Basic, Intermediate, or Advanced experts by Category and Sub-Category via <code>/search-model</code> and automatic turn offers.</li>
+<li><strong>One-Command Business Packs:</strong> Install complete 3-level vertical stacks (<code>engineering</code>, <code>devops</code>, <code>office</code>, <code>data</code>, <code>finance</code>, <code>sql-analytics</code>, <code>growth-ops</code>, <code>legal-hr</code>) from the Marketplace, a USB stick, or a local folder with <code>saci expert pack &lt;name&gt; [--from &lt;dir|URL&gt;]</code>.</li>
+<li><strong>Collaborative Learning &amp; Sharing:</strong> <code>saci expert share &lt;id&gt; file.tar.gz</code> bundles <code>.smoe</code> weights, shared <code>latent_basis.bin</code>, RL skills/bandits, <code>/teach</code> Q&amp;A, <code>/rule</code> rules, <code>knowledge.sacik</code> overlays, and declarative <code>checks.json</code>—while strictly excluding private chat history and <code>learned_from.jsonl</code>.</li>
+<li><strong>Universal Cross-OS USB Sticks:</strong> Bundle macOS, Linux, Windows, and Android Termux binaries onto one USB drive sharing a single copy of the model, basis, and experts.</li>
 </ul>
-<details><summary>Try a merged expert</summary>
-<p>Set up the learner’s Python environment as directed by <code>saci doctor</code>. Install at least two compatible experts for the same base model. Use <code>saci expert merge ID1 ID2</code> to build a single adapter from them, or add <code>--wait</code> to watch the result. The default TIES method keeps a fraction of each expert’s weight changes and combines changes that agree. Use <code>saci expert info ID</code> to inspect the source versions and the check result.</p>
-<p>SACI checks the merge against held-back work before enabling it. It keeps the merge disabled when there are too few examples. <code>saci expert update ID</code> can also carry a locally learned version onto a newer release of that expert. Automatic merging and carrying updates forward require learning to be enabled and <code>SACI_MERGE=1</code>.</p>
-</details>
-<p id="expert-availability"><strong>LLM &amp; Transformers expert.</strong> This candidate remains private. It recognized 280 of 295 held-out questions about language models and selected none of 63 everyday requests. With the expert active, SACI declined 2 of 67 benign requests. The base model declined none of them, and the release limit is 2%. Git Operator 1.0.1 is available for its matching base. <a href="experts.html#git-operator">Git Operator details</a>.</p>
-<p>The release includes Apple Silicon and Intel builds for macOS, ARM64 and x86-64 builds for Linux, Windows x64 and Android ARM64 for Termux. Additional x86-64 packages support Vulkan on Linux and Windows. Each archive has a SHA-256 entry in <code>SHA256SUMS</code>. <a href="https://github.com/PedroBSB/saci/actions/runs/49337698455">Platform checks</a>.</p>
-<p>For platform downloads, archive checksums and the comparison with 0.2.0, see the <a href="https://github.com/PedroBSB/saci/releases/tag/v0.2.1">0.2.1 release notes</a>.</p>
 </section>
-<section id="usb"><h2>Run SACI from a USB drive</h2>
-<p>Carry the program, model and documents together. Plug the drive into a running computer that supports the same SACI build (operating system, processor architecture and any required GPU runtime). Use Python 3.7 or later to prepare the drive once. The launcher runs SACI directly for offline chat and document questions. The idea of carrying inference and model files together on removable media came from <a href="https://github.com/alesha-pro/llm.asm">llm.asm</a>.</p>
-<h3>Prepare the drive once</h3>
-<ol>
-<li>On the preparation computer, install SACI and run <code>saci doctor</code>. Check that the selected model is installed and the backend says <code>llama.cpp (native)</code>.</li>
-<li>Plug in a writable drive that permits running programs. Allow at least 3 GB free for the default model and program, plus room for your documents and saved readings. For a model file of 4 GiB or larger, use exFAT or a native filesystem that supports large files.</li>
-<li>Save the <a href="prepare-usb.py" download>USB preparation script</a> in Downloads. In a terminal, open that folder and run the line for your system. Replace <code>FIELD</code> or <code>E:</code> with the actual drive location. Choose a new folder on the drive.</li>
-</ol>
-<p class="os">macOS</p>
-<pre><code>cd "$HOME/Downloads"
-python3 prepare-usb.py "/Volumes/FIELD/SACI"</code></pre>
-<p class="os">Linux</p>
-<pre><code>cd "$HOME/Downloads"
-python3 prepare-usb.py "/media/$USER/FIELD/SACI"</code></pre>
-<p class="os">Windows PowerShell</p>
-<pre><code>cd "$HOME\Downloads"
-py -3 .\prepare-usb.py "E:\SACI"</code></pre>
-<p>The script copies the installed executable, its notices and one model, then checks the copy. The USB profile starts fresh. To choose another installed package, add <code>--model PACKAGE</code>. For another operating system or processor, prepare a separate folder on a matching computer.</p>
-<p>To bring an existing personal context, prepare the drive with that context’s model. Export the context on the source computer, place the archive in <code>work</code>, then run <code>context import</code> through the USB launcher. <a href="#personal-context">Personal context commands</a></p>
-<h3>Start SACI on another computer</h3>
-<p>Open a terminal in the drive’s <code>SACI</code> folder. Run <code>doctor</code> and check that <code>home</code> points to <code>data</code> on this drive. Run the same launcher without arguments for chat.</p>
-<pre><code># macOS or Linux
-./saci.sh doctor
-./saci.sh</code></pre>
-<pre><code># Windows PowerShell
-.\saci.cmd doctor
-.\saci.cmd</code></pre>
+<section id="marketplace"><h2>Experts Marketplace &amp; Business Packs</h2>
+<p>Browse all experts by <strong>Category</strong>, <strong>Sub-Category</strong>, and <strong>Complexity Level</strong> (Basic L1, Intermediate L2, Advanced L3) at the <a href="experts.html">SACI Experts Marketplace</a>—complete with benchmark cards, community upvotes, comments, and one-click submissions.</p>
+<pre><code># Search experts by category, skill, or level inside SACI
+/search-model finance advanced
+saci expert search "sql basic"
+
+# Install a single expert or a full 3-level business pack
+saci expert add code-editor-intro-smoe-v2
+saci expert pack engineering
+saci expert pack engineering --from /Volumes/USB/SACI/packs
+
+# Share your locally learned RL, rules, Q&amp;A, and .smoe weights with teammates
+saci expert share my-team-expert my-team-expert.tar.gz
+saci expert add my-team-expert.tar.gz</code></pre>
+</section>
+<section id="plugins"><h2>Office, Google Workspace, Browser &amp; Hardware Plugins</h2>
+<p>One authenticated local plugin server (<code>127.0.0.1</code>, protected by a per-install secret token in <code>~/.saci/plugins/token</code>) connects SACI to all your daily apps—100% locally:</p>
+<pre><code># One-time setup (generates token, local HTTPS certificate, and sideloads Office add-in)
+saci plugins install
+
+# Start the local plugin server (HTTP on 127.0.0.1:8765 + HTTPS Office task pane on https://localhost:8766)
+saci plugins serve
+
+# Print your local token to paste into Google Workspace or the Browser Extension
+saci plugins token</code></pre>
+<ul>
+<li><strong>Microsoft Word, Excel &amp; PowerPoint (<code>saci/plugins/office</code>):</strong> Single unified Office task pane. Edit Word text, generate exact Excel formulas &amp; Markdown tables, and create PowerPoint slides offline.</li>
+<li><strong>Google Docs, Sheets &amp; Slides (<code>saci/plugins/google</code>):</strong> Apps Script sidebar connecting over local HTTPS/HTTP with your <code>X-SACI-Token</code>—process long Docs and Sheets formulas without uploading to third-party AI clouds.</li>
+<li><strong>Browser Extension (<code>saci/plugins/browser</code>):</strong> Works in Chrome, Edge, Firefox, and Safari side panels to read long web pages in flat memory, answer questions, and propose live HTML/CSS/JS edits.</li>
+<li><strong>Flipper Zero &amp; Arduino / ESP32 (<code>saci/plugins/flipper</code> &amp; <code>saci/plugins/arduino</code>):</strong> Because microcontrollers have kilobytes of RAM, they cannot hold a 2.6 GB neural network directly on-chip. Instead, our lightweight USB-CDC Serial bridges and <code>SaciClient.h</code> library let Flipper Zero and Arduino/ESP32 devices talk offline to SACI's local <code>POST /api/plugin</code> endpoint on a laptop, Raspberry Pi, phone, or USB stick.</li>
+</ul>
+</section>
+<section id="usb"><h2>Universal Cross-OS USB Sticks &amp; Mobile Phones</h2>
+<p>Carry SACI, your model, shared <code>latent_basis.bin</code>, and all enabled <code>.smoe</code> experts on one USB drive—plug it into macOS, Linux, Windows, or Android (Termux via USB-OTG) with zero weight duplication and 100% offline execution.</p>
+<h3>Build a single-OS or Universal Multi-OS USB stick</h3>
+<pre><code># Single-OS quick kit (macOS / Linux / Windows)
+python3 prepare-usb.py "/Volumes/FIELD/SACI"
+
+# Universal Cross-OS USB kit (all OSes share ONE copy of model.gguf + .smoe experts)
+python3 prepare-usb.py "/Volumes/FIELD/SACI" \
+  --macos-arm64 ./saci-macos-arm64 \
+  --linux-x64 ./saci-linux-x64 \
+  --android-arm64 ./saci-android-arm64 \
+  --windows-x64 ./saci-windows-x64.exe</code></pre>
+<p>On macOS, Linux, or Android Termux, run <code>./saci.sh</code> (auto-detects OS &amp; architecture). On Windows, run <code>.\saci.cmd</code>. All paths stay relative across mount-point or drive-letter changes. On iOS/iPadOS, connect Safari to <code>saci web</code> on your local network.</p>
 <h3>Check an offline reading</h3>
 <p>In the drive’s <code>work</code> folder, create <code>manual.txt</code> containing “The service interval for the field pump is 47 days.” From the <code>SACI</code> folder, run the two commands below. On Windows, use <code>.\saci.cmd</code> in place of <code>./saci.sh</code>.</p>
-<pre><code>./saci.sh read manual.txt --disk-index --save manual.smem
+<pre><code>./saci.sh read manual.txt --question "What is the service interval?" --save manual.smem
 ./saci.sh ask "What is the service interval?" --mem manual.smem</code></pre>
-<p>The answer should include <strong>47 days</strong>. Relative file names start in <code>work</code> even if you launched SACI from another folder. Keep <code>manual.smem</code> and <code>manual.scache</code> together. On another compatible computer, the second command reopens the reading. The 0.2.1 tests reopened this example after remounting an exFAT disk image on macOS and after moving the kit on Windows Server 2022.</p>
-<p>The launcher keeps models, settings and conversations in <code>data</code>. It skips update checks and uses the copied model offline. Web searches and remote connectors need a connection. After moving the drive, reopen chat to continue in the same workspace. Use <code>correct</code> with <code>--mem manual.smem</code> to attach a correction to a saved reading. Before ejecting, leave chat with <code>/exit</code> and stop any SACI server you started.</p>
-<p>On Android, install SACI inside Termux. Shared storage on Android blocks direct execution of native programs. Use the USB drive to carry documents and saved readings, then copy the <code>.smem</code> and <code>.scache</code> files together into Termux. <a href="https://github.com/termux/termux-packages/wiki/Termux-execution-environment#file-execution-and-special-file-features-not-allowed-in-external-storage">Termux storage guidance</a>.</p>
+<p>The answer should include <strong>47 days</strong>. Relative file names start in <code>work</code> even if you launched SACI from another folder. Keep <code>manual.smem</code> and <code>manual.scache</code> together. On another compatible computer, the second command reopens the reading.</p>
+<p>The launcher keeps models, settings and conversations in <code>data</code> and skips automatic update checks and downloads of private Python. Web searches and remote connectors need a connection. In the published SACI 0.2.0, use <code>/resume</code> to pick an older conversation after the drive letter or mount point changes. Use <code>correct</code> with <code>--mem manual.smem</code> to attach a correction to a reading you will move. Before ejecting, leave chat with <code>/exit</code> and stop any SACI server you started.</p>
 <p>If Windows reports a missing <code>MSVCP140</code> or <code>VCRUNTIME140</code> DLL, install the x64 runtime on that computer before taking it offline. <a href="https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist">Microsoft Visual C++ Redistributable</a></p>
 </section><section id="ways"><h2>Three ways to use it</h2>
 <div class="tablewrap"><table><thead><tr><th>Way</th><th>How to start</th><th>Best for</th></tr></thead><tbody><tr><td>The chat</td><td><code>saci</code></td><td>Everyday use: questions, documents and tasks in one conversation</td></tr><tr><td>The browser</td><td><code>saci web</code> then open the address it prints</td><td>People who prefer a web page to a terminal. It runs on your computer only</td></tr><tr><td>Office, Google and the browser</td><td><code>saci plugins install</code> once, then <code>saci plugins serve</code></td><td>Working on a document, spreadsheet, presentation or web page without leaving it</td></tr><tr><td>Single commands</td><td><code>saci read</code>, <code>saci ask</code>, <code>saci do</code></td><td>Repeating the same job, or running SACI from a script</td></tr></tbody></table></div></section><section id="ask"><h2>Ask questions</h2>
@@ -325,7 +334,7 @@ saci do --plan-only &quot;Convert data.json to a CSV file named people.csv&quot;
 <h3 id="personal-context">Your personal context: move it to another computer</h3>
 <p>If you allow it, SACI keeps a private journal of your prompts and documents on your device and learns from it. You can export everything it has learned to one file and restore it elsewhere.</p>
 <div class="tablewrap"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>saci context status</code></td><td>Shows what has been learned and what is pending</td></tr><tr><td><code>saci context enable</code></td><td>Turns the private journal on</td></tr><tr><td><code>saci context disable</code></td><td>Turns it off. What was already learned is kept</td></tr><tr><td><code>saci context update</code></td><td>Learns now from everything since the last update</td></tr><tr><td><code>saci context export &lt;file&gt;</code></td><td>Saves your context to one file. Add <code>--no-journal</code> to leave out the raw journal and keep only what was learned</td></tr><tr><td><code>saci context import &lt;file&gt;</code></td><td>Restores a context exported earlier. Existing files are backed up first</td></tr><tr><td><code>saci context forget</code></td><td>Deletes the journal and everything learned. Add <code>--yes</code> to skip the confirmation</td></tr></tbody></table></div>
-<p>On 0.2.1, SACI checks the incoming archive before replacing your settings, profile or journal. After a successful import, the previous files are in a <code>backup-*</code> folder under <code>SACI_HOME</code>. On a new USB drive, import into the fresh profile before saving new work.</p>
+<p>The published 0.2.0 release moves existing settings, profile and journal files into a backup before it opens the incoming archive. If an import fails, those previous files are in the <code>backup-*</code> folder under <code>SACI_HOME</code>. On a new USB drive, import into the fresh profile before saving new work.</p>
 <p>Inside the chat, <code>/context</code> shows the status. The option <code>--no-daily</code> on any command skips the offer of a daily update for that run.</p></section><section id="tools"><h2>Connect other tools</h2>
 <p>SACI can use outside tools through MCP, an open standard for connecting AI assistants to software such as browsers, file stores, databases and documentation sites. A connection is called a server. You register it once, and SACI can then use it during tasks.</p>
 <div class="tablewrap"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>saci mcp suggest &quot;&lt;task&gt;&quot;</code></td><td>Suggests connectors for a task and shows the command to register each</td></tr><tr><td><code>saci mcp search &quot;&lt;words&gt;&quot;</code></td><td>Searches the public list of connectors</td></tr><tr><td><code>saci mcp add &lt;name&gt; -- &lt;command&gt;</code></td><td>Registers a connector that runs on your computer</td></tr><tr><td><code>saci mcp add-remote &lt;name&gt; &lt;address&gt;</code></td><td>Registers a connector on the internet. <code>--token-env &lt;NAME&gt;</code> names the setting that holds its access key</td></tr><tr><td><code>saci mcp list</code></td><td>Lists registered connectors</td></tr><tr><td><code>saci mcp tools &lt;name&gt;</code></td><td>Shows what a connector can do</td></tr><tr><td><code>saci mcp call &lt;name&gt; &lt;tool&gt; &#x27;{...}&#x27;</code></td><td>Calls one tool directly</td></tr><tr><td><code>saci mcp remove &lt;name&gt;</code></td><td>Unregisters a connector</td></tr></tbody></table></div>

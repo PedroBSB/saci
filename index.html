@@ -3,329 +3,768 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SACI: private AI that runs on your own computers</title>
-<meta name="description" content="SACI is an AI assistant that runs entirely on your own computers. It reads long documents, answers questions and carries out tasks, with offline document reading and no bill per question.">
+<title>SACI — Collaborative, Fast, Unlimited-Context Local Agents</title>
+<meta name="description" content="SACI runs fast, collaborative, unlimited-context AI agents locally on your laptop, phone, or USB drive. Modular Growing MoE (.smoe) experts that learn from your team and share in one file.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' shape-rendering='crispEdges'%3E%3Crect x='30' y='4' width='2' height='1' fill='%23E3262E'/%3E%3Crect x='29' y='5' width='2' height='1' fill='%23E3262E'/%3E%3Crect x='28' y='6' width='3' height='1' fill='%23E3262E'/%3E%3Crect x='24' y='7' width='6' height='1' fill='%23E3262E'/%3E%3Crect x='13' y='8' width='8' height='1' fill='%239E1520'/%3E%3Crect x='21' y='8' width='8' height='1' fill='%23E3262E'/%3E%3Crect x='9' y='9' width='2' height='1' fill='%239E1520'/%3E%3Crect x='11' y='9' width='16' height='1' fill='%23E3262E'/%3E%3Crect x='8' y='10' width='1' height='1' fill='%239E1520'/%3E%3Crect x='9' y='10' width='16' height='1' fill='%23E3262E'/%3E%3Crect x='6' y='11' width='1' height='1' fill='%239E1520'/%3E%3Crect x='7' y='11' width='18' height='1' fill='%23E3262E'/%3E%3Crect x='5' y='12' width='1' height='1' fill='%239E1520'/%3E%3Crect x='6' y='12' width='20' height='1' fill='%23E3262E'/%3E%3Crect x='4' y='13' width='1' height='1' fill='%239E1520'/%3E%3Crect x='5' y='13' width='21' height='1' fill='%23E3262E'/%3E%3Crect x='26' y='13' width='1' height='1' fill='%239E1520'/%3E%3Crect x='4' y='14' width='1' height='1' fill='%239E1520'/%3E%3Crect x='5' y='14' width='22' height='1' fill='%23E3262E'/%3E%3Crect x='3' y='15' width='1' height='1' fill='%239E1520'/%3E%3Crect x='4' y='15' width='23' height='1' fill='%23E3262E'/%3E%3Crect x='27' y='15' width='1' height='1' fill='%239E1520'/%3E%3Crect x='3' y='16' width='1' height='1' fill='%239E1520'/%3E%3Crect x='4' y='16' width='24' height='1' fill='%23E3262E'/%3E%3Crect x='2' y='17' width='1' height='1' fill='%239E1520'/%3E%3Crect x='3' y='17' width='25' height='1' fill='%23E3262E'/%3E%3Crect x='28' y='17' width='1' height='1' fill='%239E1520'/%3E%3Crect x='2' y='18' width='1' height='1' fill='%239E1520'/%3E%3Crect x='3' y='18' width='25' height='1' fill='%23E3262E'/%3E%3Crect x='28' y='18' width='1' height='1' fill='%239E1520'/%3E%3Crect x='2' y='19' width='1' height='1' fill='%239E1520'/%3E%3Crect x='3' y='19' width='26' height='1' fill='%23E3262E'/%3E%3Crect x='2' y='20' width='11' height='1' fill='%23E3262E'/%3E%3Crect x='13' y='20' width='3' height='1' fill='%239E1520'/%3E%3Crect x='16' y='20' width='13' height='1' fill='%23E3262E'/%3E%3Crect x='1' y='21' width='1' height='1' fill='%239E1520'/%3E%3Crect x='2' y='21' width='6' height='1' fill='%23E3262E'/%3E%3Crect x='8' y='21' width='2' height='1' fill='%239E1520'/%3E%3Crect x='19' y='21' width='2' height='1' fill='%239E1520'/%3E%3Crect x='21' y='21' width='8' height='1' fill='%23E3262E'/%3E%3Crect x='1' y='22' width='1' height='1' fill='%239E1520'/%3E%3Crect x='2' y='22' width='4' height='1' fill='%23E3262E'/%3E%3Crect x='6' y='22' width='1' height='1' fill='%239E1520'/%3E%3Crect x='22' y='22' width='1' height='1' fill='%239E1520'/%3E%3Crect x='23' y='22' width='6' height='1' fill='%23E3262E'/%3E%3Crect x='1' y='23' width='1' height='1' fill='%239E1520'/%3E%3Crect x='2' y='23' width='3' height='1' fill='%23E3262E'/%3E%3Crect x='24' y='23' width='5' height='1' fill='%23E3262E'/%3E%3Crect x='1' y='24' width='1' height='1' fill='%239E1520'/%3E%3Crect x='2' y='24' width='2' height='1' fill='%23E3262E'/%3E%3Crect x='25' y='24' width='1' height='1' fill='%239E1520'/%3E%3Crect x='26' y='24' width='3' height='1' fill='%23E3262E'/%3E%3Crect x='1' y='25' width='1' height='1' fill='%239E1520'/%3E%3Crect x='2' y='25' width='1' height='1' fill='%23E3262E'/%3E%3Crect x='26' y='25' width='3' height='1' fill='%23E3262E'/%3E%3Crect x='1' y='26' width='2' height='1' fill='%239E1520'/%3E%3Crect x='27' y='26' width='2' height='1' fill='%239E1520'/%3E%3C/svg%3E">
 <style>
   :root {
-    --bg: #ffffff; --soft: #f6f5f3; --text: #1c1b1a; --muted: #5f5c58; --line: #e4e1dc;
-    --accent: #e0464b; --accent-text: #ffffff; --code-bg: #1c1b1a; --code-text: #f3f1ee;
+    --bg: #ffffff;
+    --bg-elev: #f8f7f5;
+    --bg-card: #ffffff;
+    --text: #141312;
+    --muted: #5a5753;
+    --line: #e6e3de;
+    --line-strong: #d4cfc7;
+    --accent: #dc2f36;
+    --accent-hover: #be232a;
+    --accent-soft: rgba(220, 47, 54, 0.09);
+    --accent-text: #ffffff;
+    --code-bg: #111113;
+    --code-text: #f3f2ef;
+    --code-muted: #9a9791;
+    --green: #0f8a5f;
+    --green-soft: rgba(15, 138, 95, 0.11);
+    --amber: #b45309;
+    --amber-soft: rgba(180, 83, 9, 0.11);
+    --violet: #6d28d9;
+    --violet-soft: rgba(109, 40, 217, 0.11);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.06);
+    --radius: 14px;
   }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #151413; --soft: #1e1d1b; --text: #f1efec; --muted: #a8a49e; --line: #33312e;
-            --accent: #ff6b70; --accent-text: #151413; --code-bg: #0c0b0b; --code-text: #f1efec; }
+  [data-theme="dark"] {
+    --bg: #0e0e10;
+    --bg-elev: #161619;
+    --bg-card: #1a1a1e;
+    --text: #f3f2ef;
+    --muted: #a19e98;
+    --line: #29292f;
+    --line-strong: #3a3a44;
+    --accent: #ff5961;
+    --accent-hover: #ff7379;
+    --accent-soft: rgba(255, 89, 97, 0.14);
+    --accent-text: #111113;
+    --code-bg: #09090b;
+    --code-text: #f3f2ef;
+    --code-muted: #8b8882;
+    --green: #34d399;
+    --green-soft: rgba(52, 211, 153, 0.14);
+    --amber: #fbbf24;
+    --amber-soft: rgba(251, 191, 36, 0.14);
+    --violet: #a78bfa;
+    --violet-soft: rgba(167, 139, 250, 0.14);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.35);
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
-         font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-  header.nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
-  .brand { font-weight: 800; letter-spacing: .08em; font-size: 20px; }
-  .brand span { color: var(--accent); }
-  nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: 15px; }
-  nav a:hover { color: var(--text); }
-  h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.08; margin: 0 0 20px; letter-spacing: -.02em; }
-  h2 { font-size: clamp(26px, 3.6vw, 36px); line-height: 1.2; margin: 0 0 12px; letter-spacing: -.01em; }
-  h3 { font-size: 19px; margin: 0 0 6px; }
-  p { margin: 0 0 14px; }
-  .lead { font-size: 20px; color: var(--muted); max-width: 720px; }
-  section { padding: 72px 0; border-top: 1px solid var(--line); }
-  .hero { padding: 56px 0 80px; border-top: 0; }
-  .eyebrow { color: var(--accent); font-weight: 700; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 14px; }
-  .buttons { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn { display: inline-block; padding: 13px 22px; border-radius: 10px; text-decoration: none; font-weight: 650; font-size: 16px; }
-  .btn.primary { background: var(--accent); color: var(--accent-text); }
-  .btn.ghost { border: 1px solid var(--line); color: var(--text); }
-  .grid { display: grid; gap: 18px; }
-  .g3 { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
-  .g4 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
-  .card { background: var(--soft); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
-  .card p { color: var(--muted); margin: 0; font-size: 16px; }
-  .stat .num { font-size: 38px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
-  .stat .lbl { font-weight: 650; margin: 6px 0 4px; }
-  .step { display: flex; gap: 16px; align-items: flex-start; }
-  .step .n { flex: 0 0 38px; height: 38px; border-radius: 50%; background: var(--accent); color: var(--accent-text);
-             display: grid; place-items: center; font-weight: 800; }
-  .tablewrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 16px; min-width: 560px; }
-  th, td { text-align: left; padding: 13px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { font-size: 14px; color: var(--muted); font-weight: 650; }
-  td.us { font-weight: 700; }
-  .install { background: var(--code-bg); color: var(--code-text); border-radius: 12px; padding: 16px 18px; margin: 8px 0 22px;
-             display: flex; gap: 12px; align-items: center; justify-content: space-between; }
-  .install code { font: 14.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-x: auto; white-space: nowrap; min-width: 0; }
-  .install button { flex: 0 0 auto; background: transparent; color: var(--code-text); border: 1px solid #5a5753; border-radius: 8px;
-                    padding: 6px 12px; font-size: 13px; cursor: pointer; }
-  .install button:hover { border-color: var(--code-text); }
-  .os { font-weight: 700; margin-top: 6px; }
-  .note { color: var(--muted); font-size: 15px; }
-  details { border-bottom: 1px solid var(--line); padding: 16px 0; }
-  summary { cursor: pointer; font-weight: 650; font-size: 18px; }
-  details p { color: var(--muted); margin: 10px 0 0; max-width: 780px; }
-  .cta { background: var(--soft); border: 1px solid var(--line); border-radius: 18px; padding: 40px; text-align: center; }
-  footer { padding: 36px 0 60px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
-  a { color: var(--accent); }
-  .barcell { display: flex; align-items: center; gap: 10px; min-width: 190px; }
-  .barcell span { white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .bar { height: 12px; border-radius: 6px; flex: 0 0 auto; max-width: calc(100% - 80px); }
-  .bar.std { background: var(--muted); } .bar.saci { background: var(--accent); }
-  .logo { width: 30px; height: auto; vertical-align: middle; margin-right: 10px; }
-  .brand { display: flex; align-items: center; }
-  .herogrid { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
-  .mascot { width: 220px; height: auto; }
-  .legend { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; }
-  .legend .mascot { width: 150px; }
-  @media (max-width: 760px) { .herogrid, .legend { grid-template-columns: 1fr; } .mascot { width: 140px; } .herogrid .mascot { order: -1; } }
-  @media (max-width: 760px) {
-    header.nav { flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px 0 8px; }
-    nav { display: flex; gap: 18px; width: 100%; overflow-x: auto; white-space: nowrap; padding-bottom: 8px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-    nav::-webkit-scrollbar { display: none; }
-    nav a { margin-left: 0; font-size: 15px; padding: 4px 0; }
-    section { padding: 48px 0; } .hero { padding: 20px 0 48px; } .cta { padding: 28px 20px; }
-    .herogrid { gap: 18px; } .herogrid .mascot { width: 96px; }
-    .legend { gap: 18px; } .legend .mascot { width: 96px; }
-    .lead { font-size: 18px; } .buttons .btn { flex: 1 1 100%; text-align: center; }
-    .install { flex-direction: column; align-items: stretch; } .install code { white-space: pre-wrap; word-break: break-all; }
-    .install button { align-self: flex-end; }
-    .stat .num { font-size: 32px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16.5px/1.62 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+  /* Sticky Navbar */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.nav {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 20px; height: 64px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 850; letter-spacing: 0.06em; font-size: 19px; color: var(--text);
+    text-decoration: none;
+  }
+  .brand:hover { text-decoration: none; }
+  .brand .dot { color: var(--accent); }
+  .brand .ver {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.02em;
+    padding: 2px 7px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  .logo { width: 24px; height: auto; display: block; }
+  nav.links { display: flex; align-items: center; gap: 6px; }
+  nav.links a {
+    color: var(--muted); text-decoration: none; font-size: 14.5px; font-weight: 550;
+    padding: 7px 11px; border-radius: 8px; transition: background 0.15s, color 0.15s;
+  }
+  nav.links a:hover { color: var(--text); background: var(--bg-elev); text-decoration: none; }
+  nav.links a.market-pill {
+    color: var(--accent); background: var(--accent-soft); font-weight: 650;
+  }
+  nav.links a.market-pill:hover { background: var(--accent); color: var(--accent-text); }
+  .nav-actions { display: flex; align-items: center; gap: 8px; }
+  .theme-btn {
+    border: 1px solid var(--line); background: var(--bg-card); color: var(--muted);
+    border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: 14px; font-weight: 600;
+  }
+  .theme-btn:hover { color: var(--text); border-color: var(--line-strong); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 20px; border-radius: 10px; font-weight: 650; font-size: 15px;
+    text-decoration: none; cursor: pointer; border: 1px solid transparent;
+    transition: transform 0.12s, background 0.15s, border-color 0.15s;
+  }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); }
+  .btn.primary { background: var(--accent); color: var(--accent-text); }
+  .btn.primary:hover { background: var(--accent-hover); }
+  .btn.secondary { background: var(--bg-card); color: var(--text); border-color: var(--line-strong); }
+  .btn.secondary:hover { background: var(--bg-elev); }
+  .btn.sm { padding: 7px 13px; font-size: 13.5px; border-radius: 8px; }
+
+  /* Hero */
+  .hero { padding: 64px 0 56px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 44px; align-items: center; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 650; padding: 5px 12px; border-radius: 999px;
+    background: var(--bg-elev); border: 1px solid var(--line); color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .pill .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+  h1 {
+    font-size: clamp(36px, 5vw, 56px); line-height: 1.06; letter-spacing: -0.03em;
+    margin: 0 0 18px; font-weight: 820;
+  }
+  h1 .hl { color: var(--accent); }
+  .lead { font-size: 18.5px; color: var(--muted); max-width: 640px; margin: 0 0 26px; line-height: 1.6; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+  .trust-strip {
+    display: flex; flex-wrap: wrap; gap: 8px 18px;
+    font-size: 13.5px; color: var(--muted); font-weight: 550;
+  }
+  .trust-strip span { display: inline-flex; align-items: center; gap: 6px; }
+
+  /* Interactive Terminal Window */
+  .term-shell {
+    background: var(--code-bg); color: var(--code-text);
+    border: 1px solid #2b2b33; border-radius: 16px;
+    box-shadow: var(--shadow-md); overflow: hidden;
+  }
+  .term-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 11px 14px; background: #18181c; border-bottom: 1px solid #27272e;
+    gap: 10px;
+  }
+  .term-dots { display: flex; gap: 6px; }
+  .term-dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+  .term-dots i:nth-child(1) { background: #ef4444; }
+  .term-dots i:nth-child(2) { background: #f59e0b; }
+  .term-dots i:nth-child(3) { background: #22c55e; }
+  .term-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+  .term-tab {
+    background: transparent; border: 1px solid transparent; color: var(--code-muted);
+    font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 7px; cursor: pointer;
+  }
+  .term-tab.active { background: #26262f; color: #fff; border-color: #3a3a46; }
+  .term-body {
+    padding: 18px 20px; min-height: 270px;
+    font: 13.5px/1.62 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    white-space: pre-wrap; overflow-x: auto;
+  }
+  .t-cmd { color: #ff7379; font-weight: 700; }
+  .t-dim { color: #8c8a85; }
+  .t-ok { color: #34d399; }
+  .t-hi { color: #fbbf24; }
+  .t-pane[hidden] { display: none; }
+
+  /* KPI Metrics Strip */
+  .kpi-strip {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
+    padding: 28px 0 12px; border-top: 1px solid var(--line);
+  }
+  .kpi {
+    background: var(--bg-elev); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 20px;
+  }
+  .kpi .num { font-size: 32px; font-weight: 850; letter-spacing: -0.02em; line-height: 1.1; }
+  .kpi .lbl { font-weight: 700; font-size: 14.5px; margin: 6px 0 4px; }
+  .kpi p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+
+  /* Sections */
+  section { padding: 72px 0; border-top: 1px solid var(--line); }
+  .eyebrow {
+    color: var(--accent); font-weight: 750; font-size: 12.5px;
+    letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px;
+  }
+  h2 { font-size: clamp(26px, 3.4vw, 38px); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 12px; font-weight: 800; }
+  h3 { font-size: 18px; margin: 0 0 8px; font-weight: 720; }
+  .sec-lead { font-size: 17.5px; color: var(--muted); max-width: 720px; margin: 0 0 32px; }
+
+  .grid { display: grid; gap: 18px; }
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+  .g4 { grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); }
+  .card {
+    background: var(--bg-card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow-sm);
+  }
+  .card.soft { background: var(--bg-elev); }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .badge {
+    display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 700;
+    padding: 3px 9px; border-radius: 999px; margin-bottom: 10px;
+  }
+  .badge.basic { background: var(--green-soft); color: var(--green); }
+  .badge.inter { background: var(--amber-soft); color: var(--amber); }
+  .badge.adv { background: var(--violet-soft); color: var(--violet); }
+  .badge.red { background: var(--accent-soft); color: var(--accent); }
+
+  /* Marketplace Category Showcase */
+  .cat-card {
+    display: flex; flex-direction: column; justify-content: space-between;
+    background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px; text-decoration: none; color: inherit; transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s;
+  }
+  .cat-card:hover {
+    border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-md); text-decoration: none;
+  }
+  .cat-card h3 { font-size: 16.5px; margin: 0 0 6px; color: var(--text); }
+  .cat-card p { font-size: 14px; color: var(--muted); margin: 0 0 14px; }
+  .cat-levels { display: flex; gap: 6px; flex-wrap: wrap; }
+  .cat-levels span {
+    font-size: 11px; font-weight: 650; padding: 2px 8px; border-radius: 6px;
+    background: var(--bg-elev); border: 1px solid var(--line); color: var(--muted);
+  }
+
+  /* Tables & Memory Bars */
+  .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-card); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 580px; }
+  th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tr:last-child td { border-bottom: 0; }
+  th { font-size: 13px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; background: var(--bg-elev); }
+  td.us { font-weight: 720; color: var(--text); }
+  .barcell { display: flex; align-items: center; gap: 10px; min-width: 190px; }
+  .barcell span { white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 14px; }
+  .bar { height: 10px; border-radius: 5px; flex: 0 0 auto; max-width: calc(100% - 76px); }
+  .bar.std { background: var(--line-strong); }
+  .bar.saci { background: var(--accent); }
+
+  /* Install Code Blocks */
+  .install-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .install-box {
+    background: var(--bg-elev); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px;
+  }
+  .install-box .os { font-weight: 750; font-size: 14.5px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+  .cmd-line {
+    background: var(--code-bg); color: var(--code-text); border-radius: 10px;
+    padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .cmd-line code {
+    font: 13.5px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    overflow-x: auto; white-space: nowrap; min-width: 0;
+  }
+  .copy-btn {
+    flex: 0 0 auto; background: #26262e; color: #f3f2ef; border: 1px solid #3c3c48;
+    border-radius: 7px; padding: 5px 11px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .copy-btn:hover { background: #343440; }
+
+  /* Folklore Legend */
+  .legend { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; background: var(--bg-elev); border: 1px solid var(--line); border-radius: 18px; padding: 32px; }
+  .mascot { width: 128px; height: auto; }
+
+  /* FAQ */
+  details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  summary { cursor: pointer; font-weight: 680; font-size: 16.5px; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  summary::after { content: "+"; font-size: 20px; color: var(--muted); font-weight: 400; }
+  details[open] summary::after { content: "−"; color: var(--accent); }
+  details p { color: var(--muted); margin: 10px 0 0; max-width: 820px; font-size: 15.5px; }
+
+  /* CTA & Footer */
+  .cta {
+    background: linear-gradient(135deg, var(--bg-elev), var(--bg-card));
+    border: 1px solid var(--line); border-radius: 20px; padding: 44px 32px; text-align: center;
+  }
+  footer { padding: 36px 0 56px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+  .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+  .foot-links a { color: var(--muted); }
+  .foot-links a:hover { color: var(--text); }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    nav.links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .kpi-strip { grid-template-columns: 1fr; }
+    .legend { grid-template-columns: 1fr; text-align: center; }
+    .mascot { margin: 0 auto; width: 96px; }
+    .hero { padding: 36px 0 40px; }
+    section { padding: 52px 0; }
+  }
+  .mobile-nav {
+    display: none; gap: 8px; overflow-x: auto; padding: 8px 24px 10px;
+    border-top: 1px solid var(--line); scrollbar-width: none;
+  }
+  .mobile-nav::-webkit-scrollbar { display: none; }
+  .mobile-nav a {
+    flex: 0 0 auto; font-size: 13.5px; font-weight: 600; color: var(--muted);
+    padding: 5px 10px; border-radius: 8px; background: var(--bg-elev);
+  }
+  .mobile-nav a.market-pill { color: var(--accent); background: var(--accent-soft); }
+  @media (max-width: 900px) { .mobile-nav { display: flex; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-
-<header class="nav">
-  <div class="brand"><svg class="logo" viewBox="0 0 32 56" shape-rendering="crispEdges" role="img" aria-label="SACI, a boy with a red cap, from Brazilian folklore"><title>SACI</title><rect x="30" y="0" width="2" height="1" fill="#E3262E"/><rect x="29" y="1" width="2" height="1" fill="#E3262E"/><rect x="28" y="2" width="3" height="1" fill="#E3262E"/><rect x="24" y="3" width="6" height="1" fill="#E3262E"/><rect x="13" y="4" width="8" height="1" fill="#9E1520"/><rect x="21" y="4" width="8" height="1" fill="#E3262E"/><rect x="9" y="5" width="2" height="1" fill="#9E1520"/><rect x="11" y="5" width="16" height="1" fill="#E3262E"/><rect x="8" y="6" width="1" height="1" fill="#9E1520"/><rect x="9" y="6" width="16" height="1" fill="#E3262E"/><rect x="6" y="7" width="1" height="1" fill="#9E1520"/><rect x="7" y="7" width="18" height="1" fill="#E3262E"/><rect x="5" y="8" width="1" height="1" fill="#9E1520"/><rect x="6" y="8" width="20" height="1" fill="#E3262E"/><rect x="4" y="9" width="1" height="1" fill="#9E1520"/><rect x="5" y="9" width="21" height="1" fill="#E3262E"/><rect x="26" y="9" width="1" height="1" fill="#9E1520"/><rect x="4" y="10" width="1" height="1" fill="#9E1520"/><rect x="5" y="10" width="22" height="1" fill="#E3262E"/><rect x="3" y="11" width="1" height="1" fill="#9E1520"/><rect x="4" y="11" width="23" height="1" fill="#E3262E"/><rect x="27" y="11" width="1" height="1" fill="#9E1520"/><rect x="3" y="12" width="1" height="1" fill="#9E1520"/><rect x="4" y="12" width="24" height="1" fill="#E3262E"/><rect x="2" y="13" width="1" height="1" fill="#9E1520"/><rect x="3" y="13" width="25" height="1" fill="#E3262E"/><rect x="28" y="13" width="1" height="1" fill="#9E1520"/><rect x="2" y="14" width="1" height="1" fill="#9E1520"/><rect x="3" y="14" width="25" height="1" fill="#E3262E"/><rect x="28" y="14" width="1" height="1" fill="#9E1520"/><rect x="2" y="15" width="1" height="1" fill="#9E1520"/><rect x="3" y="15" width="26" height="1" fill="#E3262E"/><rect x="1" y="16" width="1" height="1" fill="#8C7A70"/><rect x="2" y="16" width="11" height="1" fill="#E3262E"/><rect x="13" y="16" width="3" height="1" fill="#9E1520"/><rect x="16" y="16" width="13" height="1" fill="#E3262E"/><rect x="1" y="17" width="1" height="1" fill="#9E1520"/><rect x="2" y="17" width="6" height="1" fill="#E3262E"/><rect x="8" y="17" width="2" height="1" fill="#9E1520"/><rect x="10" y="17" width="2" height="1" fill="#8C7A70"/><rect x="12" y="17" width="5" height="1" fill="#3a2a22"/><rect x="17" y="17" width="2" height="1" fill="#8C7A70"/><rect x="19" y="17" width="2" height="1" fill="#9E1520"/><rect x="21" y="17" width="8" height="1" fill="#E3262E"/><rect x="1" y="18" width="1" height="1" fill="#9E1520"/><rect x="2" y="18" width="4" height="1" fill="#E3262E"/><rect x="6" y="18" width="1" height="1" fill="#9E1520"/><rect x="7" y="18" width="1" height="1" fill="#8C7A70"/><rect x="8" y="18" width="13" height="1" fill="#3a2a22"/><rect x="21" y="18" width="1" height="1" fill="#8C7A70"/><rect x="22" y="18" width="1" height="1" fill="#9E1520"/><rect x="23" y="18" width="6" height="1" fill="#E3262E"/><rect x="1" y="19" width="1" height="1" fill="#9E1520"/><rect x="2" y="19" width="3" height="1" fill="#E3262E"/><rect x="5" y="19" width="1" height="1" fill="#8C7A70"/><rect x="6" y="19" width="17" height="1" fill="#3a2a22"/><rect x="23" y="19" width="1" height="1" fill="#8C7A70"/><rect x="24" y="19" width="5" height="1" fill="#E3262E"/><rect x="1" y="20" width="1" height="1" fill="#9E1520"/><rect x="2" y="20" width="2" height="1" fill="#E3262E"/><rect x="4" y="20" width="1" height="1" fill="#8C7A70"/><rect x="5" y="20" width="20" height="1" fill="#3a2a22"/><rect x="25" y="20" width="1" height="1" fill="#9E1520"/><rect x="26" y="20" width="3" height="1" fill="#E3262E"/><rect x="1" y="21" width="1" height="1" fill="#9E1520"/><rect x="2" y="21" width="1" height="1" fill="#E3262E"/><rect x="3" y="21" width="1" height="1" fill="#8C7A70"/><rect x="4" y="21" width="22" height="1" fill="#3a2a22"/><rect x="26" y="21" width="3" height="1" fill="#E3262E"/><rect x="1" y="22" width="2" height="1" fill="#9E1520"/><rect x="3" y="22" width="5" height="1" fill="#3a2a22"/><rect x="8" y="22" width="2" height="1" fill="#F5F0E8"/><rect x="10" y="22" width="10" height="1" fill="#3a2a22"/><rect x="20" y="22" width="2" height="1" fill="#F5F0E8"/><rect x="22" y="22" width="4" height="1" fill="#3a2a22"/><rect x="26" y="22" width="1" height="1" fill="#8C7A70"/><rect x="27" y="22" width="2" height="1" fill="#9E1520"/><rect x="0" y="23" width="1" height="1" fill="#8C7A70"/><rect x="1" y="23" width="1" height="1" fill="#3a2a22"/><rect x="2" y="23" width="1" height="1" fill="#8C7A70"/><rect x="3" y="23" width="4" height="1" fill="#3a2a22"/><rect x="7" y="23" width="1" height="1" fill="#F5F0E8"/><rect x="8" y="23" width="2" height="1" fill="#3a2a22"/><rect x="10" y="23" width="1" height="1" fill="#F5F0E8"/><rect x="11" y="23" width="8" height="1" fill="#3a2a22"/><rect x="19" y="23" width="1" height="1" fill="#F5F0E8"/><rect x="20" y="23" width="2" height="1" fill="#3a2a22"/><rect x="22" y="23" width="1" height="1" fill="#F5F0E8"/><rect x="23" y="23" width="6" height="1" fill="#3a2a22"/><rect x="29" y="23" width="1" height="1" fill="#8C7A70"/><rect x="0" y="24" width="1" height="1" fill="#8C7A70"/><rect x="1" y="24" width="6" height="1" fill="#3a2a22"/><rect x="7" y="24" width="1" height="1" fill="#F5F0E8"/><rect x="8" y="24" width="2" height="1" fill="#3a2a22"/><rect x="10" y="24" width="1" height="1" fill="#F5F0E8"/><rect x="11" y="24" width="8" height="1" fill="#3a2a22"/><rect x="19" y="24" width="1" height="1" fill="#F5F0E8"/><rect x="20" y="24" width="2" height="1" fill="#3a2a22"/><rect x="22" y="24" width="1" height="1" fill="#F5F0E8"/><rect x="23" y="24" width="6" height="1" fill="#3a2a22"/><rect x="29" y="24" width="1" height="1" fill="#8C7A70"/><rect x="1" y="25" width="1" height="1" fill="#8C7A70"/><rect x="2" y="25" width="26" height="1" fill="#3a2a22"/><rect x="28" y="25" width="1" height="1" fill="#8C7A70"/><rect x="2" y="26" width="1" height="1" fill="#8C7A70"/><rect x="3" y="26" width="24" height="1" fill="#3a2a22"/><rect x="27" y="26" width="1" height="1" fill="#8C7A70"/><rect x="2" y="27" width="1" height="1" fill="#8C7A70"/><rect x="3" y="27" width="15" height="1" fill="#3a2a22"/><rect x="18" y="27" width="1" height="1" fill="#F5F0E8"/><rect x="19" y="27" width="8" height="1" fill="#3a2a22"/><rect x="27" y="27" width="1" height="1" fill="#8C7A70"/><rect x="3" y="28" width="1" height="1" fill="#8C7A70"/><rect x="4" y="28" width="9" height="1" fill="#3a2a22"/><rect x="13" y="28" width="1" height="1" fill="#F5F0E8"/><rect x="14" y="28" width="3" height="1" fill="#3a2a22"/><rect x="17" y="28" width="1" height="1" fill="#F5F0E8"/><rect x="18" y="28" width="8" height="1" fill="#3a2a22"/><rect x="26" y="28" width="1" height="1" fill="#8C7A70"/><rect x="4" y="29" width="1" height="1" fill="#8C7A70"/><rect x="5" y="29" width="9" height="1" fill="#3a2a22"/><rect x="14" y="29" width="3" height="1" fill="#F5F0E8"/><rect x="17" y="29" width="9" height="1" fill="#3a2a22"/><rect x="5" y="30" width="1" height="1" fill="#8C7A70"/><rect x="6" y="30" width="18" height="1" fill="#3a2a22"/><rect x="24" y="30" width="1" height="1" fill="#8C7A70"/><rect x="6" y="31" width="2" height="1" fill="#8C7A70"/><rect x="8" y="31" width="14" height="1" fill="#3a2a22"/><rect x="22" y="31" width="2" height="1" fill="#8C7A70"/><rect x="9" y="32" width="4" height="1" fill="#8C7A70"/><rect x="13" y="32" width="4" height="1" fill="#3a2a22"/><rect x="17" y="32" width="5" height="1" fill="#8C7A70"/><rect x="8" y="33" width="1" height="1" fill="#8C7A70"/><rect x="9" y="33" width="2" height="1" fill="#3a2a22"/><rect x="11" y="33" width="1" height="1" fill="#E3262E"/><rect x="12" y="33" width="1" height="1" fill="#9E1520"/><rect x="13" y="33" width="2" height="1" fill="#5A0C12"/><rect x="15" y="33" width="1" height="1" fill="#9E1520"/><rect x="16" y="33" width="3" height="1" fill="#E3262E"/><rect x="19" y="33" width="1" height="1" fill="#8C7A70"/><rect x="20" y="33" width="1" height="1" fill="#3a2a22"/><rect x="21" y="33" width="1" height="1" fill="#8C7A70"/><rect x="7" y="34" width="1" height="1" fill="#8C7A70"/><rect x="8" y="34" width="2" height="1" fill="#3a2a22"/><rect x="10" y="34" width="1" height="1" fill="#8C7A70"/><rect x="11" y="34" width="2" height="1" fill="#E3262E"/><rect x="13" y="34" width="2" height="1" fill="#5A0C12"/><rect x="15" y="34" width="4" height="1" fill="#E3262E"/><rect x="19" y="34" width="1" height="1" fill="#9E1520"/><rect x="20" y="34" width="2" height="1" fill="#3a2a22"/><rect x="22" y="34" width="1" height="1" fill="#8C7A70"/><rect x="7" y="35" width="1" height="1" fill="#8C7A70"/><rect x="8" y="35" width="2" height="1" fill="#3a2a22"/><rect x="10" y="35" width="1" height="1" fill="#9E1520"/><rect x="11" y="35" width="2" height="1" fill="#E3262E"/><rect x="13" y="35" width="1" height="1" fill="#9E1520"/><rect x="14" y="35" width="1" height="1" fill="#5A0C12"/><rect x="15" y="35" width="1" height="1" fill="#9E1520"/><rect x="16" y="35" width="4" height="1" fill="#E3262E"/><rect x="20" y="35" width="1" height="1" fill="#8C7A70"/><rect x="21" y="35" width="1" height="1" fill="#3a2a22"/><rect x="22" y="35" width="1" height="1" fill="#8C7A70"/><rect x="7" y="36" width="1" height="1" fill="#8C7A70"/><rect x="8" y="36" width="2" height="1" fill="#3a2a22"/><rect x="10" y="36" width="4" height="1" fill="#E3262E"/><rect x="14" y="36" width="1" height="1" fill="#5A0C12"/><rect x="15" y="36" width="1" height="1" fill="#5A0C12"/><rect x="16" y="36" width="4" height="1" fill="#E3262E"/><rect x="20" y="36" width="1" height="1" fill="#8C7A70"/><rect x="21" y="36" width="1" height="1" fill="#3a2a22"/><rect x="22" y="36" width="1" height="1" fill="#8C7A70"/><rect x="7" y="37" width="1" height="1" fill="#8C7A70"/><rect x="8" y="37" width="1" height="1" fill="#3a2a22"/><rect x="9" y="37" width="1" height="1" fill="#8C7A70"/><rect x="10" y="37" width="4" height="1" fill="#E3262E"/><rect x="14" y="37" width="1" height="1" fill="#5A0C12"/><rect x="15" y="37" width="1" height="1" fill="#5A0C12"/><rect x="16" y="37" width="1" height="1" fill="#9E1520"/><rect x="17" y="37" width="3" height="1" fill="#E3262E"/><rect x="20" y="37" width="1" height="1" fill="#9E1520"/><rect x="21" y="37" width="1" height="1" fill="#3a2a22"/><rect x="22" y="37" width="1" height="1" fill="#8C7A70"/><rect x="7" y="38" width="1" height="1" fill="#8C7A70"/><rect x="8" y="38" width="1" height="1" fill="#3a2a22"/><rect x="9" y="38" width="1" height="1" fill="#8C7A70"/><rect x="10" y="38" width="4" height="1" fill="#E3262E"/><rect x="14" y="38" width="1" height="1" fill="#9E1520"/><rect x="15" y="38" width="1" height="1" fill="#5A0C12"/><rect x="16" y="38" width="1" height="1" fill="#5A0C12"/><rect x="17" y="38" width="3" height="1" fill="#E3262E"/><rect x="20" y="38" width="1" height="1" fill="#9E1520"/><rect x="21" y="38" width="1" height="1" fill="#3a2a22"/><rect x="22" y="38" width="1" height="1" fill="#8C7A70"/><rect x="6" y="39" width="2" height="1" fill="#8C7A70"/><rect x="8" y="39" width="1" height="1" fill="#3a2a22"/><rect x="9" y="39" width="1" height="1" fill="#8A121B"/><rect x="10" y="39" width="2" height="1" fill="#9E1520"/><rect x="12" y="39" width="2" height="1" fill="#E3262E"/><rect x="14" y="39" width="1" height="1" fill="#9E1520"/><rect x="15" y="39" width="2" height="1" fill="#5A0C12"/><rect x="17" y="39" width="1" height="1" fill="#9E1520"/><rect x="18" y="39" width="1" height="1" fill="#E3262E"/><rect x="19" y="39" width="1" height="1" fill="#9E1520"/><rect x="20" y="39" width="1" height="1" fill="#8A121B"/><rect x="21" y="39" width="2" height="1" fill="#3a2a22"/><rect x="23" y="39" width="1" height="1" fill="#8C7A70"/><rect x="6" y="40" width="1" height="1" fill="#8C7A70"/><rect x="7" y="40" width="2" height="1" fill="#3a2a22"/><rect x="9" y="40" width="1" height="1" fill="#8A121B"/><rect x="10" y="40" width="2" height="1" fill="#D11F28"/><rect x="12" y="40" width="3" height="1" fill="#8A121B"/><rect x="15" y="40" width="1" height="1" fill="#5A0C12"/><rect x="16" y="40" width="1" height="1" fill="#FFC83C"/><rect x="17" y="40" width="1" height="1" fill="#8A121B"/><rect x="18" y="40" width="3" height="1" fill="#D11F28"/><rect x="21" y="40" width="1" height="1" fill="#8C7A70"/><rect x="22" y="40" width="1" height="1" fill="#3a2a22"/><rect x="23" y="40" width="1" height="1" fill="#8C7A70"/><rect x="7" y="41" width="2" height="1" fill="#8C7A70"/><rect x="9" y="41" width="6" height="1" fill="#D11F28"/><rect x="15" y="41" width="1" height="1" fill="#C9961E"/><rect x="16" y="41" width="1" height="1" fill="#FFC83C"/><rect x="17" y="41" width="1" height="1" fill="#8A121B"/><rect x="18" y="41" width="3" height="1" fill="#D11F28"/><rect x="21" y="41" width="1" height="1" fill="#8A121B"/><rect x="22" y="41" width="2" height="1" fill="#8C7A70"/><rect x="8" y="42" width="1" height="1" fill="#8C7A70"/><rect x="9" y="42" width="7" height="1" fill="#D11F28"/><rect x="16" y="42" width="1" height="1" fill="#8A121B"/><rect x="17" y="42" width="4" height="1" fill="#D11F28"/><rect x="21" y="42" width="1" height="1" fill="#8A121B"/><rect x="9" y="43" width="12" height="1" fill="#D11F28"/><rect x="21" y="43" width="1" height="1" fill="#8A121B"/><rect x="9" y="44" width="1" height="1" fill="#8A121B"/><rect x="10" y="44" width="11" height="1" fill="#D11F28"/><rect x="9" y="45" width="1" height="1" fill="#8A121B"/><rect x="10" y="45" width="10" height="1" fill="#D11F28"/><rect x="20" y="45" width="1" height="1" fill="#8A121B"/><rect x="9" y="46" width="1" height="1" fill="#8A121B"/><rect x="10" y="46" width="5" height="1" fill="#D11F28"/><rect x="15" y="46" width="1" height="1" fill="#8A121B"/><rect x="16" y="46" width="4" height="1" fill="#D11F28"/><rect x="20" y="46" width="1" height="1" fill="#8A121B"/><rect x="10" y="47" width="1" height="1" fill="#8C7A70"/><rect x="11" y="47" width="7" height="1" fill="#8A121B"/><rect x="18" y="47" width="2" height="1" fill="#8C7A70"/><rect x="16" y="48" width="1" height="1" fill="#8C7A70"/><rect x="17" y="48" width="2" height="1" fill="#3a2a22"/><rect x="19" y="48" width="1" height="1" fill="#8C7A70"/><rect x="16" y="49" width="1" height="1" fill="#8C7A70"/><rect x="17" y="49" width="2" height="1" fill="#3a2a22"/><rect x="19" y="49" width="1" height="1" fill="#8C7A70"/><rect x="16" y="50" width="1" height="1" fill="#8C7A70"/><rect x="17" y="50" width="2" height="1" fill="#3a2a22"/><rect x="19" y="50" width="1" height="1" fill="#8C7A70"/><rect x="15" y="51" width="1" height="1" fill="#8C7A70"/><rect x="16" y="51" width="3" height="1" fill="#3a2a22"/><rect x="19" y="51" width="4" height="1" fill="#8C7A70"/><rect x="23" y="51" width="1" height="1" fill="#8C7A70"/><rect x="14" y="52" width="1" height="1" fill="#8C7A70"/><rect x="15" y="52" width="8" height="1" fill="#3a2a22"/><rect x="23" y="52" width="2" height="1" fill="#8C7A70"/><rect x="14" y="53" width="1" height="1" fill="#8C7A70"/><rect x="15" y="53" width="9" height="1" fill="#3a2a22"/><rect x="24" y="53" width="1" height="1" fill="#8C7A70"/><rect x="16" y="54" width="1" height="1" fill="#8C7A70"/><rect x="17" y="54" width="1" height="1" fill="#8C7A70"/><rect x="18" y="54" width="6" height="1" fill="#3a2a22"/><rect x="24" y="54" width="1" height="1" fill="#8C7A70"/><rect x="20" y="55" width="1" height="1" fill="#8C7A70"/><rect x="21" y="55" width="3" height="1" fill="#8C7A70"/></svg>SACI<span>.</span></div>
-  <nav>
-    <a href="#solution">Solution</a>
-    <a href="#how">How it works</a>
-    <a href="#uses">Uses</a>
-    <a href="#shared">Shared memory</a>
-    <a href="#legend">Who is SACI?</a>
-    <a href="#numbers">Numbers</a>
+<div class="topbar">
+  <div class="wrap">
+    <header class="nav">
+      <a class="brand" href="./">
+        <svg class="logo" viewBox="0 0 32 56" shape-rendering="crispEdges" role="img" aria-label="SACI mascot"><rect x="30" y="0" width="2" height="1" fill="#E3262E"/><rect x="29" y="1" width="2" height="1" fill="#E3262E"/><rect x="28" y="2" width="3" height="1" fill="#E3262E"/><rect x="24" y="3" width="6" height="1" fill="#E3262E"/><rect x="13" y="4" width="8" height="1" fill="#9E1520"/><rect x="21" y="4" width="8" height="1" fill="#E3262E"/><rect x="9" y="5" width="2" height="1" fill="#9E1520"/><rect x="11" y="5" width="16" height="1" fill="#E3262E"/><rect x="6" y="7" width="19" height="4" fill="#E3262E"/><rect x="4" y="11" width="23" height="5" fill="#E3262E"/><rect x="2" y="16" width="27" height="4" fill="#E3262E"/><rect x="5" y="20" width="21" height="10" fill="#3a2a22"/><rect x="8" y="22" width="2" height="2" fill="#F5F0E8"/><rect x="20" y="22" width="2" height="2" fill="#F5F0E8"/><rect x="13" y="28" width="5" height="2" fill="#F5F0E8"/><rect x="10" y="33" width="11" height="14" fill="#E3262E"/><rect x="16" y="47" width="4" height="7" fill="#3a2a22"/></svg>
+        SACI<span class="dot">.</span>
+        <span class="ver">v0.3.1</span>
+      </a>
+      <nav class="links">
+        <a href="#pillars">Architecture</a>
+        <a href="#plugins">Plugins &amp; Devices</a>
+        <a href="#marketplace">Categories</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#install">Install &amp; USB</a>
+        <a href="docs.html">Docs</a>
+        <a class="market-pill" href="experts.html">Experts Marketplace</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark mode">Theme</button>
+        <a class="btn primary sm" href="#install">Install</a>
+      </div>
+    </header>
+  </div>
+  <div class="mobile-nav">
+    <a class="market-pill" href="experts.html">Experts Marketplace</a>
+    <a href="#pillars">Architecture</a>
+    <a href="#collaborative">Learn &amp; Share</a>
+    <a href="#benchmarks">Benchmarks</a>
     <a href="#install">Install</a>
-    <a href="docs.html">Documentation</a>
-    <a href="experts.html">Experts</a>
-    <a href="#licensing">Licensing</a>
-  </nav>
-</header>
-
-<section class="hero">
-<div class="herogrid">
-<div>
-  <div class="eyebrow">Private AI on your own computers and phones</div>
-  <h1>Your documents. Your machine.<br>No bill per question.</h1>
-  <p class="lead">SACI (Superior Automaton for Collaborative Intelligence) is an AI assistant that runs entirely on the laptop, server or mobile phone you already own. It reads long documents, answers questions about them, writes code and text, and carries out tasks. Local chat and document reading work offline. You choose whether to use an online tool or an external teacher.</p>
-  <div class="buttons">
-    <a class="btn primary" href="#install">Get the hat: install SACI</a>
-    <a class="btn ghost" href="docs.html">Read the documentation</a>
+    <a href="docs.html">Docs</a>
   </div>
 </div>
-<svg class="mascot" viewBox="0 0 32 56" shape-rendering="crispEdges" role="img" aria-label="SACI, a boy with a red cap, from Brazilian folklore"><title>SACI</title><rect x="30" y="0" width="2" height="1" fill="#E3262E"/><rect x="29" y="1" width="2" height="1" fill="#E3262E"/><rect x="28" y="2" width="3" height="1" fill="#E3262E"/><rect x="24" y="3" width="6" height="1" fill="#E3262E"/><rect x="13" y="4" width="8" height="1" fill="#9E1520"/><rect x="21" y="4" width="8" height="1" fill="#E3262E"/><rect x="9" y="5" width="2" height="1" fill="#9E1520"/><rect x="11" y="5" width="16" height="1" fill="#E3262E"/><rect x="8" y="6" width="1" height="1" fill="#9E1520"/><rect x="9" y="6" width="16" height="1" fill="#E3262E"/><rect x="6" y="7" width="1" height="1" fill="#9E1520"/><rect x="7" y="7" width="18" height="1" fill="#E3262E"/><rect x="5" y="8" width="1" height="1" fill="#9E1520"/><rect x="6" y="8" width="20" height="1" fill="#E3262E"/><rect x="4" y="9" width="1" height="1" fill="#9E1520"/><rect x="5" y="9" width="21" height="1" fill="#E3262E"/><rect x="26" y="9" width="1" height="1" fill="#9E1520"/><rect x="4" y="10" width="1" height="1" fill="#9E1520"/><rect x="5" y="10" width="22" height="1" fill="#E3262E"/><rect x="3" y="11" width="1" height="1" fill="#9E1520"/><rect x="4" y="11" width="23" height="1" fill="#E3262E"/><rect x="27" y="11" width="1" height="1" fill="#9E1520"/><rect x="3" y="12" width="1" height="1" fill="#9E1520"/><rect x="4" y="12" width="24" height="1" fill="#E3262E"/><rect x="2" y="13" width="1" height="1" fill="#9E1520"/><rect x="3" y="13" width="25" height="1" fill="#E3262E"/><rect x="28" y="13" width="1" height="1" fill="#9E1520"/><rect x="2" y="14" width="1" height="1" fill="#9E1520"/><rect x="3" y="14" width="25" height="1" fill="#E3262E"/><rect x="28" y="14" width="1" height="1" fill="#9E1520"/><rect x="2" y="15" width="1" height="1" fill="#9E1520"/><rect x="3" y="15" width="26" height="1" fill="#E3262E"/><rect x="1" y="16" width="1" height="1" fill="#8C7A70"/><rect x="2" y="16" width="11" height="1" fill="#E3262E"/><rect x="13" y="16" width="3" height="1" fill="#9E1520"/><rect x="16" y="16" width="13" height="1" fill="#E3262E"/><rect x="1" y="17" width="1" height="1" fill="#9E1520"/><rect x="2" y="17" width="6" height="1" fill="#E3262E"/><rect x="8" y="17" width="2" height="1" fill="#9E1520"/><rect x="10" y="17" width="2" height="1" fill="#8C7A70"/><rect x="12" y="17" width="5" height="1" fill="#3a2a22"/><rect x="17" y="17" width="2" height="1" fill="#8C7A70"/><rect x="19" y="17" width="2" height="1" fill="#9E1520"/><rect x="21" y="17" width="8" height="1" fill="#E3262E"/><rect x="1" y="18" width="1" height="1" fill="#9E1520"/><rect x="2" y="18" width="4" height="1" fill="#E3262E"/><rect x="6" y="18" width="1" height="1" fill="#9E1520"/><rect x="7" y="18" width="1" height="1" fill="#8C7A70"/><rect x="8" y="18" width="13" height="1" fill="#3a2a22"/><rect x="21" y="18" width="1" height="1" fill="#8C7A70"/><rect x="22" y="18" width="1" height="1" fill="#9E1520"/><rect x="23" y="18" width="6" height="1" fill="#E3262E"/><rect x="1" y="19" width="1" height="1" fill="#9E1520"/><rect x="2" y="19" width="3" height="1" fill="#E3262E"/><rect x="5" y="19" width="1" height="1" fill="#8C7A70"/><rect x="6" y="19" width="17" height="1" fill="#3a2a22"/><rect x="23" y="19" width="1" height="1" fill="#8C7A70"/><rect x="24" y="19" width="5" height="1" fill="#E3262E"/><rect x="1" y="20" width="1" height="1" fill="#9E1520"/><rect x="2" y="20" width="2" height="1" fill="#E3262E"/><rect x="4" y="20" width="1" height="1" fill="#8C7A70"/><rect x="5" y="20" width="20" height="1" fill="#3a2a22"/><rect x="25" y="20" width="1" height="1" fill="#9E1520"/><rect x="26" y="20" width="3" height="1" fill="#E3262E"/><rect x="1" y="21" width="1" height="1" fill="#9E1520"/><rect x="2" y="21" width="1" height="1" fill="#E3262E"/><rect x="3" y="21" width="1" height="1" fill="#8C7A70"/><rect x="4" y="21" width="22" height="1" fill="#3a2a22"/><rect x="26" y="21" width="3" height="1" fill="#E3262E"/><rect x="1" y="22" width="2" height="1" fill="#9E1520"/><rect x="3" y="22" width="5" height="1" fill="#3a2a22"/><rect x="8" y="22" width="2" height="1" fill="#F5F0E8"/><rect x="10" y="22" width="10" height="1" fill="#3a2a22"/><rect x="20" y="22" width="2" height="1" fill="#F5F0E8"/><rect x="22" y="22" width="4" height="1" fill="#3a2a22"/><rect x="26" y="22" width="1" height="1" fill="#8C7A70"/><rect x="27" y="22" width="2" height="1" fill="#9E1520"/><rect x="0" y="23" width="1" height="1" fill="#8C7A70"/><rect x="1" y="23" width="1" height="1" fill="#3a2a22"/><rect x="2" y="23" width="1" height="1" fill="#8C7A70"/><rect x="3" y="23" width="4" height="1" fill="#3a2a22"/><rect x="7" y="23" width="1" height="1" fill="#F5F0E8"/><rect x="8" y="23" width="2" height="1" fill="#3a2a22"/><rect x="10" y="23" width="1" height="1" fill="#F5F0E8"/><rect x="11" y="23" width="8" height="1" fill="#3a2a22"/><rect x="19" y="23" width="1" height="1" fill="#F5F0E8"/><rect x="20" y="23" width="2" height="1" fill="#3a2a22"/><rect x="22" y="23" width="1" height="1" fill="#F5F0E8"/><rect x="23" y="23" width="6" height="1" fill="#3a2a22"/><rect x="29" y="23" width="1" height="1" fill="#8C7A70"/><rect x="0" y="24" width="1" height="1" fill="#8C7A70"/><rect x="1" y="24" width="6" height="1" fill="#3a2a22"/><rect x="7" y="24" width="1" height="1" fill="#F5F0E8"/><rect x="8" y="24" width="2" height="1" fill="#3a2a22"/><rect x="10" y="24" width="1" height="1" fill="#F5F0E8"/><rect x="11" y="24" width="8" height="1" fill="#3a2a22"/><rect x="19" y="24" width="1" height="1" fill="#F5F0E8"/><rect x="20" y="24" width="2" height="1" fill="#3a2a22"/><rect x="22" y="24" width="1" height="1" fill="#F5F0E8"/><rect x="23" y="24" width="6" height="1" fill="#3a2a22"/><rect x="29" y="24" width="1" height="1" fill="#8C7A70"/><rect x="1" y="25" width="1" height="1" fill="#8C7A70"/><rect x="2" y="25" width="26" height="1" fill="#3a2a22"/><rect x="28" y="25" width="1" height="1" fill="#8C7A70"/><rect x="2" y="26" width="1" height="1" fill="#8C7A70"/><rect x="3" y="26" width="24" height="1" fill="#3a2a22"/><rect x="27" y="26" width="1" height="1" fill="#8C7A70"/><rect x="2" y="27" width="1" height="1" fill="#8C7A70"/><rect x="3" y="27" width="15" height="1" fill="#3a2a22"/><rect x="18" y="27" width="1" height="1" fill="#F5F0E8"/><rect x="19" y="27" width="8" height="1" fill="#3a2a22"/><rect x="27" y="27" width="1" height="1" fill="#8C7A70"/><rect x="3" y="28" width="1" height="1" fill="#8C7A70"/><rect x="4" y="28" width="9" height="1" fill="#3a2a22"/><rect x="13" y="28" width="1" height="1" fill="#F5F0E8"/><rect x="14" y="28" width="3" height="1" fill="#3a2a22"/><rect x="17" y="28" width="1" height="1" fill="#F5F0E8"/><rect x="18" y="28" width="8" height="1" fill="#3a2a22"/><rect x="26" y="28" width="1" height="1" fill="#8C7A70"/><rect x="4" y="29" width="1" height="1" fill="#8C7A70"/><rect x="5" y="29" width="9" height="1" fill="#3a2a22"/><rect x="14" y="29" width="3" height="1" fill="#F5F0E8"/><rect x="17" y="29" width="9" height="1" fill="#3a2a22"/><rect x="5" y="30" width="1" height="1" fill="#8C7A70"/><rect x="6" y="30" width="18" height="1" fill="#3a2a22"/><rect x="24" y="30" width="1" height="1" fill="#8C7A70"/><rect x="6" y="31" width="2" height="1" fill="#8C7A70"/><rect x="8" y="31" width="14" height="1" fill="#3a2a22"/><rect x="22" y="31" width="2" height="1" fill="#8C7A70"/><rect x="9" y="32" width="4" height="1" fill="#8C7A70"/><rect x="13" y="32" width="4" height="1" fill="#3a2a22"/><rect x="17" y="32" width="5" height="1" fill="#8C7A70"/><rect x="8" y="33" width="1" height="1" fill="#8C7A70"/><rect x="9" y="33" width="2" height="1" fill="#3a2a22"/><rect x="11" y="33" width="1" height="1" fill="#E3262E"/><rect x="12" y="33" width="1" height="1" fill="#9E1520"/><rect x="13" y="33" width="2" height="1" fill="#5A0C12"/><rect x="15" y="33" width="1" height="1" fill="#9E1520"/><rect x="16" y="33" width="3" height="1" fill="#E3262E"/><rect x="19" y="33" width="1" height="1" fill="#8C7A70"/><rect x="20" y="33" width="1" height="1" fill="#3a2a22"/><rect x="21" y="33" width="1" height="1" fill="#8C7A70"/><rect x="7" y="34" width="1" height="1" fill="#8C7A70"/><rect x="8" y="34" width="2" height="1" fill="#3a2a22"/><rect x="10" y="34" width="1" height="1" fill="#8C7A70"/><rect x="11" y="34" width="2" height="1" fill="#E3262E"/><rect x="13" y="34" width="2" height="1" fill="#5A0C12"/><rect x="15" y="34" width="4" height="1" fill="#E3262E"/><rect x="19" y="34" width="1" height="1" fill="#9E1520"/><rect x="20" y="34" width="2" height="1" fill="#3a2a22"/><rect x="22" y="34" width="1" height="1" fill="#8C7A70"/><rect x="7" y="35" width="1" height="1" fill="#8C7A70"/><rect x="8" y="35" width="2" height="1" fill="#3a2a22"/><rect x="10" y="35" width="1" height="1" fill="#9E1520"/><rect x="11" y="35" width="2" height="1" fill="#E3262E"/><rect x="13" y="35" width="1" height="1" fill="#9E1520"/><rect x="14" y="35" width="1" height="1" fill="#5A0C12"/><rect x="15" y="35" width="1" height="1" fill="#9E1520"/><rect x="16" y="35" width="4" height="1" fill="#E3262E"/><rect x="20" y="35" width="1" height="1" fill="#8C7A70"/><rect x="21" y="35" width="1" height="1" fill="#3a2a22"/><rect x="22" y="35" width="1" height="1" fill="#8C7A70"/><rect x="7" y="36" width="1" height="1" fill="#8C7A70"/><rect x="8" y="36" width="2" height="1" fill="#3a2a22"/><rect x="10" y="36" width="4" height="1" fill="#E3262E"/><rect x="14" y="36" width="1" height="1" fill="#5A0C12"/><rect x="15" y="36" width="1" height="1" fill="#5A0C12"/><rect x="16" y="36" width="4" height="1" fill="#E3262E"/><rect x="20" y="36" width="1" height="1" fill="#8C7A70"/><rect x="21" y="36" width="1" height="1" fill="#3a2a22"/><rect x="22" y="36" width="1" height="1" fill="#8C7A70"/><rect x="7" y="37" width="1" height="1" fill="#8C7A70"/><rect x="8" y="37" width="1" height="1" fill="#3a2a22"/><rect x="9" y="37" width="1" height="1" fill="#8C7A70"/><rect x="10" y="37" width="4" height="1" fill="#E3262E"/><rect x="14" y="37" width="1" height="1" fill="#5A0C12"/><rect x="15" y="37" width="1" height="1" fill="#5A0C12"/><rect x="16" y="37" width="1" height="1" fill="#9E1520"/><rect x="17" y="37" width="3" height="1" fill="#E3262E"/><rect x="20" y="37" width="1" height="1" fill="#9E1520"/><rect x="21" y="37" width="1" height="1" fill="#3a2a22"/><rect x="22" y="37" width="1" height="1" fill="#8C7A70"/><rect x="7" y="38" width="1" height="1" fill="#8C7A70"/><rect x="8" y="38" width="1" height="1" fill="#3a2a22"/><rect x="9" y="38" width="1" height="1" fill="#8C7A70"/><rect x="10" y="38" width="4" height="1" fill="#E3262E"/><rect x="14" y="38" width="1" height="1" fill="#9E1520"/><rect x="15" y="38" width="1" height="1" fill="#5A0C12"/><rect x="16" y="38" width="1" height="1" fill="#5A0C12"/><rect x="17" y="38" width="3" height="1" fill="#E3262E"/><rect x="20" y="38" width="1" height="1" fill="#9E1520"/><rect x="21" y="38" width="1" height="1" fill="#3a2a22"/><rect x="22" y="38" width="1" height="1" fill="#8C7A70"/><rect x="6" y="39" width="2" height="1" fill="#8C7A70"/><rect x="8" y="39" width="1" height="1" fill="#3a2a22"/><rect x="9" y="39" width="1" height="1" fill="#8A121B"/><rect x="10" y="39" width="2" height="1" fill="#9E1520"/><rect x="12" y="39" width="2" height="1" fill="#E3262E"/><rect x="14" y="39" width="1" height="1" fill="#9E1520"/><rect x="15" y="39" width="2" height="1" fill="#5A0C12"/><rect x="17" y="39" width="1" height="1" fill="#9E1520"/><rect x="18" y="39" width="1" height="1" fill="#E3262E"/><rect x="19" y="39" width="1" height="1" fill="#9E1520"/><rect x="20" y="39" width="1" height="1" fill="#8A121B"/><rect x="21" y="39" width="2" height="1" fill="#3a2a22"/><rect x="23" y="39" width="1" height="1" fill="#8C7A70"/><rect x="6" y="40" width="1" height="1" fill="#8C7A70"/><rect x="7" y="40" width="2" height="1" fill="#3a2a22"/><rect x="9" y="40" width="1" height="1" fill="#8A121B"/><rect x="10" y="40" width="2" height="1" fill="#D11F28"/><rect x="12" y="40" width="3" height="1" fill="#8A121B"/><rect x="15" y="40" width="1" height="1" fill="#5A0C12"/><rect x="16" y="40" width="1" height="1" fill="#FFC83C"/><rect x="17" y="40" width="1" height="1" fill="#8A121B"/><rect x="18" y="40" width="3" height="1" fill="#D11F28"/><rect x="21" y="40" width="1" height="1" fill="#8C7A70"/><rect x="22" y="40" width="1" height="1" fill="#3a2a22"/><rect x="23" y="40" width="1" height="1" fill="#8C7A70"/><rect x="7" y="41" width="2" height="1" fill="#8C7A70"/><rect x="9" y="41" width="6" height="1" fill="#D11F28"/><rect x="15" y="41" width="1" height="1" fill="#C9961E"/><rect x="16" y="41" width="1" height="1" fill="#FFC83C"/><rect x="17" y="41" width="1" height="1" fill="#8A121B"/><rect x="18" y="41" width="3" height="1" fill="#D11F28"/><rect x="21" y="41" width="1" height="1" fill="#8A121B"/><rect x="22" y="41" width="2" height="1" fill="#8C7A70"/><rect x="8" y="42" width="1" height="1" fill="#8C7A70"/><rect x="9" y="42" width="7" height="1" fill="#D11F28"/><rect x="16" y="42" width="1" height="1" fill="#8A121B"/><rect x="17" y="42" width="4" height="1" fill="#D11F28"/><rect x="21" y="42" width="1" height="1" fill="#8A121B"/><rect x="9" y="43" width="12" height="1" fill="#D11F28"/><rect x="21" y="43" width="1" height="1" fill="#8A121B"/><rect x="9" y="44" width="1" height="1" fill="#8A121B"/><rect x="10" y="44" width="11" height="1" fill="#D11F28"/><rect x="9" y="45" width="1" height="1" fill="#8A121B"/><rect x="10" y="45" width="10" height="1" fill="#D11F28"/><rect x="20" y="45" width="1" height="1" fill="#8A121B"/><rect x="9" y="46" width="1" height="1" fill="#8A121B"/><rect x="10" y="46" width="5" height="1" fill="#D11F28"/><rect x="15" y="46" width="1" height="1" fill="#8A121B"/><rect x="16" y="46" width="4" height="1" fill="#D11F28"/><rect x="20" y="46" width="1" height="1" fill="#8A121B"/><rect x="10" y="47" width="1" height="1" fill="#8C7A70"/><rect x="11" y="47" width="7" height="1" fill="#8A121B"/><rect x="18" y="47" width="2" height="1" fill="#8C7A70"/><rect x="16" y="48" width="1" height="1" fill="#8C7A70"/><rect x="17" y="48" width="2" height="1" fill="#3a2a22"/><rect x="19" y="48" width="1" height="1" fill="#8C7A70"/><rect x="16" y="49" width="1" height="1" fill="#8C7A70"/><rect x="17" y="49" width="2" height="1" fill="#3a2a22"/><rect x="19" y="49" width="1" height="1" fill="#8C7A70"/><rect x="16" y="50" width="1" height="1" fill="#8C7A70"/><rect x="17" y="50" width="2" height="1" fill="#3a2a22"/><rect x="19" y="50" width="1" height="1" fill="#8C7A70"/><rect x="15" y="51" width="1" height="1" fill="#8C7A70"/><rect x="16" y="51" width="3" height="1" fill="#3a2a22"/><rect x="19" y="51" width="4" height="1" fill="#8C7A70"/><rect x="23" y="51" width="1" height="1" fill="#8C7A70"/><rect x="14" y="52" width="1" height="1" fill="#8C7A70"/><rect x="15" y="52" width="8" height="1" fill="#3a2a22"/><rect x="23" y="52" width="2" height="1" fill="#8C7A70"/><rect x="14" y="53" width="1" height="1" fill="#8C7A70"/><rect x="15" y="53" width="9" height="1" fill="#3a2a22"/><rect x="24" y="53" width="1" height="1" fill="#8C7A70"/><rect x="16" y="54" width="1" height="1" fill="#8C7A70"/><rect x="17" y="54" width="1" height="1" fill="#8C7A70"/><rect x="18" y="54" width="6" height="1" fill="#3a2a22"/><rect x="24" y="54" width="1" height="1" fill="#8C7A70"/><rect x="20" y="55" width="1" height="1" fill="#8C7A70"/><rect x="21" y="55" width="3" height="1" fill="#8C7A70"/></svg>
-</div>
-</section>
 
-<section id="problem">
-  <div class="eyebrow">The problem</div>
-  <h2>Cloud AI is powerful, but it comes at a cost</h2>
-  <p class="lead">Most companies use AI by sending their text to large models running on someone else's graphics processors (GPUs). That works, until one of these gets in the way.</p>
-  <div class="grid g3" style="margin-top:28px">
-    <div class="card"><h3>High GPU costs</h3><p>Large models need expensive GPUs. You pay for them either way: per question to a cloud provider, or by renting GPU servers yourself. The bill grows with every user and every document.</p></div>
-    <div class="card"><h3>No privacy</h3><p>Contracts, source code, patient or customer records have to be uploaded to be read. For many teams, legal or compliance rules make that slow or impossible.</p></div>
-    <div class="card"><h3>Limited context</h3><p>Every model has a limit on how much text it can hold at once. Past that limit a document has to be cut into pieces, and answers that depend on the whole document suffer.</p></div>
-  </div>
-  <div class="grid g4" style="margin-top:18px">
-    <div class="card"><h3>A market held by a few giants</h3><p>Only a handful of companies can afford to train and run the largest models. Everyone else rents access on their terms and at their prices. We want to end that oligopoly by putting capable AI on hardware anyone can own.</p></div>
-    <div class="card"><h3>Money that moves in a circle</h3><p>The companies that sell the chips, rent out the data centers and build the models increasingly invest in one another, and the same money comes back as chip and cloud orders. From outside, it is hard to tell real demand from that loop, and customers end up paying for it. An assistant that needs none of that infrastructure sits outside the loop: you buy it once and run it yourself.</p></div>
-    <div class="card"><h3>Not enough GPUs to go round</h3><p>The world is short of the chips that large models need, and the queue is long. An assistant that runs well on an ordinary laptop needs no data center, which eases the shortage instead of adding to it.</p></div>
-    <div class="card"><h3>Why small can be enough</h3><p>The lottery ticket hypothesis, a well-known research result, holds that inside a very large neural network there is a much smaller one that can do nearly the same job. That is our motivation: lightweight models, run locally, with performance close to the frontier models.</p></div>
-  </div>
-</section>
-
-<section id="solution">
-  <div class="eyebrow">The solution</div>
-  <h2>The same kind of AI, running on the computers you already own</h2>
-  <p class="lead">SACI moves the assistant from the data center to the device. That one change answers all three problems, and adds something the cloud cannot offer.</p>
-  <div class="grid g4" style="margin-top:28px">
-    <div class="card"><h3>Local, with similar performance</h3><p>It runs on an ordinary laptop, with no GPU bill. On everyday tasks it scores 8.4 out of 10, against 9.4 for a leading cloud model.</p></div>
-    <div class="card"><h3>Full privacy</h3><p>The reader processes your files on your device. You can disconnect the network and keep asking questions about a saved reading.</p></div>
-    <div class="card"><h3>Knowledge shared between users</h3><p>What one person teaches SACI can be saved as a knowledge pack and loaded by colleagues. The whole team gets better together, without retraining anything.</p></div>
-    <div class="card"><h3>Infinite context</h3><p>There is no limit on document length. SACI reads a 10-page memo and a 10,000-page archive the same way, with the same small memory.</p></div>
-  </div>
-</section>
-
-<section id="how">
-  <div class="eyebrow">How it works</div>
-  <h2>It reads like a person with a highlighter</h2>
-  <p class="lead">An ordinary AI model tries to keep every word of a document in mind at once. That is why long documents need so much memory and such large machines. SACI works differently.</p>
-  <div class="grid g3" style="margin-top:28px">
-    <div class="step"><div class="n">1</div><div><h3>It reads in one pass</h3><p class="note">SACI goes through the document from start to finish, at a steady speed, however long it is.</p></div></div>
-    <div class="step"><div class="n">2</div><div><h3>It keeps what matters</h3><p class="note">As it reads, it decides which passages are worth remembering and lets the rest go. Its memory stays small and fixed, like a page of highlights.</p></div></div>
-    <div class="step"><div class="n">3</div><div><h3>It answers, then keeps learning</h3><p class="note">It answers from what it kept and goes back to the pages to check details. Then it learns from feedback: corrections from you, or answers from an outside expert you choose (Claude, ChatGPT or a person), are kept on the device and can be shared with other SACI users.</p></div></div>
-  </div>
-  <p style="margin-top:28px">Because the memory stays small, a compact model on an ordinary laptop can work through documents that would otherwise need a data center. The selection step is our own technology, and it is what SACI is built around.</p>
-</section>
-
-<section id="legend">
-  <div class="eyebrow">Who is SACI?</div>
-  <div class="legend">
-    <svg class="mascot" viewBox="0 0 32 56" shape-rendering="crispEdges" role="img" aria-label="SACI, a boy with a red cap, from Brazilian folklore"><title>SACI</title><rect x="30" y="0" width="2" height="1" fill="#E3262E"/><rect x="29" y="1" width="2" height="1" fill="#E3262E"/><rect x="28" y="2" width="3" height="1" fill="#E3262E"/><rect x="24" y="3" width="6" height="1" fill="#E3262E"/><rect x="13" y="4" width="8" height="1" fill="#9E1520"/><rect x="21" y="4" width="8" height="1" fill="#E3262E"/><rect x="9" y="5" width="2" height="1" fill="#9E1520"/><rect x="11" y="5" width="16" height="1" fill="#E3262E"/><rect x="8" y="6" width="1" height="1" fill="#9E1520"/><rect x="9" y="6" width="16" height="1" fill="#E3262E"/><rect x="6" y="7" width="1" height="1" fill="#9E1520"/><rect x="7" y="7" width="18" height="1" fill="#E3262E"/><rect x="5" y="8" width="1" height="1" fill="#9E1520"/><rect x="6" y="8" width="20" height="1" fill="#E3262E"/><rect x="4" y="9" width="1" height="1" fill="#9E1520"/><rect x="5" y="9" width="21" height="1" fill="#E3262E"/><rect x="26" y="9" width="1" height="1" fill="#9E1520"/><rect x="4" y="10" width="1" height="1" fill="#9E1520"/><rect x="5" y="10" width="22" height="1" fill="#E3262E"/><rect x="3" y="11" width="1" height="1" fill="#9E1520"/><rect x="4" y="11" width="23" height="1" fill="#E3262E"/><rect x="27" y="11" width="1" height="1" fill="#9E1520"/><rect x="3" y="12" width="1" height="1" fill="#9E1520"/><rect x="4" y="12" width="24" height="1" fill="#E3262E"/><rect x="2" y="13" width="1" height="1" fill="#9E1520"/><rect x="3" y="13" width="25" height="1" fill="#E3262E"/><rect x="28" y="13" width="1" height="1" fill="#9E1520"/><rect x="2" y="14" width="1" height="1" fill="#9E1520"/><rect x="3" y="14" width="25" height="1" fill="#E3262E"/><rect x="28" y="14" width="1" height="1" fill="#9E1520"/><rect x="2" y="15" width="1" height="1" fill="#9E1520"/><rect x="3" y="15" width="26" height="1" fill="#E3262E"/><rect x="1" y="16" width="1" height="1" fill="#8C7A70"/><rect x="2" y="16" width="11" height="1" fill="#E3262E"/><rect x="13" y="16" width="3" height="1" fill="#9E1520"/><rect x="16" y="16" width="13" height="1" fill="#E3262E"/><rect x="1" y="17" width="1" height="1" fill="#9E1520"/><rect x="2" y="17" width="6" height="1" fill="#E3262E"/><rect x="8" y="17" width="2" height="1" fill="#9E1520"/><rect x="10" y="17" width="2" height="1" fill="#8C7A70"/><rect x="12" y="17" width="5" height="1" fill="#3a2a22"/><rect x="17" y="17" width="2" height="1" fill="#8C7A70"/><rect x="19" y="17" width="2" height="1" fill="#9E1520"/><rect x="21" y="17" width="8" height="1" fill="#E3262E"/><rect x="1" y="18" width="1" height="1" fill="#9E1520"/><rect x="2" y="18" width="4" height="1" fill="#E3262E"/><rect x="6" y="18" width="1" height="1" fill="#9E1520"/><rect x="7" y="18" width="1" height="1" fill="#8C7A70"/><rect x="8" y="18" width="13" height="1" fill="#3a2a22"/><rect x="21" y="18" width="1" height="1" fill="#8C7A70"/><rect x="22" y="18" width="1" height="1" fill="#9E1520"/><rect x="23" y="18" width="6" height="1" fill="#E3262E"/><rect x="1" y="19" width="1" height="1" fill="#9E1520"/><rect x="2" y="19" width="3" height="1" fill="#E3262E"/><rect x="5" y="19" width="1" height="1" fill="#8C7A70"/><rect x="6" y="19" width="17" height="1" fill="#3a2a22"/><rect x="23" y="19" width="1" height="1" fill="#8C7A70"/><rect x="24" y="19" width="5" height="1" fill="#E3262E"/><rect x="1" y="20" width="1" height="1" fill="#9E1520"/><rect x="2" y="20" width="2" height="1" fill="#E3262E"/><rect x="4" y="20" width="1" height="1" fill="#8C7A70"/><rect x="5" y="20" width="20" height="1" fill="#3a2a22"/><rect x="25" y="20" width="1" height="1" fill="#9E1520"/><rect x="26" y="20" width="3" height="1" fill="#E3262E"/><rect x="1" y="21" width="1" height="1" fill="#9E1520"/><rect x="2" y="21" width="1" height="1" fill="#E3262E"/><rect x="3" y="21" width="1" height="1" fill="#8C7A70"/><rect x="4" y="21" width="22" height="1" fill="#3a2a22"/><rect x="26" y="21" width="3" height="1" fill="#E3262E"/><rect x="1" y="22" width="2" height="1" fill="#9E1520"/><rect x="3" y="22" width="5" height="1" fill="#3a2a22"/><rect x="8" y="22" width="2" height="1" fill="#F5F0E8"/><rect x="10" y="22" width="10" height="1" fill="#3a2a22"/><rect x="20" y="22" width="2" height="1" fill="#F5F0E8"/><rect x="22" y="22" width="4" height="1" fill="#3a2a22"/><rect x="26" y="22" width="1" height="1" fill="#8C7A70"/><rect x="27" y="22" width="2" height="1" fill="#9E1520"/><rect x="0" y="23" width="1" height="1" fill="#8C7A70"/><rect x="1" y="23" width="1" height="1" fill="#3a2a22"/><rect x="2" y="23" width="1" height="1" fill="#8C7A70"/><rect x="3" y="23" width="4" height="1" fill="#3a2a22"/><rect x="7" y="23" width="1" height="1" fill="#F5F0E8"/><rect x="8" y="23" width="2" height="1" fill="#3a2a22"/><rect x="10" y="23" width="1" height="1" fill="#F5F0E8"/><rect x="11" y="23" width="8" height="1" fill="#3a2a22"/><rect x="19" y="23" width="1" height="1" fill="#F5F0E8"/><rect x="20" y="23" width="2" height="1" fill="#3a2a22"/><rect x="22" y="23" width="1" height="1" fill="#F5F0E8"/><rect x="23" y="23" width="6" height="1" fill="#3a2a22"/><rect x="29" y="23" width="1" height="1" fill="#8C7A70"/><rect x="0" y="24" width="1" height="1" fill="#8C7A70"/><rect x="1" y="24" width="6" height="1" fill="#3a2a22"/><rect x="7" y="24" width="1" height="1" fill="#F5F0E8"/><rect x="8" y="24" width="2" height="1" fill="#3a2a22"/><rect x="10" y="24" width="1" height="1" fill="#F5F0E8"/><rect x="11" y="24" width="8" height="1" fill="#3a2a22"/><rect x="19" y="24" width="1" height="1" fill="#F5F0E8"/><rect x="20" y="24" width="2" height="1" fill="#3a2a22"/><rect x="22" y="24" width="1" height="1" fill="#F5F0E8"/><rect x="23" y="24" width="6" height="1" fill="#3a2a22"/><rect x="29" y="24" width="1" height="1" fill="#8C7A70"/><rect x="1" y="25" width="1" height="1" fill="#8C7A70"/><rect x="2" y="25" width="26" height="1" fill="#3a2a22"/><rect x="28" y="25" width="1" height="1" fill="#8C7A70"/><rect x="2" y="26" width="1" height="1" fill="#8C7A70"/><rect x="3" y="26" width="24" height="1" fill="#3a2a22"/><rect x="27" y="26" width="1" height="1" fill="#8C7A70"/><rect x="2" y="27" width="1" height="1" fill="#8C7A70"/><rect x="3" y="27" width="15" height="1" fill="#3a2a22"/><rect x="18" y="27" width="1" height="1" fill="#F5F0E8"/><rect x="19" y="27" width="8" height="1" fill="#3a2a22"/><rect x="27" y="27" width="1" height="1" fill="#8C7A70"/><rect x="3" y="28" width="1" height="1" fill="#8C7A70"/><rect x="4" y="28" width="9" height="1" fill="#3a2a22"/><rect x="13" y="28" width="1" height="1" fill="#F5F0E8"/><rect x="14" y="28" width="3" height="1" fill="#3a2a22"/><rect x="17" y="28" width="1" height="1" fill="#F5F0E8"/><rect x="18" y="28" width="8" height="1" fill="#3a2a22"/><rect x="26" y="28" width="1" height="1" fill="#8C7A70"/><rect x="4" y="29" width="1" height="1" fill="#8C7A70"/><rect x="5" y="29" width="9" height="1" fill="#3a2a22"/><rect x="14" y="29" width="3" height="1" fill="#F5F0E8"/><rect x="17" y="29" width="9" height="1" fill="#3a2a22"/><rect x="5" y="30" width="1" height="1" fill="#8C7A70"/><rect x="6" y="30" width="18" height="1" fill="#3a2a22"/><rect x="24" y="30" width="1" height="1" fill="#8C7A70"/><rect x="6" y="31" width="2" height="1" fill="#8C7A70"/><rect x="8" y="31" width="14" height="1" fill="#3a2a22"/><rect x="22" y="31" width="2" height="1" fill="#8C7A70"/><rect x="9" y="32" width="4" height="1" fill="#8C7A70"/><rect x="13" y="32" width="4" height="1" fill="#3a2a22"/><rect x="17" y="32" width="5" height="1" fill="#8C7A70"/><rect x="8" y="33" width="1" height="1" fill="#8C7A70"/><rect x="9" y="33" width="2" height="1" fill="#3a2a22"/><rect x="11" y="33" width="1" height="1" fill="#E3262E"/><rect x="12" y="33" width="1" height="1" fill="#9E1520"/><rect x="13" y="33" width="2" height="1" fill="#5A0C12"/><rect x="15" y="33" width="1" height="1" fill="#9E1520"/><rect x="16" y="33" width="3" height="1" fill="#E3262E"/><rect x="19" y="33" width="1" height="1" fill="#8C7A70"/><rect x="20" y="33" width="1" height="1" fill="#3a2a22"/><rect x="21" y="33" width="1" height="1" fill="#8C7A70"/><rect x="7" y="34" width="1" height="1" fill="#8C7A70"/><rect x="8" y="34" width="2" height="1" fill="#3a2a22"/><rect x="10" y="34" width="1" height="1" fill="#8C7A70"/><rect x="11" y="34" width="2" height="1" fill="#E3262E"/><rect x="13" y="34" width="2" height="1" fill="#5A0C12"/><rect x="15" y="34" width="4" height="1" fill="#E3262E"/><rect x="19" y="34" width="1" height="1" fill="#9E1520"/><rect x="20" y="34" width="2" height="1" fill="#3a2a22"/><rect x="22" y="34" width="1" height="1" fill="#8C7A70"/><rect x="7" y="35" width="1" height="1" fill="#8C7A70"/><rect x="8" y="35" width="2" height="1" fill="#3a2a22"/><rect x="10" y="35" width="1" height="1" fill="#9E1520"/><rect x="11" y="35" width="2" height="1" fill="#E3262E"/><rect x="13" y="35" width="1" height="1" fill="#9E1520"/><rect x="14" y="35" width="1" height="1" fill="#5A0C12"/><rect x="15" y="35" width="1" height="1" fill="#9E1520"/><rect x="16" y="35" width="4" height="1" fill="#E3262E"/><rect x="20" y="35" width="1" height="1" fill="#8C7A70"/><rect x="21" y="35" width="1" height="1" fill="#3a2a22"/><rect x="22" y="35" width="1" height="1" fill="#8C7A70"/><rect x="7" y="36" width="1" height="1" fill="#8C7A70"/><rect x="8" y="36" width="2" height="1" fill="#3a2a22"/><rect x="10" y="36" width="4" height="1" fill="#E3262E"/><rect x="14" y="36" width="1" height="1" fill="#5A0C12"/><rect x="15" y="36" width="1" height="1" fill="#5A0C12"/><rect x="16" y="36" width="4" height="1" fill="#E3262E"/><rect x="20" y="36" width="1" height="1" fill="#8C7A70"/><rect x="21" y="36" width="1" height="1" fill="#3a2a22"/><rect x="22" y="36" width="1" height="1" fill="#8C7A70"/><rect x="7" y="37" width="1" height="1" fill="#8C7A70"/><rect x="8" y="37" width="1" height="1" fill="#3a2a22"/><rect x="9" y="37" width="1" height="1" fill="#8C7A70"/><rect x="10" y="37" width="4" height="1" fill="#E3262E"/><rect x="14" y="37" width="1" height="1" fill="#5A0C12"/><rect x="15" y="37" width="1" height="1" fill="#5A0C12"/><rect x="16" y="37" width="1" height="1" fill="#9E1520"/><rect x="17" y="37" width="3" height="1" fill="#E3262E"/><rect x="20" y="37" width="1" height="1" fill="#9E1520"/><rect x="21" y="37" width="1" height="1" fill="#3a2a22"/><rect x="22" y="37" width="1" height="1" fill="#8C7A70"/><rect x="7" y="38" width="1" height="1" fill="#8C7A70"/><rect x="8" y="38" width="1" height="1" fill="#3a2a22"/><rect x="9" y="38" width="1" height="1" fill="#8C7A70"/><rect x="10" y="38" width="4" height="1" fill="#E3262E"/><rect x="14" y="38" width="1" height="1" fill="#9E1520"/><rect x="15" y="38" width="1" height="1" fill="#5A0C12"/><rect x="16" y="38" width="1" height="1" fill="#5A0C12"/><rect x="17" y="38" width="3" height="1" fill="#E3262E"/><rect x="20" y="38" width="1" height="1" fill="#9E1520"/><rect x="21" y="38" width="1" height="1" fill="#3a2a22"/><rect x="22" y="38" width="1" height="1" fill="#8C7A70"/><rect x="6" y="39" width="2" height="1" fill="#8C7A70"/><rect x="8" y="39" width="1" height="1" fill="#3a2a22"/><rect x="9" y="39" width="1" height="1" fill="#8A121B"/><rect x="10" y="39" width="2" height="1" fill="#9E1520"/><rect x="12" y="39" width="2" height="1" fill="#E3262E"/><rect x="14" y="39" width="1" height="1" fill="#9E1520"/><rect x="15" y="39" width="2" height="1" fill="#5A0C12"/><rect x="17" y="39" width="1" height="1" fill="#9E1520"/><rect x="18" y="39" width="1" height="1" fill="#E3262E"/><rect x="19" y="39" width="1" height="1" fill="#9E1520"/><rect x="20" y="39" width="1" height="1" fill="#8A121B"/><rect x="21" y="39" width="2" height="1" fill="#3a2a22"/><rect x="23" y="39" width="1" height="1" fill="#8C7A70"/><rect x="6" y="40" width="1" height="1" fill="#8C7A70"/><rect x="7" y="40" width="2" height="1" fill="#3a2a22"/><rect x="9" y="40" width="1" height="1" fill="#8A121B"/><rect x="10" y="40" width="2" height="1" fill="#D11F28"/><rect x="12" y="40" width="3" height="1" fill="#8A121B"/><rect x="15" y="40" width="1" height="1" fill="#5A0C12"/><rect x="16" y="40" width="1" height="1" fill="#FFC83C"/><rect x="17" y="40" width="1" height="1" fill="#8A121B"/><rect x="18" y="40" width="3" height="1" fill="#D11F28"/><rect x="21" y="40" width="1" height="1" fill="#8C7A70"/><rect x="22" y="40" width="1" height="1" fill="#3a2a22"/><rect x="23" y="40" width="1" height="1" fill="#8C7A70"/><rect x="7" y="41" width="2" height="1" fill="#8C7A70"/><rect x="9" y="41" width="6" height="1" fill="#D11F28"/><rect x="15" y="41" width="1" height="1" fill="#C9961E"/><rect x="16" y="41" width="1" height="1" fill="#FFC83C"/><rect x="17" y="41" width="1" height="1" fill="#8A121B"/><rect x="18" y="41" width="3" height="1" fill="#D11F28"/><rect x="21" y="41" width="1" height="1" fill="#8A121B"/><rect x="22" y="41" width="2" height="1" fill="#8C7A70"/><rect x="8" y="42" width="1" height="1" fill="#8C7A70"/><rect x="9" y="42" width="7" height="1" fill="#D11F28"/><rect x="16" y="42" width="1" height="1" fill="#8A121B"/><rect x="17" y="42" width="4" height="1" fill="#D11F28"/><rect x="21" y="42" width="1" height="1" fill="#8A121B"/><rect x="9" y="43" width="12" height="1" fill="#D11F28"/><rect x="21" y="43" width="1" height="1" fill="#8A121B"/><rect x="9" y="44" width="1" height="1" fill="#8A121B"/><rect x="10" y="44" width="11" height="1" fill="#D11F28"/><rect x="9" y="45" width="1" height="1" fill="#8A121B"/><rect x="10" y="45" width="10" height="1" fill="#D11F28"/><rect x="20" y="45" width="1" height="1" fill="#8A121B"/><rect x="9" y="46" width="1" height="1" fill="#8A121B"/><rect x="10" y="46" width="5" height="1" fill="#D11F28"/><rect x="15" y="46" width="1" height="1" fill="#8A121B"/><rect x="16" y="46" width="4" height="1" fill="#D11F28"/><rect x="20" y="46" width="1" height="1" fill="#8A121B"/><rect x="10" y="47" width="1" height="1" fill="#8C7A70"/><rect x="11" y="47" width="7" height="1" fill="#8A121B"/><rect x="18" y="47" width="2" height="1" fill="#8C7A70"/><rect x="16" y="48" width="1" height="1" fill="#8C7A70"/><rect x="17" y="48" width="2" height="1" fill="#3a2a22"/><rect x="19" y="48" width="1" height="1" fill="#8C7A70"/><rect x="16" y="49" width="1" height="1" fill="#8C7A70"/><rect x="17" y="49" width="2" height="1" fill="#3a2a22"/><rect x="19" y="49" width="1" height="1" fill="#8C7A70"/><rect x="16" y="50" width="1" height="1" fill="#8C7A70"/><rect x="17" y="50" width="2" height="1" fill="#3a2a22"/><rect x="19" y="50" width="1" height="1" fill="#8C7A70"/><rect x="15" y="51" width="1" height="1" fill="#8C7A70"/><rect x="16" y="51" width="3" height="1" fill="#3a2a22"/><rect x="19" y="51" width="4" height="1" fill="#8C7A70"/><rect x="23" y="51" width="1" height="1" fill="#8C7A70"/><rect x="14" y="52" width="1" height="1" fill="#8C7A70"/><rect x="15" y="52" width="8" height="1" fill="#3a2a22"/><rect x="23" y="52" width="2" height="1" fill="#8C7A70"/><rect x="14" y="53" width="1" height="1" fill="#8C7A70"/><rect x="15" y="53" width="9" height="1" fill="#3a2a22"/><rect x="24" y="53" width="1" height="1" fill="#8C7A70"/><rect x="16" y="54" width="1" height="1" fill="#8C7A70"/><rect x="17" y="54" width="1" height="1" fill="#8C7A70"/><rect x="18" y="54" width="6" height="1" fill="#3a2a22"/><rect x="24" y="54" width="1" height="1" fill="#8C7A70"/><rect x="20" y="55" width="1" height="1" fill="#8C7A70"/><rect x="21" y="55" width="3" height="1" fill="#8C7A70"/></svg>
+<div class="wrap">
+<section class="hero" style="border-top:0">
+  <div class="hero-grid">
     <div>
-      <h2>Whoever holds the hat can ask anything</h2>
-      <p class="lead">Deep in the forests of Brazil, when a whirlwind of dust rises from nowhere on a still afternoon, people say: there goes Saci.</p>
-      <p>Saci-Pererê is the oldest trickster of Brazilian legend, a story that began with the Tupi-Guarani peoples and has been told around fires for centuries. He is a small, one-legged boy with a red cap, quicker than the eye, who rides inside the whirlwind, vanishes at will, and knows every hidden path and every secret of the woods.</p>
-      <p>All his magic lives in the red cap. The old tales say that if you are brave and quick enough to reach into the whirlwind and take it, Saci is bound to you: he must answer whatever you ask and grant what you wish, for as long as the cap is in your hands.</p>
-      <p>That is the spirit of this product. Today the most powerful AI is kept far away, in data centers owned by a few, and you pay each time you ask. We wanted to put the cap in your hands. SACI lives on your own machine, answers to you alone, and you may ask as often as you like. Small, fast and clever, like the one in the whirlwind.</p>
+      <div class="pill"><span class="live-dot"></span> SACI 0.3.1 · Native 360°-JEPA .smoe Runtime &amp; Universal USB Boot</div>
+      <h1>Collaborative, fast, <span class="hl">unlimited-context</span> local agents.</h1>
+      <p class="lead">
+        Run private, verifiable AI agents on the laptops, workstations, phones, and USB drives you already own.
+        Plug in lightweight Growing MoE experts (<code>.smoe</code>), teach them once with <code>/teach</code>, <code>/rule</code>, or RL, and share the intelligence across your entire team in a single file.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn primary" href="#install">Install SACI 0.3.1</a>
+        <a class="btn secondary" href="experts.html">Explore Experts Marketplace →</a>
+        <a class="btn secondary" href="docs.html">Read Documentation</a>
+      </div>
+      <div class="trust-strip">
+        <span>✓ 100% Offline &amp; Air-Gapped</span>
+        <span>✓ Flat 0.28 GB Memory (1M+ tokens)</span>
+        <span>✓ macOS · Linux · Windows · Android · USB</span>
+      </div>
+    </div>
+
+    <div class="term-shell" aria-label="Interactive SACI terminal showcase">
+      <div class="term-head">
+        <div class="term-dots"><i></i><i></i><i></i></div>
+        <div class="term-tabs" role="tablist">
+          <button class="term-tab active" data-pane="pane-moe" type="button">Growing MoE</button>
+          <button class="term-tab" data-pane="pane-ctx" type="button">Unlimited Context</button>
+          <button class="term-tab" data-pane="pane-collab" type="button">Learn &amp; Share</button>
+        </div>
+      </div>
+      <div class="term-body">
+<div class="t-pane" id="pane-moe"><span class="t-cmd">$ saci expert pack engineering</span>
+<span class="t-ok">✓</span> installed code-editor-intro-smoe-v2   <span class="t-dim">(Basic L1 · 3.3 MB · 98.7% held)</span>
+<span class="t-ok">✓</span> installed debugger-test-smoe-v2       <span class="t-dim">(Intermediate L2 · 8.0 MB · 97.1% held)</span>
+<span class="t-ok">✓</span> installed multi-file-architect-smoe-v2 <span class="t-dim">(Advanced L3 · 17.6 MB)</span>
+
+<span class="t-cmd">$ saci do "Refactor billing/ and make all pytest checks pass"</span>
+<span class="t-dim">⎿ routed to code-editor-intro-smoe-v2 (3.5% overhead, 0 model reload)</span>
+<span class="t-hi">⎿ check found 2 cross-module issues -> auto-escalating to L2 debugger-test-smoe-v2</span>
+<span class="t-ok">● All 18 pytest assertions passing. Zero cloud API calls.</span></div>
+<div class="t-pane" id="pane-ctx" hidden><span class="t-cmd">$ saci read contracts-2026/ --save legal.smem</span>
+<span class="t-dim">Reading 1,140,000 tokens (1,750 pages) in constant 0.28 GB RAM...</span>
+<span class="t-ok">✓</span> Saved portable reading: legal.smem <span class="t-dim">(no context truncation)</span>
+
+<span class="t-cmd">$ saci ask "Which MSAs auto-renew within 30 days with an uncapped indemnity?" --mem legal.smem</span>
+<span class="t-ok">● Found 3 matching contracts (Acme MSA §9.2, Northstar §14.1, Apex §7.4)</span>
+<span class="t-dim">⎿ Recommended expert: Contract Clause Review [Legal &amp; HR · Intermediate]</span>
+<span class="t-dim">  /experts add contract-review-smoe-v2</span></div>
+<div class="t-pane" id="pane-collab" hidden><span class="t-cmd">&gt; /rule Always guard SQL denominators with NULLIF(denom, 0)</span>
+<span class="t-cmd">&gt; /teach Our fiscal year starts February 1 on a 4-4-5 calendar.</span>
+<span class="t-cmd">&gt; /learn-from-experts human</span>
+<span class="t-ok">✓</span> Verified Q&amp;A, rules, RL bandit arms &amp; .sacik cards persisted locally.
+
+<span class="t-cmd">$ saci expert share team-analytics team-analytics.tar.gz</span>
+<span class="t-ok">✓</span> Packaged checksum-verified archive <span class="t-dim">(private chat history excluded)</span>
+
+<span class="t-dim"># On any colleague's Mac, Linux, Windows, or USB drive:</span>
+<span class="t-cmd">$ saci expert add team-analytics.tar.gz</span>
+<span class="t-ok">✓</span> Ready immediately on the next matching request.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi">
+      <div class="num">$0</div>
+      <div class="lbl">Per Question or Token</div>
+      <p>Run unlimited queries on hardware you already own. No metering, no rate limits, no cloud lock-in.</p>
+    </div>
+    <div class="kpi">
+      <div class="num">0.28 GB</div>
+      <div class="lbl">Flat Context Memory</div>
+      <p>Constant memory at 13K, 256K, or 1M+ tokens — zero truncation, zero out-of-memory cliffs.</p>
+    </div>
+    <div class="kpi">
+      <div class="num">60 tok/s</div>
+      <div class="lbl">Fast Native Runtime</div>
+      <p>0.1s time-to-first-token on Apple Silicon with only 3.5% overhead when a <code>.smoe</code> expert activates.</p>
+    </div>
+    <div class="kpi">
+      <div class="num">3.3 MB</div>
+      <div class="lbl">Modular .smoe Experts</div>
+      <p>Plug in 360°-JEPA latent experts by category &amp; level. Zero-Expert gating keeps everyday chat untouched.</p>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="eyebrow">What you get</div>
-  <h2>One assistant, working on your side of the firewall</h2>
-  <div class="grid g3" style="margin-top:28px">
-    <div class="card"><h3>Reads long documents</h3><p>Point it at files or whole folders. Ask questions in plain language and save what it read for later.</p></div>
-    <div class="card"><h3>Does the work, not only the talking</h3><p>It plans multi-step tasks, then creates files, runs code and searches the web, showing each step. It checks the result and fixes what fails, shows every file it changes, and <code>/undo</code> puts them back. You choose whether it asks before acting.</p></div>
-    <div class="card"><h3>Learns from you</h3><p>Correct an answer once and it remembers. It can also consult an outside expert you choose (Claude, ChatGPT or a colleague) when it is unsure, and keep what it learns on your device.</p></div>
-    <div class="card"><h3>Works offline</h3><p>Carry the program, its model and your documents on a USB drive. Plug it into a compatible computer and read or reopen documents offline. <a href="docs.html#usb">USB setup and launch commands</a></p></div>
-    <div class="card"><h3>Connects to your tools</h3><p>It speaks MCP, the open standard for AI tool connections, so it can use browsers, file systems, documentation search and your own systems.</p></div>
-    <div class="card"><h3>Office files, PDFs, forms and email</h3><p>It fills in web forms (including Google Forms) and PDF, Word and Excel forms, builds spreadsheets with formulas and charts, makes PowerPoint decks, merges and splits PDFs and sends email with attachments.</p></div>
-    <div class="card"><h3>Expert add-ons</h3><p>Git Operator is available for Git tasks on its matching 4B model. The catalog lists the model each add-on needs and the tests it passed. <a href="experts.html">Browse the expert catalog</a></p></div>
-    <div class="card"><h3>Travels with you</h3><p>Everything it has learned exports to a single file. Move it to a new machine, or share a knowledge pack with your team.</p></div>
+<section id="pillars">
+  <div class="eyebrow">Architecture</div>
+  <h2>Four capabilities cloud AI and standard local models cannot combine</h2>
+  <p class="sec-lead">SACI replaces monolithic data-center inference with a fast, modular local agent runtime built on stock <code>llama.cpp</code> and Rust.</p>
+  <div class="grid g4">
+    <div class="card">
+      <span class="badge red">Unlimited Context</span>
+      <h3>Read entire archives with flat RAM</h3>
+      <p>Standard models grow memory linearly until they hit a hard context ceiling. SACI streams arbitrarily long documents and codebases in a fixed 0.28 GB footprint and recalls exact passages on demand.</p>
+    </div>
+    <div class="card">
+      <span class="badge adv">Growing MoE (.smoe)</span>
+      <h3>Scale complexity with plug-in experts</h3>
+      <p>Start lightweight on a 2.6 GB base model. Add 3–18 MB <code>360°-JEPA .smoe</code> experts across Basic (L1), Intermediate (L2), and Advanced (L3) levels. Failed checks auto-escalate L1 → L2 → L3 in RAM with zero model reload.</p>
+    </div>
+    <div class="card">
+      <span class="badge basic">Collaborative Learning</span>
+      <h3>Teach once. Upgrade the whole team.</h3>
+      <p>Correct SACI with <code>/teach</code>, <code>/correct</code>, <code>/rule</code>, outside models via <code>/learn-from-experts</code>, and local RL. Export everything into one verified <code>.tar.gz</code> with <code>saci expert share</code>—private history never leaves your device.</p>
+    </div>
+    <div class="card">
+      <span class="badge inter">Cross-OS &amp; Universal USB</span>
+      <h3>One USB stick. Any operating system.</h3>
+      <p>Run natively on macOS (Metal/Intel), Linux (CPU/Vulkan), Windows (CPU/Vulkan), and Android (Termux). Build a single universal USB drive where every OS shares one copy of your model and experts offline.</p>
+    </div>
   </div>
 </section>
 
-<section id="uses">
-  <div class="eyebrow">Where it pays off</div>
-  <h2>Six ways organisations put SACI to work</h2>
-  <p class="lead">The same assistant serves very different jobs. These are the ones where running privately, at no cost per question, changes the economics.</p>
-  <div class="grid g3" style="margin-top:28px">
-    <div class="card"><h3>A private desk for sensitive documents</h3><p>Law firms, clinics, banks and public bodies question contracts, records and reports that may never be uploaded. Everything stays on the device, with no document length limit.</p></div>
-    <div class="card"><h3>An assistant that learns your verified answers</h3><p>When SACI is unsure, it can consult an expert once and keep the answer. In our tests, 40 expert consultations lifted accuracy on reworded hard questions from 35% to 78%, at about a tenth of a cent each. Every later use is free.</p></div>
-    <div class="card"><h3>A knowledge library for the whole team</h3><p>Approved answers are saved as a knowledge pack and loaded by colleagues in one command. Packs add to what each person already has and can be removed cleanly, on Mac, Linux, Windows and Android alike.</p></div>
-    <div class="card"><h3>Manuals in the field, with no signal</h3><p>Technicians carry service manuals and the maker's own knowledge pack on a laptop or phone. Answers come from the manual in front of them, in a plant, on a ship or at a remote site.</p></div>
-    <div class="card"><h3>"What changed since last time?"</h3><p>Consultants and account teams point SACI at a client folder and ask what is new, what was decided and what is still open, without sending client files to a third party.</p></div>
-    <div class="card"><h3>High-volume work without a usage bill</h3><p>Summaries, drafts, translations, data clean-up and routine code. The everyday tasks that add up fastest on a cloud invoice cost nothing extra here.</p></div>
+<section id="plugins">
+  <div class="eyebrow">Plugins &amp; Everywhere Execution</div>
+  <h2>Works inside the apps you use daily—and on any hardware</h2>
+  <p class="sec-lead">One local authenticated plugin API (<code>saci plugins serve</code> on <code>127.0.0.1</code>) powers Microsoft Office, Google Workspace, your browser, phones, USB sticks, and hardware companions—with zero cloud uploads.</p>
+  <div class="grid g3">
+    <div class="card">
+      <span class="badge red">Microsoft Office Add-In</span>
+      <h3>Word, Excel &amp; PowerPoint</h3>
+      <p>One native Office task pane served locally over HTTPS (<code>https://localhost:8766</code>). Draft Word paragraphs, generate exact Excel formulas &amp; tables, and build PowerPoint slide decks directly from your open document—100% offline. Setup: <code>saci plugins install &amp;&amp; saci plugins serve</code>.</p>
+    </div>
+    <div class="card">
+      <span class="badge basic">Google Workspace Add-On</span>
+      <h3>Google Docs, Sheets &amp; Slides</h3>
+      <p>One Apps Script sidebar (<code>saci/plugins/google</code>) connecting directly to your local SACI instance via per-install token (<code>saci plugins token</code>). Summarize 200-page Docs, write Sheets formulas, and generate Slides decks without sending data to third-party AI APIs.</p>
+    </div>
+    <div class="card">
+      <span class="badge adv">Browser Extension</span>
+      <h3>Chrome, Edge, Firefox &amp; Safari</h3>
+      <p>Native side-panel extension (<code>saci/plugins/browser</code>) that reads the current tab, answers questions over long web pages with flat memory, drafts replies, and proposes live HTML/CSS/JS edits using your local SACI model and experts.</p>
+    </div>
+    <div class="card soft">
+      <span class="badge inter">Universal USB &amp; Any OS</span>
+      <h3>macOS, Linux, Windows &amp; Android</h3>
+      <p>Carry one universal USB drive (<code>prepare-usb.py</code>) holding native binaries for Apple Silicon, Intel Mac, Linux x64/ARM64, Windows x64, and Android ARM64 (Termux/USB-OTG), all sharing one single copy of your GGUF model, <code>latent_basis.bin</code>, and <code>.smoe</code> experts.</p>
+    </div>
+    <div class="card soft">
+      <span class="badge basic">Mobile Phones</span>
+      <h3>Android Native + iOS Local Web</h3>
+      <p>Run natively on Android via Termux (<code>aarch64-linux-android</code>, 0.035 GB mobile memory mode), or open <code>saci web</code> on iPhone/iPad over your local network with full unlimited-context reading and installed experts.</p>
+    </div>
+    <div class="card soft">
+      <span class="badge adv">Hardware Companions</span>
+      <h3>Flipper Zero &amp; Arduino / ESP32</h3>
+      <p>Connect Flipper Zero (USB-CDC serial &amp; BadUSB launcher) and Arduino/ESP32 boards (<code>SaciClient.h</code> + USB Serial bridge) directly to SACI’s offline local plugin API—turning pocket microcontrollers into zero-cloud AI interfaces paired with a host or USB SACI node.</p>
+    </div>
   </div>
-  <p class="note" style="margin-top:18px"><strong>On the roadmap:</strong> a marketplace where specialists publish knowledge packs and expert add-ons (small models trained for one subject) for others to use, and larger models for desktop workstations and servers.</p>
 </section>
 
-<section id="shared">
-  <div class="eyebrow">Shared memory</div>
-  <h2>One person teaches it. Everyone benefits.</h2>
-  <p class="lead">With most AI tools, what one person works out stays in that person's chat history. SACI turns what it learns into files your team can pass around, so every improvement is made once and used by all.</p>
-  <div class="grid g3" style="margin-top:28px">
-    <div class="card"><h3>Share what it read</h3><p>Read a contract archive or a set of manuals once and save the reading. A colleague loads the file and asks questions straight away, with no re-reading and no access to the original system needed.</p></div>
-    <div class="card"><h3>Share what it learned</h3><p>Corrections and expert answers are exported as a knowledge pack. Colleagues import it in one command, keep their own corrections on top, and can remove it cleanly at any time.</p></div>
-    <div class="card"><h3>Improve together</h3><p>Each team member fixes the mistakes they meet. Merge the packs and the whole team's SACI gets better every week, across Mac, Windows, Linux and Android, without retraining a model or sending data anywhere.</p></div>
+<section id="marketplace">
+  <div class="eyebrow">Experts Marketplace</div>
+  <h2>Modular experts by Category, Sub-Category, and Complexity Level</h2>
+  <p class="sec-lead">Browse, benchmark, upvote, comment, download, or publish community experts—or let SACI automatically suggest the exact Basic, Intermediate, or Advanced expert when a project needs it.</p>
+  <div class="grid g4">
+    <a class="cat-card" href="experts.html?category=Software+Engineering">
+      <div>
+        <h3>Software Engineering</h3>
+        <p>In-place code editing, traceback debugging, pytest suites, Git workflows, and multi-file Python architecture.</p>
+      </div>
+      <div class="cat-levels"><span>Basic L1</span><span>Intermediate L2</span><span>Advanced L3</span></div>
+    </a>
+    <a class="cat-card" href="experts.html?category=DevOps+%26+APIs">
+      <div>
+        <h3>DevOps &amp; APIs</h3>
+        <p>Shell &amp; terminal ops, validated Docker/Terraform/YAML configs, and FastAPI + SQLAlchemy web services.</p>
+      </div>
+      <div class="cat-levels"><span>Basic L1</span><span>Intermediate L2</span><span>Advanced L3</span></div>
+    </a>
+    <a class="cat-card" href="experts.html?category=Office+%26+Documents">
+      <div>
+        <h3>Office &amp; Documents</h3>
+        <p>Executive emails &amp; mailbox triage, Word/PowerPoint/PDF generation, and repository-grounded technical docs.</p>
+      </div>
+      <div class="cat-levels"><span>Basic L1</span><span>Intermediate L2</span><span>Advanced L3</span></div>
+    </a>
+    <a class="cat-card" href="experts.html?category=Data+%26+Spreadsheets">
+      <div>
+        <h3>Data &amp; Spreadsheets</h3>
+        <p>Strict JSON/CSV extraction, live-formula Excel workbooks (openpyxl), and paginated web scraping pipelines.</p>
+      </div>
+      <div class="cat-levels"><span>Basic L1</span><span>Intermediate L2</span><span>Advanced L3</span></div>
+    </a>
+    <a class="cat-card" href="experts.html?category=Finance+%26+Tax">
+      <div>
+        <h3>Finance &amp; Tax</h3>
+        <p>Decimal-exact business math, Brazilian SME tax (Simples Nacional/MEI), and IBS/CBS tax reform compliance.</p>
+      </div>
+      <div class="cat-levels"><span>Basic L1</span><span>Intermediate L2</span><span>Advanced L3</span></div>
+    </a>
+    <a class="cat-card" href="experts.html?category=SQL+%26+Analytics">
+      <div>
+        <h3>SQL &amp; Analytics</h3>
+        <p>Schema-first SQLite/PostgreSQL queries, NULL-safe KPI joins, recursive CTEs, and window-function BI reports.</p>
+      </div>
+      <div class="cat-levels"><span>Basic L1</span><span>Intermediate L2</span><span>Advanced L3</span></div>
+    </a>
+    <a class="cat-card" href="experts.html?category=Growth+%26+CRM+Ops">
+      <div>
+        <h3>Growth &amp; CRM Ops</h3>
+        <p>PII-safe customer support triage, CRM lead deduplication &amp; scoring, and ARR/NRR/SLA revenue operations.</p>
+      </div>
+      <div class="cat-levels"><span>Basic L1</span><span>Intermediate L2</span><span>Advanced L3</span></div>
+    </a>
+    <a class="cat-card" href="experts.html?category=Legal+%26+HR">
+      <div>
+        <h3>Legal &amp; HR</h3>
+        <p>Air-gapped HR onboarding handbooks, NDA/MSA clause extraction, and GDPR/LGPD/SOC2 DPA audits.</p>
+      </div>
+      <div class="cat-levels"><span>Basic L1</span><span>Intermediate L2</span><span>Advanced L3</span></div>
+    </a>
   </div>
-  <p class="note" style="margin-top:18px">Sharing is by file, under your control: a shared drive, an email attachment or a USB stick. Nothing is uploaded to us.</p>
+  <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+    <a class="btn primary" href="experts.html">Open Full Experts Marketplace →</a>
+    <a class="btn secondary" href="experts.html?upload=1">Upload / Publish an Expert</a>
+    <span style="color:var(--muted);font-size:14.5px">In SACI chat: type <code>/search-model &lt;topic&gt;</code> or let SACI suggest upgrades automatically.</span>
+  </div>
 </section>
 
-<section id="numbers">
-  <div class="eyebrow">Numbers</div>
-  <h2>Empirical results</h2>
-  <div class="grid g4" style="margin-top:28px">
-    <div class="card stat"><div class="num">$0</div><div class="lbl">per question</div><p>No usage fees. The same question about a long document costs $0.10 to $0.39 on a leading cloud model.</p></div>
-    <div class="card stat"><div class="num">8.4 / 10</div><div class="lbl">on everyday tasks</div><p>Against 9.4 for a leading cloud model, across websites, apps, code, data and writing.</p></div>
-    <div class="card stat"><div class="num">2.6 GB</div><div class="lbl">one-time download</div><p>Fits on a standard laptop. No special hardware to buy.</p></div>
-    <div class="card stat"><div class="num">0.1 s</div><div class="lbl">to the first words</div><p>About 60 tokens per second on an Apple M1 Max laptop with the default model.</p></div>
+<section id="collaborative">
+  <div class="eyebrow">Collaborative Intelligence</div>
+  <h2>One person solves a problem. Every colleague’s agent gets smarter.</h2>
+  <p class="sec-lead">With cloud chatbots, every correction disappears in a private browser tab. SACI turns verified knowledge, rules, RL skills, and trained <code>.smoe</code> weights into portable, checksummed team assets.</p>
+  <div class="grid g3">
+    <div class="card soft">
+      <h3>1. Learn from Users &amp; External Experts</h3>
+      <p>Use <code>/teach</code>, <code>/correct</code>, and <code>/rule</code> directly in chat—or let <code>/learn-from-experts</code> consult a human specialist, Claude, or ChatGPT only when SACI is uncertain. Every verified answer is reused offline forever at $0.</p>
+    </div>
+    <div class="card soft">
+      <h3>2. Train Lightweight Local .smoe Weights</h3>
+      <p>SACI pairs <strong>360°-JEPA latent alignment</strong> with <strong>Hybrid RAFT-GRPO</strong> reinforcement learning on verified tool runs, producing 3–18 MB Q4_0 experts that hot-swap in milliseconds with zero regression on everyday chat.</p>
+    </div>
+    <div class="card soft">
+      <h3>3. Share Privately or via the Marketplace</h3>
+      <p>Run <code>saci expert share &lt;id&gt; file.tar.gz</code> to bundle weights, shared latent basis, RL bandits, rules, Q&amp;A, and checks—excluding personal logs. Colleagues install with one command: <code>saci expert add &lt;file|URL&gt;</code>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="benchmarks">
+  <div class="eyebrow">Empirical Results</div>
+  <h2>Measured speed, memory, and expert accuracy</h2>
+  <p class="sec-lead">Every figure below is measured directly on local hardware (Apple M1 Max, <code>saci-4b-q4-qkv5-abl</code>)—no synthetic cherry-picking.</p>
+
+  <h3 style="margin-top:8px">Constant context memory vs. standard local LLMs</h3>
+  <div class="tablewrap" style="margin-bottom:32px">
+    <table>
+      <thead><tr><th>Document Length</th><th>Standard 4B Model (Full KV Cache)</th><th>SACI Local Agent</th></tr></thead>
+      <tbody>
+        <tr><td>13,000 tokens (~20 pages)</td><td><div class="barcell"><div class="bar std" style="width:1.4%"></div><span>1.8 GB</span></div></td><td class="us"><div class="barcell"><div class="bar saci" style="width:0.8%"></div><span>0.28 GB</span></div></td></tr>
+        <tr><td>52,000 tokens (~80 pages)</td><td><div class="barcell"><div class="bar std" style="width:5.4%"></div><span>7.2 GB</span></div></td><td class="us"><div class="barcell"><div class="bar saci" style="width:0.8%"></div><span>0.28 GB</span></div></td></tr>
+        <tr><td>256,000 tokens (~400 pages)</td><td><div class="barcell"><div class="bar std" style="width:25.7%"></div><span>35 GB</span></div></td><td class="us"><div class="barcell"><div class="bar saci" style="width:0.8%"></div><span>0.28 GB</span></div></td></tr>
+        <tr><td>1,000,000 tokens (~1,500 pages)</td><td><div class="barcell"><div class="bar std" style="width:100%"></div><span>136 GB</span></div></td><td class="us"><div class="barcell"><div class="bar saci" style="width:0.8%"></div><span>0.28 GB</span></div></td></tr>
+        <tr><td>Longer archives</td><td>Stops at hard context limit</td><td class="us">0.28 GB, no fixed limit</td></tr>
+      </tbody>
+    </table>
   </div>
 
-  <p style="margin-top:22px">The model used for these task scores was <code>saci-4b-q4-qkv5</code>. The current default is <code>saci-4b-q4-qkv5-abl</code>. The catalog gives measurements for each package. <a href="docs.html#models">Model comparison</a></p>
-
-
-  <h3 style="margin-top:44px">Memory: flat, however long the document</h3>
-  <p class="note">A standard AI model keeps every word of a document in memory, so the memory it needs grows with the document and stops at a fixed context limit. SACI keeps a selection of fixed size, so its memory stays the same and there is no limit on length.</p>
-  <div class="tablewrap">
-  <table class="mem">
-    <thead><tr><th>Document length</th><th>Same model, the standard way</th><th>SACI</th></tr></thead>
-    <tbody><tr><td>13,000 tokens (about 20 pages)</td><td><div class="barcell"><div class="bar std" style="width:1.3%"></div><span>1.8 GB</span></div></td><td class="us"><div class="barcell"><div class="bar saci" style="width:0.6%"></div><span>0.28 GB</span></div></td></tr><tr><td>52,000 tokens (about 80 pages)</td><td><div class="barcell"><div class="bar std" style="width:5.3%"></div><span>7.2 GB</span></div></td><td class="us"><div class="barcell"><div class="bar saci" style="width:0.6%"></div><span>0.28 GB</span></div></td></tr><tr><td>256,000 tokens (about 400 pages)</td><td><div class="barcell"><div class="bar std" style="width:25.7%"></div><span>35 GB</span></div></td><td class="us"><div class="barcell"><div class="bar saci" style="width:0.6%"></div><span>0.28 GB</span></div></td></tr><tr><td>1,000,000 tokens (about 1,500 pages)</td><td><div class="barcell"><div class="bar std" style="width:100.0%"></div><span>136 GB</span></div></td><td class="us"><div class="barcell"><div class="bar saci" style="width:0.6%"></div><span>0.28 GB</span></div></td></tr>
-      <tr><td>Longer still</td><td>Stops at the model's context limit</td><td class="us">0.28 GB, no limit</td></tr>
-    </tbody>
-  </table>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Verified 0.3.x .smoe Runtime Gates</h3>
+      <p style="margin-bottom:12px">Measured live on stock Metal <code>llama.cpp</code> with zero custom GPU shaders:</p>
+      <ul style="margin:0;padding-left:18px;color:var(--muted);font-size:14.5px;line-height:1.8">
+        <li><strong style="color:var(--text)">0.00% base overhead</strong> when no expert is installed; <strong style="color:var(--text)">3.5%</strong> wall-clock overhead when an active <code>.smoe</code> fires.</li>
+        <li><strong style="color:var(--text)">0/4 refusals &amp; 0/4 false triggers</strong> on everyday chat via Zero-Expert gating.</li>
+        <li><strong style="color:var(--text)">98.7% unseen held-out accuracy</strong> on <code>code-editor-intro-smoe-v2</code> (3.3 MB Q4_0) and <strong style="color:var(--text)">97.1%</strong> on <code>debugger-test-smoe-v2</code> (8.0 MB Q4_0).</li>
+        <li><strong style="color:var(--text)">7/10 vs 5/10 base (+20 pts)</strong> on blind 10-project DevOps &amp; APIs suite with a 1.1 MB L1 <code>.smoe</code> module.</li>
+        <li><strong style="color:var(--text)">425/425 unit tests</strong> + live USB mount-relocation + HTTP collaborative share gates passing.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Team Economics (1,000 Questions / Day)</h3>
+      <p style="margin-bottom:14px">150-page document workflows across a department:</p>
+      <div class="tablewrap">
+        <table style="min-width:0">
+          <thead><tr><th>Approach</th><th>Monthly Cost</th><th>Data Leaves?</th></tr></thead>
+          <tbody>
+            <tr><td>Leading Cloud API</td><td>~$18,000</td><td>Yes</td></tr>
+            <tr><td>Cloud API + Prompt Cache</td><td>~$4,500</td><td>Yes</td></tr>
+            <tr><td>Rented Cloud GPU</td><td>~$1,100</td><td>To cloud VPC</td></tr>
+            <tr><td class="us">SACI on Existing Laptops</td><td class="us">$0 usage + license</td><td class="us">Never</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
-  <p class="note" style="margin-top:14px">Memory used to hold the document, in addition to the model itself. SACI: measured with the laptop model at 13,000 and 52,000 tokens, where it used the same 0.28 GB; on the phone setting it uses 0.035 GB. Standard way: calculated from the 136 KB per token that this model stores.</p>
-
-  <h3 style="margin-top:44px">What a team would spend</h3>
-  <p class="note">A team asking 1,000 questions a day about documents of roughly 150 pages each.</p>
-  <div class="tablewrap">
-  <table>
-    <thead><tr><th>Approach</th><th>Monthly cost</th><th>Where the data goes</th></tr></thead>
-    <tbody>
-      <tr><td>Leading cloud model</td><td>About $18,000</td><td>To the provider's servers</td></tr>
-      <tr><td>Same, with caching for repeated questions</td><td>About $4,000 to $5,000</td><td>To the provider's servers</td></tr>
-      <tr><td>Your own rented GPU server</td><td>About $700 to $1,500</td><td>To your cloud account</td></tr>
-      <tr><td class="us">SACI on the laptops you already have</td><td class="us">$0 in usage, plus the license</td><td class="us">Nowhere</td></tr>
-    </tbody>
-  </table>
-  </div>
-  <p class="note" style="margin-top:14px">Where SACI is not the best choice: cloud models still know more general facts and reason better on the hardest problems. SACI is built for the large share of daily work where privacy, cost and long documents matter more.</p>
 </section>
 
 <section id="install">
-  <div class="eyebrow">Install</div>
-  <h2>One line, a few minutes</h2>
-  <p class="lead">The installer downloads the program and the model for local use. The current release is <a href="https://github.com/PedroBSB/saci/releases/tag/v0.2.1">SACI 0.2.1</a>. <a href="docs.html#usb">Run it from a USB drive</a> or <a href="docs.html#release-0-2-1">read what changed</a>.</p>
-
-  <p class="os" style="margin-top:28px">macOS and Linux</p>
-  <div class="install"><code>curl -fsSL https://raw.githubusercontent.com/PedroBSB/saci/main/install/install.sh | sh</code><button type="button">Copy</button></div>
-
-  <p class="os">Windows (PowerShell)</p>
-  <div class="install"><code>irm https://raw.githubusercontent.com/PedroBSB/saci/main/install/install.ps1 | iex</code><button type="button">Copy</button></div>
-
-  <p class="os">Android (in the Termux app)</p>
-  <div class="install"><code>curl -fsSL https://raw.githubusercontent.com/PedroBSB/saci/main/install/install.sh | sh</code><button type="button">Copy</button></div>
-
-  <h3 style="margin-top:20px">Check the installation and start chat</h3>
-  <div class="install"><code>saci doctor</code><button type="button">Copy</button></div>
-  <div class="install"><code>saci</code><button type="button">Copy</button></div>
-  <p class="note">Type a question, or <code>/read</code> followed by a file or folder to load documents. <code>/help</code> lists everything it can do. <code>saci web</code> opens the same assistant in your browser. The <a href="docs.html">documentation</a> explains every option with examples.</p>
-
-  <h3 style="margin-top:28px">Choosing a model</h3>
-  <p class="note">The catalog lists seven 4B packages. The standard installation downloads <code>saci-4b-q4-qkv5-abl</code> (about 2.6 GB). Use <code>saci pull</code> to see sizes and measurements, and <code>/model</code> in chat to switch between installed packages. <a href="docs.html#models">Compare the models</a>.</p>
+  <div class="eyebrow">Install &amp; Portable USB</div>
+  <h2>Up and running in one command</h2>
+  <p class="sec-lead">Downloads native SACI <strong>0.3.1</strong> and the default 2.6 GB model (<code>saci-4b-q4-qkv5-abl</code>). No Python, Docker, or GPU server required.</p>
+  <div class="install-grid">
+    <div class="install-box">
+      <div class="os"><span>macOS, Linux &amp; Android (Termux)</span><span class="badge basic" style="margin:0">Metal / Vulkan / CPU</span></div>
+      <div class="cmd-line"><code>curl -fsSL https://raw.githubusercontent.com/PedroBSB/saci/main/install/install.sh | sh</code><button class="copy-btn" type="button">Copy</button></div>
+    </div>
+    <div class="install-box">
+      <div class="os"><span>Windows 10 / 11 (PowerShell)</span><span class="badge inter" style="margin:0">Vulkan / CPU</span></div>
+      <div class="cmd-line"><code>irm https://raw.githubusercontent.com/PedroBSB/saci/main/install/install.ps1 | iex</code><button class="copy-btn" type="button">Copy</button></div>
+    </div>
+    <div class="install-box">
+      <div class="os"><span>Start Chat or Web UI</span><span class="badge red" style="margin:0">Interactive</span></div>
+      <div class="cmd-line"><code>saci &amp;&amp; saci web</code><button class="copy-btn" type="button">Copy</button></div>
+    </div>
+    <div class="install-box">
+      <div class="os"><span>Build a Universal Cross-OS USB Drive</span><span class="badge adv" style="margin:0">macOS + Linux + Win + Android</span></div>
+      <div class="cmd-line"><code>python3 prepare-usb.py /Volumes/USB/SACI --macos-arm64 ./saci-mac --linux-x64 ./saci-lin --android-arm64 ./saci-and --windows-x64 ./saci.exe</code><button class="copy-btn" type="button">Copy</button></div>
+    </div>
+  </div>
+  <p style="color:var(--muted);font-size:14.5px;margin-top:16px">
+    All releases &amp; checksums: <a href="https://github.com/PedroBSB/saci/releases">github.com/PedroBSB/saci/releases</a> · Full setup &amp; USB guide: <a href="docs.html#usb">Documentation →</a>
+  </p>
 </section>
 
-<section>
-  <div class="eyebrow">Questions</div>
-  <h2>What buyers usually ask</h2>
-  <details><summary>Is anything sent to the internet?</summary><p>No. Questions, documents and answers stay on the device. SACI only goes online when you ask it to, for example to search the web, or when you connect it to an outside service yourself.</p></details>
-  <details><summary>Do we need special hardware?</summary><p>No. It runs on a recent laptop. A graphics chip makes it faster, and it uses the one in Apple Silicon Macs automatically.</p></details>
-  <details><summary>Is it as good as the big cloud models?</summary><p>On everyday tasks it comes close: 8.4 against 9.4 out of 10 in our comparison. On general knowledge and the hardest reasoning, the big cloud models are ahead. Many teams use SACI for private and high-volume work, and keep a cloud model for the rest. Research is in progress to close that gap: our goal is for SACI to beat the frontier models.</p></details>
-  <details><summary>How is it different from running an open model ourselves?</summary><p>An open model on its own runs out of memory or slows down as documents grow. SACI's reading method keeps memory small and speed steady, and it adds the assistant around the model: document handling, task execution, tool connections and learning from corrections.</p></details>
-  <details><summary>Can it be adapted to our company?</summary><p>Yes. It learns from corrections and from experts you choose, and that knowledge can be shared across a team as a single file. Tailored versions are part of a commercial license.</p></details>
-  <details><summary>Is the context really infinite?</summary><p>There is no fixed limit on how much SACI can read: reading time grows with the document, and memory does not. It keeps a selection of what it reads, so for a very fine detail in a very long document it may need to go back and reread the relevant pages, which it does on request.</p></details>
-  <details><summary>Can we see the source code?</summary><p>SACI is distributed as a ready-to-run program. The technology behind it is proprietary. Source review under a non-disclosure agreement can be arranged for commercial customers.</p></details>
+<section id="legend">
+  <div class="legend">
+    <svg class="mascot" viewBox="0 0 32 56" shape-rendering="crispEdges" role="img" aria-label="SACI mascot from Brazilian folklore"><rect x="30" y="0" width="2" height="1" fill="#E3262E"/><rect x="29" y="1" width="2" height="1" fill="#E3262E"/><rect x="28" y="2" width="3" height="1" fill="#E3262E"/><rect x="24" y="3" width="6" height="1" fill="#E3262E"/><rect x="13" y="4" width="8" height="1" fill="#9E1520"/><rect x="21" y="4" width="8" height="1" fill="#E3262E"/><rect x="9" y="5" width="2" height="1" fill="#9E1520"/><rect x="11" y="5" width="16" height="1" fill="#E3262E"/><rect x="6" y="7" width="19" height="4" fill="#E3262E"/><rect x="4" y="11" width="23" height="5" fill="#E3262E"/><rect x="2" y="16" width="27" height="4" fill="#E3262E"/><rect x="5" y="20" width="21" height="10" fill="#3a2a22"/><rect x="8" y="22" width="2" height="2" fill="#F5F0E8"/><rect x="20" y="22" width="2" height="2" fill="#F5F0E8"/><rect x="13" y="28" width="5" height="2" fill="#F5F0E8"/><rect x="10" y="33" width="11" height="14" fill="#E3262E"/><rect x="16" y="47" width="4" height="7" fill="#3a2a22"/></svg>
+    <div>
+      <div class="eyebrow">Who is SACI?</div>
+      <h2>Small, swift, and everywhere at once</h2>
+      <p style="color:var(--muted);margin:0">
+        In Brazilian folklore, <strong>Saci-Pererê</strong> is a clever, one-legged guardian of the forest who moves in a whirlwind and carries his power in a red cap. Our assistant shares the same spirit: compact enough to run on any laptop or phone, fast enough to keep up with real work, and built so intelligence belongs to the people using it—not locked inside a handful of cloud data centers.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="eyebrow">FAQ</div>
+  <h2>Common questions from engineering and business teams</h2>
+  <details><summary>Does SACI send any documents or prompts to the internet?</summary><p>No. Chat, unlimited document reading, <code>.smoe</code> experts, local learning, and USB execution work 100% offline. SACI only touches the network when you explicitly ask it to (for example, <code>saci expert add &lt;URL&gt;</code>, web search, or an external teacher you configure).</p></details>
+  <details><summary>How does SACI suggest experts automatically?</summary><p>As you work, SACI estimates task complexity (Basic L1 → Intermediate L2 → Advanced L3) and checks your local catalog synced from the <a href="experts.html">Experts Marketplace</a>. When a task exceeds your installed tier or fails a check, SACI recommends the exact next expert—once per session, never nagging, and dismissible permanently.</p></details>
+  <details><summary>Can teams upload and share their own experts?</summary><p>Yes. Run <code>saci expert share &lt;id&gt; my-expert.tar.gz</code> to export locally learned rules, verified Q&amp;A, RL skills, knowledge overlays, and trained <code>.smoe</code> weights. Share it privately over a LAN/USB drive or publish it to the <a href="experts.html?upload=1">SACI Experts Marketplace</a>.</p></details>
+  <details><summary>How does universal USB boot work across macOS, Linux, and Windows?</summary><p>Use <code>prepare-usb.py</code> to bundle binaries for macOS, Linux, and Windows under <code>bin/&lt;os&gt;-&lt;arch&gt;/</code> while sharing one single copy of <code>model.gguf</code>, <code>latent_basis.bin</code>, and installed <code>.smoe</code> experts. Double-click or run <code>saci.sh</code> / <code>saci.cmd</code> on any machine—paths are 100% relative and remount-safe.</p></details>
+  <details><summary>Is SACI as strong as massive frontier cloud models?</summary><p>On everyday tasks and domain workflows equipped with <code>.smoe</code> experts, SACI delivers near-frontier accuracy at $0 per query with complete privacy and unlimited context. For open-ended frontier reasoning, you can combine SACI with <code>/learn-from-experts</code> to consult a cloud model once and keep the verified answer locally forever.</p></details>
 </section>
 
 <section id="licensing">
   <div class="cta">
     <div class="eyebrow">Licensing</div>
-    <h2>Free to try. Licensed for business.</h2>
-    <p class="lead" style="margin:0 auto 8px">SACI is free for personal, research and educational use. Using it inside a company or a product needs a commercial license. <a href="https://github.com/PedroBSB/saci/blob/main/LICENSE.md">Read the license agreement</a>.</p>
-    <div class="buttons" style="justify-content:center">
-      <a class="btn primary" href="mailto:pedro.melo.albuquerque@gmail.com?subject=Commercial%20license%20-%20SACI">Request a commercial license</a>
-      <a class="btn ghost" href="#install">Try it first</a>
+    <h2>Free for personal, research &amp; education. Licensed for business.</h2>
+    <p class="sec-lead" style="margin:0 auto 24px">Try SACI and the Experts Marketplace today with zero usage fees. Commercial licenses include team deployment, custom expert training, and NDA source review.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+      <a class="btn primary" href="mailto:pedro.melo.albuquerque@gmail.com?subject=Commercial%20license%20-%20SACI">Request a Commercial License</a>
+      <a class="btn secondary" href="experts.html">Browse Experts Marketplace</a>
+      <a class="btn secondary" href="https://github.com/PedroBSB/saci/blob/main/LICENSE.md">Read License Agreement</a>
     </div>
   </div>
 </section>
 
 <footer>
-  <p>© 2026 SACI. All rights reserved.</p>
+  <div class="foot-row">
+    <span>© 2026 SACI — Superior Automaton for Collaborative Intelligence. All rights reserved.</span>
+    <div class="foot-links">
+      <a href="experts.html">Experts Marketplace</a>
+      <a href="docs.html">Documentation</a>
+      <a href="https://github.com/PedroBSB/saci/releases">Releases</a>
+      <a href="https://github.com/PedroBSB/saci/issues">Community &amp; Issues</a>
+      <a href="https://github.com/PedroBSB/saci/blob/main/LICENSE.md">License</a>
+    </div>
+  </div>
 </footer>
-
 </div>
+
 <script>
-  document.querySelectorAll(".install button").forEach(function (button) {
-    button.addEventListener("click", function () {
-      var text = button.previousElementSibling.textContent;
-      navigator.clipboard.writeText(text).then(function () {
-        button.textContent = "Copied";
-        setTimeout(function () { button.textContent = "Copy"; }, 1500);
+(function () {
+  // Theme toggle (respects system preference + localStorage)
+  var root = document.documentElement;
+  var saved = localStorage.getItem("saci_theme");
+  var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  function applyTheme(t) {
+    root.setAttribute("data-theme", t);
+    var btn = document.getElementById("themeToggle");
+    if (btn) btn.textContent = t === "dark" ? "Light" : "Dark";
+  }
+  applyTheme(saved || (prefersDark ? "dark" : "light"));
+  document.getElementById("themeToggle").addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    localStorage.setItem("saci_theme", next);
+    applyTheme(next);
+  });
+
+  // Terminal tabs
+  document.querySelectorAll(".term-tab").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      document.querySelectorAll(".term-tab").forEach(function (t) { t.classList.remove("active"); });
+      document.querySelectorAll(".t-pane").forEach(function (p) { p.hidden = true; });
+      tab.classList.add("active");
+      var pane = document.getElementById(tab.dataset.pane);
+      if (pane) pane.hidden = false;
+    });
+  });
+
+  // Copy buttons
+  document.querySelectorAll(".copy-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var code = btn.previousElementSibling;
+      if (!code) return;
+      navigator.clipboard.writeText(code.textContent).then(function () {
+        var old = btn.textContent;
+        btn.textContent = "Copied";
+        setTimeout(function () { btn.textContent = old; }, 1400);
       });
     });
   });
+})();
 </script>
 </body>
 </html>

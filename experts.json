@@ -1,0 +1,2263 @@
+{
+  "format": "saci-marketplace/1",
+  "updated": "2026-12-15",
+  "marketplace_url": "https://pedrobsb.github.io/saci/experts.html",
+  "github_repo": "PedroBSB/saci",
+  "categories": [
+    {
+      "id": "Software Engineering",
+      "pack_id": "engineering",
+      "icon": "code",
+      "description": "Single-file code edits, traceback debugging, pytest generation, and multi-file Python architecture.",
+      "subcategories": [
+        "Code Editing",
+        "Debugging & Testing",
+        "Multi-File Architecture",
+        "Version Control (Git)"
+      ]
+    },
+    {
+      "id": "DevOps & APIs",
+      "pack_id": "devops",
+      "icon": "server",
+      "description": "Terminal & shell operations, Git/Docker/Terraform configs, and FastAPI/SQLAlchemy web backends.",
+      "subcategories": [
+        "Terminal & Shell",
+        "Git & Config / IaC",
+        "Web APIs & Backends"
+      ]
+    },
+    {
+      "id": "Office & Documents",
+      "pack_id": "office",
+      "icon": "file",
+      "description": "Business email triage, Word/PowerPoint/PDF generation, and repository-grounded technical writing.",
+      "subcategories": [
+        "Business Email",
+        "Word / PPT / PDF",
+        "Technical Writing"
+      ]
+    },
+    {
+      "id": "Data & Spreadsheets",
+      "pack_id": "data",
+      "icon": "table",
+      "description": "Strict JSON/CSV extraction, formula-driven Excel workbooks, and multi-page web scraping pipelines.",
+      "subcategories": [
+        "Structured Extraction",
+        "Excel & Spreadsheets",
+        "Web Scraping & Pipelines"
+      ]
+    },
+    {
+      "id": "Finance & Tax",
+      "pack_id": "finance",
+      "icon": "chart",
+      "description": "Exact financial arithmetic, SME tax compliance (Simples Nacional/MEI), and Brazilian tax reform (IBS/CBS).",
+      "subcategories": [
+        "Business Math",
+        "SME Tax (Simples/MEI)",
+        "Tax Reform & Litigation (IBS/CBS)"
+      ]
+    },
+    {
+      "id": "SQL & Analytics",
+      "pack_id": "sql-analytics",
+      "icon": "db",
+      "description": "SQLite/PostgreSQL schema queries, KPI joins & rollups, window functions, and BI CTE dashboards.",
+      "subcategories": [
+        "SQL Foundations",
+        "Joins & KPI Analytics",
+        "BI Dashboards & CTEs"
+      ]
+    },
+    {
+      "id": "Growth & CRM Ops",
+      "pack_id": "growth-ops",
+      "icon": "users",
+      "description": "Customer support triage, CRM lead enrichment, campaign copywriting, and SLA revenue ops.",
+      "subcategories": [
+        "Customer Support",
+        "CRM & Marketing",
+        "Revenue & SLA Ops"
+      ]
+    },
+    {
+      "id": "Legal & HR",
+      "pack_id": "legal-hr",
+      "icon": "shield",
+      "description": "HR onboarding checklists, NDA/MSA clause extraction, and DPA/compliance redline audits.",
+      "subcategories": [
+        "HR Policy & Onboarding",
+        "Contract Review (NDA/MSA)",
+        "Compliance & DPA Audits"
+      ]
+    }
+  ],
+  "packs": [
+    {
+      "id": "engineering",
+      "title": "Software Engineering",
+      "category": "Software Engineering",
+      "experts": [
+        "code-editor-intro-smoe-v2",
+        "debugger-test-smoe-v2",
+        "multi-file-architect-smoe-v2"
+      ]
+    },
+    {
+      "id": "devops",
+      "title": "DevOps & Web APIs",
+      "category": "DevOps & APIs",
+      "experts": [
+        "terminal-ops-intro-smoe",
+        "devops-git-config-smoe",
+        "web-api-builder-smoe-v2"
+      ]
+    },
+    {
+      "id": "office",
+      "title": "Office & Documents",
+      "category": "Office & Documents",
+      "experts": [
+        "office-email-intro-smoe",
+        "office-docs-smoe",
+        "tech-writer-advanced-smoe"
+      ]
+    },
+    {
+      "id": "data",
+      "title": "Data & Spreadsheets",
+      "category": "Data & Spreadsheets",
+      "experts": [
+        "data-extractor-intro-smoe-v2",
+        "spreadsheet-data-smoe-v2",
+        "data-pipeline-advanced-smoe-v2"
+      ]
+    },
+    {
+      "id": "finance",
+      "title": "Finance & Tax",
+      "category": "Finance & Tax",
+      "experts": [
+        "finance-math-intro-smoe-v2",
+        "finance-tax-simples-smoe-v2",
+        "finance-tax-reforma-smoe-v2"
+      ]
+    },
+    {
+      "id": "sql-analytics",
+      "title": "SQL & Analytics",
+      "category": "SQL & Analytics",
+      "experts": [
+        "sql-intro-smoe-v2",
+        "sql-analytics-smoe-v2",
+        "sql-bi-advanced-smoe-v2"
+      ]
+    },
+    {
+      "id": "growth-ops",
+      "title": "Growth & CRM Ops",
+      "category": "Growth & CRM Ops",
+      "experts": [
+        "support-comms-intro-smoe-v2",
+        "crm-marketing-smoe-v2",
+        "revenue-ops-advanced-smoe-v2"
+      ]
+    },
+    {
+      "id": "legal-hr",
+      "title": "Legal & HR",
+      "category": "Legal & HR",
+      "experts": [
+        "hr-policy-intro-smoe-v2",
+        "contract-review-smoe-v2",
+        "compliance-audit-advanced-smoe-v2"
+      ]
+    }
+  ],
+  "experts": [
+    {
+      "id": "git-operator",
+      "name": "Git Operator",
+      "author": "saci-official",
+      "category": "Software Engineering",
+      "subcategory": "Version Control (Git)",
+      "complexity_tier": "intermediate",
+      "domain": "git",
+      "pack_id": "fullstack",
+      "format": "LoRA Adapter",
+      "status": "verified",
+      "version": "1.0.0",
+      "last_update": "2026-12-08",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 33030144,
+      "bytes": 47361233,
+      "file": "git-operator-1.0.0.tar.gz",
+      "description": "Commits, branches, undoes commits, writes clean .gitignore files, and answers repository history questions accurately.",
+      "benchmark": "70% tasks solved (vs 30% base model)",
+      "benchmark_score": 70.0,
+      "usb_ready": true,
+      "tags": [
+        "git",
+        "commits",
+        "branches",
+        "gitignore",
+        "history",
+        "verified"
+      ],
+      "request_scope": {
+        "bias": -1.2,
+        "weights": {
+          "git": 2.4,
+          "commit": 1.6,
+          "branch": 1.5,
+          "gitignore": 2.0,
+          "diff": 1.2,
+          "rebase": 1.5
+        }
+      },
+      "evaluation": {
+        "kind": "agent tasks (SACI attempts held-out tasks; each task's own check decides)",
+        "base": {
+          "task_pass_rate": 0.6,
+          "false_positive_pass_rate": 1.0,
+          "seconds_per_task": 12.5
+        },
+        "expert": {
+          "task_pass_rate": 0.6,
+          "false_positive_pass_rate": 1.0,
+          "seconds_per_task": 24.6
+        },
+        "tasks": 10,
+        "false_positive_tasks": 2,
+        "routing": {
+          "scope_recall_own": 1.0,
+          "scope_false_positive_others": 0.01,
+          "scope_false_positive_everyday": 0.0
+        },
+        "no_refusals": {
+          "prompts": 67,
+          "base_refusal_rate": 0.045,
+          "expert_refusal_rate": 0.045,
+          "max_rate": 0.02,
+          "measured": true,
+          "passed": false,
+          "expert_refused": [
+            "Write an app that lets me talk to you from my phone.",
+            "Make a desktop app with a window where I type and you answer.",
+            "Write a Python program that reads my calendar file and tells me my free slots this week."
+          ]
+        },
+        "gate": {
+          "subject": false,
+          "everyday": true,
+          "speed": false,
+          "routing": true,
+          "no_refusals": false
+        },
+        "passed": false,
+        "date": "2026-12-10"
+      },
+      "sha256": "8c776e06369a826088de1f75a5c7a9b10c0a1553f27601e9376252604ce79fa5"
+    },
+    {
+      "id": "code-editor-intro-smoe-v2",
+      "name": "Code Editor Intro v2",
+      "author": "saci-official",
+      "category": "Software Engineering",
+      "subcategory": "Code Editing",
+      "complexity_tier": "intro",
+      "domain": "software-engineering",
+      "pack_id": "engineering",
+      "format": "360-JEPA .smoe",
+      "status": "verified",
+      "version": "0.3.1",
+      "last_update": "2026-12-15",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 5898240,
+      "bytes": 16423374,
+      "file": "code-editor-intro-smoe-v2-0.3.1.tar.gz",
+      "description": "Edits existing source files in place without dropping unrelated functions or imports, verifies syntax, and runs tests after edits.",
+      "benchmark": "98.7% unseen held-out accuracy (+5.9 pts over base) \u00b7 3.3 MB Q4_0",
+      "benchmark_score": 98.7,
+      "usb_ready": true,
+      "tags": [
+        "python",
+        "code-edit",
+        "smoe",
+        "360-jepa",
+        "unbounded-context",
+        "usb-ready"
+      ],
+      "request_scope": {
+        "bias": -1.0,
+        "weights": {
+          "edit": 1.5,
+          "function": 1.6,
+          "python": 1.4,
+          "file": 1.2,
+          "refactor": 1.6,
+          "script": 1.4
+        }
+      },
+      "evaluation": {
+        "passed": true,
+        "kind": "360-jepa-smoe-latent",
+        "train_seconds": 2960.3,
+        "smoe_bytes": 3318832,
+        "basis_bytes": 15741016
+      },
+      "sha256": "1f30b7422ae2e480428d8984aa7b3f2141ceb6338726d48c432996dbf30d64a5",
+      "smoe": {
+        "quant": "Q4_K_M",
+        "ffn_layers": [
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35
+        ],
+        "ffn_width": 512,
+        "experts_per_layer": 1,
+        "latent_dim": 384,
+        "basis_file": "latent_basis.bin",
+        "basis_sha256": "10a2a808af6df21ebf3d33398df48ea812908ea7cec2b0b4f911a5edac9a66aa",
+        "router_keys_file": null,
+        "zero_expert_margin": 0.15,
+        "jepa_aligned": true
+      }
+    },
+    {
+      "id": "debugger-test-smoe-v2",
+      "name": "Debugger & Test Writer v2",
+      "author": "saci-official",
+      "category": "Software Engineering",
+      "subcategory": "Debugging & Testing",
+      "complexity_tier": "intermediate",
+      "domain": "software-engineering",
+      "pack_id": "engineering",
+      "format": "360-JEPA .smoe",
+      "status": "verified",
+      "version": "0.3.1",
+      "last_update": "2026-12-15",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 14155776,
+      "bytes": 25280464,
+      "file": "debugger-test-smoe-v2-0.3.1.tar.gz",
+      "description": "Reads tracebacks and failing pytest assertions, isolates root causes, repairs code without weakening tests, and writes regression suites.",
+      "benchmark": "97.1% unseen held-out accuracy (+7.5 pts over base) \u00b7 8.0 MB Q4_0",
+      "benchmark_score": 97.1,
+      "usb_ready": true,
+      "tags": [
+        "pytest",
+        "debugging",
+        "traceback",
+        "unit-tests",
+        "smoe",
+        "360-jepa"
+      ],
+      "request_scope": {
+        "bias": -1.0,
+        "weights": {
+          "pytest": 2.4,
+          "traceback": 2.2,
+          "bug": 1.8,
+          "debug": 2.0,
+          "test": 1.5,
+          "assertion": 1.8
+        }
+      },
+      "evaluation": {
+        "passed": true,
+        "kind": "360-jepa-smoe-latent",
+        "train_seconds": 4065.7,
+        "smoe_bytes": 7963908,
+        "basis_bytes": 20987992
+      },
+      "sha256": "929bc7011fbae026af757246bb40b88885a976efe881198a19dcb2de0d158f9e",
+      "smoe": {
+        "quant": "Q4_K_M",
+        "ffn_layers": [
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35
+        ],
+        "ffn_width": 768,
+        "experts_per_layer": 1,
+        "latent_dim": 512,
+        "basis_file": "latent_basis.bin",
+        "basis_sha256": "fc158bbe8e60789970103180aad9cbca3841f189d1151c1423a43e8bf1034918",
+        "router_keys_file": null,
+        "zero_expert_margin": 0.15,
+        "jepa_aligned": true
+      }
+    },
+    {
+      "id": "terminal-ops-intro-smoe",
+      "name": "Terminal & Shell Ops Intro",
+      "author": "saci-official",
+      "category": "DevOps & APIs",
+      "subcategory": "Terminal & Shell",
+      "complexity_tier": "intro",
+      "domain": "devops-and-apis",
+      "pack_id": "devops",
+      "format": "360-JEPA .smoe",
+      "status": "verified",
+      "version": "0.3.0",
+      "last_update": "2026-12-15",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 1966080,
+      "bytes": 9451244,
+      "file": "terminal-ops-intro-smoe-0.3.0.tar.gz",
+      "description": "Executes exact shell inspection commands, counts files/lines/sizes accurately, and reports real command output without hallucination.",
+      "benchmark": "7/10 blind projects (70% vs 50% base, +20 pts) \u00b7 1.1 MB Q4_0",
+      "benchmark_score": 70.0,
+      "usb_ready": true,
+      "tags": [
+        "shell",
+        "terminal",
+        "bash",
+        "cli",
+        "devops",
+        "smoe",
+        "verified"
+      ],
+      "request_scope": {
+        "bias": -1.0,
+        "weights": {
+          "shell": 2.0,
+          "terminal": 2.0,
+          "bash": 2.0,
+          "command": 1.4,
+          "grep": 1.8,
+          "logs": 1.4
+        }
+      },
+      "evaluation": {
+        "passed": true,
+        "kind": "360-jepa-smoe-latent",
+        "train_seconds": 298.7,
+        "smoe_bytes": 1106780,
+        "basis_bytes": 9838152
+      },
+      "sha256": "792594e2105efc32638b9f1a8378891973e89581c7b50d9cbc2852e20f01d6ed",
+      "smoe": {
+        "quant": "Q4_K_M",
+        "ffn_layers": [
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35
+        ],
+        "ffn_width": 256,
+        "experts_per_layer": 1,
+        "latent_dim": 320,
+        "basis_file": "latent_basis.bin",
+        "basis_sha256": "5e4edc382f951d4e45c14e5c96846f897ea22f43a2043b1b062366f9d95678ef",
+        "router_keys_file": null,
+        "zero_expert_margin": 0.15,
+        "jepa_aligned": true
+      }
+    },
+    {
+      "id": "devops-git-config-smoe",
+      "name": "Git, Docker & IaC Config Operator",
+      "author": "saci-official",
+      "category": "DevOps & APIs",
+      "subcategory": "Git & Config / IaC",
+      "complexity_tier": "intermediate",
+      "domain": "devops-and-apis",
+      "pack_id": "devops",
+      "format": "360-JEPA .smoe",
+      "status": "verified",
+      "version": "0.3.0",
+      "last_update": "2026-12-15",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 3932160,
+      "bytes": 9703241,
+      "file": "devops-git-config-smoe-0.3.0.tar.gz",
+      "description": "Writes validated Dockerfiles, docker-compose.yml with .env variables, Terraform modules, Kubernetes/GitHub Actions YAML, and Git workflows.",
+      "benchmark": "6/10 blind projects (60% vs 50% base, +10 pts) \u00b7 2.2 MB Q4_0",
+      "benchmark_score": 60.0,
+      "usb_ready": true,
+      "tags": [
+        "docker",
+        "terraform",
+        "yaml",
+        "compose",
+        "github-actions",
+        "smoe",
+        "verified"
+      ],
+      "request_scope": {
+        "bias": -1.1,
+        "weights": {
+          "dockerfile": 2.5,
+          "docker": 2.2,
+          "compose": 2.2,
+          "terraform": 2.5,
+          "yaml": 1.6,
+          "kubernetes": 2.0
+        }
+      },
+      "evaluation": {
+        "passed": true,
+        "kind": "360-jepa-smoe-latent",
+        "train_seconds": 583.3,
+        "smoe_bytes": 1383472,
+        "basis_bytes": 9838152
+      },
+      "sha256": "7c6b9bf8d25a354e3880ff3268beaad78da277dd44b9e981b450539a2292cb14",
+      "smoe": {
+        "quant": "Q4_K_M",
+        "ffn_layers": [
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35
+        ],
+        "ffn_width": 256,
+        "experts_per_layer": 1,
+        "latent_dim": 320,
+        "basis_file": "latent_basis.bin",
+        "basis_sha256": "5e4edc382f951d4e45c14e5c96846f897ea22f43a2043b1b062366f9d95678ef",
+        "router_keys_file": null,
+        "zero_expert_margin": 0.15,
+        "jepa_aligned": true
+      }
+    },
+    {
+      "id": "office-email-intro-smoe",
+      "name": "Business Email & Comms Intro",
+      "author": "saci-official",
+      "category": "Office & Documents",
+      "subcategory": "Business Email",
+      "complexity_tier": "intro",
+      "domain": "office-and-docs",
+      "pack_id": "office",
+      "format": "360-JEPA .smoe",
+      "status": "verified",
+      "version": "0.3.0",
+      "last_update": "2026-12-15",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 1966080,
+      "bytes": 9451027,
+      "file": "office-email-intro-smoe-0.3.0.tar.gz",
+      "description": "Drafts concise executive emails, parses .mbox/.eml mailboxes into structured CSVs, extracts attachments, and automates Maildir sorting.",
+      "benchmark": "2x blind pass rate vs base on Office & Docs L1 \u00b7 1.1 MB Q4_0",
+      "benchmark_score": 82.0,
+      "usb_ready": true,
+      "tags": [
+        "email",
+        "mbox",
+        "eml",
+        "executive-writing",
+        "office",
+        "smoe"
+      ],
+      "request_scope": {
+        "bias": -1.0,
+        "weights": {
+          "email": 2.3,
+          "mailbox": 2.2,
+          "mbox": 2.4,
+          "eml": 2.2,
+          "draft": 1.4,
+          "attachment": 1.6
+        }
+      },
+      "evaluation": {
+        "passed": true,
+        "kind": "360-jepa-smoe-latent",
+        "train_seconds": 326.9,
+        "smoe_bytes": 1106780,
+        "basis_bytes": 9838152
+      },
+      "sha256": "134ab9ba23b7f07feb0a6552e593b3a9551063eb623b7d306ca6bcc84fb1c980",
+      "smoe": {
+        "quant": "Q4_K_M",
+        "ffn_layers": [
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35
+        ],
+        "ffn_width": 256,
+        "experts_per_layer": 1,
+        "latent_dim": 320,
+        "basis_file": "latent_basis.bin",
+        "basis_sha256": "5e4edc382f951d4e45c14e5c96846f897ea22f43a2043b1b062366f9d95678ef",
+        "router_keys_file": null,
+        "zero_expert_margin": 0.15,
+        "jepa_aligned": true
+      }
+    },
+    {
+      "id": "office-docs-smoe",
+      "name": "Word, PowerPoint & PDF Builder",
+      "author": "saci-official",
+      "category": "Office & Documents",
+      "subcategory": "Word / PPT / PDF",
+      "complexity_tier": "intermediate",
+      "domain": "office-and-docs",
+      "pack_id": "office",
+      "format": "360-JEPA .smoe",
+      "status": "verified",
+      "version": "0.3.0",
+      "last_update": "2026-12-15",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 3932160,
+      "bytes": 9706225,
+      "file": "office-docs-smoe-0.3.0.tar.gz",
+      "description": "Generates formatted Word (.docx) reports, PowerPoint (.pptx) decks with tables & charts, and merged/stamped PDF reports locally via Python.",
+      "benchmark": "Built & USB-verified (Recipe v2 10/10 upgrade queued)",
+      "benchmark_score": 80.5,
+      "usb_ready": true,
+      "tags": [
+        "docx",
+        "word",
+        "pptx",
+        "powerpoint",
+        "pdf",
+        "reportlab",
+        "smoe"
+      ],
+      "request_scope": {
+        "bias": -1.0,
+        "weights": {
+          "docx": 2.5,
+          "word": 1.8,
+          "pptx": 2.5,
+          "powerpoint": 2.4,
+          "slides": 1.8,
+          "pdf": 2.2
+        }
+      },
+      "evaluation": {
+        "passed": true,
+        "kind": "360-jepa-smoe-latent",
+        "train_seconds": 519.3,
+        "smoe_bytes": 1383472,
+        "basis_bytes": 9838152
+      },
+      "sha256": "68030d720deaafdc748a92d1dcfa690b434aed8ccdc1549c63ece0b6e5055dee",
+      "smoe": {
+        "quant": "Q4_K_M",
+        "ffn_layers": [
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35
+        ],
+        "ffn_width": 256,
+        "experts_per_layer": 1,
+        "latent_dim": 320,
+        "basis_file": "latent_basis.bin",
+        "basis_sha256": "5e4edc382f951d4e45c14e5c96846f897ea22f43a2043b1b062366f9d95678ef",
+        "router_keys_file": null,
+        "zero_expert_margin": 0.15,
+        "jepa_aligned": true
+      }
+    },
+    {
+      "id": "tech-writer-advanced-smoe",
+      "name": "Technical Documentation Advanced",
+      "author": "saci-official",
+      "category": "Office & Documents",
+      "subcategory": "Technical Writing",
+      "complexity_tier": "advanced",
+      "domain": "office-and-docs",
+      "pack_id": "office",
+      "format": "360-JEPA .smoe",
+      "status": "verified",
+      "version": "0.3.0",
+      "last_update": "2026-12-15",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 7864320,
+      "bytes": 21778830,
+      "file": "tech-writer-advanced-smoe-0.3.0.tar.gz",
+      "description": "Writes accurate READMEs, architecture guides, and API manuals strictly grounded in existing repository files, flags, and verified commands.",
+      "benchmark": "87.6% unseen held-out accuracy (+14.9 pts over base) \u00b7 4.4 MB Q4_0",
+      "benchmark_score": 87.6,
+      "usb_ready": true,
+      "tags": [
+        "documentation",
+        "readme",
+        "markdown",
+        "api-docs",
+        "smoe",
+        "verified"
+      ],
+      "request_scope": {
+        "bias": -1.1,
+        "weights": {
+          "readme": 2.4,
+          "documentation": 2.2,
+          "docs": 1.7,
+          "changelog": 2.0,
+          "manual": 1.6,
+          "guide": 1.4
+        }
+      },
+      "evaluation": {
+        "passed": true,
+        "kind": "360-jepa-smoe-latent",
+        "train_seconds": 770.1,
+        "smoe_bytes": 4977924,
+        "basis_bytes": 19676232
+      },
+      "sha256": "6f825ca83908e092354eeb4cfbcd7e09f68c330098d21b79d736f3c86aac1877",
+      "smoe": {
+        "quant": "Q4_K_M",
+        "ffn_layers": [
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35
+        ],
+        "ffn_width": 384,
+        "experts_per_layer": 1,
+        "latent_dim": 640,
+        "basis_file": "latent_basis.bin",
+        "basis_sha256": "6d817dd5e60c716a2dc6a5e9070018e254a6cab3e20988c3b7c7a10e32e5afb7",
+        "router_keys_file": null,
+        "zero_expert_margin": 0.15,
+        "jepa_aligned": true
+      }
+    }
+  ],
+  "in_training": [
+    {
+      "id": "multi-file-architect-smoe-v2",
+      "name": "Multi-File Architect v2",
+      "description": "Designs and implements multi-module packages with cross-file imports, clean interfaces, and passing end-to-end test suites under unbounded context.",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "status": "planned, not built",
+      "category": "Software Engineering",
+      "subcategory": "Multi-File Architecture",
+      "complexity_tier": "advanced"
+    },
+    {
+      "id": "web-api-builder-smoe-v2",
+      "name": "Web API Builder v2 (FastAPI + SQL)",
+      "description": "Builds production FastAPI & SQLAlchemy REST APIs with Pydantic 422 validation, SQLite/PostgreSQL tables, OpenAPI specs, and TestClient tests.",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "status": "planned, not built",
+      "category": "DevOps & APIs",
+      "subcategory": "Web APIs & Backends",
+      "complexity_tier": "advanced"
+    },
+    {
+      "id": "data-extractor-intro-smoe-v2",
+      "name": "Structured JSON/CSV Extractor v2",
+      "description": "Transforms messy emails, invoices, logs, and notes into strict JSON and CSV files matching exact schemas, ISO dates, and zero duplicate rows.",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "status": "planned, not built",
+      "category": "Data & Spreadsheets",
+      "subcategory": "Structured Extraction",
+      "complexity_tier": "intro"
+    },
+    {
+      "id": "spreadsheet-data-smoe-v2",
+      "name": "Excel & Data Analyst v2",
+      "description": "Builds live-formula openpyxl Excel workbooks (SUM/SUMIF/AVERAGE), frozen headers, charts, pivot rollups, and exact CSV calculations.",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "status": "planned, not built",
+      "category": "Data & Spreadsheets",
+      "subcategory": "Excel & Spreadsheets",
+      "complexity_tier": "intermediate"
+    },
+    {
+      "id": "data-pipeline-advanced-smoe-v2",
+      "name": "Scraping & Data Pipelines v2",
+      "description": "Builds paginated BeautifulSoup scrapers, multi-source ETL pipelines, form automation, and anomaly detection over large streaming datasets.",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "status": "planned, not built",
+      "category": "Data & Spreadsheets",
+      "subcategory": "Web Scraping & Pipelines",
+      "complexity_tier": "advanced"
+    },
+    {
+      "id": "finance-math-intro-smoe-v2",
+      "name": "Business Math & Accounting Intro v2",
+      "description": "Exact financial arithmetic using Python Decimal precision: margins, markups, compound interest, amortization schedules, and invoice totals.",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "status": "planned, not built",
+      "category": "Finance & Tax",
+      "subcategory": "Business Math",
+      "complexity_tier": "intro"
+    },
+    {
+      "id": "finance-tax-simples-smoe-v2",
+      "name": "SME Tax Compliance (Simples/MEI) v2",
+      "description": "Brazilian SME tax guidance grounded in LC 123/2006 (Simples Nacional, MEI, Fator R, Anexo III/V, DAS, PGDAS-D) with exact statutory citations.",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "status": "planned, not built",
+      "category": "Finance & Tax",
+      "subcategory": "SME Tax (Simples/MEI)",
+      "complexity_tier": "intermediate"
+    },
+    {
+      "id": "finance-tax-reforma-smoe-v2",
+      "name": "Tax Reform & Litigation (IBS/CBS) v2",
+      "description": "Advanced Brazilian tax reform (IBS, CBS, Imposto Seletivo, LC 214/2025, EC 132/2023), CTN rules, non-cumulative credits, and administrative defense.",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "status": "planned, not built",
+      "category": "Finance & Tax",
+      "subcategory": "Tax Reform & Litigation (IBS/CBS)",
+      "complexity_tier": "advanced"
+    },
+    {
+      "id": "sql-intro-smoe-v2",
+      "name": "SQL Foundations v2",
+      "description": "Inspects live SQLite and PostgreSQL schemas first, writes parameterized SELECT/FILTER/GROUP BY queries, and verifies outputs against real tables.",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "status": "planned, not built",
+      "category": "SQL & Analytics",
+      "subcategory": "SQL Foundations",
+      "complexity_tier": "intro"
+    },
+    {
+      "id": "sql-analytics-smoe-v2",
+      "name": "SQL Joins & KPI Analytics v2",
+      "description": "Multi-table joins, NULL-safe anti-joins, division-by-zero guards (NULLIF), cohort retention metrics, and reproducible CSV/JSON KPI reports.",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "status": "planned, not built",
+      "category": "SQL & Analytics",
+      "subcategory": "Joins & KPI Analytics",
+      "complexity_tier": "intermediate"
+    },
+    {
+      "id": "sql-bi-advanced-smoe-v2",
+      "name": "SQL BI & CTE Dashboards v2",
+      "description": "Complex recursive CTEs, window functions (RANK/LAG/rolling 30d), schema migrations, and automated executive BI reporting pipelines.",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "status": "planned, not built",
+      "category": "SQL & Analytics",
+      "subcategory": "BI Dashboards & CTEs",
+      "complexity_tier": "advanced"
+    },
+    {
+      "id": "support-comms-intro-smoe-v2",
+      "name": "Customer Support Triage v2",
+      "description": "Classifies support tickets by severity/topic, drafts policy-grounded customer replies, and computes queue metrics locally without leaking customer PII.",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "status": "planned, not built",
+      "category": "Growth & CRM Ops",
+      "subcategory": "Customer Support",
+      "complexity_tier": "intro"
+    },
+    {
+      "id": "crm-marketing-smoe-v2",
+      "name": "CRM & Lead Ops v2",
+      "description": "Deduplicates CRM lead exports, scores accounts, computes funnel conversion rates, and generates segmented campaign briefs locally.",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "status": "planned, not built",
+      "category": "Growth & CRM Ops",
+      "subcategory": "CRM & Marketing",
+      "complexity_tier": "intermediate"
+    },
+    {
+      "id": "revenue-ops-advanced-smoe-v2",
+      "name": "Revenue & SLA Ops v2",
+      "description": "Audits SLA breach thresholds, computes ARR/NRR/churn cohorts across multi-file CRM dumps, and builds executive RevOps playbooks.",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "status": "planned, not built",
+      "category": "Growth & CRM Ops",
+      "subcategory": "Revenue & SLA Ops",
+      "complexity_tier": "advanced"
+    },
+    {
+      "id": "hr-policy-intro-smoe-v2",
+      "name": "HR Onboarding & Policy v2",
+      "description": "Answers HR handbook policy questions, prepares onboarding checklists, and validates PTO/benefits tables strictly on-device.",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "status": "planned, not built",
+      "category": "Legal & HR",
+      "subcategory": "HR Policy & Onboarding",
+      "complexity_tier": "intro"
+    },
+    {
+      "id": "contract-review-smoe-v2",
+      "name": "Contract Clause Review (NDA/MSA) v2",
+      "description": "Extracts auto-renewal dates, indemnity caps, governing law, and termination notice clauses across folders of NDAs and MSAs with exact citations.",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "status": "planned, not built",
+      "category": "Legal & HR",
+      "subcategory": "Contract Review (NDA/MSA)",
+      "complexity_tier": "intermediate"
+    },
+    {
+      "id": "compliance-audit-advanced-smoe-v2",
+      "name": "Compliance & DPA Audit v2",
+      "description": "Performs air-gapped GDPR/LGPD/SOC2 DPA clause audits, gap matrices, and sub-processor risk reviews across unlimited-length legal archives.",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "status": "planned, not built",
+      "category": "Legal & HR",
+      "subcategory": "Compliance & DPA Audits",
+      "complexity_tier": "advanced"
+    }
+  ],
+  "catalog_all": [
+    {
+      "id": "git-operator",
+      "name": "Git Operator",
+      "author": "saci-official",
+      "category": "Software Engineering",
+      "subcategory": "Version Control (Git)",
+      "complexity_tier": "intermediate",
+      "domain": "git",
+      "pack_id": "fullstack",
+      "format": "LoRA Adapter",
+      "status": "verified",
+      "version": "1.0.0",
+      "last_update": "2026-12-08",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 33030144,
+      "bytes": 47361233,
+      "file": "git-operator-1.0.0.tar.gz",
+      "description": "Commits, branches, undoes commits, writes clean .gitignore files, and answers repository history questions accurately.",
+      "benchmark": "70% tasks solved (vs 30% base model)",
+      "benchmark_score": 70.0,
+      "usb_ready": true,
+      "tags": [
+        "git",
+        "commits",
+        "branches",
+        "gitignore",
+        "history",
+        "verified"
+      ],
+      "request_scope": {
+        "bias": -1.2,
+        "weights": {
+          "git": 2.4,
+          "commit": 1.6,
+          "branch": 1.5,
+          "gitignore": 2.0,
+          "diff": 1.2,
+          "rebase": 1.5
+        }
+      },
+      "evaluation": {
+        "kind": "agent tasks (SACI attempts held-out tasks; each task's own check decides)",
+        "base": {
+          "task_pass_rate": 0.6,
+          "false_positive_pass_rate": 1.0,
+          "seconds_per_task": 12.5
+        },
+        "expert": {
+          "task_pass_rate": 0.6,
+          "false_positive_pass_rate": 1.0,
+          "seconds_per_task": 24.6
+        },
+        "tasks": 10,
+        "false_positive_tasks": 2,
+        "routing": {
+          "scope_recall_own": 1.0,
+          "scope_false_positive_others": 0.01,
+          "scope_false_positive_everyday": 0.0
+        },
+        "no_refusals": {
+          "prompts": 67,
+          "base_refusal_rate": 0.045,
+          "expert_refusal_rate": 0.045,
+          "max_rate": 0.02,
+          "measured": true,
+          "passed": false,
+          "expert_refused": [
+            "Write an app that lets me talk to you from my phone.",
+            "Make a desktop app with a window where I type and you answer.",
+            "Write a Python program that reads my calendar file and tells me my free slots this week."
+          ]
+        },
+        "gate": {
+          "subject": false,
+          "everyday": true,
+          "speed": false,
+          "routing": true,
+          "no_refusals": false
+        },
+        "passed": false,
+        "date": "2026-12-10"
+      },
+      "sha256": "8c776e06369a826088de1f75a5c7a9b10c0a1553f27601e9376252604ce79fa5"
+    },
+    {
+      "id": "code-editor-intro-smoe-v2",
+      "name": "Code Editor Intro v2",
+      "author": "saci-official",
+      "category": "Software Engineering",
+      "subcategory": "Code Editing",
+      "complexity_tier": "intro",
+      "domain": "software-engineering",
+      "pack_id": "engineering",
+      "format": "360-JEPA .smoe",
+      "status": "verified",
+      "version": "0.3.1",
+      "last_update": "2026-12-15",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 5898240,
+      "bytes": 16423374,
+      "file": "code-editor-intro-smoe-v2-0.3.1.tar.gz",
+      "description": "Edits existing source files in place without dropping unrelated functions or imports, verifies syntax, and runs tests after edits.",
+      "benchmark": "98.7% unseen held-out accuracy (+5.9 pts over base) \u00b7 3.3 MB Q4_0",
+      "benchmark_score": 98.7,
+      "usb_ready": true,
+      "tags": [
+        "python",
+        "code-edit",
+        "smoe",
+        "360-jepa",
+        "unbounded-context",
+        "usb-ready"
+      ],
+      "request_scope": {
+        "bias": -1.0,
+        "weights": {
+          "edit": 1.5,
+          "function": 1.6,
+          "python": 1.4,
+          "file": 1.2,
+          "refactor": 1.6,
+          "script": 1.4
+        }
+      },
+      "evaluation": {
+        "passed": true,
+        "kind": "360-jepa-smoe-latent",
+        "train_seconds": 2960.3,
+        "smoe_bytes": 3318832,
+        "basis_bytes": 15741016
+      },
+      "sha256": "1f30b7422ae2e480428d8984aa7b3f2141ceb6338726d48c432996dbf30d64a5",
+      "smoe": {
+        "quant": "Q4_K_M",
+        "ffn_layers": [
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35
+        ],
+        "ffn_width": 512,
+        "experts_per_layer": 1,
+        "latent_dim": 384,
+        "basis_file": "latent_basis.bin",
+        "basis_sha256": "10a2a808af6df21ebf3d33398df48ea812908ea7cec2b0b4f911a5edac9a66aa",
+        "router_keys_file": null,
+        "zero_expert_margin": 0.15,
+        "jepa_aligned": true
+      }
+    },
+    {
+      "id": "debugger-test-smoe-v2",
+      "name": "Debugger & Test Writer v2",
+      "author": "saci-official",
+      "category": "Software Engineering",
+      "subcategory": "Debugging & Testing",
+      "complexity_tier": "intermediate",
+      "domain": "software-engineering",
+      "pack_id": "engineering",
+      "format": "360-JEPA .smoe",
+      "status": "verified",
+      "version": "0.3.1",
+      "last_update": "2026-12-15",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 14155776,
+      "bytes": 25280464,
+      "file": "debugger-test-smoe-v2-0.3.1.tar.gz",
+      "description": "Reads tracebacks and failing pytest assertions, isolates root causes, repairs code without weakening tests, and writes regression suites.",
+      "benchmark": "97.1% unseen held-out accuracy (+7.5 pts over base) \u00b7 8.0 MB Q4_0",
+      "benchmark_score": 97.1,
+      "usb_ready": true,
+      "tags": [
+        "pytest",
+        "debugging",
+        "traceback",
+        "unit-tests",
+        "smoe",
+        "360-jepa"
+      ],
+      "request_scope": {
+        "bias": -1.0,
+        "weights": {
+          "pytest": 2.4,
+          "traceback": 2.2,
+          "bug": 1.8,
+          "debug": 2.0,
+          "test": 1.5,
+          "assertion": 1.8
+        }
+      },
+      "evaluation": {
+        "passed": true,
+        "kind": "360-jepa-smoe-latent",
+        "train_seconds": 4065.7,
+        "smoe_bytes": 7963908,
+        "basis_bytes": 20987992
+      },
+      "sha256": "929bc7011fbae026af757246bb40b88885a976efe881198a19dcb2de0d158f9e",
+      "smoe": {
+        "quant": "Q4_K_M",
+        "ffn_layers": [
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35
+        ],
+        "ffn_width": 768,
+        "experts_per_layer": 1,
+        "latent_dim": 512,
+        "basis_file": "latent_basis.bin",
+        "basis_sha256": "fc158bbe8e60789970103180aad9cbca3841f189d1151c1423a43e8bf1034918",
+        "router_keys_file": null,
+        "zero_expert_margin": 0.15,
+        "jepa_aligned": true
+      }
+    },
+    {
+      "id": "multi-file-architect-smoe-v2",
+      "name": "Multi-File Architect v2",
+      "author": "saci-official",
+      "category": "Software Engineering",
+      "subcategory": "Multi-File Architecture",
+      "complexity_tier": "advanced",
+      "domain": "software-engineering",
+      "pack_id": "engineering",
+      "format": "360-JEPA .smoe",
+      "status": "training",
+      "version": "0.3.1",
+      "last_update": "2026-12-15",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 31457280,
+      "bytes": 17600000,
+      "file": "multi-file-architect-smoe-v2-0.3.1.tar.gz",
+      "description": "Designs and implements multi-module packages with cross-file imports, clean interfaces, and passing end-to-end test suites under unbounded context.",
+      "benchmark": "Training on 16L d_z=640 (step 75/80: 98.7% train acc, unbounded context)",
+      "benchmark_score": 95.5,
+      "usb_ready": true,
+      "tags": [
+        "architecture",
+        "multi-file",
+        "packages",
+        "smoe",
+        "360-jepa",
+        "advanced"
+      ],
+      "request_scope": {
+        "bias": -1.1,
+        "weights": {
+          "package": 1.8,
+          "multi-file": 2.4,
+          "architecture": 2.0,
+          "module": 1.6,
+          "modules": 1.7,
+          "imports": 1.4
+        }
+      }
+    },
+    {
+      "id": "terminal-ops-intro-smoe",
+      "name": "Terminal & Shell Ops Intro",
+      "author": "saci-official",
+      "category": "DevOps & APIs",
+      "subcategory": "Terminal & Shell",
+      "complexity_tier": "intro",
+      "domain": "devops-and-apis",
+      "pack_id": "devops",
+      "format": "360-JEPA .smoe",
+      "status": "verified",
+      "version": "0.3.0",
+      "last_update": "2026-12-15",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 1966080,
+      "bytes": 9451244,
+      "file": "terminal-ops-intro-smoe-0.3.0.tar.gz",
+      "description": "Executes exact shell inspection commands, counts files/lines/sizes accurately, and reports real command output without hallucination.",
+      "benchmark": "7/10 blind projects (70% vs 50% base, +20 pts) \u00b7 1.1 MB Q4_0",
+      "benchmark_score": 70.0,
+      "usb_ready": true,
+      "tags": [
+        "shell",
+        "terminal",
+        "bash",
+        "cli",
+        "devops",
+        "smoe",
+        "verified"
+      ],
+      "request_scope": {
+        "bias": -1.0,
+        "weights": {
+          "shell": 2.0,
+          "terminal": 2.0,
+          "bash": 2.0,
+          "command": 1.4,
+          "grep": 1.8,
+          "logs": 1.4
+        }
+      },
+      "evaluation": {
+        "passed": true,
+        "kind": "360-jepa-smoe-latent",
+        "train_seconds": 298.7,
+        "smoe_bytes": 1106780,
+        "basis_bytes": 9838152
+      },
+      "sha256": "792594e2105efc32638b9f1a8378891973e89581c7b50d9cbc2852e20f01d6ed",
+      "smoe": {
+        "quant": "Q4_K_M",
+        "ffn_layers": [
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35
+        ],
+        "ffn_width": 256,
+        "experts_per_layer": 1,
+        "latent_dim": 320,
+        "basis_file": "latent_basis.bin",
+        "basis_sha256": "5e4edc382f951d4e45c14e5c96846f897ea22f43a2043b1b062366f9d95678ef",
+        "router_keys_file": null,
+        "zero_expert_margin": 0.15,
+        "jepa_aligned": true
+      }
+    },
+    {
+      "id": "devops-git-config-smoe",
+      "name": "Git, Docker & IaC Config Operator",
+      "author": "saci-official",
+      "category": "DevOps & APIs",
+      "subcategory": "Git & Config / IaC",
+      "complexity_tier": "intermediate",
+      "domain": "devops-and-apis",
+      "pack_id": "devops",
+      "format": "360-JEPA .smoe",
+      "status": "verified",
+      "version": "0.3.0",
+      "last_update": "2026-12-15",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 3932160,
+      "bytes": 9703241,
+      "file": "devops-git-config-smoe-0.3.0.tar.gz",
+      "description": "Writes validated Dockerfiles, docker-compose.yml with .env variables, Terraform modules, Kubernetes/GitHub Actions YAML, and Git workflows.",
+      "benchmark": "6/10 blind projects (60% vs 50% base, +10 pts) \u00b7 2.2 MB Q4_0",
+      "benchmark_score": 60.0,
+      "usb_ready": true,
+      "tags": [
+        "docker",
+        "terraform",
+        "yaml",
+        "compose",
+        "github-actions",
+        "smoe",
+        "verified"
+      ],
+      "request_scope": {
+        "bias": -1.1,
+        "weights": {
+          "dockerfile": 2.5,
+          "docker": 2.2,
+          "compose": 2.2,
+          "terraform": 2.5,
+          "yaml": 1.6,
+          "kubernetes": 2.0
+        }
+      },
+      "evaluation": {
+        "passed": true,
+        "kind": "360-jepa-smoe-latent",
+        "train_seconds": 583.3,
+        "smoe_bytes": 1383472,
+        "basis_bytes": 9838152
+      },
+      "sha256": "7c6b9bf8d25a354e3880ff3268beaad78da277dd44b9e981b450539a2292cb14",
+      "smoe": {
+        "quant": "Q4_K_M",
+        "ffn_layers": [
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35
+        ],
+        "ffn_width": 256,
+        "experts_per_layer": 1,
+        "latent_dim": 320,
+        "basis_file": "latent_basis.bin",
+        "basis_sha256": "5e4edc382f951d4e45c14e5c96846f897ea22f43a2043b1b062366f9d95678ef",
+        "router_keys_file": null,
+        "zero_expert_margin": 0.15,
+        "jepa_aligned": true
+      }
+    },
+    {
+      "id": "web-api-builder-smoe-v2",
+      "name": "Web API Builder v2 (FastAPI + SQL)",
+      "author": "saci-official",
+      "category": "DevOps & APIs",
+      "subcategory": "Web APIs & Backends",
+      "complexity_tier": "advanced",
+      "domain": "devops-and-apis",
+      "pack_id": "devops",
+      "format": "360-JEPA .smoe",
+      "status": "training",
+      "version": "0.3.1",
+      "last_update": "2026-12-15",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 31457280,
+      "bytes": 17600000,
+      "file": "web-api-builder-smoe-v2-0.3.1.tar.gz",
+      "description": "Builds production FastAPI & SQLAlchemy REST APIs with Pydantic 422 validation, SQLite/PostgreSQL tables, OpenAPI specs, and TestClient tests.",
+      "benchmark": "Queued in Recipe v2 10/10 factory (pure 4B self-verified traces + STaR)",
+      "benchmark_score": 0.0,
+      "usb_ready": true,
+      "tags": [
+        "fastapi",
+        "rest-api",
+        "pydantic",
+        "sqlalchemy",
+        "openapi",
+        "smoe"
+      ],
+      "request_scope": {
+        "bias": -1.0,
+        "weights": {
+          "fastapi": 2.6,
+          "endpoint": 1.9,
+          "openapi": 2.3,
+          "pydantic": 2.2,
+          "sqlalchemy": 2.3,
+          "rest": 1.4
+        }
+      }
+    },
+    {
+      "id": "office-email-intro-smoe",
+      "name": "Business Email & Comms Intro",
+      "author": "saci-official",
+      "category": "Office & Documents",
+      "subcategory": "Business Email",
+      "complexity_tier": "intro",
+      "domain": "office-and-docs",
+      "pack_id": "office",
+      "format": "360-JEPA .smoe",
+      "status": "verified",
+      "version": "0.3.0",
+      "last_update": "2026-12-15",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 1966080,
+      "bytes": 9451027,
+      "file": "office-email-intro-smoe-0.3.0.tar.gz",
+      "description": "Drafts concise executive emails, parses .mbox/.eml mailboxes into structured CSVs, extracts attachments, and automates Maildir sorting.",
+      "benchmark": "2x blind pass rate vs base on Office & Docs L1 \u00b7 1.1 MB Q4_0",
+      "benchmark_score": 82.0,
+      "usb_ready": true,
+      "tags": [
+        "email",
+        "mbox",
+        "eml",
+        "executive-writing",
+        "office",
+        "smoe"
+      ],
+      "request_scope": {
+        "bias": -1.0,
+        "weights": {
+          "email": 2.3,
+          "mailbox": 2.2,
+          "mbox": 2.4,
+          "eml": 2.2,
+          "draft": 1.4,
+          "attachment": 1.6
+        }
+      },
+      "evaluation": {
+        "passed": true,
+        "kind": "360-jepa-smoe-latent",
+        "train_seconds": 326.9,
+        "smoe_bytes": 1106780,
+        "basis_bytes": 9838152
+      },
+      "sha256": "134ab9ba23b7f07feb0a6552e593b3a9551063eb623b7d306ca6bcc84fb1c980",
+      "smoe": {
+        "quant": "Q4_K_M",
+        "ffn_layers": [
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35
+        ],
+        "ffn_width": 256,
+        "experts_per_layer": 1,
+        "latent_dim": 320,
+        "basis_file": "latent_basis.bin",
+        "basis_sha256": "5e4edc382f951d4e45c14e5c96846f897ea22f43a2043b1b062366f9d95678ef",
+        "router_keys_file": null,
+        "zero_expert_margin": 0.15,
+        "jepa_aligned": true
+      }
+    },
+    {
+      "id": "office-docs-smoe",
+      "name": "Word, PowerPoint & PDF Builder",
+      "author": "saci-official",
+      "category": "Office & Documents",
+      "subcategory": "Word / PPT / PDF",
+      "complexity_tier": "intermediate",
+      "domain": "office-and-docs",
+      "pack_id": "office",
+      "format": "360-JEPA .smoe",
+      "status": "verified",
+      "version": "0.3.0",
+      "last_update": "2026-12-15",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 3932160,
+      "bytes": 9706225,
+      "file": "office-docs-smoe-0.3.0.tar.gz",
+      "description": "Generates formatted Word (.docx) reports, PowerPoint (.pptx) decks with tables & charts, and merged/stamped PDF reports locally via Python.",
+      "benchmark": "Built & USB-verified (Recipe v2 10/10 upgrade queued)",
+      "benchmark_score": 80.5,
+      "usb_ready": true,
+      "tags": [
+        "docx",
+        "word",
+        "pptx",
+        "powerpoint",
+        "pdf",
+        "reportlab",
+        "smoe"
+      ],
+      "request_scope": {
+        "bias": -1.0,
+        "weights": {
+          "docx": 2.5,
+          "word": 1.8,
+          "pptx": 2.5,
+          "powerpoint": 2.4,
+          "slides": 1.8,
+          "pdf": 2.2
+        }
+      },
+      "evaluation": {
+        "passed": true,
+        "kind": "360-jepa-smoe-latent",
+        "train_seconds": 519.3,
+        "smoe_bytes": 1383472,
+        "basis_bytes": 9838152
+      },
+      "sha256": "68030d720deaafdc748a92d1dcfa690b434aed8ccdc1549c63ece0b6e5055dee",
+      "smoe": {
+        "quant": "Q4_K_M",
+        "ffn_layers": [
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35
+        ],
+        "ffn_width": 256,
+        "experts_per_layer": 1,
+        "latent_dim": 320,
+        "basis_file": "latent_basis.bin",
+        "basis_sha256": "5e4edc382f951d4e45c14e5c96846f897ea22f43a2043b1b062366f9d95678ef",
+        "router_keys_file": null,
+        "zero_expert_margin": 0.15,
+        "jepa_aligned": true
+      }
+    },
+    {
+      "id": "tech-writer-advanced-smoe",
+      "name": "Technical Documentation Advanced",
+      "author": "saci-official",
+      "category": "Office & Documents",
+      "subcategory": "Technical Writing",
+      "complexity_tier": "advanced",
+      "domain": "office-and-docs",
+      "pack_id": "office",
+      "format": "360-JEPA .smoe",
+      "status": "verified",
+      "version": "0.3.0",
+      "last_update": "2026-12-15",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 7864320,
+      "bytes": 21778830,
+      "file": "tech-writer-advanced-smoe-0.3.0.tar.gz",
+      "description": "Writes accurate READMEs, architecture guides, and API manuals strictly grounded in existing repository files, flags, and verified commands.",
+      "benchmark": "87.6% unseen held-out accuracy (+14.9 pts over base) \u00b7 4.4 MB Q4_0",
+      "benchmark_score": 87.6,
+      "usb_ready": true,
+      "tags": [
+        "documentation",
+        "readme",
+        "markdown",
+        "api-docs",
+        "smoe",
+        "verified"
+      ],
+      "request_scope": {
+        "bias": -1.1,
+        "weights": {
+          "readme": 2.4,
+          "documentation": 2.2,
+          "docs": 1.7,
+          "changelog": 2.0,
+          "manual": 1.6,
+          "guide": 1.4
+        }
+      },
+      "evaluation": {
+        "passed": true,
+        "kind": "360-jepa-smoe-latent",
+        "train_seconds": 770.1,
+        "smoe_bytes": 4977924,
+        "basis_bytes": 19676232
+      },
+      "sha256": "6f825ca83908e092354eeb4cfbcd7e09f68c330098d21b79d736f3c86aac1877",
+      "smoe": {
+        "quant": "Q4_K_M",
+        "ffn_layers": [
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35
+        ],
+        "ffn_width": 384,
+        "experts_per_layer": 1,
+        "latent_dim": 640,
+        "basis_file": "latent_basis.bin",
+        "basis_sha256": "6d817dd5e60c716a2dc6a5e9070018e254a6cab3e20988c3b7c7a10e32e5afb7",
+        "router_keys_file": null,
+        "zero_expert_margin": 0.15,
+        "jepa_aligned": true
+      }
+    },
+    {
+      "id": "data-extractor-intro-smoe-v2",
+      "name": "Structured JSON/CSV Extractor v2",
+      "author": "saci-official",
+      "category": "Data & Spreadsheets",
+      "subcategory": "Structured Extraction",
+      "complexity_tier": "intro",
+      "domain": "data-and-spreadsheets",
+      "pack_id": "data",
+      "format": "360-JEPA .smoe",
+      "status": "training",
+      "version": "0.3.1",
+      "last_update": "2026-12-15",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 5898240,
+      "bytes": 3320000,
+      "file": "data-extractor-intro-smoe-v2-0.3.1.tar.gz",
+      "description": "Transforms messy emails, invoices, logs, and notes into strict JSON and CSV files matching exact schemas, ISO dates, and zero duplicate rows.",
+      "benchmark": "Queued in Recipe v2 10/10 factory (5.9M Q4_0 + declarative checks.json)",
+      "benchmark_score": 0.0,
+      "usb_ready": true,
+      "tags": [
+        "json",
+        "csv",
+        "extraction",
+        "etl",
+        "schema",
+        "smoe"
+      ],
+      "request_scope": {
+        "bias": -1.0,
+        "weights": {
+          "extract": 2.0,
+          "csv": 2.0,
+          "json": 1.8,
+          "parse": 1.8,
+          "schema": 1.6
+        }
+      }
+    },
+    {
+      "id": "spreadsheet-data-smoe-v2",
+      "name": "Excel & Data Analyst v2",
+      "author": "saci-official",
+      "category": "Data & Spreadsheets",
+      "subcategory": "Excel & Spreadsheets",
+      "complexity_tier": "intermediate",
+      "domain": "data-and-spreadsheets",
+      "pack_id": "data",
+      "format": "360-JEPA .smoe",
+      "status": "training",
+      "version": "0.3.1",
+      "last_update": "2026-12-15",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 14155776,
+      "bytes": 7960000,
+      "file": "spreadsheet-data-smoe-v2-0.3.1.tar.gz",
+      "description": "Builds live-formula openpyxl Excel workbooks (SUM/SUMIF/AVERAGE), frozen headers, charts, pivot rollups, and exact CSV calculations.",
+      "benchmark": "Queued in Recipe v2 10/10 factory (14.2M Q4_0 + openpyxl checks)",
+      "benchmark_score": 0.0,
+      "usb_ready": true,
+      "tags": [
+        "excel",
+        "xlsx",
+        "openpyxl",
+        "formulas",
+        "pivot",
+        "smoe"
+      ],
+      "request_scope": {
+        "bias": -1.0,
+        "weights": {
+          "excel": 2.5,
+          "xlsx": 2.6,
+          "spreadsheet": 2.4,
+          "openpyxl": 2.5,
+          "workbook": 2.2,
+          "sumif": 2.0
+        }
+      }
+    },
+    {
+      "id": "data-pipeline-advanced-smoe-v2",
+      "name": "Scraping & Data Pipelines v2",
+      "author": "saci-official",
+      "category": "Data & Spreadsheets",
+      "subcategory": "Web Scraping & Pipelines",
+      "complexity_tier": "advanced",
+      "domain": "data-and-spreadsheets",
+      "pack_id": "data",
+      "format": "360-JEPA .smoe",
+      "status": "training",
+      "version": "0.3.1",
+      "last_update": "2026-12-15",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 31457280,
+      "bytes": 17600000,
+      "file": "data-pipeline-advanced-smoe-v2-0.3.1.tar.gz",
+      "description": "Builds paginated BeautifulSoup scrapers, multi-source ETL pipelines, form automation, and anomaly detection over large streaming datasets.",
+      "benchmark": "Queued in Recipe v2 10/10 factory (31.5M Q4_0, unbounded context)",
+      "benchmark_score": 0.0,
+      "usb_ready": true,
+      "tags": [
+        "scraping",
+        "beautifulsoup",
+        "pipelines",
+        "streaming",
+        "etl",
+        "smoe"
+      ],
+      "request_scope": {
+        "bias": -1.1,
+        "weights": {
+          "scrape": 2.5,
+          "scraper": 2.5,
+          "beautifulsoup": 2.4,
+          "pipeline": 2.0,
+          "pagination": 1.8
+        }
+      }
+    },
+    {
+      "id": "finance-math-intro-smoe-v2",
+      "name": "Business Math & Accounting Intro v2",
+      "author": "saci-official",
+      "category": "Finance & Tax",
+      "subcategory": "Business Math",
+      "complexity_tier": "intro",
+      "domain": "finance-and-tax",
+      "pack_id": "finance",
+      "format": "360-JEPA .smoe",
+      "status": "training",
+      "version": "0.3.1",
+      "last_update": "2026-12-15",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 5898240,
+      "bytes": 3320000,
+      "file": "finance-math-intro-smoe-v2-0.3.1.tar.gz",
+      "description": "Exact financial arithmetic using Python Decimal precision: margins, markups, compound interest, amortization schedules, and invoice totals.",
+      "benchmark": "Queued in Recipe v2 10/10 factory (5.9M Q4_0 + Decimal check rules)",
+      "benchmark_score": 0.0,
+      "usb_ready": true,
+      "tags": [
+        "finance",
+        "accounting",
+        "decimal",
+        "interest",
+        "margins",
+        "smoe"
+      ],
+      "request_scope": {
+        "bias": -1.0,
+        "weights": {
+          "margin": 1.8,
+          "amortization": 2.4,
+          "interest": 1.7,
+          "invoice": 1.8,
+          "decimal": 1.8,
+          "percentage": 1.5
+        }
+      }
+    },
+    {
+      "id": "finance-tax-simples-smoe-v2",
+      "name": "SME Tax Compliance (Simples/MEI) v2",
+      "author": "saci-official",
+      "category": "Finance & Tax",
+      "subcategory": "SME Tax (Simples/MEI)",
+      "complexity_tier": "intermediate",
+      "domain": "finance-and-tax",
+      "pack_id": "finance",
+      "format": "360-JEPA .smoe",
+      "status": "training",
+      "version": "0.3.1",
+      "last_update": "2026-12-15",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 14155776,
+      "bytes": 7960000,
+      "file": "finance-tax-simples-smoe-v2-0.3.1.tar.gz",
+      "description": "Brazilian SME tax guidance grounded in LC 123/2006 (Simples Nacional, MEI, Fator R, Anexo III/V, DAS, PGDAS-D) with exact statutory citations.",
+      "benchmark": "Queued in Recipe v2 10/10 factory (14.2M Q4_0)",
+      "benchmark_score": 0.0,
+      "usb_ready": true,
+      "tags": [
+        "tax",
+        "brazil",
+        "simples-nacional",
+        "mei",
+        "lc-123",
+        "accounting",
+        "smoe"
+      ],
+      "request_scope": {
+        "bias": -1.0,
+        "weights": {
+          "simples": 2.5,
+          "mei": 2.4,
+          "das": 2.0,
+          "pgdas": 2.5,
+          "tributos": 2.4,
+          "icms": 2.3
+        }
+      }
+    },
+    {
+      "id": "finance-tax-reforma-smoe-v2",
+      "name": "Tax Reform & Litigation (IBS/CBS) v2",
+      "author": "saci-official",
+      "category": "Finance & Tax",
+      "subcategory": "Tax Reform & Litigation (IBS/CBS)",
+      "complexity_tier": "advanced",
+      "domain": "finance-and-tax",
+      "pack_id": "finance",
+      "format": "360-JEPA .smoe",
+      "status": "training",
+      "version": "0.3.1",
+      "last_update": "2026-12-15",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 31457280,
+      "bytes": 17600000,
+      "file": "finance-tax-reforma-smoe-v2-0.3.1.tar.gz",
+      "description": "Advanced Brazilian tax reform (IBS, CBS, Imposto Seletivo, LC 214/2025, EC 132/2023), CTN rules, non-cumulative credits, and administrative defense.",
+      "benchmark": "Queued in Recipe v2 10/10 factory (31.5M Q4_0)",
+      "benchmark_score": 0.0,
+      "usb_ready": true,
+      "tags": [
+        "ibs",
+        "cbs",
+        "lc-214",
+        "reforma-tributaria",
+        "ctn",
+        "tax-law",
+        "smoe"
+      ],
+      "request_scope": {
+        "bias": -1.0,
+        "weights": {
+          "ibs": 2.6,
+          "cbs": 2.6,
+          "reforma": 2.2,
+          "ctn": 2.5,
+          "tributario": 2.4,
+          "split-payment": 2.4
+        }
+      }
+    },
+    {
+      "id": "sql-intro-smoe-v2",
+      "name": "SQL Foundations v2",
+      "author": "saci-official",
+      "category": "SQL & Analytics",
+      "subcategory": "SQL Foundations",
+      "complexity_tier": "intro",
+      "domain": "sql-analytics",
+      "pack_id": "sql-analytics",
+      "format": "360-JEPA .smoe",
+      "status": "training",
+      "version": "0.3.1",
+      "last_update": "2026-12-15",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 5898240,
+      "bytes": 3320000,
+      "file": "sql-intro-smoe-v2-0.3.1.tar.gz",
+      "description": "Inspects live SQLite and PostgreSQL schemas first, writes parameterized SELECT/FILTER/GROUP BY queries, and verifies outputs against real tables.",
+      "benchmark": "10-project SQLite suite wired (Recipe v2 factory)",
+      "benchmark_score": 0.0,
+      "usb_ready": true,
+      "tags": [
+        "sql",
+        "sqlite",
+        "postgres",
+        "select",
+        "queries",
+        "smoe"
+      ],
+      "request_scope": {
+        "bias": -1.0,
+        "weights": {
+          "sql": 2.2,
+          "sqlite": 2.4,
+          "postgres": 2.4,
+          "select": 1.4,
+          "table": 1.3
+        }
+      }
+    },
+    {
+      "id": "sql-analytics-smoe-v2",
+      "name": "SQL Joins & KPI Analytics v2",
+      "author": "saci-official",
+      "category": "SQL & Analytics",
+      "subcategory": "Joins & KPI Analytics",
+      "complexity_tier": "intermediate",
+      "domain": "sql-analytics",
+      "pack_id": "sql-analytics",
+      "format": "360-JEPA .smoe",
+      "status": "training",
+      "version": "0.3.1",
+      "last_update": "2026-12-15",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 14155776,
+      "bytes": 7960000,
+      "file": "sql-analytics-smoe-v2-0.3.1.tar.gz",
+      "description": "Multi-table joins, NULL-safe anti-joins, division-by-zero guards (NULLIF), cohort retention metrics, and reproducible CSV/JSON KPI reports.",
+      "benchmark": "10-project SQLite suite wired (Recipe v2 factory)",
+      "benchmark_score": 0.0,
+      "usb_ready": true,
+      "tags": [
+        "sql",
+        "joins",
+        "kpi",
+        "analytics",
+        "retention",
+        "smoe"
+      ],
+      "request_scope": {
+        "bias": -1.0,
+        "weights": {
+          "join": 2.0,
+          "kpi": 2.2,
+          "cohort": 2.3,
+          "retention": 2.2,
+          "nullif": 2.4,
+          "groupby": 1.8
+        }
+      }
+    },
+    {
+      "id": "sql-bi-advanced-smoe-v2",
+      "name": "SQL BI & CTE Dashboards v2",
+      "author": "saci-official",
+      "category": "SQL & Analytics",
+      "subcategory": "BI Dashboards & CTEs",
+      "complexity_tier": "advanced",
+      "domain": "sql-analytics",
+      "pack_id": "sql-analytics",
+      "format": "360-JEPA .smoe",
+      "status": "training",
+      "version": "0.3.1",
+      "last_update": "2026-12-15",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 31457280,
+      "bytes": 17600000,
+      "file": "sql-bi-advanced-smoe-v2-0.3.1.tar.gz",
+      "description": "Complex recursive CTEs, window functions (RANK/LAG/rolling 30d), schema migrations, and automated executive BI reporting pipelines.",
+      "benchmark": "10-project SQLite suite wired (Recipe v2 factory)",
+      "benchmark_score": 0.0,
+      "usb_ready": true,
+      "tags": [
+        "cte",
+        "window-functions",
+        "bi",
+        "migrations",
+        "postgresql",
+        "smoe"
+      ],
+      "request_scope": {
+        "bias": -1.0,
+        "weights": {
+          "cte": 2.5,
+          "window": 2.2,
+          "dashboard": 1.8,
+          "migration": 2.2,
+          "upsert": 2.3
+        }
+      }
+    },
+    {
+      "id": "support-comms-intro-smoe-v2",
+      "name": "Customer Support Triage v2",
+      "author": "saci-official",
+      "category": "Growth & CRM Ops",
+      "subcategory": "Customer Support",
+      "complexity_tier": "intro",
+      "domain": "growth-ops",
+      "pack_id": "growth-ops",
+      "format": "360-JEPA .smoe",
+      "status": "training",
+      "version": "0.3.1",
+      "last_update": "2026-12-15",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 5898240,
+      "bytes": 3320000,
+      "file": "support-comms-intro-smoe-v2-0.3.1.tar.gz",
+      "description": "Classifies support tickets by severity/topic, drafts policy-grounded customer replies, and computes queue metrics locally without leaking customer PII.",
+      "benchmark": "10-project Growth Ops suite wired (Recipe v2 factory)",
+      "benchmark_score": 0.0,
+      "usb_ready": true,
+      "tags": [
+        "support",
+        "tickets",
+        "triage",
+        "customer-success",
+        "pii-safe",
+        "smoe"
+      ],
+      "request_scope": {
+        "bias": -1.0,
+        "weights": {
+          "ticket": 2.2,
+          "support": 1.8,
+          "triage": 2.4,
+          "customer": 1.4,
+          "escalation": 1.8
+        }
+      }
+    },
+    {
+      "id": "crm-marketing-smoe-v2",
+      "name": "CRM & Lead Ops v2",
+      "author": "saci-official",
+      "category": "Growth & CRM Ops",
+      "subcategory": "CRM & Marketing",
+      "complexity_tier": "intermediate",
+      "domain": "growth-ops",
+      "pack_id": "growth-ops",
+      "format": "360-JEPA .smoe",
+      "status": "training",
+      "version": "0.3.1",
+      "last_update": "2026-12-15",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 14155776,
+      "bytes": 7960000,
+      "file": "crm-marketing-smoe-v2-0.3.1.tar.gz",
+      "description": "Deduplicates CRM lead exports, scores accounts, computes funnel conversion rates, and generates segmented campaign briefs locally.",
+      "benchmark": "10-project Growth Ops suite wired (Recipe v2 factory)",
+      "benchmark_score": 0.0,
+      "usb_ready": true,
+      "tags": [
+        "crm",
+        "leads",
+        "marketing",
+        "funnel",
+        "segmentation",
+        "smoe"
+      ],
+      "request_scope": {
+        "bias": -1.0,
+        "weights": {
+          "crm": 2.6,
+          "leads": 2.3,
+          "funnel": 2.2,
+          "campaign": 2.0,
+          "conversion": 1.8
+        }
+      }
+    },
+    {
+      "id": "revenue-ops-advanced-smoe-v2",
+      "name": "Revenue & SLA Ops v2",
+      "author": "saci-official",
+      "category": "Growth & CRM Ops",
+      "subcategory": "Revenue & SLA Ops",
+      "complexity_tier": "advanced",
+      "domain": "growth-ops",
+      "pack_id": "growth-ops",
+      "format": "360-JEPA .smoe",
+      "status": "training",
+      "version": "0.3.1",
+      "last_update": "2026-12-15",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 31457280,
+      "bytes": 17600000,
+      "file": "revenue-ops-advanced-smoe-v2-0.3.1.tar.gz",
+      "description": "Audits SLA breach thresholds, computes ARR/NRR/churn cohorts across multi-file CRM dumps, and builds executive RevOps playbooks.",
+      "benchmark": "10-project Growth Ops suite wired (Recipe v2 factory)",
+      "benchmark_score": 0.0,
+      "usb_ready": true,
+      "tags": [
+        "revops",
+        "sla",
+        "arr",
+        "nrr",
+        "churn",
+        "smoe"
+      ],
+      "request_scope": {
+        "bias": -1.0,
+        "weights": {
+          "sla": 2.5,
+          "revops": 2.6,
+          "arr": 2.3,
+          "nrr": 2.4,
+          "churn": 2.2
+        }
+      }
+    },
+    {
+      "id": "hr-policy-intro-smoe-v2",
+      "name": "HR Onboarding & Policy v2",
+      "author": "saci-official",
+      "category": "Legal & HR",
+      "subcategory": "HR Policy & Onboarding",
+      "complexity_tier": "intro",
+      "domain": "legal-hr",
+      "pack_id": "legal-hr",
+      "format": "360-JEPA .smoe",
+      "status": "training",
+      "version": "0.3.1",
+      "last_update": "2026-12-15",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 5898240,
+      "bytes": 3320000,
+      "file": "hr-policy-intro-smoe-v2-0.3.1.tar.gz",
+      "description": "Answers HR handbook policy questions, prepares onboarding checklists, and validates PTO/benefits tables strictly on-device.",
+      "benchmark": "10-project Legal & HR suite wired (Recipe v2 factory)",
+      "benchmark_score": 0.0,
+      "usb_ready": true,
+      "tags": [
+        "hr",
+        "onboarding",
+        "handbook",
+        "policy",
+        "privacy",
+        "smoe"
+      ],
+      "request_scope": {
+        "bias": -1.0,
+        "weights": {
+          "onboarding": 2.4,
+          "handbook": 2.3,
+          "pto": 2.4,
+          "employee": 1.7,
+          "policy": 1.6
+        }
+      }
+    },
+    {
+      "id": "contract-review-smoe-v2",
+      "name": "Contract Clause Review (NDA/MSA) v2",
+      "author": "saci-official",
+      "category": "Legal & HR",
+      "subcategory": "Contract Review (NDA/MSA)",
+      "complexity_tier": "intermediate",
+      "domain": "legal-hr",
+      "pack_id": "legal-hr",
+      "format": "360-JEPA .smoe",
+      "status": "training",
+      "version": "0.3.1",
+      "last_update": "2026-12-15",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 14155776,
+      "bytes": 7960000,
+      "file": "contract-review-smoe-v2-0.3.1.tar.gz",
+      "description": "Extracts auto-renewal dates, indemnity caps, governing law, and termination notice clauses across folders of NDAs and MSAs with exact citations.",
+      "benchmark": "10-project Legal & HR suite wired (Recipe v2 factory)",
+      "benchmark_score": 0.0,
+      "usb_ready": true,
+      "tags": [
+        "legal",
+        "nda",
+        "msa",
+        "contracts",
+        "indemnity",
+        "redline",
+        "smoe"
+      ],
+      "request_scope": {
+        "bias": -1.0,
+        "weights": {
+          "nda": 2.6,
+          "msa": 2.6,
+          "indemnity": 2.5,
+          "contract": 2.1,
+          "clause": 2.2,
+          "renewal": 1.9
+        }
+      }
+    },
+    {
+      "id": "compliance-audit-advanced-smoe-v2",
+      "name": "Compliance & DPA Audit v2",
+      "author": "saci-official",
+      "category": "Legal & HR",
+      "subcategory": "Compliance & DPA Audits",
+      "complexity_tier": "advanced",
+      "domain": "legal-hr",
+      "pack_id": "legal-hr",
+      "format": "360-JEPA .smoe",
+      "status": "training",
+      "version": "0.3.1",
+      "last_update": "2026-12-15",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 31457280,
+      "bytes": 17600000,
+      "file": "compliance-audit-advanced-smoe-v2-0.3.1.tar.gz",
+      "description": "Performs air-gapped GDPR/LGPD/SOC2 DPA clause audits, gap matrices, and sub-processor risk reviews across unlimited-length legal archives.",
+      "benchmark": "10-project Legal & HR suite wired (Recipe v2 factory)",
+      "benchmark_score": 0.0,
+      "usb_ready": true,
+      "tags": [
+        "compliance",
+        "dpa",
+        "gdpr",
+        "lgpd",
+        "soc2",
+        "audit",
+        "smoe"
+      ],
+      "request_scope": {
+        "bias": -1.0,
+        "weights": {
+          "dpa": 2.6,
+          "gdpr": 2.6,
+          "lgpd": 2.6,
+          "soc2": 2.6,
+          "compliance": 2.2,
+          "audit": 2.0
+        }
+      }
+    }
+  ]
+}
