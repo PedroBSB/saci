@@ -178,7 +178,7 @@ saci do &quot;Read the notes in client-acme and write open-actions.md with one l
 <pre><code>saci doctor</code></pre>
 <p>This prints the version, where SACI keeps its files, which model is installed and whether it is ready.</p></section>
 <section id="release-0-3-1"><h2>What's new in SACI 0.3.1</h2>
-<p>SACI 0.3.1 ships the native <strong>360°-JEPA Growing MoE (<code>.smoe</code>)</strong> runtime, automatic multi-step complexity escalation, one-command business packs, the Hugging Face-style <a href="experts.html">Experts Marketplace</a>, and universal cross-OS USB boot.</p>
+<p>SACI 0.3.1 ships the native <strong>INTACT-JEPA Growing MoE (<code>.smoe</code>)</strong> runtime, automatic multi-step complexity escalation, one-command business packs, the Hugging Face-style <a href="experts.html">Experts Marketplace</a>, and universal cross-OS USB boot.</p>
 <ul>
 <li><strong>Native Cross-OS <code>.smoe</code> Experts:</strong> Runs 4-bit stochastic (<code>SMOE04ST</code>) and 8-bit (<code>SMOE0001</code>) experts in-place on stock <code>llama.cpp</code> across macOS, Linux, Windows, and Android with multi-core CPU parallelism, Zero-Expert gating (<code>0%</code> everyday drift), and <code>0.00%</code> overhead when no expert is installed.</li>
 <li><strong>Automatic <code>L1 → L2 → L3</code> Escalation:</strong> With <code>SACI_EXPERT_ESCALATE=1</code>, failed verification retries automatically climb installed Basic → Intermediate → Advanced experts in RAM without reloading the base model.</li>

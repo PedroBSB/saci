@@ -431,7 +431,7 @@
       <div class="hub-head">
         <div>
           <h1>Experts Marketplace</h1>
-          <p>Lightweight <strong>INTACT-JEPA &amp; 360°-JEPA</strong> <code>.smoe</code> and collaborative experts across 9 categories—download, benchmark, vote, comment, or publish your own.</p>
+          <p>Lightweight <strong>INTACT-JEPA</strong> &amp; Growing MoE <code>.smoe</code> experts across 9 categories—download, benchmark, vote, comment, or publish your own.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <a class="btn secondary" href="experts.json" download="saci-experts.json">Download Catalog JSON</a>
@@ -526,7 +526,8 @@
           <div class="field">
             <label>Module Format</label>
             <select id="upFormat">
-              <option value="360-JEPA .smoe">360-JEPA .smoe</option>
+              <option value="INTACT-JEPA .smoe">INTACT-JEPA .smoe</option>
+              <option value="Growing MoE .smoe">Growing MoE .smoe</option>
               <option value="Collaborative Pack">Collaborative Pack (RL + Rules + Q&amp;A)</option>
               <option value="LoRA Adapter">LoRA Adapter</option>
             </select>
@@ -742,7 +743,7 @@
     });
 
     // 3. Formats
-    var fmts = ["", "INTACT-JEPA .smoe", "360-JEPA .smoe", "LoRA Adapter", "Collaborative Pack"];
+    var fmts = ["", "INTACT-JEPA .smoe", "Growing MoE .smoe", "LoRA Adapter", "Collaborative Pack"];
     var ff = document.getElementById("formatFilters");
     ff.innerHTML = '<div class="cat-list">' + fmts.map(function (fm) {
       var cnt = list.filter(function (e) { return (!fm || e.format === fm) && matchesFilters(e, { format: true }); }).length;
@@ -844,7 +845,7 @@
           '<div class="ecard-title" data-open="' + esc(e.id) + '">' + esc(e.name) + '</div>' +
           '<div class="badges-row">' +
             statusBadge +
-            '<span class="tag smoe">' + esc(e.format || "360-JEPA .smoe") + '</span>' +
+            '<span class="tag smoe">' + esc(e.format || "Growing MoE .smoe") + '</span>' +
             '<span class="tag">' + esc(e.category) + ' › ' + esc(e.subcategory) + '</span>' +
             (e.usb_ready ? '<span class="tag">USB Ready</span>' : '') +
           '</div>' +
@@ -947,7 +948,7 @@
           '<div class="kv"><div class="k">Category</div><div class="v">' + esc(e.category) + '</div></div>' +
           '<div class="kv"><div class="k">Sub-Category</div><div class="v">' + esc(e.subcategory) + '</div></div>' +
           '<div class="kv"><div class="k">Level</div><div class="v">' + LEVEL_META[levelKey(e)].badge + '</div></div>' +
-          '<div class="kv"><div class="k">Format</div><div class="v">' + esc(e.format || "360-JEPA .smoe") + '</div></div>' +
+          '<div class="kv"><div class="k">Format</div><div class="v">' + esc(e.format || "Growing MoE .smoe") + '</div></div>' +
           '<div class="kv"><div class="k">Parameters</div><div class="v">' + fmtParams(e.expert_params) + '</div></div>' +
           '<div class="kv"><div class="k">Base Model</div><div class="v">' + esc(e.base_model || "saci-4b-q4-qkv5-abl") + '</div></div>' +
           '<div class="kv"><div class="k">Version &amp; Updated</div><div class="v">v' + esc(e.version || "0.3.1") + ' · ' + esc(e.last_update || "2026-12-15") + '</div></div>' +
@@ -1105,7 +1106,7 @@
         if (rec.description) document.getElementById("upDesc").value = rec.description;
         if (rec.smoe_sha256 || rec.lora_sha256) document.getElementById("upSha").value = rec.smoe_sha256 || rec.lora_sha256;
         if (rec.complexity_tier) document.getElementById("upLevel").value = rec.complexity_tier;
-        if (rec.smoe) document.getElementById("upFormat").value = "360-JEPA .smoe";
+        if (rec.smoe) document.getElementById("upFormat").value = "INTACT-JEPA .smoe";
         showToast("Loaded metadata from " + file.name);
       } catch (_) {
         showToast("Could not parse JSON file");
