@@ -431,7 +431,7 @@
       <div class="hub-head">
         <div>
           <h1>Experts Marketplace</h1>
-          <p>Lightweight 360°-JEPA <code>.smoe</code> and collaborative experts—download, benchmark, vote, comment, or publish your own.</p>
+          <p>Lightweight <strong>INTACT-JEPA &amp; 360°-JEPA</strong> <code>.smoe</code> and collaborative experts across 9 categories—download, benchmark, vote, comment, or publish your own.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <a class="btn secondary" href="experts.json" download="saci-experts.json">Download Catalog JSON</a>
@@ -441,7 +441,7 @@
 
       <div class="app-hint">
         <span><strong>Automatic in-app discovery:</strong> SACI syncs this catalog automatically, suggests matching <em>Basic → Intermediate → Advanced</em> experts when your projects grow, and installs them in one command.</span>
-        <span><code>/search-model finance advanced</code> · <code>saci expert pack engineering</code></span>
+        <span><code>/search-model powershell drivers</code> · <code>saci expert pack os-device-ops</code> · <code>saci expert pack engineering</code></span>
       </div>
 
       <!-- One-Command Starter Business Packs -->
@@ -451,7 +451,7 @@
       <div class="toolbar">
         <div class="search-wrap">
           <span class="search-icon">⌕</span>
-          <input id="searchInput" type="search" placeholder="Filter experts by name, category, sub-category, tag, or skill (e.g. pytest, simples, sqlite, nda)..." autocomplete="off">
+          <input id="searchInput" type="search" placeholder="Filter experts by name, category, sub-category, tag, or skill (e.g. powershell, drivers, flipper, pytest, sqlite, nda)..." autocomplete="off">
         </div>
         <select class="sort-sel" id="sortSelect" aria-label="Sort experts">
           <option value="trending">Sort: Trending</option>
@@ -742,7 +742,7 @@
     });
 
     // 3. Formats
-    var fmts = ["", "360-JEPA .smoe", "LoRA Adapter", "Collaborative Pack"];
+    var fmts = ["", "INTACT-JEPA .smoe", "360-JEPA .smoe", "LoRA Adapter", "Collaborative Pack"];
     var ff = document.getElementById("formatFilters");
     ff.innerHTML = '<div class="cat-list">' + fmts.map(function (fm) {
       var cnt = list.filter(function (e) { return (!fm || e.format === fm) && matchesFilters(e, { format: true }); }).length;

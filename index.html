@@ -358,7 +358,7 @@
 <section class="hero" style="border-top:0">
   <div class="hero-grid">
     <div>
-      <div class="pill"><span class="live-dot"></span> SACI 0.3.1 · Native 360°-JEPA .smoe Runtime &amp; Universal USB Boot</div>
+      <div class="pill"><span class="live-dot"></span> SACI 0.3.1 · INTACT-JEPA &amp; 360°-JEPA .smoe · 12 Verified Experts · Universal USB</div>
       <h1>Collaborative, fast, <span class="hl">unlimited-context</span> local agents.</h1>
       <p class="lead">
         Run private, verifiable AI agents on the laptops, workstations, phones, and USB drives you already own.
@@ -381,20 +381,30 @@
         <div class="term-dots"><i></i><i></i><i></i></div>
         <div class="term-tabs" role="tablist">
           <button class="term-tab active" data-pane="pane-moe" type="button">Growing MoE</button>
+          <button class="term-tab" data-pane="pane-os" type="button">OS &amp; Device Ops</button>
           <button class="term-tab" data-pane="pane-ctx" type="button">Unlimited Context</button>
           <button class="term-tab" data-pane="pane-collab" type="button">Learn &amp; Share</button>
         </div>
       </div>
       <div class="term-body">
 <div class="t-pane" id="pane-moe"><span class="t-cmd">$ saci expert pack engineering</span>
-<span class="t-ok">✓</span> installed code-editor-intro-smoe-v2   <span class="t-dim">(Basic L1 · 3.3 MB · 98.7% held)</span>
+<span class="t-ok">✓</span> installed code-editor-intro-smoe-v2   <span class="t-dim">(Basic L1 · 3.3 MB · 8/10 blind, 98.7% held)</span>
 <span class="t-ok">✓</span> installed debugger-test-smoe-v2       <span class="t-dim">(Intermediate L2 · 8.0 MB · 97.1% held)</span>
-<span class="t-ok">✓</span> installed multi-file-architect-smoe-v2 <span class="t-dim">(Advanced L3 · 17.6 MB)</span>
+<span class="t-ok">✓</span> installed multi-file-architect-smoe-v2 <span class="t-dim">(Advanced L3 · 17.7 MB · 96.3% held)</span>
 
 <span class="t-cmd">$ saci do "Refactor billing/ and make all pytest checks pass"</span>
 <span class="t-dim">⎿ routed to code-editor-intro-smoe-v2 (3.5% overhead, 0 model reload)</span>
 <span class="t-hi">⎿ check found 2 cross-module issues -> auto-escalating to L2 debugger-test-smoe-v2</span>
 <span class="t-ok">● All 18 pytest assertions passing. Zero cloud API calls.</span></div>
+<div class="t-pane" id="pane-os" hidden><span class="t-cmd">$ saci expert pack os-device-ops</span>
+<span class="t-ok">✓</span> installed os-shell-basic-smoe        <span class="t-dim">(Basic L1 · 3.3 MB · PowerShell/cmd/zsh/sh/Termux)</span>
+<span class="t-ok">✓</span> installed os-shell-intermediate-smoe <span class="t-dim">(Intermediate L2 · 8.0 MB · Drivers, Wi-Fi/DNS, udev)</span>
+<span class="t-ok">✓</span> installed os-shell-advanced-smoe     <span class="t-dim">(Advanced L3 · 17.7 MB · INTACT-JEPA · Full Device Setup)</span>
+
+<span class="t-cmd">$ saci do "Install CH340/Flipper drivers, join Wi-Fi, and bootstrap this device"</span>
+<span class="t-dim">⎿ Windows 7-11 (pnputil/netsh/wmic) · macOS (networksetup) · Linux (modprobe/udev/SysVinit)</span>
+<span class="t-dim">⎿ Android Termux/ADB · iOS iSH · Arduino/ESP32 (arduino-cli) · Flipper Zero (0483:5740)</span>
+<span class="t-ok">● Verified with --dry-run / -WhatIf safety &amp; JSON health summary.</span></div>
 <div class="t-pane" id="pane-ctx" hidden><span class="t-cmd">$ saci read contracts-2026/ --save legal.smem</span>
 <span class="t-dim">Reading 1,140,000 tokens (1,750 pages) in constant 0.28 GB RAM...</span>
 <span class="t-ok">✓</span> Saved portable reading: legal.smem <span class="t-dim">(no context truncation)</span>
@@ -509,30 +519,37 @@
 </section>
 
 <section id="marketplace">
-  <div class="eyebrow">Experts Marketplace</div>
+  <div class="eyebrow">Experts Marketplace · 9 Categories · 12 Verified Downloads</div>
   <h2>Modular experts by Category, Sub-Category, and Complexity Level</h2>
   <p class="sec-lead">Browse, benchmark, upvote, comment, download, or publish community experts—or let SACI automatically suggest the exact Basic, Intermediate, or Advanced expert when a project needs it.</p>
-  <div class="grid g4">
+  <div class="grid g3">
     <a class="cat-card" href="experts.html?category=Software+Engineering">
       <div>
         <h3>Software Engineering</h3>
-        <p>In-place code editing, traceback debugging, pytest suites, Git workflows, and multi-file Python architecture.</p>
+        <p>In-place code editing, traceback debugging, pytest suites, Git workflows, and multi-file Python architecture. <strong>All 3 tiers (L1–L3) verified.</strong></p>
       </div>
-      <div class="cat-levels"><span>Basic L1</span><span>Intermediate L2</span><span>Advanced L3</span></div>
+      <div class="cat-levels"><span>Basic L1 ✓</span><span>Intermediate L2 ✓</span><span>Advanced L3 ✓</span></div>
+    </a>
+    <a class="cat-card" href="experts.html?category=OS%2C+Shell+%26+Device+Setup">
+      <div>
+        <h3>OS, Shell &amp; Device Setup <span class="badge basic" style="margin:0 0 0 6px;vertical-align:middle">NEW</span></h3>
+        <p>PowerShell 5.1/7, cmd.exe (Win7–11), macOS, modern &amp; legacy Linux, Android Termux/ADB, iOS, Arduino/ESP32 &amp; Flipper Zero: drivers, internet &amp; full device setup.</p>
+      </div>
+      <div class="cat-levels"><span>Basic L1 ✓</span><span>Intermediate L2 ✓</span><span>Advanced L3 ✓</span></div>
     </a>
     <a class="cat-card" href="experts.html?category=DevOps+%26+APIs">
       <div>
         <h3>DevOps &amp; APIs</h3>
         <p>Shell &amp; terminal ops, validated Docker/Terraform/YAML configs, and FastAPI + SQLAlchemy web services.</p>
       </div>
-      <div class="cat-levels"><span>Basic L1</span><span>Intermediate L2</span><span>Advanced L3</span></div>
+      <div class="cat-levels"><span>Basic L1 ✓</span><span>Intermediate L2 ✓</span><span>Advanced L3</span></div>
     </a>
     <a class="cat-card" href="experts.html?category=Office+%26+Documents">
       <div>
         <h3>Office &amp; Documents</h3>
-        <p>Executive emails &amp; mailbox triage, Word/PowerPoint/PDF generation, and repository-grounded technical docs.</p>
+        <p>Executive emails &amp; mailbox triage, Word/PowerPoint/PDF generation, and repository-grounded technical docs. <strong>All 3 tiers verified.</strong></p>
       </div>
-      <div class="cat-levels"><span>Basic L1</span><span>Intermediate L2</span><span>Advanced L3</span></div>
+      <div class="cat-levels"><span>Basic L1 ✓</span><span>Intermediate L2 ✓</span><span>Advanced L3 ✓</span></div>
     </a>
     <a class="cat-card" href="experts.html?category=Data+%26+Spreadsheets">
       <div>
@@ -588,7 +605,7 @@
     </div>
     <div class="card soft">
       <h3>2. Train Lightweight Local .smoe Weights</h3>
-      <p>SACI pairs <strong>360°-JEPA latent alignment</strong> with <strong>Hybrid RAFT-GRPO</strong> reinforcement learning on verified tool runs, producing 3–18 MB Q4_0 experts that hot-swap in milliseconds with zero regression on everyday chat.</p>
+      <p>SACI pairs <strong>INTACT-JEPA</strong> (SIGReg anti-collapse + dual-scale goal intent + zero-init folded gates + accuracy-guarded pruning) with <strong>360°-JEPA</strong> &amp; <strong>RAFT-GRPO</strong> on unbounded context (<code>--max-len 0</code>), producing 3–18 MB Q4 experts that hot-swap in milliseconds.</p>
     </div>
     <div class="card soft">
       <h3>3. Share Privately or via the Marketplace</h3>
@@ -622,10 +639,10 @@
       <p style="margin-bottom:12px">Measured live on stock Metal <code>llama.cpp</code> with zero custom GPU shaders:</p>
       <ul style="margin:0;padding-left:18px;color:var(--muted);font-size:14.5px;line-height:1.8">
         <li><strong style="color:var(--text)">0.00% base overhead</strong> when no expert is installed; <strong style="color:var(--text)">3.5%</strong> wall-clock overhead when an active <code>.smoe</code> fires.</li>
-        <li><strong style="color:var(--text)">0/4 refusals &amp; 0/4 false triggers</strong> on everyday chat via Zero-Expert gating.</li>
-        <li><strong style="color:var(--text)">98.7% unseen held-out accuracy</strong> on <code>code-editor-intro-smoe-v2</code> (3.3 MB Q4_0) and <strong style="color:var(--text)">97.1%</strong> on <code>debugger-test-smoe-v2</code> (8.0 MB Q4_0).</li>
-        <li><strong style="color:var(--text)">7/10 vs 5/10 base (+20 pts)</strong> on blind 10-project DevOps &amp; APIs suite with a 1.1 MB L1 <code>.smoe</code> module.</li>
-        <li><strong style="color:var(--text)">425/425 unit tests</strong> + live USB mount-relocation + HTTP collaborative share gates passing.</li>
+        <li><strong style="color:var(--text)">8/10 vs 5/10 base (+30 pp, 3–6× faster)</strong> on blind 10-project Software Engineering suite with a single 3.3 MB L1 <code>.smoe</code> module (<code>code-editor-intro-smoe-v2</code>).</li>
+        <li><strong style="color:var(--text)">98.7% / 97.1% / 96.3% held-out Q4 accuracy</strong> across Software Engineering L1/L2/L3 (<code>3.3 / 8.0 / 17.7 MB</code>) with unbounded context.</li>
+        <li><strong style="color:var(--text)">New Cross-OS Shell &amp; Device Setup L1/L2/L3</strong> (trained with <strong>INTACT-JEPA SIGReg + Goal Intent</strong>): <code>96.7% / 100.0% / 99.9%</code> train &amp; up to <code>+5.8 pp</code> held-out gain across Windows 7–11, macOS, Linux, Android, iOS, Arduino &amp; Flipper Zero.</li>
+        <li><strong style="color:var(--text)">430/430 Rust unit tests</strong> + <strong>12 verified downloadable experts</strong> + USB mount-relocation + collaborative share gates passing.</li>
       </ul>
     </div>
     <div class="card">
