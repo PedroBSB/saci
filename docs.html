@@ -118,7 +118,7 @@
   <p class="lead"><a href="#start">Install SACI</a>, <a href="#ask">ask your first question</a> or <a href="#plugins">connect your editor</a>.</p>
 </div>
 <div class="layout">
-  <aside class="toc"><a href="#goal">What SACI is</a><a href="#who">Who it is for</a><a href="#scenarios">Business scenarios</a><a href="#start">Getting started</a><a href="#release-0-4-3">What’s new</a><a href="#marketplace">Expert packs</a><a href="#plugins">Plugins</a><a href="#usb">USB and mobile</a><a href="#ways">Three ways to use it</a><a href="#ask">Ask questions</a><a href="#docs">Work with documents</a><a href="#tasks">Get tasks done</a><a href="#teach">Teach and correct</a><a href="#share">Keep and share what it learned</a><a href="#tools">Connect other tools</a><a href="#models">Parameter counts</a><a href="#web">The browser chat</a><a href="#privacy">Privacy: what stays and what leaves</a><a href="#ref">Command reference</a><a href="#limits">Limits to keep in mind</a><a href="#help">Troubleshooting</a></aside>
+  <aside class="toc"><a href="#goal">What SACI is</a><a href="#who">Who it is for</a><a href="#scenarios">Business scenarios</a><a href="#start">Getting started</a><a href="#release-0-4-4">What’s new</a><a href="#marketplace">Expert packs</a><a href="#plugins">Plugins</a><a href="#usb">USB and mobile</a><a href="#ways">Three ways to use it</a><a href="#ask">Ask questions</a><a href="#docs">Work with documents</a><a href="#tasks">Get tasks done</a><a href="#teach">Teach and correct</a><a href="#share">Keep and share what it learned</a><a href="#tools">Connect other tools</a><a href="#models">Parameter counts</a><a href="#web">The browser chat</a><a href="#privacy">Privacy: what stays and what leaves</a><a href="#ref">Command reference</a><a href="#limits">Limits to keep in mind</a><a href="#help">Troubleshooting</a></aside>
   <main class="doc"><section id="goal"><h2>What SACI is</h2>
 <p class="lead">SACI works on your computer. Ask a question, attach a document or describe the project you want it to complete. For example, ask it to check a sales file, total the orders by customer and save a report.</p>
 <p>You can work offline after installation. Online tools and external services are optional. <a href="#privacy">Check what leaves your device</a>.</p></section><section id="who"><h2>Who it is for</h2>
@@ -158,7 +158,7 @@ saci do &quot;Read the notes in client-acme and write open-actions.md with one l
 <h3>What you need</h3>
 <p>A computer with 8 GB of memory or more and about 6 GB of free disk space during installation. SACI runs on Macs (Apple Silicon and Intel), Linux (x86_64 and arm64), Windows 10 or 11, and Android phones through the Termux app.</p>
 <h3>Install</h3>
-<p>The standard installer downloads the latest published version. Open a terminal (PowerShell on Windows) and run the command for your system. <a href="https://github.com/PedroBSB/saci/releases/tag/v0.4.3">SACI 0.4.3 release notes and downloads</a>.</p>
+<p>The standard installer downloads the latest published version. Open a terminal (PowerShell on Windows) and run the command for your system. <a href="https://github.com/PedroBSB/saci/releases/tag/v0.4.4">SACI 0.4.4 release notes and downloads</a>.</p>
 <p class="os">macOS, Linux and Android (Termux)</p>
 <pre><code>curl -fsSL https://raw.githubusercontent.com/PedroBSB/saci/main/install/install.sh | sh</code></pre>
 <p class="os">Windows (PowerShell)</p>
@@ -182,19 +182,19 @@ saci do &quot;Read the notes in client-acme and write open-actions.md with one l
 <h3>Check the installation</h3>
 <pre><code>saci doctor</code></pre>
 <p>This prints the version, where SACI keeps its files, which model is installed and whether it is ready.</p></section>
-<section id="release-0-4-3">
-<h2>What’s new in SACI 0.4.3</h2>
+<section id="release-0-4-4">
+<h2>What’s new in SACI 0.4.4</h2>
 <ul>
-<li>Ask for just a number, letter or time when you need to paste an answer into a form. SACI keeps the explanation out of the result.</li>
-<li>In Excel and Google Sheets, SACI checks formulas for missing cell references and requested text labels. Tables can keep blank cells, leading zeros and vertical bars inside notes.</li>
-<li>PowerPoint and Google Slides can use a single bullet for a single fact. Review the wording and any extra claims before inserting your slides.</li>
-<li>When you correct a detail in web chat, the current conversation takes priority over an earlier saved answer. The saved answer stays available in a new chat.</li>
-<li>For projects, SACI checks which test runner the folder uses, preserves JavaScript exports during repairs and flags unfinished work when checks fail.</li>
-<li>For small CSV files, SACI can keep the original row order during a pivot and use built-in tools without downloading a data library.</li>
+<li><strong>Faster file work.</strong> SACI can filter, sort and reshape small tables when you specify the source, destination and rules. For supported transformations it works on copies and checks the saved result. <a href="#table-inputs">See an example</a>.</li>
+<li><strong>Continue a project.</strong> After an interruption, open SACI in the same folder and enter <code>/run</code>. Review completed steps before choosing <code>/run continue</code>. <a href="#recovery">See which plans qualify</a>.</li>
+<li><strong>Reusable corrections.</strong> A correction saved for a folder is available in a new web chat started from that folder. A conversation in progress or an attached file can supply newer facts.</li>
+<li><strong>Editor follow-ups.</strong> Word, Excel, PowerPoint, Docs, Sheets and Slides offer a next request under the preview. Selecting it fills the prompt so you can edit it before sending. Formula checks also look for missing inputs when joining two cells.</li>
+<li><strong>Lower CPU memory use.</strong> Run <code>saci --low-memory</code> to reduce memory use on CPU. The setting can change answers. Start normally to return to the default.</li>
 </ul>
-<p id="release-checks">On the 100 tasks used to guide these fixes, version 0.4.3 passed 99 checks and version 0.4.2 passed 71. One Python project timed out. It passed after two follow-up instructions. Project checks opened saved files or ran tests. Formula checks recalculated results with new values. The plugin checks used local connections and simulated editors. We did not sign in to Microsoft or Google accounts. <a href="index.html#benchmarks">See results by task</a>.</p>
+<p id="release-checks">The <a href="index.html#benchmarks">300-task evaluation</a> includes the earlier 100 requests, everyday questions, larger projects, corrections, editor requests and cases with missing or ambiguous information.</p>
 <h3>Release history</h3>
 <ul class="release-history">
+<li id="release-0-4-3"><a href="https://github.com/PedroBSB/saci/releases/tag/v0.4.3">0.4.3</a> improved short answers, spreadsheet formulas, presentation drafts and local project checks.</li>
 <li id="release-0-4-2"><a href="https://github.com/PedroBSB/saci/releases/tag/v0.4.2">0.4.2</a> improved update prompts, expert pack installation and suggestions. It also kept simultaneous project checks separate.</li>
 <li id="release-0-4-1"><a href="https://github.com/PedroBSB/saci/releases/tag/v0.4.1">0.4.1</a> improved recall of taught answers, reduced temporary storage and added editor checks.</li>
 <li id="release-0-4-0"><a href="https://github.com/PedroBSB/saci/releases/tag/v0.4.0">0.4.0</a> expanded the expert catalog and added the optional 27B size.</li>
@@ -234,7 +234,7 @@ saci plugins serve</code></pre>
 </ol>
 <h3 id="google">Google Docs, Sheets and Slides</h3>
 <ol>
-<li>In the target document open Extensions → Apps Script. Locate the <code>google/0.4.3</code> folder printed by the installer.</li>
+<li>In the target document open Extensions → Apps Script. Locate the <code>google/0.4.4</code> folder printed by the installer.</li>
 <li>Copy the contents of <code>Code.gs</code>. Add an HTML file named <code>Sidebar</code> and paste <code>Sidebar.html</code>. Enable the manifest in Project Settings and replace <code>appsscript.json</code> with the supplied version. Refresh these three files after upgrading.</li>
 <li>Save, reload your document, open SACI under Extensions and authorize the script.</li>
 <li>Run <code>saci plugins token</code> in a second terminal. Paste the token into Connection in the sidebar. Choose port 8765 and select <b>Save and test</b>. Keep the token private. If the browser blocks local requests, choose <b>Use the SACI window</b>.</li>
@@ -330,9 +330,21 @@ Send the invoice summary in summary.txt to the address in contact.txt, with invo
 <li>Docker: Dockerfiles, compose files and <code>.dockerignore</code> are read against the request: install before copying the app, files that <code>COPY</code> needs, non-root user, multi-stage and small final images, health checks and waiting for a healthy database, no secrets or <code>.env</code> baked into the image, volumes and ports you asked for.</li>
 </ul>
 <p>Each of these checks can be switched on or off without reinstalling: <code>saci doctor</code> lists them with their state, for example <code>SACI_APICHECK=0</code> in the environment or <code>"switches": {"apicheck": false}</code> in <code>~/.saci/settings.json</code>.</p>
-<p>Every file SACI creates or changes is shown as a change (<code>+</code> lines added, <code>-</code> lines removed, with a total), and <code>/undo</code> puts the files back. Programs a command leaves running in the background are stopped when the request ends.</p>
+<p>For file changes tracked in the current chat, <code>/undo</code> restores the previous contents or removes a newly created file. A command or external program can make changes outside this history. Keep a backup of important work.</p>
+<h3 id="table-inputs">Protect the original tables</h3>
+<p>Give the result its own filename and name each source. For example, try <code>Build totals.csv from orders.csv and returns.csv. Show net units per item. Keep items with zero units.</code></p>
+<p>For supported requests with one destination and local CSV, TSV, JSON or JSONL files in the current folder, generated Python and shell commands work on temporary copies. SACI discards the result if a source copy changes. Only the named output can be saved from that temporary folder. Check the totals before using them.</p>
+<p>This protection covers a specific file operation. In-place edits, subfolders and projects that need other files can use the normal tools. Commands can still access paths outside the temporary folder.</p>
+<h3 id="recovery">Resume after an interruption</h3>
+<p>SACI keeps one recovery point per folder for local plans with named files. A plan can read and write files, verify the result and answer. Single actions, plans using an attached reading, and plans that run commands, browse the web or call connectors do not qualify for recovery across restarts.</p>
+<ol>
+<li>Open a fresh chat in the same folder with the same SACI profile.</li>
+<li>Enter <code>/run</code> to see which steps finished. If a tracked file has changed, review the folder and start a fresh plan.</li>
+<li>Enter <code>/run continue</code> to proceed from the next step, or <code>/run discard</code> to clear the plan and keep your files.</li>
+</ol>
+<p>The local checkpoint can contain the request, step descriptions and results, including excerpts from local files. SACI removes it on completion. Set <code>SACI_NO_CHECKPOINTS=1</code> before starting SACI to disable saving and opening checkpoints.</p>
 <h3>Staying in control</h3>
-<div class="tablewrap"><table><thead><tr><th>What</th><th>How</th><th>Meaning</th></tr></thead><tbody><tr><td>Preview a plan</td><td><code>/plan &lt;task&gt;</code></td><td>Shows the steps without doing anything</td></tr><tr><td>Run or resume</td><td><code>/run</code></td><td>Carries out the previewed plan, or continues after a step failed</td></tr><tr><td>Auto mode</td><td>Shift+Tab to cycle</td><td>Safe actions, such as reading, run without asking. Others ask first</td></tr><tr><td>Ask mode</td><td>Shift+Tab to cycle</td><td>Every action asks for your permission first</td></tr><tr><td>Plan mode</td><td>Shift+Tab to cycle</td><td>Nothing runs. SACI only describes what it would do</td></tr><tr><td>Stop</td><td>Ctrl+C</td><td>Interrupts the current answer or action and returns to the chat</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>What</th><th>How</th><th>Meaning</th></tr></thead><tbody><tr><td>Preview a plan</td><td><code>/plan &lt;task&gt;</code></td><td>Shows the steps before execution</td></tr><tr><td>Run or resume</td><td><code>/run</code></td><td>Runs the current plan. After a restart, shows a saved plan for review</td></tr><tr><td>Auto mode</td><td>Shift+Tab to cycle</td><td>Safe actions, such as reading, run without asking. Others ask first</td></tr><tr><td>Ask mode</td><td>Shift+Tab to cycle</td><td>Every action asks for your permission first</td></tr><tr><td>Plan mode</td><td>Shift+Tab to cycle</td><td>Nothing runs. SACI only describes what it would do</td></tr><tr><td>Stop</td><td>Ctrl+C</td><td>Interrupts the current answer or action and returns to the chat</td></tr></tbody></table></div>
 <h3>From the terminal</h3>
 <pre><code>saci do &quot;Convert data.json to a CSV file named people.csv&quot;
 saci do --plan-only &quot;Convert data.json to a CSV file named people.csv&quot; </code></pre>
@@ -367,7 +379,7 @@ saci mcp add-remote learn https://learn.microsoft.com/api/mcp
 saci do &quot;Use the files connector to list the folders it may access.&quot; </code></pre>
 <p>In the chat, <code>/mcp</code>, <code>/mcp tools &lt;name&gt;</code> and <code>/mcp suggest &lt;task&gt;</code> do the same. In auto mode, SACI uses a connector's read-only tools without asking and asks before any other action.</p></section><section id="models"><h2>Parameter counts</h2>
 <p>The standard installer includes <strong>4 billion parameters</strong>. Start with 8 GB of memory. Run <code>saci pull</code> to see available downloads. In chat, enter <code>/model</code> to list installed options, then choose one by number.</p>
-<p>The <strong>27 billion parameter</strong> setup requires at least 16 GB of memory and separately prepared local files. The 0.4.3 installer and download catalog provide the 4B options only.</p>
+<p>The <strong>27 billion parameter</strong> setup requires at least 16 GB of memory and separately prepared local files. The installer and download catalog provide the 4B options only.</p>
 </section><section id="web"><h2>The browser chat</h2>
 <pre><code>saci web
 saci web --port 9000
