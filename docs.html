@@ -114,7 +114,7 @@
   <p class="lead">Everything SACI can do, with examples, in plain language. No technical background is needed.</p>
 </div>
 <div class="layout">
-  <aside class="toc"><a href="#goal">What SACI is</a><a href="#who">Who it is for</a><a href="#scenarios">Business scenarios</a><a href="#start">Getting started</a><a href="#release-0-3-1">What's new in 0.3.1</a><a href="#marketplace">Experts Marketplace &amp; Packs</a><a href="#plugins">Office, Google, Browser &amp; Hardware Plugins</a><a href="#usb">Universal USB &amp; Mobile</a><a href="#ways">Three ways to use it</a><a href="#ask">Ask questions</a><a href="#docs">Work with documents</a><a href="#tasks">Get tasks done</a><a href="#teach">Teach and correct</a><a href="#share">Keep and share what it learned</a><a href="#tools">Connect other tools</a><a href="#models">Models</a><a href="#web">The browser chat</a><a href="#privacy">Privacy: what stays and what leaves</a><a href="#ref">Command reference</a><a href="#limits">Limits to keep in mind</a><a href="#help">Troubleshooting</a></aside>
+  <aside class="toc"><a href="#goal">What SACI is</a><a href="#who">Who it is for</a><a href="#scenarios">Business scenarios</a><a href="#start">Getting started</a><a href="#release-0-4-0">What's new in 0.4.0</a><a href="#release-0-3-1">What's new in 0.3.1</a><a href="#marketplace">Experts Marketplace &amp; Packs</a><a href="#plugins">Office, Google, Browser &amp; Hardware Plugins</a><a href="#usb">Universal USB &amp; Mobile</a><a href="#ways">Three ways to use it</a><a href="#ask">Ask questions</a><a href="#docs">Work with documents</a><a href="#tasks">Get tasks done</a><a href="#teach">Teach and correct</a><a href="#share">Keep and share what it learned</a><a href="#tools">Connect other tools</a><a href="#models">Models</a><a href="#web">The browser chat</a><a href="#privacy">Privacy: what stays and what leaves</a><a href="#ref">Command reference</a><a href="#limits">Limits to keep in mind</a><a href="#help">Troubleshooting</a></aside>
   <main class="doc"><section id="goal"><h2>What SACI is</h2>
 <p class="lead">SACI is an AI assistant that runs on your own computer. Its goal is simple: give you the help of a modern AI model for your daily work, without sending your information to anyone and without paying for each question.</p>
 <p>You talk to it in plain language. It can answer questions, read documents of any length and answer questions about them, write text and code, and carry out tasks on your computer such as creating files or analysing a spreadsheet export.</p>
@@ -177,8 +177,26 @@ saci do &quot;Read the notes in client-acme and write open-actions.md with one l
 <h3>Check the installation</h3>
 <pre><code>saci doctor</code></pre>
 <p>This prints the version, where SACI keeps its files, which model is installed and whether it is ready.</p></section>
+<section id="release-0-4-0"><h2>What's new in SACI 0.4.0</h2>
+<p>SACI 0.4.0 reaches <strong>98/100 (98.0%)</strong> on the real-user 100-task business benchmark (<strong>19/20 = 95.0% Advanced</strong>, 6 of 8 business layers at 100%), expands the <a href="experts.html">Experts Marketplace</a> to <strong>19 verified downloadable experts</strong>, adds automatic cross-OS GPU-to-CPU fallback, and introduces the optional abliterated <strong>Pro 27B Ternary</strong> profile.</p>
+<ul>
+<li><strong>Option A — Fast 4B Default + Shared-Latent <code>.smoe</code> (<code>97/100 → 98/100</code>):</strong> Ships <code>saci-4b-q4-qkv5-abl</code> (2.4 GB, ~50 t/s, weight-abliterated 0% refusals) alongside 7 newly promoted <code>.smoe</code> experts including <code>web-api-builder-smoe-v2</code> (bringing <code>devops-and-apis</code> to <strong>13/13 = 100%</strong>), <code>data-extractor-intro-smoe-v2</code>, <code>finance-tax-simples-smoe-v2</code>, <code>finance-tax-reforma-smoe-v2</code> (<strong>13/13 = 100%</strong>), and the full 3-tier Legal &amp; HR suite (<strong>12/12 = 100%</strong>).</li>
+<li><strong>Option B — Optional Pro 27B Ternary Profile (<code>saci-pro-27b-tq1-abl</code>):</strong> Runs <code>LoyalAI/loyal-6gb</code> (27B 1.58-bit ternary, 6.16 GB) across macOS (native Metal <code>TQ1_0</code>), Linux (CUDA/Vulkan/CPU), and Windows (CUDA/Vulkan/CPU) via SACI's pure-Rust <code>PrismBackend</code>. Enforces mandatory SHA-256 verification of the calibrated directional orthogonal refusal-ablation vector (<code>loyal-6gb-ablate-v2.gguf</code>, <code>1/67 = 1.49% &lt;= 2.0%</code> refusals, <code>24/24</code> quality preserved) and refuses to run un-abliterated.</li>
+<li><strong>Automatic GPU Detection &amp; Seamless CPU Fallback:</strong> Both the 4B default engine and the Pro 27B backend automatically offload to Metal, CUDA, or Vulkan when available and fall back cleanly to CPU (<code>n_gpu_layers=0</code>) on CPU-only machines or GPU OOM. Override anytime with <code>SACI_CPU=1</code> or <code>SACI_GPU_LAYERS=N</code>.</li>
+<li><strong>Pure-Rust Expert Alignment &amp; Runtime Fixes:</strong> Ported Procrustes + exact Hungarian + multi-start FAQ/2-opt QAP alignment into pure Rust (zero Python/SciPy runtime dependencies), added working-directory <code>PYTHONPATH</code> injection for local package tests, HTTP 3xx redirect verification, URL-aware API probing, and smarter multi-file Python package handling. <strong>454/454 Rust unit tests</strong> passing.</li>
+</ul>
+<h3>Using the Optional Pro 27B Profile (16+ GB RAM)</h3>
+<pre><code># Build the cross-OS Prism + TQ1_0 + orthogonal ablation runtime (macOS Metal / Linux CUDA/Vulkan / Windows)
+./saci/packaging/build-pro-runtime.sh
+
+# Run SACI on the optional abliterated Pro 27B ternary model (automatic GPU -> CPU fallback)
+saci --model saci-pro-27b-tq1-abl
+
+# Force CPU-only mode on any machine (works for both 4B default and Pro 27B)
+SACI_CPU=1 saci --model saci-4b-q4-qkv5-abl</code></pre>
+</section>
 <section id="release-0-3-1"><h2>What's new in SACI 0.3.1</h2>
-<p>SACI 0.3.1 ships the native <strong>INTACT-JEPA Growing MoE (<code>.smoe</code>)</strong> runtime, automatic multi-step complexity escalation, one-command business packs, the Hugging Face-style <a href="experts.html">Experts Marketplace</a>, and universal cross-OS USB boot.</p>
+<p>SACI 0.3.1 ships the native <strong>Shared-Latent Growing MoE (<code>.smoe</code>)</strong> runtime, automatic multi-step complexity escalation, one-command business packs, the Hugging Face-style <a href="experts.html">Experts Marketplace</a>, and universal cross-OS USB boot.</p>
 <ul>
 <li><strong>Native Cross-OS <code>.smoe</code> Experts:</strong> Runs 4-bit stochastic (<code>SMOE04ST</code>) and 8-bit (<code>SMOE0001</code>) experts in-place on stock <code>llama.cpp</code> across macOS, Linux, Windows, and Android with multi-core CPU parallelism, Zero-Expert gating (<code>0%</code> everyday drift), and <code>0.00%</code> overhead when no expert is installed.</li>
 <li><strong>Automatic <code>L1 → L2 → L3</code> Escalation:</strong> With <code>SACI_EXPERT_ESCALATE=1</code>, failed verification retries automatically climb installed Basic → Intermediate → Advanced experts in RAM without reloading the base model.</li>

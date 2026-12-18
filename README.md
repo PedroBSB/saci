@@ -1,6 +1,6 @@
-# SACI — Collaborative, Fast, Unlimited-Context Local Agents (v0.3.1)
+# SACI — Collaborative, Fast, Unlimited-Context Local Agents (v0.4.0)
 
-SACI (Superior Automaton for Collaborative Intelligence) runs fast, private AI agents locally on your CPU or GPU with flat 0.28 GB context memory (1M+ tokens, no truncation), modular 360°-JEPA Growing MoE (`.smoe`) experts, collaborative team sharing, and universal cross-OS USB boot.
+SACI (Superior Automaton for Collaborative Intelligence) runs fast, private AI agents locally on your CPU or GPU with flat 0.28 GB context memory (1M+ tokens, no truncation), modular shared-latent Growing MoE (`.smoe`) experts (**98/100** real-user business benchmark, **19 verified experts**), automatic cross-OS GPU-to-CPU fallback, optional abliterated **Pro 27B Ternary** (`saci-pro-27b-tq1-abl`), collaborative team sharing, and universal cross-OS USB boot.
 
 Install (the program and the default model, about 2.6 GB):
 
@@ -11,7 +11,7 @@ irm https://raw.githubusercontent.com/PedroBSB/saci/main/install/install.ps1 | i
 
 - Website & Experts Marketplace: https://pedrobsb.github.io/saci/ (`site/index.html`, `site/experts.html`, `site/experts.json`)
 - User documentation: https://pedrobsb.github.io/saci/docs.html (`site/docs.html`)
-- Release notes: [RELEASE-0-3-1.md](RELEASE-0-3-1.md)
+- Release notes: [v0.4.0 Release](https://github.com/PedroBSB/saci/releases/tag/v0.4.0) · [Docs: What's new in 0.4.0](https://pedrobsb.github.io/saci/docs.html#release-0-4-0)
 
 To take SACI offline on a **Universal Cross-OS USB drive** (macOS, Linux, Windows, and Android Termux sharing one copy of `model.gguf`, `latent_basis.bin`, and `.smoe` experts):
 ```
