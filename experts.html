@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SACI Experts Marketplace — Superior Automaton for Collaborative Intelligence</title>
-<meta name="description" content="Discover, download, benchmark, upvote, comment, and publish modular SACI .smoe experts organized by Category, Sub-Category, and Complexity Level (Basic, Intermediate, Advanced).">
+<meta name="description" content="Find SACI experts for writing, coding, data analysis and everyday work. Search by skill and install just what you need.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' shape-rendering='crispEdges'%3E%3Crect x='30' y='4' width='2' height='1' fill='%23E3262E'/%3E%3Crect x='29' y='5' width='2' height='1' fill='%23E3262E'/%3E%3Crect x='28' y='6' width='3' height='1' fill='%23E3262E'/%3E%3Crect x='24' y='7' width='6' height='1' fill='%23E3262E'/%3E%3Crect x='13' y='8' width='8' height='1' fill='%239E1520'/%3E%3Crect x='21' y='8' width='8' height='1' fill='%23E3262E'/%3E%3Crect x='9' y='9' width='2' height='1' fill='%239E1520'/%3E%3Crect x='11' y='9' width='16' height='1' fill='%23E3262E'/%3E%3Crect x='6' y='11' width='19' height='5' fill='%23E3262E'/%3E%3Crect x='3' y='16' width='25' height='4' fill='%23E3262E'/%3E%3Crect x='2' y='20' width='27' height='4' fill='%23E3262E'/%3E%3C/svg%3E">
 <style>
   :root {
@@ -228,7 +228,7 @@
     background: var(--accent-soft); color: var(--accent); border: 0; cursor: pointer;
   }
 
-  /* HF-style Dense 2-Column Model Cards */
+  /* HF-style Dense 2-Column Expert detailss */
   .cards-grid {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
   }
@@ -262,7 +262,6 @@
   .tag.inter { background: var(--amber-soft); color: var(--amber); border-color: transparent; }
   .tag.adv { background: var(--violet-soft); color: var(--violet); border-color: transparent; }
   .tag.verified { background: var(--blue-soft); color: var(--blue); border-color: transparent; }
-  .tag.smoe { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
 
   .bench-line {
     font-size: 12.5px; color: var(--text); background: var(--bg-elev);
@@ -287,7 +286,7 @@
   .stat-pill { font-size: 12px; color: var(--muted); padding: 4px 6px; font-variant-numeric: tabular-nums; }
   .card-acts { display: flex; gap: 6px; }
 
-  /* Modals (Detail Model Card + Upload Expert) */
+  /* Modals (Detail Expert details + Upload Expert) */
   .backdrop {
     position: fixed; inset: 0; z-index: 100;
     background: rgba(0, 0, 0, 0.58); backdrop-filter: blur(4px);
@@ -329,7 +328,7 @@
   .kv .k { font-size: 11.5px; color: var(--muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.04em; }
   .kv .v { font-size: 14px; font-weight: 700; margin-top: 3px; word-break: break-word; }
 
-  /* Comments inside Model Card */
+  /* Comments inside Expert details */
   .comment-item {
     border: 1px solid var(--line); background: var(--bg-elev); border-radius: 10px;
     padding: 12px 14px; margin-bottom: 10px;
@@ -361,15 +360,28 @@
   }
   .toast[hidden] { display: none; }
 
+  #filterToggle { display: none; }
+  main, .ecard, .sidebar, .toolbar, .hub-head > div { min-width: 0; overflow-wrap: anywhere; }
   @media (max-width: 1020px) {
     .cards-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 820px) {
-    .hub-shell { grid-template-columns: 1fr; }
+    .hub-shell { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    #filterToggle { display: block; }
+    #filterToggle[aria-expanded="false"] + aside { display: none; }
+    .brand .sub { display: none; }
+    .wrap-wide { padding: 0 14px; }
+    .btn { padding-inline: 9px; }
+    .app-hint { display: none; }
+    .pack-chip { white-space: normal; }
+    .search-wrap { min-width: 0; }
+    .cards-grid { grid-template-columns: minmax(0, 1fr); }
+    .bench-line { flex-wrap: wrap; }
     aside.sidebar { position: static; max-height: none; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
     .form-grid { grid-template-columns: 1fr; }
     nav.links { display: none; }
   }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -399,7 +411,8 @@
 <div class="wrap-wide">
   <div class="hub-shell">
     <!-- Left Sticky Facet Sidebar (Hugging Face /models structure) -->
-    <aside class="sidebar" aria-label="Filter experts">
+    <button class="btn secondary" type="button" id="filterToggle" aria-expanded="false" aria-controls="filters">Show filters</button>
+    <aside id="filters" class="sidebar" aria-label="Filter experts">
       <div class="filter-block">
         <div class="filter-title">
           <span>Complexity Level</span>
@@ -414,7 +427,7 @@
       </div>
 
       <div class="filter-block">
-        <div class="filter-title"><span>Module Format</span></div>
+        <div class="filter-title"><span>Package type</span></div>
         <div id="formatFilters"></div>
       </div>
 
@@ -431,11 +444,11 @@
       <div class="hub-head">
         <div>
           <h1>Experts Marketplace</h1>
-          <p>Lightweight <strong>INTACT-JEPA</strong> &amp; Growing MoE <code>.smoe</code> experts across 9 categories—download, benchmark, vote, comment, or publish your own.</p>
+          <p>Find a specialist for your work. Filter by task and experience level, then copy the install command.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <a class="btn secondary" href="experts.json" download="saci-experts.json">Download Catalog JSON</a>
-          <button class="btn primary" id="openUploadBtn2" type="button">Upload / Share Expert</button>
+          <a class="btn secondary" href="docs.html#marketplace">Install guide</a>
         </div>
       </div>
 
@@ -473,7 +486,7 @@
   </div>
 </div>
 
-<!-- Expert Detail / Model Card Modal -->
+<!-- Expert Detail / Expert details Modal -->
 <div class="backdrop" id="detailModal" hidden role="dialog" aria-modal="true" aria-labelledby="detailTitle">
   <div class="modal">
     <div class="modal-head">
@@ -484,9 +497,9 @@
       <button class="close-btn" id="closeDetail" type="button" aria-label="Close">×</button>
     </div>
     <div class="modal-tabs" role="tablist">
-      <button class="mtab active" data-mtab="overview" type="button">Model Card</button>
+      <button class="mtab active" data-mtab="overview" type="button">Expert details</button>
       <button class="mtab" data-mtab="install" type="button">Use in SACI</button>
-      <button class="mtab" data-mtab="bench" type="button">Benchmarks &amp; Specs</button>
+      <button class="mtab" data-mtab="bench" type="button">Test results</button>
       <button class="mtab" data-mtab="comments" type="button" id="commentsTabBtn">Comments &amp; Reviews</button>
     </div>
     <div class="modal-body" id="detailBody"></div>
@@ -510,7 +523,7 @@
       </div>
       <form id="uploadForm">
         <div class="form-grid">
-          <div class="field"><label>Expert ID (slug)</label><input id="upId" required placeholder="e.g. stripe-billing-smoe"></div>
+          <div class="field"><label>Expert ID (slug)</label><input id="upId" required placeholder="e.g. stripe-billing"></div>
           <div class="field"><label>Display Name</label><input id="upName" required placeholder="e.g. Stripe Billing &amp; Webhooks"></div>
           <div class="field"><label>Author / Organization</label><input id="upAuthor" required placeholder="e.g. your-github-handle"></div>
           <div class="field">
@@ -524,12 +537,10 @@
           <div class="field"><label>Category</label><select id="upCategory"></select></div>
           <div class="field"><label>Sub-Category</label><select id="upSubcategory"></select></div>
           <div class="field">
-            <label>Module Format</label>
+            <label>Package type</label>
             <select id="upFormat">
-              <option value="INTACT-JEPA .smoe">INTACT-JEPA .smoe</option>
-              <option value="Growing MoE .smoe">Growing MoE .smoe</option>
-              <option value="Collaborative Pack">Collaborative Pack (RL + Rules + Q&amp;A)</option>
-              <option value="LoRA Adapter">LoRA Adapter</option>
+              <option value="Expert">Individual expert</option>
+              <option value="Collaborative Pack">Collaborative pack</option>
             </select>
           </div>
           <div class="field"><label>Download URL (.tar.gz)</label><input id="upUrl" type="url" placeholder="https://github.com/you/repo/releases/download/v1/expert.tar.gz"></div>
@@ -597,7 +608,7 @@
   }
 
   function fmtParams(p) {
-    if (!p) return "Pack";
+    if (!p) return "Unavailable";
     if (p >= 1e9) return (p / 1e9).toFixed(1) + "B";
     if (p >= 1e6) return (p / 1e6).toFixed(1) + "M";
     return Math.round(p / 1e3) + "K";
@@ -665,13 +676,28 @@
     return "intermediate";
   }
 
+  function packageType(e) {
+    return e.format === "Collaborative Pack" ? "Collaborative Pack" : "Expert";
+  }
+
+  function score(e) {
+    return typeof e.benchmark_score === "number" ? "Test score " + e.benchmark_score + "%" : "No score available";
+  }
+
+  var filtersButton = document.getElementById("filterToggle");
+  filtersButton.addEventListener("click", function () {
+    var open = this.getAttribute("aria-expanded") !== "true";
+    this.setAttribute("aria-expanded", String(open));
+    this.textContent = open ? "Hide filters" : "Show filters";
+  });
+
   function matchesFilters(e, ignore) {
     var f = state.filters;
     ignore = ignore || {};
     if (!ignore.level && f.level && levelKey(e) !== f.level) return false;
     if (!ignore.category && f.category && e.category !== f.category) return false;
     if (!ignore.subcategory && f.subcategory && e.subcategory !== f.subcategory) return false;
-    if (!ignore.format && f.format && e.format !== f.format) return false;
+    if (!ignore.format && f.format && packageType(e) !== f.format) return false;
     if (f.verifiedOnly && e.status !== "verified") return false;
     if (f.usbOnly && !e.usb_ready) return false;
     if (f.communityOnly && !e.is_community) return false;
@@ -743,12 +769,12 @@
     });
 
     // 3. Formats
-    var fmts = ["", "INTACT-JEPA .smoe", "Growing MoE .smoe", "LoRA Adapter", "Collaborative Pack"];
+    var fmts = ["", "Expert", "Collaborative Pack"];
     var ff = document.getElementById("formatFilters");
     ff.innerHTML = '<div class="cat-list">' + fmts.map(function (fm) {
-      var cnt = list.filter(function (e) { return (!fm || e.format === fm) && matchesFilters(e, { format: true }); }).length;
+      var cnt = list.filter(function (e) { return (!fm || packageType(e) === fm) && matchesFilters(e, { format: true }); }).length;
       return '<button class="cat-item' + (state.filters.format === fm ? ' active' : '') + '" data-fmt="' + esc(fm) + '" type="button">' +
-        '<span>' + (fm || "All Formats") + '</span><span class="cnt">' + cnt + '</span></button>';
+        '<span>' + (fm || "All packages") + '</span><span class="cnt">' + cnt + '</span></button>';
     }).join("") + '</div>';
     ff.querySelectorAll("button").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -799,7 +825,7 @@
     if (state.filters.category) chips.push({ k: "category", label: "Category: " + state.filters.category });
     if (state.filters.subcategory) chips.push({ k: "subcategory", label: "Sub-Category: " + state.filters.subcategory });
     if (state.filters.level) chips.push({ k: "level", label: "Level: " + LEVEL_META[state.filters.level].label });
-    if (state.filters.format) chips.push({ k: "format", label: "Format: " + state.filters.format });
+    if (state.filters.format) chips.push({ k: "format", label: "Type: " + state.filters.format });
     if (state.filters.verifiedOnly) chips.push({ k: "verifiedOnly", label: "Verified Only" });
     if (state.filters.usbOnly) chips.push({ k: "usbOnly", label: "USB Ready" });
     if (state.filters.communityOnly) chips.push({ k: "communityOnly", label: "Community" });
@@ -839,18 +865,17 @@
       return '<article class="ecard" id="card-' + esc(e.id) + '">' +
         '<div>' +
           '<div class="ecard-top">' +
-            '<div class="ecard-id" data-open="' + esc(e.id) + '"><span class="auth">' + esc(e.author || "saci-official") + ' / </span>' + esc(e.id) + '</div>' +
+            '<div class="ecard-id" data-open="' + esc(e.id) + '"><span class="auth">' + esc(e.author || "saci-official") + '</span></div>' +
             '<span class="tag ' + lv.cls + '">' + lv.badge + '</span>' +
           '</div>' +
           '<div class="ecard-title" data-open="' + esc(e.id) + '">' + esc(e.name) + '</div>' +
           '<div class="badges-row">' +
             statusBadge +
-            '<span class="tag smoe">' + esc(e.format || "Growing MoE .smoe") + '</span>' +
             '<span class="tag">' + esc(e.category) + ' › ' + esc(e.subcategory) + '</span>' +
             (e.usb_ready ? '<span class="tag">USB Ready</span>' : '') +
           '</div>' +
           '<p class="ecard-desc">' + esc(e.description) + '</p>' +
-          '<div class="bench-line"><span>' + esc(e.benchmark || "Benchmarked on SACI 4B") + '</span><span class="dims">' + fmtParams(e.expert_params) + ' · ' + fmtBytes(e.bytes) + '</span></div>' +
+          '<div class="bench-line"><span>' + esc(score(e)) + '</span><span class="dims">' + (e.expert_params ? fmtParams(e.expert_params) + ' parameters' : '') + '</span></div>' +
         '</div>' +
         '<div class="ecard-foot">' +
           '<div class="stats-row">' +
@@ -860,7 +885,7 @@
           '</div>' +
           '<div class="card-acts">' +
             '<button class="btn xs secondary" data-copy-cmd="saci expert add ' + esc(e.id) + '" type="button">Copy CLI</button>' +
-            '<button class="btn xs primary" data-open="' + esc(e.id) + '" type="button">Model Card</button>' +
+            '<button class="btn xs primary" data-open="' + esc(e.id) + '" type="button">Expert details</button>' +
           '</div>' +
         '</div>' +
       '</article>';
@@ -905,7 +930,7 @@
     syncUrl();
   }
 
-  // Expert Detail Modal (HF Model Card)
+  // Expert Detail Modal (HF Expert details)
   function openDetail(id, tab) {
     var e = allExperts().find(function (x) { return x.id === id; });
     if (!e) return;
@@ -913,7 +938,7 @@
     state.activeTab = tab || "overview";
     var lv = LEVEL_META[levelKey(e)];
     document.getElementById("detailMetaTop").innerHTML =
-      esc(e.author || "saci-official") + " / <strong>" + esc(e.id) + "</strong> · " +
+      esc(e.author || "saci-official") + " · " +
       esc(e.category) + " › " + esc(e.subcategory) + " · <span class='tag " + lv.cls + "'>" + lv.badge + "</span>";
     document.getElementById("detailTitle").textContent = e.name;
     document.querySelectorAll(".mtab").forEach(function (t) {
@@ -940,7 +965,7 @@
       body.innerHTML =
         '<p style="font-size:15.5px;margin-top:0">' + esc(e.description) + '</p>' +
         '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">' +
-          '<button class="btn primary" id="mdCopyInstall" type="button">Copy: saci expert add ' + esc(e.id) + '</button>' +
+          '<button class="btn primary" id="mdCopyInstall" type="button">Copy install command</button>' +
           '<a class="btn secondary" href="' + esc(dlUrl) + '" target="_blank" rel="noopener">Download .tar.gz (' + fmtBytes(e.bytes) + ')</a>' +
           '<button class="stat-btn' + (voted ? ' voted' : '') + '" id="mdVoteBtn" type="button" style="padding:8px 14px">▲ Upvote (' + getVotesCount(e) + ')</button>' +
         '</div>' +
@@ -948,37 +973,32 @@
           '<div class="kv"><div class="k">Category</div><div class="v">' + esc(e.category) + '</div></div>' +
           '<div class="kv"><div class="k">Sub-Category</div><div class="v">' + esc(e.subcategory) + '</div></div>' +
           '<div class="kv"><div class="k">Level</div><div class="v">' + LEVEL_META[levelKey(e)].badge + '</div></div>' +
-          '<div class="kv"><div class="k">Format</div><div class="v">' + esc(e.format || "Growing MoE .smoe") + '</div></div>' +
           '<div class="kv"><div class="k">Parameters</div><div class="v">' + fmtParams(e.expert_params) + '</div></div>' +
-          '<div class="kv"><div class="k">Base Model</div><div class="v">' + esc(e.base_model || "saci-4b-q4-qkv5-abl") + '</div></div>' +
           '<div class="kv"><div class="k">Version &amp; Updated</div><div class="v">v' + esc(e.version || "0.4.0") + ' · ' + esc(e.last_update || "2026-12-17") + '</div></div>' +
           '<div class="kv"><div class="k">USB Boot</div><div class="v">' + (e.usb_ready ? "100% Offline &amp; Remount-Safe" : "Standard") + '</div></div>' +
         '</div>' +
         '<h3 style="margin:16px 0 6px;font-size:15px">Tags</h3>' +
-        '<div class="badges-row">' + (e.tags || []).map(function (t) { return '<span class="tag">#' + esc(t) + '</span>'; }).join("") + '</div>';
+        '';
       document.getElementById("mdCopyInstall").addEventListener("click", function () { copyText("saci expert add " + e.id, "CLI install"); });
       document.getElementById("mdVoteBtn").addEventListener("click", function () { toggleVote(e.id); });
     } else if (state.activeTab === "install") {
       body.innerHTML =
-        '<h3>Install from Terminal (Hot-Swaps Immediately)</h3>' +
-        '<pre class="codebox">saci expert add ' + esc(e.id) + '</pre>' +
-        '<h3>Install Inside SACI Chat (Zero Restart)</h3>' +
-        '<pre class="codebox">/experts add ' + esc(e.id) + '</pre>' +
-        (e.pack_id ? '<h3>Install Complete L1 → L2 → L3 Business Pack</h3><pre class="codebox">saci expert pack ' + esc(e.pack_id) + '</pre>' : '') +
-        '<h3>Install Offline from USB Drive or Local Folder</h3>' +
-        '<pre class="codebox">saci expert add /Volumes/USB/SACI/packs/' + esc(e.file || (e.id + ".tar.gz")) + '</pre>' +
-        '<h3>Test Routing Without Loading Weights</h3>' +
-        '<pre class="codebox">saci expert explain "your real prompt here"</pre>';
+        '<h3>Install an expert</h3>' +
+        '<p>Copy the command and paste it into a terminal. From chat, use the chat command instead.</p>' +
+        '<button class="btn primary" id="copyTerminal" type="button">Copy terminal command</button> ' +
+        '<button class="btn secondary" id="copyChat" type="button">Copy chat command</button>' +
+        (e.pack_id ? '<h3>Install the full pack</h3><pre class="codebox">saci expert pack ' + esc(e.pack_id) + '</pre>' : '') +
+        '<h3>Install offline</h3><p>Replace the path below with the location of your downloaded file.</p>' +
+        '<pre class="codebox">saci expert add /path/to/expert.tar.gz</pre>' +
+        '<h3>Check which expert a prompt would use</h3>' +
+        '<pre class="codebox">saci expert explain "your prompt here"</pre>';
+      document.getElementById("copyTerminal").onclick = function () { copyText("saci expert add " + e.id, "install command"); };
+      document.getElementById("copyChat").onclick = function () { copyText("/experts add " + e.id, "chat command"); };
     } else if (state.activeTab === "bench") {
       body.innerHTML =
-        '<h3>Empirical Verification</h3>' +
-        '<div class="bench-line" style="font-size:14px;padding:12px 14px"><strong>' + esc(e.benchmark || "Pending evaluation") + '</strong><span>Status: ' + esc(e.status || "training") + '</span></div>' +
-        '<div class="kv-grid">' +
-          '<div class="kv"><div class="k">SHA-256 Checksum</div><div class="v" style="font-family:monospace;font-size:12px">' + esc(e.sha256 || "Verified on release publish") + '</div></div>' +
-          '<div class="kv"><div class="k">Zero-Expert Gating</div><div class="v">0% drift on everyday chat</div></div>' +
-          '<div class="kv"><div class="k">Escalation Tier</div><div class="v">Auto-climbs L1 → L2 → L3 on check failures</div></div>' +
-        '</div>' +
-        (e.smoe ? '<h3>.smoe Latent Spec</h3><pre class="codebox">' + esc(JSON.stringify(e.smoe, null, 2)) + '</pre>' : '');
+        '<h3>' + esc(score(e)) + '</h3>' +
+        '<p>Results apply to the tasks tested for this expert. Different experts may have different tests.</p>' +
+        '<h3>Download checksum</h3><pre class="codebox">' + esc(e.sha256 || "Unavailable") + '</pre>';
     } else if (state.activeTab === "comments") {
       var listHtml = comments.length
         ? comments.map(function (c) {
@@ -1066,11 +1086,8 @@
       sha256: document.getElementById("upSha").value.trim() || null,
       version: "1.0.0",
       last_update: new Date().toISOString().slice(0, 10),
-      base_model: "saci-4b-q4-qkv5-abl",
-      expert_params: 5898240,
-      bytes: 3500000,
-      status: "verified",
-      usb_ready: true,
+      status: "community",
+      usb_ready: false,
       is_community: true,
       tags: ["community", document.getElementById("upCategory").value.toLowerCase().split(" ")[0]]
     };
@@ -1081,7 +1098,6 @@
     document.getElementById("uploadModal").hidden = false;
   }
   document.getElementById("openUploadBtn").addEventListener("click", openUpload);
-  document.getElementById("openUploadBtn2").addEventListener("click", openUpload);
   document.getElementById("closeUpload").addEventListener("click", function () { document.getElementById("uploadModal").hidden = true; });
   document.getElementById("uploadModal").addEventListener("click", function (ev) { if (ev.target === this) this.hidden = true; });
 
@@ -1106,7 +1122,7 @@
         if (rec.description) document.getElementById("upDesc").value = rec.description;
         if (rec.smoe_sha256 || rec.lora_sha256) document.getElementById("upSha").value = rec.smoe_sha256 || rec.lora_sha256;
         if (rec.complexity_tier) document.getElementById("upLevel").value = rec.complexity_tier;
-        if (rec.smoe) document.getElementById("upFormat").value = "INTACT-JEPA .smoe";
+        document.getElementById("upFormat").value = packageType(rec);
         showToast("Loaded metadata from " + file.name);
       } catch (_) {
         showToast("Could not parse JSON file");

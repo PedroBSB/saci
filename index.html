@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SACI — Superior Automaton for Collaborative Intelligence</title>
-<meta name="description" content="SACI runs fast, collaborative, unlimited-context AI agents locally on your laptop, phone, or USB drive. Modular Growing MoE (.smoe) experts that learn from your team and share in one file.">
+<meta name="description" content="SACI is a local assistant for documents, spreadsheets and coding projects. Choose the experts you need, teach corrections and work offline.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' shape-rendering='crispEdges'%3E%3Crect x='30' y='4' width='2' height='1' fill='%23E3262E'/%3E%3Crect x='29' y='5' width='2' height='1' fill='%23E3262E'/%3E%3Crect x='28' y='6' width='3' height='1' fill='%23E3262E'/%3E%3Crect x='24' y='7' width='6' height='1' fill='%23E3262E'/%3E%3Crect x='13' y='8' width='8' height='1' fill='%239E1520'/%3E%3Crect x='21' y='8' width='8' height='1' fill='%23E3262E'/%3E%3Crect x='9' y='9' width='2' height='1' fill='%239E1520'/%3E%3Crect x='11' y='9' width='16' height='1' fill='%23E3262E'/%3E%3Crect x='8' y='10' width='1' height='1' fill='%239E1520'/%3E%3Crect x='9' y='10' width='16' height='1' fill='%23E3262E'/%3E%3Crect x='6' y='11' width='1' height='1' fill='%239E1520'/%3E%3Crect x='7' y='11' width='18' height='1' fill='%23E3262E'/%3E%3Crect x='5' y='12' width='1' height='1' fill='%239E1520'/%3E%3Crect x='6' y='12' width='20' height='1' fill='%23E3262E'/%3E%3Crect x='4' y='13' width='1' height='1' fill='%239E1520'/%3E%3Crect x='5' y='13' width='21' height='1' fill='%23E3262E'/%3E%3Crect x='26' y='13' width='1' height='1' fill='%239E1520'/%3E%3Crect x='4' y='14' width='1' height='1' fill='%239E1520'/%3E%3Crect x='5' y='14' width='22' height='1' fill='%23E3262E'/%3E%3Crect x='3' y='15' width='1' height='1' fill='%239E1520'/%3E%3Crect x='4' y='15' width='23' height='1' fill='%23E3262E'/%3E%3Crect x='27' y='15' width='1' height='1' fill='%239E1520'/%3E%3Crect x='3' y='16' width='1' height='1' fill='%239E1520'/%3E%3Crect x='4' y='16' width='24' height='1' fill='%23E3262E'/%3E%3Crect x='2' y='17' width='1' height='1' fill='%239E1520'/%3E%3Crect x='3' y='17' width='25' height='1' fill='%23E3262E'/%3E%3Crect x='28' y='17' width='1' height='1' fill='%239E1520'/%3E%3Crect x='2' y='18' width='1' height='1' fill='%239E1520'/%3E%3Crect x='3' y='18' width='25' height='1' fill='%23E3262E'/%3E%3Crect x='28' y='18' width='1' height='1' fill='%239E1520'/%3E%3Crect x='2' y='19' width='1' height='1' fill='%239E1520'/%3E%3Crect x='3' y='19' width='26' height='1' fill='%23E3262E'/%3E%3Crect x='2' y='20' width='11' height='1' fill='%23E3262E'/%3E%3Crect x='13' y='20' width='3' height='1' fill='%239E1520'/%3E%3Crect x='16' y='20' width='13' height='1' fill='%23E3262E'/%3E%3Crect x='1' y='21' width='1' height='1' fill='%239E1520'/%3E%3Crect x='2' y='21' width='6' height='1' fill='%23E3262E'/%3E%3Crect x='8' y='21' width='2' height='1' fill='%239E1520'/%3E%3Crect x='19' y='21' width='2' height='1' fill='%239E1520'/%3E%3Crect x='21' y='21' width='8' height='1' fill='%23E3262E'/%3E%3Crect x='1' y='22' width='1' height='1' fill='%239E1520'/%3E%3Crect x='2' y='22' width='4' height='1' fill='%23E3262E'/%3E%3Crect x='6' y='22' width='1' height='1' fill='%239E1520'/%3E%3Crect x='22' y='22' width='1' height='1' fill='%239E1520'/%3E%3Crect x='23' y='22' width='6' height='1' fill='%23E3262E'/%3E%3Crect x='1' y='23' width='1' height='1' fill='%239E1520'/%3E%3Crect x='2' y='23' width='3' height='1' fill='%23E3262E'/%3E%3Crect x='24' y='23' width='5' height='1' fill='%23E3262E'/%3E%3Crect x='1' y='24' width='1' height='1' fill='%239E1520'/%3E%3Crect x='2' y='24' width='2' height='1' fill='%23E3262E'/%3E%3Crect x='25' y='24' width='1' height='1' fill='%239E1520'/%3E%3Crect x='26' y='24' width='3' height='1' fill='%23E3262E'/%3E%3Crect x='1' y='25' width='1' height='1' fill='%239E1520'/%3E%3Crect x='2' y='25' width='1' height='1' fill='%23E3262E'/%3E%3Crect x='26' y='25' width='3' height='1' fill='%23E3262E'/%3E%3Crect x='1' y='26' width='2' height='1' fill='%239E1520'/%3E%3Crect x='27' y='26' width='2' height='1' fill='%239E1520'/%3E%3C/svg%3E">
 <style>
   :root {
@@ -173,26 +173,14 @@
   .term-body {
     padding: 18px 20px; min-height: 270px;
     font: 13.5px/1.62 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    white-space: pre-wrap; overflow-x: auto;
+    overflow-x: auto;
   }
   .t-cmd { color: #ff7379; font-weight: 700; }
   .t-dim { color: #8c8a85; }
   .t-ok { color: #34d399; }
   .t-hi { color: #fbbf24; }
+  .t-pane { white-space: pre-wrap; overflow-wrap: anywhere; }
   .t-pane[hidden] { display: none; }
-
-  /* KPI Metrics Strip */
-  .kpi-strip {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
-    padding: 28px 0 12px; border-top: 1px solid var(--line);
-  }
-  .kpi {
-    background: var(--bg-elev); border: 1px solid var(--line);
-    border-radius: var(--radius); padding: 20px;
-  }
-  .kpi .num { font-size: 32px; font-weight: 850; letter-spacing: -0.02em; line-height: 1.1; }
-  .kpi .lbl { font-weight: 700; font-size: 14.5px; margin: 6px 0 4px; }
-  .kpi p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
 
   /* Sections */
   section { padding: 72px 0; border-top: 1px solid var(--line); }
@@ -206,7 +194,7 @@
 
   .grid { display: grid; gap: 18px; }
   .g2 { grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); }
-  .g3 { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); }
   .g4 { grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); }
   .card {
     background: var(--bg-card); border: 1px solid var(--line);
@@ -214,48 +202,16 @@
   }
   .card.soft { background: var(--bg-elev); }
   .card p { margin: 0; color: var(--muted); font-size: 15px; }
-  .badge {
-    display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 700;
-    padding: 3px 9px; border-radius: 999px; margin-bottom: 10px;
-  }
-  .badge.basic { background: var(--green-soft); color: var(--green); }
-  .badge.inter { background: var(--amber-soft); color: var(--amber); }
-  .badge.adv { background: var(--violet-soft); color: var(--violet); }
-  .badge.red { background: var(--accent-soft); color: var(--accent); }
-
-  /* Marketplace Category Showcase */
-  .cat-card {
-    display: flex; flex-direction: column; justify-content: space-between;
-    background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 20px; text-decoration: none; color: inherit; transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s;
-  }
-  .cat-card:hover {
-    border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-md); text-decoration: none;
-  }
-  .cat-card h3 { font-size: 16.5px; margin: 0 0 6px; color: var(--text); }
-  .cat-card p { font-size: 14px; color: var(--muted); margin: 0 0 14px; }
-  .cat-levels { display: flex; gap: 6px; flex-wrap: wrap; }
-  .cat-levels span {
-    font-size: 11px; font-weight: 650; padding: 2px 8px; border-radius: 6px;
-    background: var(--bg-elev); border: 1px solid var(--line); color: var(--muted);
-  }
-
-  /* Tables & Memory Bars */
-  .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-card); }
-  table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 580px; }
-  th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-  tr:last-child td { border-bottom: 0; }
-  th { font-size: 13px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; background: var(--bg-elev); }
-  td.us { font-weight: 720; color: var(--text); }
-  .barcell { display: flex; align-items: center; gap: 10px; min-width: 190px; }
-  .barcell span { white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 14px; }
-  .bar { height: 10px; border-radius: 5px; flex: 0 0 auto; max-width: calc(100% - 76px); }
-  .bar.std { background: var(--line-strong); }
-  .bar.saci { background: var(--accent); }
-
+  .card { min-width: 0; display: flex; flex-direction: column; }
+  .card > a { margin-top: auto; padding-top: 18px; font-weight: 650; }
+  a.card:hover { border-color: var(--accent); text-decoration: none; }
+  section, article, [id] { scroll-margin-top: 110px; }
+  .grid { margin-top: 26px; }
+  .resources { display: flex; gap: 8px 24px; flex-wrap: wrap; }
+  .install-help { margin: 22px 0 10px; }
   /* Install Code Blocks */
-  .install-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
-  .install-box {
+  .install-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px; }
+  .install-box { min-width: 0;
     background: var(--bg-elev); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px;
   }
   .install-box .os { font-weight: 750; font-size: 14.5px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
@@ -297,11 +253,15 @@
 
   @media (max-width: 900px) {
     .hero-grid { grid-template-columns: 1fr; }
-    .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     nav.links { display: none; }
   }
   @media (max-width: 600px) {
-    .kpi-strip { grid-template-columns: 1fr; }
+    .term-head { flex-wrap: wrap; }
+    .term-tabs { gap: 0; }
+    .term-dots { display: none; }
+    .nav-actions { gap: 5px; }
+    header { gap: 6px; }
+    .brand { gap: 5px; }
     .legend { grid-template-columns: 1fr; text-align: center; }
     .mascot { margin: 0 auto; width: 96px; }
     .hero { padding: 36px 0 40px; }
@@ -318,6 +278,7 @@
   }
   .mobile-nav a.market-pill { color: var(--accent); background: var(--accent-soft); }
   @media (max-width: 900px) { .mobile-nav { display: flex; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -327,16 +288,13 @@
       <a class="brand" href="./">
         <svg class="logo" viewBox="0 0 32 56" shape-rendering="crispEdges" role="img" aria-label="SACI mascot"><rect x="30" y="0" width="2" height="1" fill="#E3262E"/><rect x="29" y="1" width="2" height="1" fill="#E3262E"/><rect x="28" y="2" width="3" height="1" fill="#E3262E"/><rect x="24" y="3" width="6" height="1" fill="#E3262E"/><rect x="13" y="4" width="8" height="1" fill="#9E1520"/><rect x="21" y="4" width="8" height="1" fill="#E3262E"/><rect x="9" y="5" width="2" height="1" fill="#9E1520"/><rect x="11" y="5" width="16" height="1" fill="#E3262E"/><rect x="6" y="7" width="19" height="4" fill="#E3262E"/><rect x="4" y="11" width="23" height="5" fill="#E3262E"/><rect x="2" y="16" width="27" height="4" fill="#E3262E"/><rect x="5" y="20" width="21" height="10" fill="#3a2a22"/><rect x="8" y="22" width="2" height="2" fill="#F5F0E8"/><rect x="20" y="22" width="2" height="2" fill="#F5F0E8"/><rect x="13" y="28" width="5" height="2" fill="#F5F0E8"/><rect x="10" y="33" width="11" height="14" fill="#E3262E"/><rect x="16" y="47" width="4" height="7" fill="#3a2a22"/></svg>
         SACI<span class="dot">.</span>
-        <span class="ver">v0.4.0</span>
+        <span class="ver">v0.4.1</span>
       </a>
-      <nav class="links">
-        <a href="#pillars">Architecture</a>
-        <a href="#plugins">Plugins &amp; Devices</a>
-        <a href="#marketplace">Categories</a>
-        <a href="#benchmarks">Benchmarks</a>
-        <a href="#install">Install &amp; USB</a>
+      <nav class="links" aria-label="Main">
+        <a href="#pillars">How it works</a>
+        <a href="#plugins">Plugins</a>
+        <a href="experts.html">Experts</a>
         <a href="docs.html">Docs</a>
-        <a class="market-pill" href="experts.html">Experts Marketplace</a>
       </nav>
       <div class="nav-actions">
         <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark mode">Theme</button>
@@ -345,11 +303,9 @@
     </header>
   </div>
   <div class="mobile-nav">
-    <a class="market-pill" href="experts.html">Experts Marketplace</a>
-    <a href="#pillars">Architecture</a>
-    <a href="#collaborative">Learn &amp; Share</a>
-    <a href="#benchmarks">Benchmarks</a>
-    <a href="#install">Install</a>
+    <a href="#pillars">How it works</a>
+    <a href="#plugins">Plugins</a>
+    <a href="experts.html">Experts</a>
     <a href="docs.html">Docs</a>
   </div>
 </div>
@@ -358,369 +314,132 @@
 <section class="hero" style="border-top:0">
   <div class="hero-grid">
     <div>
-      <div class="pill"><span class="live-dot"></span> SACI 0.4.0 · 98/100 Benchmark · 19 Verified Experts · 4B Default + Pro 27B</div>
-      <h1>Collaborative, fast, <span class="hl">unlimited-context</span> local agents.</h1>
-      <p class="lead">
-        Run private, verifiable AI agents on the laptops, workstations, phones, and USB drives you already own.
-        Plug in lightweight Growing MoE experts (<code>.smoe</code>), teach them once with <code>/teach</code>, <code>/rule</code>, or RL, and share the intelligence across your entire team in a single file.
-      </p>
+      <a class="pill" href="docs.html#release-0-4-1"><span class="live-dot"></span> What’s new in 0.4.1 →</a>
+      <h1>A local assistant that <span class="hl">learns from you.</span></h1>
+      <p class="lead">Ask questions about your files, check a spreadsheet or finish a coding project. SACI runs on your device and remembers the corrections you choose to teach it.</p>
       <div class="hero-ctas">
-        <a class="btn primary" href="#install">Install SACI 0.4.0</a>
-        <a class="btn secondary" href="experts.html">Explore Experts Marketplace →</a>
-        <a class="btn secondary" href="docs.html">Read Documentation</a>
+        <a class="btn primary" href="#install">Install SACI</a>
+        <a class="btn secondary" href="docs.html#start">Quick start →</a>
       </div>
-      <div class="trust-strip">
-        <span>✓ 100% Offline &amp; Air-Gapped</span>
-        <span>✓ Flat 0.28 GB Memory (1M+ tokens)</span>
-        <span>✓ macOS · Linux · Windows · Android · USB</span>
-      </div>
+      <div class="trust-strip">4B parameters by default · 27B optional</div>
     </div>
-
-    <div class="term-shell" aria-label="Interactive SACI terminal showcase">
+    <div class="term-shell" aria-label="Example conversations">
       <div class="term-head">
-        <div class="term-dots"><i></i><i></i><i></i></div>
-        <div class="term-tabs" role="tablist">
-          <button class="term-tab active" data-pane="pane-moe" type="button">Growing MoE</button>
-          <button class="term-tab" data-pane="pane-os" type="button">OS &amp; Device Ops</button>
-          <button class="term-tab" data-pane="pane-ctx" type="button">Unlimited Context</button>
-          <button class="term-tab" data-pane="pane-collab" type="button">Learn &amp; Share</button>
+        <div class="term-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="term-tabs" role="group" aria-label="Choose an example">
+          <button class="term-tab active" data-pane="pane-data" aria-pressed="true" type="button">Data</button>
+          <button class="term-tab" data-pane="pane-files" aria-pressed="false" type="button">Documents</button>
+          <button class="term-tab" data-pane="pane-code" aria-pressed="false" type="button">Code</button>
         </div>
       </div>
       <div class="term-body">
-<div class="t-pane" id="pane-moe"><span class="t-cmd">$ saci expert pack engineering</span>
-<span class="t-ok">✓</span> installed code-editor-intro-smoe-v2   <span class="t-dim">(Basic L1 · 3.3 MB · 8/10 blind, 98.7% held)</span>
-<span class="t-ok">✓</span> installed debugger-test-smoe-v2       <span class="t-dim">(Intermediate L2 · 8.0 MB · 97.1% held)</span>
-<span class="t-ok">✓</span> installed multi-file-architect-smoe-v2 <span class="t-dim">(Advanced L3 · 17.7 MB · 96.3% held)</span>
+        <div class="t-pane" id="pane-data"><span class="t-dim">Example · Team sales</span>
 
-<span class="t-cmd">$ saci do "Refactor billing/ and make all pytest checks pass"</span>
-<span class="t-dim">⎿ routed to code-editor-intro-smoe-v2 (3.5% overhead, 0 model reload)</span>
-<span class="t-hi">⎿ check found 2 cross-module issues -> auto-escalating to L2 debugger-test-smoe-v2</span>
-<span class="t-ok">● All 18 pytest assertions passing. Zero cloud API calls.</span></div>
-<div class="t-pane" id="pane-os" hidden><span class="t-cmd">$ saci expert pack os-device-ops</span>
-<span class="t-ok">✓</span> installed os-shell-basic-smoe        <span class="t-dim">(Basic L1 · 3.3 MB · PowerShell/cmd/zsh/sh/Termux)</span>
-<span class="t-ok">✓</span> installed os-shell-intermediate-smoe <span class="t-dim">(Intermediate L2 · 8.0 MB · Drivers, Wi-Fi/DNS, udev)</span>
-<span class="t-ok">✓</span> installed os-shell-advanced-smoe     <span class="t-dim">(Advanced L3 · 17.7 MB · INTACT-JEPA · Full Device Setup)</span>
+<span class="t-cmd">You</span>  Red sold 3 units, Blue sold 8 and Red sold another 4. Who sold more?
 
-<span class="t-cmd">$ saci do "Install CH340/Flipper drivers, join Wi-Fi, and bootstrap this device"</span>
-<span class="t-dim">⎿ Windows 7-11 (pnputil/netsh/wmic) · macOS (networksetup) · Linux (modprobe/udev/SysVinit)</span>
-<span class="t-dim">⎿ Android Termux/ADB · iOS iSH · Arduino/ESP32 (arduino-cli) · Flipper Zero (0483:5740)</span>
-<span class="t-ok">● Verified with --dry-run / -WhatIf safety &amp; JSON health summary.</span></div>
-<div class="t-pane" id="pane-ctx" hidden><span class="t-cmd">$ saci read contracts-2026/ --save legal.smem</span>
-<span class="t-dim">Reading 1,140,000 tokens (1,750 pages) in constant 0.28 GB RAM...</span>
-<span class="t-ok">✓</span> Saved portable reading: legal.smem <span class="t-dim">(no context truncation)</span>
+<span class="t-ok">SACI</span> Blue sold one more unit than Red.
 
-<span class="t-cmd">$ saci ask "Which MSAs auto-renew within 30 days with an uncapped indemnity?" --mem legal.smem</span>
-<span class="t-ok">● Found 3 matching contracts (Acme MSA §9.2, Northstar §14.1, Apex §7.4)</span>
-<span class="t-dim">⎿ Recommended expert: Contract Clause Review [Legal &amp; HR · Intermediate]</span>
-<span class="t-dim">  /experts add contract-review-smoe-v2</span></div>
-<div class="t-pane" id="pane-collab" hidden><span class="t-cmd">&gt; /rule Always guard SQL denominators with NULLIF(denom, 0)</span>
-<span class="t-cmd">&gt; /teach Our fiscal year starts February 1 on a 4-4-5 calendar.</span>
-<span class="t-cmd">&gt; /learn-from-experts human</span>
-<span class="t-ok">✓</span> Verified Q&amp;A, rules, RL bandit arms &amp; .sacik cards persisted locally.
+     Blue   ████████  8
+     Red    ███████   7</div>
+        <div class="t-pane" id="pane-files" hidden><span class="t-dim">Example · Project notes</span>
 
-<span class="t-cmd">$ saci expert share team-analytics team-analytics.tar.gz</span>
-<span class="t-ok">✓</span> Packaged checksum-verified archive <span class="t-dim">(private chat history excluded)</span>
+<span class="t-cmd">You</span>  When is the review, and who needs to attend?
 
-<span class="t-dim"># On any colleague's Mac, Linux, Windows, or USB drive:</span>
-<span class="t-cmd">$ saci expert add team-analytics.tar.gz</span>
-<span class="t-ok">✓</span> Ready immediately on the next matching request.</div>
+<span class="t-ok">SACI</span> Tuesday at 14:30. Bring the design lead and the project owner.
+
+<span class="t-dim">From meeting-notes.txt, “Next steps”</span></div>
+        <div class="t-pane" id="pane-code" hidden><span class="t-dim">Example · Python project</span>
+
+<span class="t-cmd">You</span>  Write a function to clean up tags. Ignore blanks, case and duplicates. Return a sorted list.
+
+<span class="t-ok">SACI</span> I added normalize() to normalize.py.
+
+     [" C ", "b", "", "B"] → ["b", "c"]</div>
       </div>
-    </div>
-  </div>
-
-  <div class="kpi-strip">
-    <div class="kpi">
-      <div class="num">$0</div>
-      <div class="lbl">Per Question or Token</div>
-      <p>Run unlimited queries on hardware you already own. No metering, no rate limits, no cloud lock-in.</p>
-    </div>
-    <div class="kpi">
-      <div class="num">0.28 GB</div>
-      <div class="lbl">Flat Context Memory</div>
-      <p>Constant memory at 13K, 256K, or 1M+ tokens — zero truncation, zero out-of-memory cliffs.</p>
-    </div>
-    <div class="kpi">
-      <div class="num">60 tok/s</div>
-      <div class="lbl">Fast Native Runtime</div>
-      <p>0.1s time-to-first-token on Apple Silicon with only 3.5% overhead when a <code>.smoe</code> expert activates.</p>
-    </div>
-    <div class="kpi">
-      <div class="num">3.3 MB</div>
-      <div class="lbl">Modular .smoe Experts</div>
-      <p>Plug in INTACT-JEPA latent experts by category &amp; level. Zero-Expert gating keeps everyday chat untouched.</p>
     </div>
   </div>
 </section>
 
 <section id="pillars">
-  <div class="eyebrow">Architecture</div>
-  <h2>Four capabilities cloud AI and standard local models cannot combine</h2>
-  <p class="sec-lead">SACI replaces monolithic data-center inference with a fast, modular local agent runtime built on stock <code>llama.cpp</code> and Rust.</p>
-  <div class="grid g4">
-    <div class="card">
-      <span class="badge red">Unlimited Context</span>
-      <h3>Read entire archives with flat RAM</h3>
-      <p>Standard models grow memory linearly until they hit a hard context ceiling. SACI streams arbitrarily long documents and codebases in a fixed 0.28 GB footprint and recalls exact passages on demand.</p>
-    </div>
-    <div class="card">
-      <span class="badge adv">Growing MoE (.smoe)</span>
-      <h3>Scale complexity with plug-in experts</h3>
-      <p>Start lightweight on a 2.6 GB base model. Add 3–18 MB <code>.smoe</code> experts across Basic (L1), Intermediate (L2), and Advanced (L3) levels. Failed checks auto-escalate L1 → L2 → L3 in RAM with zero model reload.</p>
-    </div>
-    <div class="card">
-      <span class="badge basic">Collaborative Learning</span>
-      <h3>Teach once. Upgrade the whole team.</h3>
-      <p>Correct SACI with <code>/teach</code>, <code>/correct</code>, <code>/rule</code>, outside models via <code>/learn-from-experts</code>, and local RL. Export everything into one verified <code>.tar.gz</code> with <code>saci expert share</code>—private history never leaves your device.</p>
-    </div>
-    <div class="card">
-      <span class="badge inter">Cross-OS &amp; Universal USB</span>
-      <h3>One USB stick. Any operating system.</h3>
-      <p>Run natively on macOS (Metal/Intel), Linux (CPU/Vulkan), Windows (CPU/Vulkan), and Android (Termux). Build a single universal USB drive where every OS shares one copy of your model and experts offline.</p>
-    </div>
+  <div class="eyebrow">How it works</div>
+  <h2>Choose what SACI learns</h2>
+  <div class="grid g3">
+    <article class="card" id="marketplace">
+      <h3>Add a specialist</h3>
+      <p>Pick from 19 verified experts for work such as writing, data analysis and software development. SACI can suggest one when a task needs it.</p>
+      <a href="experts.html">Browse experts →</a>
+    </article>
+    <article class="card">
+      <h3>Teach a correction</h3>
+      <p>Use <code>/teach</code> after a reply. For example, tell SACI your team’s fiscal year starts in February so it can recall that answer next time.</p>
+      <a href="docs.html#teach">Teach SACI →</a>
+    </article>
+    <article class="card" id="collaborative">
+      <h3>Share with your team</h3>
+      <p>Export useful answers and rules for colleagues. You decide which material goes into the file and who gets a copy.</p>
+      <a href="docs.html#share">Share knowledge →</a>
+    </article>
   </div>
 </section>
 
 <section id="plugins">
-  <div class="eyebrow">Plugins &amp; Everywhere Execution</div>
-  <h2>Works inside the apps you use daily—and on any hardware</h2>
-  <p class="sec-lead">One local authenticated plugin API (<code>saci plugins serve</code> on <code>127.0.0.1</code>) powers Microsoft Office, Google Workspace, your browser, phones, USB sticks, and hardware companions—with zero cloud uploads.</p>
+  <div class="eyebrow">Plugins</div>
+  <h2>Work in the apps you already use</h2>
+  <p class="sec-lead">Select text, cells or slides. Ask for an edit, a formula or a draft, then review the result before inserting it.</p>
   <div class="grid g3">
-    <div class="card">
-      <span class="badge red">Microsoft Office Add-In</span>
-      <h3>Word, Excel &amp; PowerPoint</h3>
-      <p>One native Office task pane served locally over HTTPS (<code>https://localhost:8766</code>). Draft Word paragraphs, generate exact Excel formulas &amp; tables, and build PowerPoint slide decks directly from your open document—100% offline. Setup: <code>saci plugins install &amp;&amp; saci plugins serve</code>.</p>
-    </div>
-    <div class="card">
-      <span class="badge basic">Google Workspace Add-On</span>
-      <h3>Google Docs, Sheets &amp; Slides</h3>
-      <p>One Apps Script sidebar (<code>saci/plugins/google</code>) connecting directly to your local SACI instance via per-install token (<code>saci plugins token</code>). Summarize 200-page Docs, write Sheets formulas, and generate Slides decks without sending data to third-party AI APIs.</p>
-    </div>
-    <div class="card">
-      <span class="badge adv">Browser Extension</span>
-      <h3>Chrome, Edge, Firefox &amp; Safari</h3>
-      <p>Native side-panel extension (<code>saci/plugins/browser</code>) that reads the current tab, answers questions over long web pages with flat memory, drafts replies, and proposes live HTML/CSS/JS edits using your local SACI model and experts.</p>
-    </div>
-    <div class="card soft">
-      <span class="badge inter">Universal USB &amp; Any OS</span>
-      <h3>macOS, Linux, Windows &amp; Android</h3>
-      <p>Carry one universal USB drive (<code>prepare-usb.py</code>) holding native binaries for Apple Silicon, Intel Mac, Linux x64/ARM64, Windows x64, and Android ARM64 (Termux/USB-OTG), all sharing one single copy of your GGUF model, <code>latent_basis.bin</code>, and <code>.smoe</code> experts.</p>
-    </div>
-    <div class="card soft">
-      <span class="badge basic">Mobile Phones</span>
-      <h3>Android Native + iOS Local Web</h3>
-      <p>Run natively on Android via Termux (<code>aarch64-linux-android</code>, 0.035 GB mobile memory mode), or open <code>saci web</code> on iPhone/iPad over your local network with full unlimited-context reading and installed experts.</p>
-    </div>
-    <div class="card soft">
-      <span class="badge adv">Hardware Companions</span>
-      <h3>Flipper Zero &amp; Arduino / ESP32</h3>
-      <p>Connect Flipper Zero (USB-CDC serial &amp; BadUSB launcher) and Arduino/ESP32 boards (<code>SaciClient.h</code> + USB Serial bridge) directly to SACI’s offline local plugin API—turning pocket microcontrollers into zero-cloud AI interfaces paired with a host or USB SACI node.</p>
-    </div>
-  </div>
-</section>
-
-<section id="marketplace">
-  <div class="eyebrow">Experts Marketplace · 9 Categories · 19 Verified Downloads</div>
-  <h2>Modular experts by Category, Sub-Category, and Complexity Level</h2>
-  <p class="sec-lead">Browse, benchmark, upvote, comment, download, or publish community experts—or let SACI automatically suggest the exact Basic, Intermediate, or Advanced expert when a project needs it.</p>
-  <div class="grid g3">
-    <a class="cat-card" href="experts.html?category=Software+Engineering">
-      <div>
-        <h3>Software Engineering</h3>
-        <p>In-place code editing, traceback debugging, pytest suites, Git workflows, and multi-file Python architecture. <strong>All 3 tiers (L1–L3) verified.</strong></p>
-      </div>
-      <div class="cat-levels"><span>Basic L1 ✓</span><span>Intermediate L2 ✓</span><span>Advanced L3 ✓</span></div>
-    </a>
-    <a class="cat-card" href="experts.html?category=OS%2C+Shell+%26+Device+Setup">
-      <div>
-        <h3>OS, Shell &amp; Device Setup <span class="badge basic" style="margin:0 0 0 6px;vertical-align:middle">NEW</span></h3>
-        <p>PowerShell 5.1/7, cmd.exe (Win7–11), macOS, modern &amp; legacy Linux, Android Termux/ADB, iOS, Arduino/ESP32 &amp; Flipper Zero: drivers, internet &amp; full device setup.</p>
-      </div>
-      <div class="cat-levels"><span>Basic L1 ✓</span><span>Intermediate L2 ✓</span><span>Advanced L3 ✓</span></div>
-    </a>
-    <a class="cat-card" href="experts.html?category=DevOps+%26+APIs">
-      <div>
-        <h3>DevOps &amp; APIs</h3>
-        <p>Shell &amp; terminal ops, validated Docker/Terraform/YAML configs, and FastAPI + SQLite web services. <strong>All 3 tiers verified (13/13 = 100%).</strong></p>
-      </div>
-      <div class="cat-levels"><span>Basic L1 ✓</span><span>Intermediate L2 ✓</span><span>Advanced L3 ✓</span></div>
-    </a>
-    <a class="cat-card" href="experts.html?category=Office+%26+Documents">
-      <div>
-        <h3>Office &amp; Documents</h3>
-        <p>Executive emails &amp; mailbox triage, Word/PowerPoint/PDF generation, and repository-grounded technical docs. <strong>All 3 tiers verified.</strong></p>
-      </div>
-      <div class="cat-levels"><span>Basic L1 ✓</span><span>Intermediate L2 ✓</span><span>Advanced L3 ✓</span></div>
-    </a>
-    <a class="cat-card" href="experts.html?category=Data+%26+Spreadsheets">
-      <div>
-        <h3>Data &amp; Spreadsheets</h3>
-        <p>Strict JSON/CSV extraction, live-formula Excel workbooks (openpyxl), and paginated web scraping pipelines.</p>
-      </div>
-      <div class="cat-levels"><span>Basic L1 ✓</span><span>Intermediate L2</span><span>Advanced L3</span></div>
-    </a>
-    <a class="cat-card" href="experts.html?category=Finance+%26+Tax">
-      <div>
-        <h3>Finance &amp; Tax</h3>
-        <p>Decimal-exact business math, Brazilian SME tax (Simples Nacional/MEI), and IBS/CBS tax reform compliance. <strong>13/13 = 100% live.</strong></p>
-      </div>
-      <div class="cat-levels"><span>Basic L1</span><span>Intermediate L2 ✓</span><span>Advanced L3 ✓</span></div>
-    </a>
-    <a class="cat-card" href="experts.html?category=SQL+%26+Analytics">
-      <div>
-        <h3>SQL &amp; Analytics</h3>
-        <p>Schema-first SQLite/PostgreSQL queries, NULL-safe KPI joins, recursive CTEs, and window-function BI reports.</p>
-      </div>
-      <div class="cat-levels"><span>Basic L1</span><span>Intermediate L2</span><span>Advanced L3</span></div>
-    </a>
-    <a class="cat-card" href="experts.html?category=Growth+%26+CRM+Ops">
-      <div>
-        <h3>Growth &amp; CRM Ops</h3>
-        <p>PII-safe customer support triage, CRM lead deduplication &amp; scoring, and ARR/NRR/SLA revenue operations.</p>
-      </div>
-      <div class="cat-levels"><span>Basic L1</span><span>Intermediate L2</span><span>Advanced L3</span></div>
-    </a>
-    <a class="cat-card" href="experts.html?category=Legal+%26+HR">
-      <div>
-        <h3>Legal &amp; HR</h3>
-        <p>Air-gapped HR onboarding handbooks, NDA/MSA clause extraction, and GDPR/LGPD/SOC2 DPA audits. <strong>All 3 tiers verified (12/12 = 100%).</strong></p>
-      </div>
-      <div class="cat-levels"><span>Basic L1 ✓</span><span>Intermediate L2 ✓</span><span>Advanced L3 ✓</span></div>
-    </a>
-  </div>
-  <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center">
-    <a class="btn primary" href="experts.html">Open Full Experts Marketplace →</a>
-    <a class="btn secondary" href="experts.html?upload=1">Upload / Publish an Expert</a>
-    <span style="color:var(--muted);font-size:14.5px">In SACI chat: type <code>/search-model &lt;topic&gt;</code> or let SACI suggest upgrades automatically.</span>
-  </div>
-</section>
-
-<section id="collaborative">
-  <div class="eyebrow">Collaborative Intelligence</div>
-  <h2>One person solves a problem. Every colleague’s agent gets smarter.</h2>
-  <p class="sec-lead">With cloud chatbots, every correction disappears in a private browser tab. SACI turns verified knowledge, rules, RL skills, and trained <code>.smoe</code> weights into portable, checksummed team assets.</p>
-  <div class="grid g3">
-    <div class="card soft">
-      <h3>1. Learn from Users &amp; External Experts</h3>
-      <p>Use <code>/teach</code>, <code>/correct</code>, and <code>/rule</code> directly in chat—or let <code>/learn-from-experts</code> consult a human specialist, Claude, or ChatGPT only when SACI is uncertain. Every verified answer is reused offline forever at $0.</p>
-    </div>
-    <div class="card soft">
-      <h3>2. Train Lightweight Local .smoe Weights</h3>
-      <p>SACI pairs <strong>INTACT-JEPA</strong> (SIGReg anti-collapse + dual-scale goal intent + zero-init folded gates + accuracy-guarded pruning) with <strong>RAFT-GRPO</strong> on unbounded context (<code>--max-len 0</code>), producing 3–18 MB Q4 experts that hot-swap in milliseconds.</p>
-    </div>
-    <div class="card soft">
-      <h3>3. Share Privately or via the Marketplace</h3>
-      <p>Run <code>saci expert share &lt;id&gt; file.tar.gz</code> to bundle weights, shared latent basis, RL bandits, rules, Q&amp;A, and checks—excluding personal logs. Colleagues install with one command: <code>saci expert add &lt;file|URL&gt;</code>.</p>
-    </div>
-  </div>
-</section>
-
-<section id="benchmarks">
-  <div class="eyebrow">Empirical Results</div>
-  <h2>Measured speed, memory, and expert accuracy</h2>
-  <p class="sec-lead">Every figure below is measured directly on local hardware (Apple M1 Max, <code>saci-4b-q4-qkv5-abl</code>)—no synthetic cherry-picking.</p>
-
-  <h3 style="margin-top:8px">Constant context memory vs. standard local LLMs</h3>
-  <div class="tablewrap" style="margin-bottom:32px">
-    <table>
-      <thead><tr><th>Document Length</th><th>Standard 4B Model (Full KV Cache)</th><th>SACI Local Agent</th></tr></thead>
-      <tbody>
-        <tr><td>13,000 tokens (~20 pages)</td><td><div class="barcell"><div class="bar std" style="width:1.4%"></div><span>1.8 GB</span></div></td><td class="us"><div class="barcell"><div class="bar saci" style="width:0.8%"></div><span>0.28 GB</span></div></td></tr>
-        <tr><td>52,000 tokens (~80 pages)</td><td><div class="barcell"><div class="bar std" style="width:5.4%"></div><span>7.2 GB</span></div></td><td class="us"><div class="barcell"><div class="bar saci" style="width:0.8%"></div><span>0.28 GB</span></div></td></tr>
-        <tr><td>256,000 tokens (~400 pages)</td><td><div class="barcell"><div class="bar std" style="width:25.7%"></div><span>35 GB</span></div></td><td class="us"><div class="barcell"><div class="bar saci" style="width:0.8%"></div><span>0.28 GB</span></div></td></tr>
-        <tr><td>1,000,000 tokens (~1,500 pages)</td><td><div class="barcell"><div class="bar std" style="width:100%"></div><span>136 GB</span></div></td><td class="us"><div class="barcell"><div class="bar saci" style="width:0.8%"></div><span>0.28 GB</span></div></td></tr>
-        <tr><td>Longer archives</td><td>Stops at hard context limit</td><td class="us">0.28 GB, no fixed limit</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="grid g2">
-    <div class="card">
-      <h3>Verified 0.4.0 Benchmark &amp; Runtime Gates</h3>
-      <p style="margin-bottom:12px">Measured live on native Apple Metal GPU &amp; CPU fallback across real business workflows:</p>
-      <ul style="margin:0;padding-left:18px;color:var(--muted);font-size:14.5px;line-height:1.8">
-        <li><strong style="color:var(--text)">98/100 (98.0%) real-user business benchmark</strong> — <strong>79/80 (98.8%)</strong> Intermediate, <strong>19/20 (95.0%)</strong> Advanced, and <strong>6 of 8 business layers at 100%</strong> (<code>devops-and-apis</code>, <code>finance-and-tax</code>, <code>sql-analytics</code>, <code>office-and-docs</code>, <code>growth-ops</code>, <code>legal-hr</code>).</li>
-        <li><strong style="color:var(--text)">Dual abliterated model profiles (0%–1.5% refusals):</strong> Fast 2.4 GB <strong>4B Default</strong> (<code>saci-4b-q4-qkv5-abl</code>, ~50 t/s) + optional 6.16 GB <strong>Pro 27B Ternary</strong> (<code>saci-pro-27b-tq1-abl</code>, <code>1/67 = 1.49%</code> refusals, <code>24/24</code> quality) with mandatory SHA-256-verified orthogonal refusal ablation.</li>
-        <li><strong style="color:var(--text)">Automatic GPU + seamless CPU fallback</strong> across macOS (Metal/CPU), Linux (CUDA/Vulkan/CPU), and Windows (CUDA/Vulkan/CPU) — zero crash on GPU OOM or CPU-only laptops (<code>SACI_CPU=1</code>).</li>
-        <li><strong style="color:var(--text)">Pure-Rust Growing MoE &amp; Procrustes/QAP alignment:</strong> <code>0.00%</code> base overhead when idle, <code>3.3–17.7 MB</code> 4-bit <code>.smoe</code> modules, zero Python/SciPy runtime dependencies.</li>
-        <li><strong style="color:var(--text)">454/454 Rust unit tests</strong> + <strong>19 verified downloadable experts</strong> + USB mount-relocation + collaborative share gates passing.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Team Economics (1,000 Questions / Day)</h3>
-      <p style="margin-bottom:14px">150-page document workflows across a department:</p>
-      <div class="tablewrap">
-        <table style="min-width:0">
-          <thead><tr><th>Approach</th><th>Monthly Cost</th><th>Data Leaves?</th></tr></thead>
-          <tbody>
-            <tr><td>Leading Cloud API</td><td>~$18,000</td><td>Yes</td></tr>
-            <tr><td>Cloud API + Prompt Cache</td><td>~$4,500</td><td>Yes</td></tr>
-            <tr><td>Rented Cloud GPU</td><td>~$1,100</td><td>To cloud VPC</td></tr>
-            <tr><td class="us">SACI on Existing Laptops</td><td class="us">$0 usage + license</td><td class="us">Never</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
+    <a class="card" href="docs.html#office"><h3>Microsoft Office ↗</h3><p>Word, Excel and PowerPoint</p></a>
+    <a class="card" href="docs.html#google"><h3>Google Workspace ↗</h3><p>Docs, Sheets and Slides</p></a>
+    <a class="card" href="docs.html#web"><h3>Browser chat ↗</h3><p>Ask about local files in a browser tab</p></a>
   </div>
 </section>
 
 <section id="install">
-  <div class="eyebrow">Install &amp; Portable USB</div>
-  <h2>Up and running in one command</h2>
-  <p class="sec-lead">Downloads native SACI <strong>0.4.0</strong> and the default 2.4 GB abliterated model (<code>saci-4b-q4-qkv5-abl</code>), with optional 27B ternary Pro profile (<code>saci-pro-27b-tq1-abl</code>) for 16+ GB workstations. Automatic GPU acceleration with seamless CPU fallback.</p>
+  <div class="eyebrow">Installation</div>
+  <h2>Get SACI</h2>
+  <p class="sec-lead">Run the command for your system in a terminal. Allow about 6 GB of free space during installation. After the initial download you can work offline.</p>
   <div class="install-grid">
     <div class="install-box">
-      <div class="os"><span>macOS, Linux &amp; Android (Termux)</span><span class="badge basic" style="margin:0">Metal / Vulkan / CPU</span></div>
+      <div class="os"><span>macOS, Linux &amp; Android (Termux)</span></div>
       <div class="cmd-line"><code>curl -fsSL https://raw.githubusercontent.com/PedroBSB/saci/main/install/install.sh | sh</code><button class="copy-btn" type="button">Copy</button></div>
     </div>
     <div class="install-box">
-      <div class="os"><span>Windows 10 / 11 (PowerShell)</span><span class="badge inter" style="margin:0">Vulkan / CPU</span></div>
+      <div class="os"><span>Windows 10 / 11 (PowerShell)</span></div>
       <div class="cmd-line"><code>irm https://raw.githubusercontent.com/PedroBSB/saci/main/install/install.ps1 | iex</code><button class="copy-btn" type="button">Copy</button></div>
     </div>
-    <div class="install-box">
-      <div class="os"><span>Start Chat or Web UI</span><span class="badge red" style="margin:0">Interactive</span></div>
-      <div class="cmd-line"><code>saci &amp;&amp; saci web</code><button class="copy-btn" type="button">Copy</button></div>
-    </div>
-    <div class="install-box">
-      <div class="os"><span>Build a Universal Cross-OS USB Drive</span><span class="badge adv" style="margin:0">macOS + Linux + Win + Android</span></div>
-      <div class="cmd-line"><code>python3 prepare-usb.py /Volumes/USB/SACI --macos-arm64 ./saci-mac --linux-x64 ./saci-lin --android-arm64 ./saci-and --windows-x64 ./saci.exe</code><button class="copy-btn" type="button">Copy</button></div>
-    </div>
   </div>
-  <p style="color:var(--muted);font-size:14.5px;margin-top:16px">
-    All releases &amp; checksums: <a href="https://github.com/PedroBSB/saci/releases">github.com/PedroBSB/saci/releases</a> · Full setup &amp; USB guide: <a href="docs.html#usb">Documentation →</a>
-  </p>
+  <p class="install-help">Run <code>saci</code> for terminal chat or <code>saci web</code> for the browser.</p>
+  <div class="resources">
+    <a href="docs.html#usb">Portable USB setup</a>
+    <a href="https://github.com/PedroBSB/saci/releases/latest">Downloads and checksums</a>
+    <a id="benchmarks" href="docs.html#release-checks">Release test results</a>
+  </div>
 </section>
 
 <section id="legend">
   <div class="legend">
     <svg class="mascot" viewBox="0 0 32 56" shape-rendering="crispEdges" role="img" aria-label="SACI mascot from Brazilian folklore"><rect x="30" y="0" width="2" height="1" fill="#E3262E"/><rect x="29" y="1" width="2" height="1" fill="#E3262E"/><rect x="28" y="2" width="3" height="1" fill="#E3262E"/><rect x="24" y="3" width="6" height="1" fill="#E3262E"/><rect x="13" y="4" width="8" height="1" fill="#9E1520"/><rect x="21" y="4" width="8" height="1" fill="#E3262E"/><rect x="9" y="5" width="2" height="1" fill="#9E1520"/><rect x="11" y="5" width="16" height="1" fill="#E3262E"/><rect x="6" y="7" width="19" height="4" fill="#E3262E"/><rect x="4" y="11" width="23" height="5" fill="#E3262E"/><rect x="2" y="16" width="27" height="4" fill="#E3262E"/><rect x="5" y="20" width="21" height="10" fill="#3a2a22"/><rect x="8" y="22" width="2" height="2" fill="#F5F0E8"/><rect x="20" y="22" width="2" height="2" fill="#F5F0E8"/><rect x="13" y="28" width="5" height="2" fill="#F5F0E8"/><rect x="10" y="33" width="11" height="14" fill="#E3262E"/><rect x="16" y="47" width="4" height="7" fill="#3a2a22"/></svg>
     <div>
-      <div class="eyebrow">Who is SACI?</div>
-      <h2>Superior Automaton for Collaborative Intelligence</h2>
-      <p style="color:var(--muted);margin:0">
-        <strong>SACI</strong> stands for <strong>Superior Automaton for Collaborative Intelligence</strong>—inspired by <strong>Saci-Pererê</strong> from Brazilian folklore, a swift, clever guardian who moves in a whirlwind and carries his power in a red cap. Our assistant shares the same spirit: compact enough to run on any laptop, phone, or USB stick, fast enough to keep up with real work, and built so intelligence belongs to the people collaborating with it—not locked inside cloud data centers.
-      </p>
+      <h2>Where the name comes from</h2>
+      <p>SACI stands for Superior Automaton for Collaborative Intelligence. Its red cap is a nod to Saci-Pererê, a quick-witted figure in Brazilian folklore.</p>
     </div>
   </div>
 </section>
 
 <section id="faq">
-  <div class="eyebrow">FAQ</div>
-  <h2>Common questions from engineering and business teams</h2>
-  <details><summary>Does SACI send any documents or prompts to the internet?</summary><p>No. Chat, unlimited document reading, <code>.smoe</code> experts, local learning, and USB execution work 100% offline. SACI only touches the network when you explicitly ask it to (for example, <code>saci expert add &lt;URL&gt;</code>, web search, or an external teacher you configure).</p></details>
-  <details><summary>How does SACI suggest experts automatically?</summary><p>As you work, SACI estimates task complexity (Basic L1 → Intermediate L2 → Advanced L3) and checks your local catalog synced from the <a href="experts.html">Experts Marketplace</a>. When a task exceeds your installed tier or fails a check, SACI recommends the exact next expert—once per session, never nagging, and dismissible permanently.</p></details>
-  <details><summary>Can teams upload and share their own experts?</summary><p>Yes. Run <code>saci expert share &lt;id&gt; my-expert.tar.gz</code> to export locally learned rules, verified Q&amp;A, RL skills, knowledge overlays, and trained <code>.smoe</code> weights. Share it privately over a LAN/USB drive or publish it to the <a href="experts.html?upload=1">SACI Experts Marketplace</a>.</p></details>
-  <details><summary>How does universal USB boot work across macOS, Linux, and Windows?</summary><p>Use <code>prepare-usb.py</code> to bundle binaries for macOS, Linux, and Windows under <code>bin/&lt;os&gt;-&lt;arch&gt;/</code> while sharing one single copy of <code>model.gguf</code>, <code>latent_basis.bin</code>, and installed <code>.smoe</code> experts. Double-click or run <code>saci.sh</code> / <code>saci.cmd</code> on any machine—paths are 100% relative and remount-safe.</p></details>
-  <details><summary>Is SACI as strong as massive frontier cloud models?</summary><p>On everyday tasks and domain workflows equipped with <code>.smoe</code> experts, SACI delivers near-frontier accuracy at $0 per query with complete privacy and unlimited context. For open-ended frontier reasoning, you can combine SACI with <code>/learn-from-experts</code> to consult a cloud model once and keep the verified answer locally forever.</p></details>
+  <div class="eyebrow">Common questions</div>
+  <h2>Before you start</h2>
+  <details><summary>What leaves my device?</summary><p>Local questions and files are processed on your device. Online editors, web searches, external tools and outside experts use their own services. <a href="docs.html#privacy">See what gets shared</a>.</p></details>
+  <details><summary>Will SACI run on my computer?</summary><p>Start with 8 GB of memory. You can run SACI on a CPU. Apple Silicon can also use the GPU. <a href="docs.html#models">Choose a size</a>.</p></details>
+  <details><summary>Can SACI change my files?</summary><p>Project mode can edit files and run checks. Use <code>/plan</code> to preview the work or ask SACI to request approval first. <a href="docs.html#tasks">Control project actions</a>.</p></details>
 </section>
 
 <section id="licensing">
   <div class="cta">
     <div class="eyebrow">Licensing</div>
-    <h2>Free for personal, research &amp; education. Licensed for business.</h2>
-    <p class="sec-lead" style="margin:0 auto 24px">Try SACI and the Experts Marketplace today with zero usage fees. Commercial licenses include team deployment, custom expert training, and NDA source review.</p>
+    <h2>Personal and commercial use</h2>
+    <p class="sec-lead" style="margin:0 auto 24px">Noncommercial use is free. Contact us for a commercial license.</p>
     <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
       <a class="btn primary" href="mailto:pedro.melo.albuquerque@gmail.com?subject=Commercial%20license%20-%20SACI">Request a Commercial License</a>
-      <a class="btn secondary" href="experts.html">Browse Experts Marketplace</a>
       <a class="btn secondary" href="https://github.com/PedroBSB/saci/blob/main/LICENSE.md">Read License Agreement</a>
     </div>
   </div>
@@ -764,6 +483,9 @@
       document.querySelectorAll(".term-tab").forEach(function (t) { t.classList.remove("active"); });
       document.querySelectorAll(".t-pane").forEach(function (p) { p.hidden = true; });
       tab.classList.add("active");
+      document.querySelectorAll(".term-tab").forEach(function (t) {
+        t.setAttribute("aria-pressed", String(t === tab));
+      });
       var pane = document.getElementById(tab.dataset.pane);
       if (pane) pane.hidden = false;
     });
