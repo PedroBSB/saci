@@ -118,7 +118,7 @@
   <p class="lead"><a href="#start">Install SACI</a>, <a href="#ask">ask your first question</a> or <a href="#plugins">connect your editor</a>.</p>
 </div>
 <div class="layout">
-  <aside class="toc"><a href="#goal">What SACI is</a><a href="#who">Who it is for</a><a href="#scenarios">Business scenarios</a><a href="#start">Getting started</a><a href="#release-0-4-1">What’s new</a><a href="#marketplace">Expert packs</a><a href="#plugins">Plugins</a><a href="#usb">USB and mobile</a><a href="#ways">Three ways to use it</a><a href="#ask">Ask questions</a><a href="#docs">Work with documents</a><a href="#tasks">Get tasks done</a><a href="#teach">Teach and correct</a><a href="#share">Keep and share what it learned</a><a href="#tools">Connect other tools</a><a href="#models">Parameter counts</a><a href="#web">The browser chat</a><a href="#privacy">Privacy: what stays and what leaves</a><a href="#ref">Command reference</a><a href="#limits">Limits to keep in mind</a><a href="#help">Troubleshooting</a></aside>
+  <aside class="toc"><a href="#goal">What SACI is</a><a href="#who">Who it is for</a><a href="#scenarios">Business scenarios</a><a href="#start">Getting started</a><a href="#release-0-4-2">What’s new</a><a href="#marketplace">Expert packs</a><a href="#plugins">Plugins</a><a href="#usb">USB and mobile</a><a href="#ways">Three ways to use it</a><a href="#ask">Ask questions</a><a href="#docs">Work with documents</a><a href="#tasks">Get tasks done</a><a href="#teach">Teach and correct</a><a href="#share">Keep and share what it learned</a><a href="#tools">Connect other tools</a><a href="#models">Parameter counts</a><a href="#web">The browser chat</a><a href="#privacy">Privacy: what stays and what leaves</a><a href="#ref">Command reference</a><a href="#limits">Limits to keep in mind</a><a href="#help">Troubleshooting</a></aside>
   <main class="doc"><section id="goal"><h2>What SACI is</h2>
 <p class="lead">SACI works on your computer. Ask a question, attach a document or describe the project you want it to complete. For example, ask it to check a sales file, total the orders by customer and save a report.</p>
 <p>You can work offline after installation. Online tools and external services are optional. <a href="#privacy">Check what leaves your device</a>.</p></section><section id="who"><h2>Who it is for</h2>
@@ -158,7 +158,7 @@ saci do &quot;Read the notes in client-acme and write open-actions.md with one l
 <h3>What you need</h3>
 <p>A computer with 8 GB of memory or more and about 6 GB of free disk space during installation. SACI runs on Macs (Apple Silicon and Intel), Linux (x86_64 and arm64), Windows 10 or 11, and Android phones through the Termux app.</p>
 <h3>Install</h3>
-<p>The standard installer downloads the latest published version. Open a terminal (PowerShell on Windows) and run the command for your system. <a href="https://github.com/PedroBSB/saci/releases/tag/v0.4.1">SACI 0.4.1 release notes and downloads</a>.</p>
+<p>The standard installer downloads the latest published version. Open a terminal (PowerShell on Windows) and run the command for your system. <a href="https://github.com/PedroBSB/saci/releases/tag/v0.4.2">SACI 0.4.2 release notes and downloads</a>.</p>
 <p class="os">macOS, Linux and Android (Termux)</p>
 <pre><code>curl -fsSL https://raw.githubusercontent.com/PedroBSB/saci/main/install/install.sh | sh</code></pre>
 <p class="os">Windows (PowerShell)</p>
@@ -170,33 +170,55 @@ saci do &quot;Read the notes in client-acme and write open-actions.md with one l
 <p>You are now in the chat. Type a question and press Enter. Type <code>/help</code> to see the commands, <code>/about</code> for a short description, and <code>/exit</code> to leave.</p>
 <h3>Uninstall</h3>
 <p>SACI lives in one folder. Delete the <code>.saci</code> folder in your home folder and it is gone, together with its models and everything it learned. To keep what it learned, run <code>saci context export my-saci.sacictx</code> first.</p>
-<h3>Update</h3>
-<p>When a newer version is published, SACI tells you the next time you start it and asks whether to update now, later, or skip that version. You can also update whenever you like: type <code>/update</code> in the chat, or run <code>saci update</code> in the terminal. Your models, your memory and your settings are kept. To switch the check off, set <code>SACI_NO_UPDATE_CHECK=1</code>.</p>
+<h3 id="updates">Update SACI</h3>
+<p>Run <code>saci update</code> in a terminal or <code>/update</code> in chat, then restart SACI. Your models, memory and settings stay in place. On versions through 0.4.1, an earlier check on the same day could hide a new release. Use either command if the prompt hasn’t appeared.</p>
+<p>Starting with 0.4.2, each online terminal chat checks for a release at startup. During longer sessions SACI checks again between requests after an hour, or after ten minutes if the last check failed. It asks before installing anything.</p>
+<ul>
+<li><strong>Now</strong> installs the update and restarts SACI.</li>
+<li><strong>Later</strong> postpones that release until tomorrow. A newer release can still appear today.</li>
+<li><strong>Skip</strong> hides that version. You can still update manually.</li>
+</ul>
+<p>Automatic prompts are off in scripts, portable kits and offline mode. Set <code>SACI_NO_UPDATE_CHECK=1</code> to disable them in a regular terminal.</p>
 <h3>Check the installation</h3>
 <pre><code>saci doctor</code></pre>
 <p>This prints the version, where SACI keeps its files, which model is installed and whether it is ready.</p></section>
-<section id="release-0-4-1">
-<h2>What’s new in SACI 0.4.1</h2>
+<section id="release-0-4-2">
+<h2>What’s new in SACI 0.4.2</h2>
 <ul>
-<li>Ordinary questions use less temporary storage. CPU inference on Apple Silicon and mobile devices also uses less memory.</li>
-<li>Teach an answer with <code>/teach</code>, then ask the same standalone question from the terminal or a fresh web chat. Your corrections take priority over imported answers.</li>
-<li>Select a suggestion to add it to your draft. If sending fails, the browser keeps your text and attachment for the next try.</li>
-<li>Project requests report a failure when a required check still fails. Successful first attempts can help with future tasks.</li>
-<li>The <a href="#plugins">plugin installer</a> includes the Google sidebar files and the Office manifest. Update your Apps Script files when upgrading.</li>
+<li><a href="#updates">Update prompts</a> can now catch a new release even if you opened chat earlier the same day.</li>
+<li>The <a href="#marketplace">Office and DevOps packs</a> each install all three published experts. Pack commands show what was installed, skipped or unavailable. A failed download or an empty pack returns an error.</li>
+<li>Experts at the same level stay visible together. A higher level in another skill no longer hides a relevant suggestion just because it shares a category.</li>
+<li>Repeated successes on the same request count once towards local retraining. Your saved corrections still work without training a new expert.</li>
+<li>Simultaneous project checks keep temporary files separate so each check sees its own inputs.</li>
 </ul>
-<p id="release-checks"><strong>Release checks.</strong> SACI passed 15 of 15 local checks, up from 13 of 15 in 0.4.0. The two improvements were exact recall of a taught answer in the terminal and web chat. A separate CPU run passed all 13 checks it covered. Editor tests used simulated hosts and the local server. These checks cover specific examples.</p>
+<p id="release-checks"><strong>Release checks</strong> covered all nine packs and the 18 available downloads. SACI passed 15 of 15 checks on Apple Silicon, including answers, teaching, file creation and editor connections. The CPU run passed all 13 checks it covered. The 18 plugin integration tests used simulated editor hosts. Signed-in Microsoft and Google sessions were outside those tests.</p>
 <h3>Release history</h3>
 <ul class="release-history">
-<li id="release-0-4-0"><a href="https://github.com/PedroBSB/saci/releases/tag/v0.4.0">0.4.0</a> expanded the catalog to 19 verified experts and added the optional 27B size.</li>
+<li id="release-0-4-1"><a href="https://github.com/PedroBSB/saci/releases/tag/v0.4.1">0.4.1</a> improved recall of taught answers, reduced temporary storage and added editor checks.</li>
+<li id="release-0-4-0"><a href="https://github.com/PedroBSB/saci/releases/tag/v0.4.0">0.4.0</a> expanded the expert catalog and added the optional 27B size.</li>
 <li id="release-0-3-1"><a href="https://github.com/PedroBSB/saci/releases/tag/v0.3.1">0.3.1</a> added expert packs, suggestions and portable team sharing.</li>
 </ul>
 <a href="https://github.com/PedroBSB/saci/releases">All releases and downloads →</a>
 </section>
 <section id="marketplace"><h2>Expert packs</h2>
-<p><a href="experts.html">Browse the catalog</a> or search from a terminal. Choose an individual expert for a specific task, or install a pack for related work.</p>
-<pre><code>saci expert search "sql basic"
-saci expert pack engineering</code></pre>
-<p>In chat, try <code>/search-model finance advanced</code>. Enter <code>/experts</code> to review installed experts. To transfer what you’ve learned, see <a href="#share">sharing with colleagues</a>.</p>
+<p>The <a href="experts.html">catalog</a> has 18 individual downloads for the default 4B setup. Install just the expert you need or choose a pack. For example, these commands show pack availability, install Office and list your installed experts.</p>
+<pre><code>saci expert packs
+saci expert pack office
+saci expert list</code></pre>
+<div class="tablewrap"><table>
+<thead><tr><th>Pack</th><th>Available</th><th>What you can install</th></tr></thead>
+<tbody>
+<tr><td><code>office</code></td><td>3 of 3</td><td>Business email, documents and presentations, technical writing</td></tr>
+<tr><td><code>devops</code></td><td>3 of 3</td><td>Terminal tasks, Git and configuration, web APIs</td></tr>
+<tr><td><code>engineering</code></td><td>3 of 3</td><td>Code editing, debugging and tests, multi-file projects</td></tr>
+<tr><td><code>legal-hr</code></td><td>3 of 3</td><td>HR policies, contracts and compliance reviews</td></tr>
+<tr><td><code>os-device-ops</code></td><td>3 of 3</td><td>Terminal commands, drivers and device setup</td></tr>
+<tr><td><code>finance</code></td><td>2 of 3</td><td>Brazilian small-business taxation and tax reform</td></tr>
+<tr><td><code>data</code></td><td>1 of 3</td><td>Structured data extraction</td></tr>
+<tr><td><code>sql-analytics</code>, <code>growth-ops</code></td><td>0 of 3 each</td><td>No downloads yet</td></tr>
+</tbody></table></div>
+<p>The standalone Git expert did not pass its release check for this setup. Use the Git and configuration expert in DevOps. Existing installations stay in place.</p>
+<p>In chat, try <code>/search-model business email</code>. In a terminal, use <code>saci expert ladder</code> to see available levels. You can still work on spreadsheets through the <a href="#plugins">editor plugins</a> while the dedicated spreadsheet expert is unavailable. See <a href="#share">how to share your own work</a>.</p>
 </section>
 <section id="plugins"><h2>Connect your editor</h2>
 <p>Run the first command to set up the plugins. Run the second when you want to use them and keep that terminal open.</p>
@@ -210,7 +232,7 @@ saci plugins serve</code></pre>
 </ol>
 <h3 id="google">Google Docs, Sheets and Slides</h3>
 <ol>
-<li>In the target document open Extensions → Apps Script. Locate the <code>google/0.4.1</code> folder printed by the installer.</li>
+<li>In the target document open Extensions → Apps Script. Locate the <code>google/0.4.2</code> folder printed by the installer.</li>
 <li>Copy the contents of <code>Code.gs</code>. Add an HTML file named <code>Sidebar</code> and paste <code>Sidebar.html</code>. Enable the manifest in Project Settings and replace <code>appsscript.json</code> with the supplied version. Refresh these three files after upgrading.</li>
 <li>Save, reload your document, open SACI under Extensions and authorize the script.</li>
 <li>Run <code>saci plugins token</code> in a second terminal. Paste the token into Connection in the sidebar. Choose port 8765 and select <b>Save and test</b>. Keep the token private. If the browser blocks local requests, choose <b>Use the SACI window</b>.</li>

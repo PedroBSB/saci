@@ -20,6 +20,8 @@ irm https://raw.githubusercontent.com/PedroBSB/saci/main/install/install.ps1 | i
 
 Run `saci` in a terminal or `saci web` in a browser. After the initial download, you can work offline.
 
+Already using SACI? Run `saci update` or type `/update` in chat, then restart. [How update prompts work](https://pedrobsb.github.io/saci/docs.html#updates)
+
 ## Connect your editor
 
 Follow the setup guide for [Word, Excel and PowerPoint](https://pedrobsb.github.io/saci/docs.html#office) or [Google Docs, Sheets and Slides](https://pedrobsb.github.io/saci/docs.html#google).

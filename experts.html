@@ -183,18 +183,20 @@
     background: var(--bg-card); border: 1px solid var(--line); padding: 2px 6px; border-radius: 6px; color: var(--text);
   }
 
-  /* Starter Packs Horizontal Ribbon */
+  .pack-browser { margin-bottom: 16px; }
+  .pack-browser summary { cursor: pointer; font-size: 14px; font-weight: 650; padding: 6px 0; }
   .packs-bar {
-    display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px;
-    scrollbar-width: thin;
+    display: grid; gap: 10px; margin-top: 8px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
   }
   .pack-chip {
-    flex: 0 0 auto; display: flex; align-items: center; gap: 10px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
     background: var(--bg-card); border: 1px solid var(--line); border-radius: 10px;
     padding: 8px 12px; font-size: 12.5px; box-shadow: var(--shadow-sm);
   }
+  .pack-chip > div { margin-right: auto; }
   .pack-chip strong { display: block; font-size: 13px; color: var(--text); }
-  .pack-chip code { font: 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--muted); }
+  .pack-chip span, .pack-chip code { font: 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--muted); }
 
   /* Search & Sort Toolbar (HF style) */
   .toolbar {
@@ -316,6 +318,7 @@
     padding: 10px 14px; border: 0; border-bottom: 2px solid transparent;
     background: transparent; color: var(--muted); font-weight: 650; font-size: 13.5px; cursor: pointer;
   }
+  .mtab[hidden] { display:none; }
   .mtab.active { color: var(--accent); border-bottom-color: var(--accent); }
   .modal-body { padding: 20px 22px; }
   pre.codebox {
@@ -372,8 +375,8 @@
     .brand .sub { display: none; }
     .wrap-wide { padding: 0 14px; }
     .btn { padding-inline: 9px; }
-    .app-hint { display: none; }
-    .pack-chip { white-space: normal; }
+    .app-hint span + span { display: none; }
+    .pack-chip > div { flex: 1 0 100%; }
     .search-wrap { min-width: 0; }
     .cards-grid { grid-template-columns: minmax(0, 1fr); }
     .bench-line { flex-wrap: wrap; }
@@ -434,7 +437,7 @@
       <div class="filter-block" style="border-bottom:0">
         <div class="filter-title"><span>Status &amp; Portability</span></div>
         <label class="check-row"><input type="checkbox" id="chkVerified"> Verified &amp; ready to install</label>
-        <label class="check-row"><input type="checkbox" id="chkUsb"> Universal USB boot ready</label>
+        <label class="check-row"><input type="checkbox" id="chkUsb"> Available for portable use</label>
         <label class="check-row"><input type="checkbox" id="chkCommunity"> Community submitted</label>
       </div>
     </aside>
@@ -444,7 +447,7 @@
       <div class="hub-head">
         <div>
           <h1>Experts Marketplace</h1>
-          <p>Find a specialist for your work. Filter by task and experience level, then copy the install command.</p>
+          <p><span id="availability">Browse experts by the work you want to do.</span></p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <a class="btn secondary" href="experts.json" download="saci-experts.json">Download Catalog JSON</a>
@@ -453,24 +456,26 @@
       </div>
 
       <div class="app-hint">
-        <span><strong>Automatic in-app discovery:</strong> SACI syncs this catalog automatically, suggests matching <em>Basic → Intermediate → Advanced</em> experts when your projects grow, and installs them in one command.</span>
-        <span><code>/search-model powershell drivers</code> · <code>saci expert pack os-device-ops</code> · <code>saci expert pack engineering</code></span>
+        <span>Choose one expert or a pack. A pack installs only the available experts. <a href="docs.html#updates">Update to 0.4.2</a> before installing Office or DevOps.</span>
+        <span><code>saci expert packs</code> · <code>saci expert list</code></span>
       </div>
 
       <!-- One-Command Starter Business Packs -->
-      <div class="packs-bar" id="packsBar" aria-label="Starter business packs"></div>
+      <details class="pack-browser" id="packBrowser">
+        <summary id="packSummary">Browse expert packs</summary>
+        <div class="packs-bar" id="packsBar" aria-label="Expert packs"></div>
+      </details>
 
       <!-- Search + Sort Toolbar -->
       <div class="toolbar">
         <div class="search-wrap">
           <span class="search-icon">⌕</span>
-          <input id="searchInput" type="search" placeholder="Filter experts by name, category, sub-category, tag, or skill (e.g. powershell, drivers, flipper, pytest, sqlite, nda)..." autocomplete="off">
+          <input id="searchInput" type="search" aria-label="Search experts" placeholder="Search by task, skill or name" autocomplete="off">
         </div>
         <select class="sort-sel" id="sortSelect" aria-label="Sort experts">
-          <option value="trending">Sort: Trending</option>
+          <option value="trending">Available first</option>
           <option value="votes">Sort: Most Upvoted</option>
           <option value="downloads">Sort: Most Downloaded</option>
-          <option value="benchmark">Sort: Highest Benchmark</option>
           <option value="smallest">Sort: Smallest Size</option>
           <option value="recent">Sort: Recently Updated</option>
         </select>
@@ -499,7 +504,7 @@
     <div class="modal-tabs" role="tablist">
       <button class="mtab active" data-mtab="overview" type="button">Expert details</button>
       <button class="mtab" data-mtab="install" type="button">Use in SACI</button>
-      <button class="mtab" data-mtab="bench" type="button">Test results</button>
+      <button class="mtab" data-mtab="bench" type="button">Release checks</button>
       <button class="mtab" data-mtab="comments" type="button" id="commentsTabBtn">Comments &amp; Reviews</button>
     </div>
     <div class="modal-body" id="detailBody"></div>
@@ -680,8 +685,21 @@
     return e.format === "Collaborative Pack" ? "Collaborative Pack" : "Expert";
   }
 
-  function score(e) {
-    return typeof e.benchmark_score === "number" ? "Test score " + e.benchmark_score + "%" : "No score available";
+  function available(e) {
+    return !!(e && !e.is_community && e.status === "verified" && e.file && e.sha256 &&
+      e.evaluation && e.evaluation.passed === true);
+  }
+
+  function packCount(p) {
+    return p.experts.filter(function (id) {
+      return state.experts.some(function (e) { return e.id === id && available(e); });
+    }).length;
+  }
+
+  function availability(e) {
+    if (available(e)) return fmtBytes(e.bytes) + " download";
+    if (e.is_community) return "Community submission";
+    return e.status === "did not pass its release test" ? "Under review" : "No download yet";
   }
 
   var filtersButton = document.getElementById("filterToggle");
@@ -698,7 +716,7 @@
     if (!ignore.category && f.category && e.category !== f.category) return false;
     if (!ignore.subcategory && f.subcategory && e.subcategory !== f.subcategory) return false;
     if (!ignore.format && f.format && packageType(e) !== f.format) return false;
-    if (f.verifiedOnly && e.status !== "verified") return false;
+    if (f.verifiedOnly && !available(e)) return false;
     if (f.usbOnly && !e.usb_ready) return false;
     if (f.communityOnly && !e.is_community) return false;
     if (f.q) {
@@ -771,6 +789,7 @@
     // 3. Formats
     var fmts = ["", "Expert", "Collaborative Pack"];
     var ff = document.getElementById("formatFilters");
+    ff.parentElement.hidden = !list.some(function (e) { return packageType(e) === "Collaborative Pack"; });
     ff.innerHTML = '<div class="cat-list">' + fmts.map(function (fm) {
       var cnt = list.filter(function (e) { return (!fm || packageType(e) === fm) && matchesFilters(e, { format: true }); }).length;
       return '<button class="cat-item' + (state.filters.format === fm ? ' active' : '') + '" data-fmt="' + esc(fm) + '" type="button">' +
@@ -786,9 +805,15 @@
 
   function renderPacksBar() {
     var bar = document.getElementById("packsBar");
+    var full = state.packs.filter(function (p) { return packCount(p) === p.experts.length; }).length;
+    var partial = state.packs.filter(function (p) { return packCount(p) > 0 && packCount(p) < p.experts.length; }).length;
+    document.getElementById("packSummary").textContent = "Browse " + state.packs.length + " packs · " + full + " complete, " + partial + " partial";
     bar.innerHTML = state.packs.map(function (p) {
-      return '<div class="pack-chip"><div><strong>' + esc(p.title) + ' Pack</strong><code>saci expert pack ' + esc(p.id) + '</code></div>' +
-        '<button class="btn xs secondary" data-pack-copy="saci expert pack ' + esc(p.id) + '" type="button">Copy</button>' +
+      var ready = packCount(p);
+      var label = ready ? ready + " of " + p.experts.length + " available" : "No downloads yet";
+      var command = "saci expert pack " + p.id;
+      return '<div class="pack-chip"><div><strong>' + esc(p.title) + '</strong><span>' + label + '</span></div>' +
+        (ready ? '<button class="btn xs secondary" data-pack-copy="' + esc(command) + '" title="' + esc(command) + '" type="button">Copy command</button>' : '') +
         '<button class="btn xs ghost" data-pack-cat="' + esc(p.category) + '" type="button">Filter</button></div>';
     }).join("");
     bar.querySelectorAll("[data-pack-copy]").forEach(function (b) {
@@ -798,6 +823,8 @@
       b.addEventListener("click", function () {
         state.filters.category = b.dataset.packCat;
         state.filters.subcategory = "";
+        document.getElementById("packBrowser").open = false;
+        document.getElementById("packSummary").focus();
         renderAll();
       });
     });
@@ -807,18 +834,15 @@
     var list = allExperts().filter(function (e) { return matchesFilters(e); });
     var sort = state.filters.sort;
     list.sort(function (a, b) {
-      if (sort === "votes") return getVotesCount(b) - getVotesCount(a) || (b.benchmark_score || 0) - (a.benchmark_score || 0);
+      if (sort === "votes") return getVotesCount(b) - getVotesCount(a);
       if (sort === "downloads") return getDownloadsCount(b) - getDownloadsCount(a);
-      if (sort === "benchmark") return (b.benchmark_score || 0) - (a.benchmark_score || 0);
       if (sort === "smallest") return (a.bytes || 1e12) - (b.bytes || 1e12);
       if (sort === "recent") return String(b.last_update || "").localeCompare(String(a.last_update || ""));
-      // Trending: verified first, then votes + benchmark
-      var va = (a.status === "verified" ? 1000 : 0) + getVotesCount(a) * 15 + (a.benchmark_score || 0);
-      var vb = (b.status === "verified" ? 1000 : 0) + getVotesCount(b) * 15 + (b.benchmark_score || 0);
-      return vb - va;
+      return Number(available(b)) - Number(available(a)) || getVotesCount(b) - getVotesCount(a) ||
+        a.name.localeCompare(b.name);
     });
 
-    document.getElementById("resultCount").textContent = "Showing " + list.length + " of " + allExperts().length + " experts";
+    document.getElementById("resultCount").textContent = "Showing " + list.length + " of " + allExperts().length + " listings";
 
     // Active filter chips
     var chips = [];
@@ -849,7 +873,7 @@
 
     var grid = document.getElementById("cardsGrid");
     if (!list.length) {
-      grid.innerHTML = '<div class="empty-state"><h3>No matching experts yet</h3><p>Try clearing a filter, or upload a new expert trained with <code>saci expert share</code>.</p></div>';
+      grid.innerHTML = '<div class="empty-state"><h3>No matching experts yet</h3><p>Try clearing a filter, or choose a different category.</p></div>';
       return;
     }
 
@@ -859,9 +883,9 @@
       var vCnt = getVotesCount(e);
       var cCnt = getCommentsList(e.id).length;
       var dCnt = getDownloadsCount(e);
-      var statusBadge = e.status === "verified"
+      var statusBadge = available(e)
         ? '<span class="tag verified">✓ Verified</span>'
-        : (e.is_community ? '<span class="tag verified">Community</span>' : '<span class="tag">In Training</span>');
+        : (e.is_community ? '<span class="tag verified">Community</span>' : '<span class="tag">Unavailable</span>');
       return '<article class="ecard" id="card-' + esc(e.id) + '">' +
         '<div>' +
           '<div class="ecard-top">' +
@@ -872,10 +896,10 @@
           '<div class="badges-row">' +
             statusBadge +
             '<span class="tag">' + esc(e.category) + ' › ' + esc(e.subcategory) + '</span>' +
-            (e.usb_ready ? '<span class="tag">USB Ready</span>' : '') +
+            (available(e) && e.usb_ready ? '<span class="tag">USB Ready</span>' : '') +
           '</div>' +
           '<p class="ecard-desc">' + esc(e.description) + '</p>' +
-          '<div class="bench-line"><span>' + esc(score(e)) + '</span><span class="dims">' + (e.expert_params ? fmtParams(e.expert_params) + ' parameters' : '') + '</span></div>' +
+          '<div class="bench-line"><span>' + esc(availability(e)) + '</span><span class="dims">' + (available(e) && e.expert_params ? fmtParams(e.expert_params) + ' parameters' : '') + '</span></div>' +
         '</div>' +
         '<div class="ecard-foot">' +
           '<div class="stats-row">' +
@@ -884,7 +908,7 @@
             '<span class="stat-pill" title="Downloads">↓ ' + dCnt + '</span>' +
           '</div>' +
           '<div class="card-acts">' +
-            '<button class="btn xs secondary" data-copy-cmd="saci expert add ' + esc(e.id) + '" type="button">Copy CLI</button>' +
+            (available(e) ? '<button class="btn xs secondary" data-copy-cmd="saci expert add ' + esc(e.id) + '" type="button">Copy CLI</button>' : '') +
             '<button class="btn xs primary" data-open="' + esc(e.id) + '" type="button">Expert details</button>' +
           '</div>' +
         '</div>' +
@@ -935,13 +959,14 @@
     var e = allExperts().find(function (x) { return x.id === id; });
     if (!e) return;
     state.activeExpertId = id;
-    state.activeTab = tab || "overview";
+    state.activeTab = !available(e) && tab !== "comments" ? "overview" : (tab || "overview");
     var lv = LEVEL_META[levelKey(e)];
     document.getElementById("detailMetaTop").innerHTML =
       esc(e.author || "saci-official") + " · " +
       esc(e.category) + " › " + esc(e.subcategory) + " · <span class='tag " + lv.cls + "'>" + lv.badge + "</span>";
     document.getElementById("detailTitle").textContent = e.name;
     document.querySelectorAll(".mtab").forEach(function (t) {
+      t.hidden = !available(e) && (t.dataset.mtab === "install" || t.dataset.mtab === "bench");
       t.classList.toggle("active", t.dataset.mtab === state.activeTab);
     });
     renderDetailBody();
@@ -956,7 +981,18 @@
     var comments = getCommentsList(e.id);
     document.getElementById("commentsTabBtn").textContent = "Comments & Reviews (" + comments.length + ")";
     var voted = !!state.votes[e.id];
-    var dlUrl = e.download_url || ("https://github.com/" + GITHUB_REPO + "/releases/latest/download/" + (e.file || (e.id + ".tar.gz")));
+    var dlUrl = "https://github.com/" + GITHUB_REPO + "/releases/latest/download/" + encodeURIComponent(e.file || "");
+    var pack = state.packs.find(function (p) { return p.id === e.pack_id && p.experts.indexOf(e.id) !== -1; });
+    if (!available(e) && state.activeTab !== "comments") {
+      var link = "";
+      if (e.is_community && /^https:\/\//i.test(e.download_url || "")) {
+        link = '<p><a href="' + esc(e.download_url) + '" target="_blank" rel="noopener noreferrer">View the contributor’s package</a></p>';
+      }
+      if (e.id === "git-operator") link = '<p><a href="experts.html?category=DevOps%20%26%20APIs">Browse DevOps experts</a></p>';
+      body.innerHTML = '<h3>' + esc(availability(e)) + '</h3><p>' + esc(e.description) + '</p>' + link +
+        '<p>There is no verified download for this listing. <a href="docs.html#marketplace">Check available packs</a>.</p>';
+      return;
+    }
     var ghDiscussionUrl = (state.ghIssues[e.id] && state.ghIssues[e.id].url) ||
       ("https://github.com/" + GITHUB_REPO + "/issues/new?labels=expert-discussion&title=" + encodeURIComponent("[Expert Review] " + e.id) +
        "&body=" + encodeURIComponent("Expert ID: `" + e.id + "`\nCategory: " + e.category + " / " + e.subcategory + "\n\n### Review / Benchmark Feedback\n"));
@@ -974,11 +1010,9 @@
           '<div class="kv"><div class="k">Sub-Category</div><div class="v">' + esc(e.subcategory) + '</div></div>' +
           '<div class="kv"><div class="k">Level</div><div class="v">' + LEVEL_META[levelKey(e)].badge + '</div></div>' +
           '<div class="kv"><div class="k">Parameters</div><div class="v">' + fmtParams(e.expert_params) + '</div></div>' +
-          '<div class="kv"><div class="k">Version &amp; Updated</div><div class="v">v' + esc(e.version || "0.4.0") + ' · ' + esc(e.last_update || "2026-12-17") + '</div></div>' +
-          '<div class="kv"><div class="k">USB Boot</div><div class="v">' + (e.usb_ready ? "100% Offline &amp; Remount-Safe" : "Standard") + '</div></div>' +
-        '</div>' +
-        '<h3 style="margin:16px 0 6px;font-size:15px">Tags</h3>' +
-        '';
+          '<div class="kv"><div class="k">Version</div><div class="v">v' + esc(e.version) + ' · ' + esc(e.last_update) + '</div></div>' +
+          '<div class="kv"><div class="k">Portable use</div><div class="v">' + (e.usb_ready ? "Available" : "Unavailable") + '</div></div>' +
+        '</div>';
       document.getElementById("mdCopyInstall").addEventListener("click", function () { copyText("saci expert add " + e.id, "CLI install"); });
       document.getElementById("mdVoteBtn").addEventListener("click", function () { toggleVote(e.id); });
     } else if (state.activeTab === "install") {
@@ -987,7 +1021,7 @@
         '<p>Copy the command and paste it into a terminal. From chat, use the chat command instead.</p>' +
         '<button class="btn primary" id="copyTerminal" type="button">Copy terminal command</button> ' +
         '<button class="btn secondary" id="copyChat" type="button">Copy chat command</button>' +
-        (e.pack_id ? '<h3>Install the full pack</h3><pre class="codebox">saci expert pack ' + esc(e.pack_id) + '</pre>' : '') +
+        (pack ? '<h3>Install the pack (' + packCount(pack) + ' of ' + pack.experts.length + ' available)</h3><pre class="codebox">saci expert pack ' + esc(e.pack_id) + '</pre>' : '') +
         '<h3>Install offline</h3><p>Replace the path below with the location of your downloaded file.</p>' +
         '<pre class="codebox">saci expert add /path/to/expert.tar.gz</pre>' +
         '<h3>Check which expert a prompt would use</h3>' +
@@ -996,8 +1030,8 @@
       document.getElementById("copyChat").onclick = function () { copyText("/experts add " + e.id, "chat command"); };
     } else if (state.activeTab === "bench") {
       body.innerHTML =
-        '<h3>' + esc(score(e)) + '</h3>' +
-        '<p>Results apply to the tasks tested for this expert. Different experts may have different tests.</p>' +
+        '<h3>' + esc(availability(e)) + '</h3>' +
+        '<p>This package passed its own expert evaluation. It was checked against the release catalog. Individual evaluations use different tasks, so their scores cannot be compared directly.</p>' +
         '<h3>Download checksum</h3><pre class="codebox">' + esc(e.sha256 || "Unavailable") + '</pre>';
     } else if (state.activeTab === "comments") {
       var listHtml = comments.length
@@ -1220,6 +1254,9 @@
       state.categories = data.categories || [];
       state.packs = data.packs || [];
       state.experts = data.catalog_all || data.experts || [];
+      var count = state.experts.filter(available).length;
+      document.getElementById("availability").textContent = count + " downloads for the default 4B setup across " +
+        state.packs.filter(function (p) { return packCount(p) > 0; }).length + " fields. Filter by task or level.";
       var params = new URLSearchParams(location.search);
       state.filters.q = params.get("q") || "";
       state.filters.category = params.get("category") || "";

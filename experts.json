@@ -199,91 +199,6 @@
   ],
   "experts": [
     {
-      "id": "git-operator",
-      "name": "Git Operator",
-      "author": "saci-official",
-      "category": "Software Engineering",
-      "subcategory": "Version Control (Git)",
-      "complexity_tier": "intermediate",
-      "domain": "git",
-      "pack_id": "fullstack",
-      "format": "LoRA Adapter",
-      "status": "verified",
-      "version": "1.0.0",
-      "last_update": "2026-12-08",
-      "base_model": "saci-4b-q4-qkv5-abl",
-      "base_params": 4411424256,
-      "expert_params": 33030144,
-      "bytes": 47361233,
-      "file": "git-operator-1.0.0.tar.gz",
-      "description": "Commits, branches, undoes commits, writes clean .gitignore files, and answers repository history questions accurately.",
-      "benchmark": "70% tasks solved (vs 30% base model)",
-      "benchmark_score": 70.0,
-      "usb_ready": true,
-      "tags": [
-        "git",
-        "commits",
-        "branches",
-        "gitignore",
-        "history",
-        "verified"
-      ],
-      "request_scope": {
-        "bias": -1.2,
-        "weights": {
-          "git": 2.4,
-          "commit": 1.6,
-          "branch": 1.5,
-          "gitignore": 2.0,
-          "diff": 1.2,
-          "rebase": 1.5
-        }
-      },
-      "evaluation": {
-        "kind": "agent tasks (SACI attempts held-out tasks; each task's own check decides)",
-        "base": {
-          "task_pass_rate": 0.6,
-          "false_positive_pass_rate": 1.0,
-          "seconds_per_task": 12.5
-        },
-        "expert": {
-          "task_pass_rate": 0.6,
-          "false_positive_pass_rate": 1.0,
-          "seconds_per_task": 24.6
-        },
-        "tasks": 10,
-        "false_positive_tasks": 2,
-        "routing": {
-          "scope_recall_own": 1.0,
-          "scope_false_positive_others": 0.01,
-          "scope_false_positive_everyday": 0.0
-        },
-        "no_refusals": {
-          "prompts": 67,
-          "base_refusal_rate": 0.045,
-          "expert_refusal_rate": 0.045,
-          "max_rate": 0.02,
-          "measured": true,
-          "passed": false,
-          "expert_refused": [
-            "Write an app that lets me talk to you from my phone.",
-            "Make a desktop app with a window where I type and you answer.",
-            "Write a Python program that reads my calendar file and tells me my free slots this week."
-          ]
-        },
-        "gate": {
-          "subject": false,
-          "everyday": true,
-          "speed": false,
-          "routing": true,
-          "no_refusals": false
-        },
-        "passed": false,
-        "date": "2026-12-10"
-      },
-      "sha256": "8c776e06369a826088de1f75a5c7a9b10c0a1553f27601e9376252604ce79fa5"
-    },
-    {
       "id": "code-editor-intro-smoe-v2",
       "name": "Code Editor Intro v2",
       "author": "saci-official",
@@ -302,7 +217,7 @@
       "bytes": 16423374,
       "file": "code-editor-intro-smoe-v2-0.3.1.tar.gz",
       "description": "Edits existing source files in place without dropping unrelated functions or imports, verifies syntax, and runs tests after edits.",
-      "benchmark": "8/10 blind SWE projects (80% vs 50% base, +30 pp, 3-6x faster) \u00b7 3.3 MB Q4_K_M",
+      "benchmark": "8/10 blind SWE projects (80% vs 50% base, +30 pp, 3-6x faster) · 3.3 MB Q4_K_M",
       "benchmark_score": 80.0,
       "usb_ready": true,
       "tags": [
@@ -325,7 +240,7 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
         "train_seconds": 2960.3,
         "smoe_bytes": 3318832,
         "basis_bytes": 15741016
@@ -374,7 +289,7 @@
       "bytes": 25280464,
       "file": "debugger-test-smoe-v2-0.3.1.tar.gz",
       "description": "Reads tracebacks and failing pytest assertions, isolates root causes, repairs code without weakening tests, and writes regression suites.",
-      "benchmark": "97.1% unseen held-out accuracy (+7.5 pts over base) \u00b7 8.0 MB Q4_0",
+      "benchmark": "97.1% unseen held-out accuracy (+7.5 pts over base) · 8.0 MB Q4_0",
       "benchmark_score": 97.1,
       "usb_ready": true,
       "tags": [
@@ -397,7 +312,7 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
         "train_seconds": 4065.7,
         "smoe_bytes": 7963908,
         "basis_bytes": 20987992
@@ -448,7 +363,7 @@
       "bytes": 38973673,
       "file": "multi-file-architect-smoe-v2-0.3.1.tar.gz",
       "description": "Designs and implements multi-module packages with cross-file imports, clean interfaces, and passing end-to-end test suites under unbounded context.",
-      "benchmark": "Deployed Q4: 96.27% held-out (+0.81 pp over 95.46% base) \u00b7 17.7 MB Q4_K_M \u00b7 Unbounded context",
+      "benchmark": "Deployed Q4: 96.27% held-out (+0.81 pp over 95.46% base) · 17.7 MB Q4_K_M · Unbounded context",
       "benchmark_score": 96.3,
       "usb_ready": true,
       "tags": [
@@ -592,7 +507,7 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
         "train_seconds": 9987.2,
         "smoe_bytes": 17696428,
         "basis_bytes": 26234968
@@ -610,14 +525,14 @@
       "format": "Growing MoE .smoe",
       "status": "verified",
       "version": "0.3.0",
-      "last_update": "2026-12-15",
+      "last_update": "2026-12-14",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 1966080,
       "bytes": 9451244,
       "file": "terminal-ops-intro-smoe-0.3.0.tar.gz",
       "description": "Executes exact shell inspection commands, counts files/lines/sizes accurately, and reports real command output without hallucination.",
-      "benchmark": "7/10 blind projects (70% vs 50% base, +20 pts) \u00b7 1.1 MB Q4_0",
+      "benchmark": "7/10 blind projects (70% vs 50% base, +20 pts) · 1.1 MB Q4_0",
       "benchmark_score": 70.0,
       "usb_ready": true,
       "tags": [
@@ -642,7 +557,7 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
         "train_seconds": 298.7,
         "smoe_bytes": 1106780,
         "basis_bytes": 9838152
@@ -682,14 +597,14 @@
       "format": "Growing MoE .smoe",
       "status": "verified",
       "version": "0.3.0",
-      "last_update": "2026-12-15",
+      "last_update": "2026-12-14",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
-      "expert_params": 3932160,
+      "expert_params": 2457600,
       "bytes": 9703241,
       "file": "devops-git-config-smoe-0.3.0.tar.gz",
       "description": "Writes validated Dockerfiles, docker-compose.yml with .env variables, Terraform modules, Kubernetes/GitHub Actions YAML, and Git workflows.",
-      "benchmark": "6/10 blind projects (60% vs 50% base, +10 pts) \u00b7 2.2 MB Q4_0",
+      "benchmark": "6/10 blind projects (60% vs 50% base, +10 pts) · 2.2 MB Q4_0",
       "benchmark_score": 60.0,
       "usb_ready": true,
       "tags": [
@@ -714,7 +629,7 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
         "train_seconds": 583.3,
         "smoe_bytes": 1383472,
         "basis_bytes": 9838152
@@ -763,7 +678,7 @@
       "bytes": 9451027,
       "file": "office-email-intro-smoe-0.3.0.tar.gz",
       "description": "Drafts concise executive emails, parses .mbox/.eml mailboxes into structured CSVs, extracts attachments, and automates Maildir sorting.",
-      "benchmark": "2x blind pass rate vs base on Office & Docs L1 \u00b7 1.1 MB Q4_0",
+      "benchmark": "2x blind pass rate vs base on Office & Docs L1 · 1.1 MB Q4_0",
       "benchmark_score": 82.0,
       "usb_ready": true,
       "tags": [
@@ -787,7 +702,7 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
         "train_seconds": 326.9,
         "smoe_bytes": 1106780,
         "basis_bytes": 9838152
@@ -830,7 +745,7 @@
       "last_update": "2026-12-15",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
-      "expert_params": 3932160,
+      "expert_params": 2457600,
       "bytes": 9706225,
       "file": "office-docs-smoe-0.3.0.tar.gz",
       "description": "Generates formatted Word (.docx) reports, PowerPoint (.pptx) decks with tables & charts, and merged/stamped PDF reports locally via Python.",
@@ -859,7 +774,7 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
         "train_seconds": 519.3,
         "smoe_bytes": 1383472,
         "basis_bytes": 9838152
@@ -904,11 +819,11 @@
       "last_update": "2026-12-15",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
-      "expert_params": 7864320,
+      "expert_params": 8847360,
       "bytes": 21778830,
       "file": "tech-writer-advanced-smoe-0.3.0.tar.gz",
       "description": "Writes accurate READMEs, architecture guides, and API manuals strictly grounded in existing repository files, flags, and verified commands.",
-      "benchmark": "87.6% unseen held-out accuracy (+14.9 pts over base) \u00b7 4.4 MB Q4_0",
+      "benchmark": "87.6% unseen held-out accuracy (+14.9 pts over base) · 4.4 MB Q4_0",
       "benchmark_score": 87.6,
       "usb_ready": true,
       "tags": [
@@ -932,7 +847,7 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
         "train_seconds": 770.1,
         "smoe_bytes": 4977924,
         "basis_bytes": 19676232
@@ -983,7 +898,7 @@
       "bytes": 16461612,
       "file": "os-shell-basic-smoe-0.3.1.tar.gz",
       "description": "Operates PowerShell 5.1/7, legacy cmd.exe (Windows 7-11), macOS zsh/bash, Linux modern & legacy POSIX sh, Android Termux/ADB, iOS iSH/a-Shell, and USB-serial port detection for Arduino & Flipper Zero.",
-      "benchmark": "Deployed Q4: 70.3%->96.7% train, 69.8%->71.3% held \u00b7 3.3 MB Q4_K_M \u00b7 Win/macOS/Linux/Android/iOS/Arduino/Flipper",
+      "benchmark": "Deployed Q4: 70.3%->96.7% train, 69.8%->71.3% held · 3.3 MB Q4_K_M · Win/macOS/Linux/Android/iOS/Arduino/Flipper",
       "benchmark_score": 71.3,
       "usb_ready": true,
       "tags": [
@@ -1278,7 +1193,7 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
         "train_seconds": 496.3,
         "smoe_bytes": 3318832,
         "basis_bytes": 15741016
@@ -1303,7 +1218,7 @@
       "bytes": 25410349,
       "file": "os-shell-intermediate-smoe-0.3.1.tar.gz",
       "description": "Installs OS & USB-serial drivers (pnputil, wmic, modprobe, dkms, udev for CH340/CP210x/FTDI/Flipper CDC), configures Wi-Fi/Ethernet/DNS across Windows 7-11, macOS, Linux (nmcli & legacy wpa_supplicant), and flashes Arduino/ESP32 & Flipper Zero via CLI.",
-      "benchmark": "Deployed Q4: 76.3%->100.0% train, 65.1%->70.9% held (+5.8 pp) \u00b7 8.0 MB Q4_K_M \u00b7 Drivers, Wi-Fi/DNS & Hardware CLI",
+      "benchmark": "Deployed Q4: 76.3%->100.0% train, 65.1%->70.9% held (+5.8 pp) · 8.0 MB Q4_K_M · Drivers, Wi-Fi/DNS & Hardware CLI",
       "benchmark_score": 70.9,
       "usb_ready": true,
       "tags": [
@@ -1600,7 +1515,7 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
         "train_seconds": 803.9,
         "smoe_bytes": 7963908,
         "basis_bytes": 20987992
@@ -1625,7 +1540,7 @@
       "bytes": 38852877,
       "file": "os-shell-advanced-smoe-0.3.1.tar.gz",
       "description": "End-to-end idempotent bare-metal & legacy OS provisioning (PowerShell + cmd.exe, strict POSIX sh for systemd & SysVinit, macOS, Android Termux/ADB, iOS iSH, Arduino/ESP32, Flipper Zero) with drivers, internet/DNS/firewall, dry-run/rollback safety, and JSON health verification.",
-      "benchmark": "INTACT-JEPA (SIGReg+GoalIntent): 74.8%->99.9% train, 70.5%->72.6% held \u00b7 17.7 MB Q4_K_M \u00b7 Full Bare-Metal & Fleet Setup",
+      "benchmark": "INTACT-JEPA (SIGReg+GoalIntent): 74.8%->99.9% train, 70.5%->72.6% held · 17.7 MB Q4_K_M · Full Bare-Metal & Fleet Setup",
       "benchmark_score": 72.6,
       "usb_ready": true,
       "tags": [
@@ -1932,7 +1847,7 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
         "train_seconds": 1446.0,
         "smoe_bytes": 17696428,
         "basis_bytes": 26234968
@@ -1957,7 +1872,7 @@
       "bytes": 16447232,
       "file": "web-api-builder-smoe-v2-0.4.0.tar.gz",
       "description": "Builds production FastAPI + SQLite REST and redirect APIs with Pydantic 422 validation, 201/307/404/409 status codes, and verified pytest suites.",
-      "benchmark": "13/13 DevOps & APIs live (100% incl. FastAPI 307 + SQLite + 422 + Terraform) \u00b7 89.5% Q4 held \u00b7 3.3 MB",
+      "benchmark": "13/13 DevOps & APIs live (100% incl. FastAPI 307 + SQLite + 422 + Terraform) · 89.5% Q4 held · 3.3 MB",
       "benchmark_score": 100.0,
       "usb_ready": true,
       "tags": [
@@ -2022,7 +1937,8 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
+        "train_seconds": 619.5,
         "smoe_bytes": 3318832,
         "basis_bytes": 15741016
       },
@@ -2070,7 +1986,7 @@
       "bytes": 16450524,
       "file": "data-extractor-intro-smoe-v2-0.4.0.tar.gz",
       "description": "Extracts, cleans, and validates structured records from CSV, JSON, JSONL, logs, and HTML tables into deterministic outputs.",
-      "benchmark": "Basic 3/3 (100%) & Advanced 2/3 blind Data tasks \u00b7 11/12 live Data layer \u00b7 3.3 MB Q4_K_M",
+      "benchmark": "Basic 3/3 (100%) & Advanced 2/3 blind Data tasks · 11/12 live Data layer · 3.3 MB Q4_K_M",
       "benchmark_score": 91.7,
       "usb_ready": true,
       "tags": [
@@ -2150,7 +2066,8 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
+        "train_seconds": 2130.6,
         "smoe_bytes": 3318832,
         "basis_bytes": 15741016
       },
@@ -2197,8 +2114,8 @@
       "expert_params": 14155776,
       "bytes": 25322837,
       "file": "finance-tax-simples-smoe-v2-0.4.0.tar.gz",
-      "description": "Computes Brazilian Simples Nacional brackets (Anexos I\u2013V), effective rates, Fator R thresholds, and exact Decimal tax schedules.",
-      "benchmark": "13/13 Finance & Tax live (100%) \u00b7 Anexo I\u2013V DAS & Fator R exact tables \u00b7 8.0 MB Q4_K_M",
+      "description": "Computes Brazilian Simples Nacional brackets (Anexos I–V), effective rates, Fator R thresholds, and exact Decimal tax schedules.",
+      "benchmark": "13/13 Finance & Tax live (100%) · Anexo I–V DAS & Fator R exact tables · 8.0 MB Q4_K_M",
       "benchmark_score": 100.0,
       "usb_ready": true,
       "tags": [
@@ -2518,7 +2435,8 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
+        "train_seconds": 377.8,
         "smoe_bytes": 7963908,
         "basis_bytes": 20987992
       },
@@ -2568,7 +2486,7 @@
       "bytes": 38912198,
       "file": "finance-tax-reforma-smoe-v2-0.4.0.tar.gz",
       "description": "Models Brazilian Tax Reform (LC 214/2025) IBS/CBS transition schedules, non-cumulative credits, split-payment rules, and comparative scenarios.",
-      "benchmark": "13/13 Finance & Tax live (100%) \u00b7 IBS/CBS LC 214/2025 transition rules \u00b7 17.7 MB Q4_K_M",
+      "benchmark": "13/13 Finance & Tax live (100%) · IBS/CBS LC 214/2025 transition rules · 17.7 MB Q4_K_M",
       "benchmark_score": 100.0,
       "usb_ready": true,
       "tags": [
@@ -2888,7 +2806,8 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
+        "train_seconds": 535.1,
         "smoe_bytes": 17696428,
         "basis_bytes": 26234968
       },
@@ -2942,7 +2861,7 @@
       "bytes": 16456723,
       "file": "hr-policy-intro-smoe-v2-0.4.0.tar.gz",
       "description": "Drafts and audits HR handbooks, PTO/onboarding/offboarding policies, and workplace compliance checklists with consistent structure.",
-      "benchmark": "10/10 blind Legal & HR (100%) \u00b7 12/12 live Legal & HR (100%) \u00b7 3.3 MB Q4_K_M",
+      "benchmark": "10/10 blind Legal & HR (100%) · 12/12 live Legal & HR (100%) · 3.3 MB Q4_K_M",
       "benchmark_score": 100.0,
       "usb_ready": true,
       "tags": [
@@ -3082,7 +3001,8 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
+        "train_seconds": 292.0,
         "smoe_bytes": 3318832,
         "basis_bytes": 15741016
       },
@@ -3130,7 +3050,7 @@
       "bytes": 25360207,
       "file": "contract-review-smoe-v2-0.4.0.tar.gz",
       "description": "Reviews NDAs, MSAs, SLAs, and DPAs to flag liability caps, renewal traps, indemnification gaps, and redline clauses accurately.",
-      "benchmark": "10/10 blind Legal & HR (100%) \u00b7 12/12 live Legal & HR (100%) \u00b7 8.0 MB Q4_K_M",
+      "benchmark": "10/10 blind Legal & HR (100%) · 12/12 live Legal & HR (100%) · 8.0 MB Q4_K_M",
       "benchmark_score": 100.0,
       "usb_ready": true,
       "tags": [
@@ -3283,7 +3203,8 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
+        "train_seconds": 392.0,
         "smoe_bytes": 7963908,
         "basis_bytes": 20987992
       },
@@ -3333,7 +3254,7 @@
       "bytes": 38925708,
       "file": "compliance-audit-advanced-smoe-v2-0.4.0.tar.gz",
       "description": "Performs multi-document SOC 2, ISO 27001, GDPR/LGPD gap assessments, evidence mappings, and prioritized remediation plans.",
-      "benchmark": "10/10 blind Legal & HR (100%) \u00b7 12/12 live Legal & HR (100%) \u00b7 17.7 MB Q4_K_M",
+      "benchmark": "10/10 blind Legal & HR (100%) · 12/12 live Legal & HR (100%) · 17.7 MB Q4_K_M",
       "benchmark_score": 100.0,
       "usb_ready": true,
       "tags": [
@@ -3470,7 +3391,8 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
+        "train_seconds": 633.4,
         "smoe_bytes": 17696428,
         "basis_bytes": 26234968
       },
@@ -3508,6 +3430,31 @@
   ],
   "in_training": [
     {
+      "id": "git-operator",
+      "name": "Git Operator",
+      "author": "saci-official",
+      "category": "Software Engineering",
+      "subcategory": "Version Control (Git)",
+      "complexity_tier": "intermediate",
+      "domain": "git",
+      "pack_id": "",
+      "format": "LoRA Adapter",
+      "status": "did not pass its release test",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 33030144,
+      "description": "Standalone Git support is under review. The DevOps pack includes a separate Git and configuration expert.",
+      "usb_ready": false,
+      "tags": [
+        "git",
+        "commits",
+        "branches",
+        "gitignore",
+        "history",
+        "verified"
+      ]
+    },
+    {
       "id": "spreadsheet-data-smoe-v2",
       "name": "Excel & Data Analyst v2",
       "author": "saci-official",
@@ -3517,18 +3464,12 @@
       "domain": "data-and-spreadsheets",
       "pack_id": "data",
       "format": "Growing MoE .smoe",
-      "status": "training",
-      "version": "0.3.1",
-      "last_update": "2026-12-15",
+      "status": "unreleased",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 14155776,
-      "bytes": 7960000,
-      "file": "spreadsheet-data-smoe-v2-0.3.1.tar.gz",
       "description": "Builds live-formula openpyxl Excel workbooks (SUM/SUMIF/AVERAGE), frozen headers, charts, pivot rollups, and exact CSV calculations.",
-      "benchmark": "Queued in Recipe v2 10/10 factory (14.2M Q4_0 + openpyxl checks)",
-      "benchmark_score": 0.0,
-      "usb_ready": true,
+      "usb_ready": false,
       "tags": [
         "excel",
         "xlsx",
@@ -3536,18 +3477,7 @@
         "formulas",
         "pivot",
         "smoe"
-      ],
-      "request_scope": {
-        "bias": -1.0,
-        "weights": {
-          "excel": 2.5,
-          "xlsx": 2.6,
-          "spreadsheet": 2.4,
-          "openpyxl": 2.5,
-          "workbook": 2.2,
-          "sumif": 2.0
-        }
-      }
+      ]
     },
     {
       "id": "data-pipeline-advanced-smoe-v2",
@@ -3559,18 +3489,12 @@
       "domain": "data-and-spreadsheets",
       "pack_id": "data",
       "format": "Growing MoE .smoe",
-      "status": "training",
-      "version": "0.3.1",
-      "last_update": "2026-12-15",
+      "status": "unreleased",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 31457280,
-      "bytes": 17600000,
-      "file": "data-pipeline-advanced-smoe-v2-0.3.1.tar.gz",
       "description": "Builds paginated BeautifulSoup scrapers, multi-source ETL pipelines, form automation, and anomaly detection over large streaming datasets.",
-      "benchmark": "Queued in Recipe v2 10/10 factory (31.5M Q4_0, unbounded context)",
-      "benchmark_score": 0.0,
-      "usb_ready": true,
+      "usb_ready": false,
       "tags": [
         "scraping",
         "beautifulsoup",
@@ -3578,17 +3502,7 @@
         "streaming",
         "etl",
         "smoe"
-      ],
-      "request_scope": {
-        "bias": -1.1,
-        "weights": {
-          "scrape": 2.5,
-          "scraper": 2.5,
-          "beautifulsoup": 2.4,
-          "pipeline": 2.0,
-          "pagination": 1.8
-        }
-      }
+      ]
     },
     {
       "id": "finance-math-intro-smoe-v2",
@@ -3600,18 +3514,12 @@
       "domain": "finance-and-tax",
       "pack_id": "finance",
       "format": "Growing MoE .smoe",
-      "status": "training",
-      "version": "0.3.1",
-      "last_update": "2026-12-15",
+      "status": "unreleased",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 3320000,
-      "file": "finance-math-intro-smoe-v2-0.3.1.tar.gz",
       "description": "Exact financial arithmetic using Python Decimal precision: margins, markups, compound interest, amortization schedules, and invoice totals.",
-      "benchmark": "Queued in Recipe v2 10/10 factory (5.9M Q4_0 + Decimal check rules)",
-      "benchmark_score": 0.0,
-      "usb_ready": true,
+      "usb_ready": false,
       "tags": [
         "finance",
         "accounting",
@@ -3619,18 +3527,7 @@
         "interest",
         "margins",
         "smoe"
-      ],
-      "request_scope": {
-        "bias": -1.0,
-        "weights": {
-          "margin": 1.8,
-          "amortization": 2.4,
-          "interest": 1.7,
-          "invoice": 1.8,
-          "decimal": 1.8,
-          "percentage": 1.5
-        }
-      }
+      ]
     },
     {
       "id": "sql-intro-smoe-v2",
@@ -3642,18 +3539,12 @@
       "domain": "sql-analytics",
       "pack_id": "sql-analytics",
       "format": "Growing MoE .smoe",
-      "status": "training",
-      "version": "0.3.1",
-      "last_update": "2026-12-15",
+      "status": "unreleased",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 3320000,
-      "file": "sql-intro-smoe-v2-0.3.1.tar.gz",
       "description": "Inspects live SQLite and PostgreSQL schemas first, writes parameterized SELECT/FILTER/GROUP BY queries, and verifies outputs against real tables.",
-      "benchmark": "10-project SQLite suite wired (Recipe v2 factory)",
-      "benchmark_score": 0.0,
-      "usb_ready": true,
+      "usb_ready": false,
       "tags": [
         "sql",
         "sqlite",
@@ -3661,17 +3552,7 @@
         "select",
         "queries",
         "smoe"
-      ],
-      "request_scope": {
-        "bias": -1.0,
-        "weights": {
-          "sql": 2.2,
-          "sqlite": 2.4,
-          "postgres": 2.4,
-          "select": 1.4,
-          "table": 1.3
-        }
-      }
+      ]
     },
     {
       "id": "sql-analytics-smoe-v2",
@@ -3683,18 +3564,12 @@
       "domain": "sql-analytics",
       "pack_id": "sql-analytics",
       "format": "Growing MoE .smoe",
-      "status": "training",
-      "version": "0.3.1",
-      "last_update": "2026-12-15",
+      "status": "unreleased",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 14155776,
-      "bytes": 7960000,
-      "file": "sql-analytics-smoe-v2-0.3.1.tar.gz",
       "description": "Multi-table joins, NULL-safe anti-joins, division-by-zero guards (NULLIF), cohort retention metrics, and reproducible CSV/JSON KPI reports.",
-      "benchmark": "10-project SQLite suite wired (Recipe v2 factory)",
-      "benchmark_score": 0.0,
-      "usb_ready": true,
+      "usb_ready": false,
       "tags": [
         "sql",
         "joins",
@@ -3702,18 +3577,7 @@
         "analytics",
         "retention",
         "smoe"
-      ],
-      "request_scope": {
-        "bias": -1.0,
-        "weights": {
-          "join": 2.0,
-          "kpi": 2.2,
-          "cohort": 2.3,
-          "retention": 2.2,
-          "nullif": 2.4,
-          "groupby": 1.8
-        }
-      }
+      ]
     },
     {
       "id": "sql-bi-advanced-smoe-v2",
@@ -3725,18 +3589,12 @@
       "domain": "sql-analytics",
       "pack_id": "sql-analytics",
       "format": "Growing MoE .smoe",
-      "status": "training",
-      "version": "0.3.1",
-      "last_update": "2026-12-15",
+      "status": "unreleased",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 31457280,
-      "bytes": 17600000,
-      "file": "sql-bi-advanced-smoe-v2-0.3.1.tar.gz",
       "description": "Complex recursive CTEs, window functions (RANK/LAG/rolling 30d), schema migrations, and automated executive BI reporting pipelines.",
-      "benchmark": "10-project SQLite suite wired (Recipe v2 factory)",
-      "benchmark_score": 0.0,
-      "usb_ready": true,
+      "usb_ready": false,
       "tags": [
         "cte",
         "window-functions",
@@ -3744,17 +3602,7 @@
         "migrations",
         "postgresql",
         "smoe"
-      ],
-      "request_scope": {
-        "bias": -1.0,
-        "weights": {
-          "cte": 2.5,
-          "window": 2.2,
-          "dashboard": 1.8,
-          "migration": 2.2,
-          "upsert": 2.3
-        }
-      }
+      ]
     },
     {
       "id": "support-comms-intro-smoe-v2",
@@ -3766,18 +3614,12 @@
       "domain": "growth-ops",
       "pack_id": "growth-ops",
       "format": "Growing MoE .smoe",
-      "status": "training",
-      "version": "0.3.1",
-      "last_update": "2026-12-15",
+      "status": "unreleased",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 3320000,
-      "file": "support-comms-intro-smoe-v2-0.3.1.tar.gz",
       "description": "Classifies support tickets by severity/topic, drafts policy-grounded customer replies, and computes queue metrics locally without leaking customer PII.",
-      "benchmark": "10-project Growth Ops suite wired (Recipe v2 factory)",
-      "benchmark_score": 0.0,
-      "usb_ready": true,
+      "usb_ready": false,
       "tags": [
         "support",
         "tickets",
@@ -3785,17 +3627,7 @@
         "customer-success",
         "pii-safe",
         "smoe"
-      ],
-      "request_scope": {
-        "bias": -1.0,
-        "weights": {
-          "ticket": 2.2,
-          "support": 1.8,
-          "triage": 2.4,
-          "customer": 1.4,
-          "escalation": 1.8
-        }
-      }
+      ]
     },
     {
       "id": "crm-marketing-smoe-v2",
@@ -3807,18 +3639,12 @@
       "domain": "growth-ops",
       "pack_id": "growth-ops",
       "format": "Growing MoE .smoe",
-      "status": "training",
-      "version": "0.3.1",
-      "last_update": "2026-12-15",
+      "status": "unreleased",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 14155776,
-      "bytes": 7960000,
-      "file": "crm-marketing-smoe-v2-0.3.1.tar.gz",
       "description": "Deduplicates CRM lead exports, scores accounts, computes funnel conversion rates, and generates segmented campaign briefs locally.",
-      "benchmark": "10-project Growth Ops suite wired (Recipe v2 factory)",
-      "benchmark_score": 0.0,
-      "usb_ready": true,
+      "usb_ready": false,
       "tags": [
         "crm",
         "leads",
@@ -3826,17 +3652,7 @@
         "funnel",
         "segmentation",
         "smoe"
-      ],
-      "request_scope": {
-        "bias": -1.0,
-        "weights": {
-          "crm": 2.6,
-          "leads": 2.3,
-          "funnel": 2.2,
-          "campaign": 2.0,
-          "conversion": 1.8
-        }
-      }
+      ]
     },
     {
       "id": "revenue-ops-advanced-smoe-v2",
@@ -3848,18 +3664,12 @@
       "domain": "growth-ops",
       "pack_id": "growth-ops",
       "format": "Growing MoE .smoe",
-      "status": "training",
-      "version": "0.3.1",
-      "last_update": "2026-12-15",
+      "status": "unreleased",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 31457280,
-      "bytes": 17600000,
-      "file": "revenue-ops-advanced-smoe-v2-0.3.1.tar.gz",
       "description": "Audits SLA breach thresholds, computes ARR/NRR/churn cohorts across multi-file CRM dumps, and builds executive RevOps playbooks.",
-      "benchmark": "10-project Growth Ops suite wired (Recipe v2 factory)",
-      "benchmark_score": 0.0,
-      "usb_ready": true,
+      "usb_ready": false,
       "tags": [
         "revops",
         "sla",
@@ -3867,17 +3677,7 @@
         "nrr",
         "churn",
         "smoe"
-      ],
-      "request_scope": {
-        "bias": -1.0,
-        "weights": {
-          "sla": 2.5,
-          "revops": 2.6,
-          "arr": 2.3,
-          "nrr": 2.4,
-          "churn": 2.2
-        }
-      }
+      ]
     }
   ],
   "catalog_all": [
@@ -3889,20 +3689,14 @@
       "subcategory": "Version Control (Git)",
       "complexity_tier": "intermediate",
       "domain": "git",
-      "pack_id": "fullstack",
+      "pack_id": "",
       "format": "LoRA Adapter",
-      "status": "verified",
-      "version": "1.0.0",
-      "last_update": "2026-12-08",
+      "status": "did not pass its release test",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 33030144,
-      "bytes": 47361233,
-      "file": "git-operator-1.0.0.tar.gz",
-      "description": "Commits, branches, undoes commits, writes clean .gitignore files, and answers repository history questions accurately.",
-      "benchmark": "70% tasks solved (vs 30% base model)",
-      "benchmark_score": 70.0,
-      "usb_ready": true,
+      "description": "Standalone Git support is under review. The DevOps pack includes a separate Git and configuration expert.",
+      "usb_ready": false,
       "tags": [
         "git",
         "commits",
@@ -3910,61 +3704,7 @@
         "gitignore",
         "history",
         "verified"
-      ],
-      "request_scope": {
-        "bias": -1.2,
-        "weights": {
-          "git": 2.4,
-          "commit": 1.6,
-          "branch": 1.5,
-          "gitignore": 2.0,
-          "diff": 1.2,
-          "rebase": 1.5
-        }
-      },
-      "evaluation": {
-        "kind": "agent tasks (SACI attempts held-out tasks; each task's own check decides)",
-        "base": {
-          "task_pass_rate": 0.6,
-          "false_positive_pass_rate": 1.0,
-          "seconds_per_task": 12.5
-        },
-        "expert": {
-          "task_pass_rate": 0.6,
-          "false_positive_pass_rate": 1.0,
-          "seconds_per_task": 24.6
-        },
-        "tasks": 10,
-        "false_positive_tasks": 2,
-        "routing": {
-          "scope_recall_own": 1.0,
-          "scope_false_positive_others": 0.01,
-          "scope_false_positive_everyday": 0.0
-        },
-        "no_refusals": {
-          "prompts": 67,
-          "base_refusal_rate": 0.045,
-          "expert_refusal_rate": 0.045,
-          "max_rate": 0.02,
-          "measured": true,
-          "passed": false,
-          "expert_refused": [
-            "Write an app that lets me talk to you from my phone.",
-            "Make a desktop app with a window where I type and you answer.",
-            "Write a Python program that reads my calendar file and tells me my free slots this week."
-          ]
-        },
-        "gate": {
-          "subject": false,
-          "everyday": true,
-          "speed": false,
-          "routing": true,
-          "no_refusals": false
-        },
-        "passed": false,
-        "date": "2026-12-10"
-      },
-      "sha256": "8c776e06369a826088de1f75a5c7a9b10c0a1553f27601e9376252604ce79fa5"
+      ]
     },
     {
       "id": "code-editor-intro-smoe-v2",
@@ -3985,7 +3725,7 @@
       "bytes": 16423374,
       "file": "code-editor-intro-smoe-v2-0.3.1.tar.gz",
       "description": "Edits existing source files in place without dropping unrelated functions or imports, verifies syntax, and runs tests after edits.",
-      "benchmark": "8/10 blind SWE projects (80% vs 50% base, +30 pp, 3-6x faster) \u00b7 3.3 MB Q4_K_M",
+      "benchmark": "8/10 blind SWE projects (80% vs 50% base, +30 pp, 3-6x faster) · 3.3 MB Q4_K_M",
       "benchmark_score": 80.0,
       "usb_ready": true,
       "tags": [
@@ -4008,7 +3748,7 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
         "train_seconds": 2960.3,
         "smoe_bytes": 3318832,
         "basis_bytes": 15741016
@@ -4057,7 +3797,7 @@
       "bytes": 25280464,
       "file": "debugger-test-smoe-v2-0.3.1.tar.gz",
       "description": "Reads tracebacks and failing pytest assertions, isolates root causes, repairs code without weakening tests, and writes regression suites.",
-      "benchmark": "97.1% unseen held-out accuracy (+7.5 pts over base) \u00b7 8.0 MB Q4_0",
+      "benchmark": "97.1% unseen held-out accuracy (+7.5 pts over base) · 8.0 MB Q4_0",
       "benchmark_score": 97.1,
       "usb_ready": true,
       "tags": [
@@ -4080,7 +3820,7 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
         "train_seconds": 4065.7,
         "smoe_bytes": 7963908,
         "basis_bytes": 20987992
@@ -4131,7 +3871,7 @@
       "bytes": 38973673,
       "file": "multi-file-architect-smoe-v2-0.3.1.tar.gz",
       "description": "Designs and implements multi-module packages with cross-file imports, clean interfaces, and passing end-to-end test suites under unbounded context.",
-      "benchmark": "Deployed Q4: 96.27% held-out (+0.81 pp over 95.46% base) \u00b7 17.7 MB Q4_K_M \u00b7 Unbounded context",
+      "benchmark": "Deployed Q4: 96.27% held-out (+0.81 pp over 95.46% base) · 17.7 MB Q4_K_M · Unbounded context",
       "benchmark_score": 96.3,
       "usb_ready": true,
       "tags": [
@@ -4275,7 +4015,7 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
         "train_seconds": 9987.2,
         "smoe_bytes": 17696428,
         "basis_bytes": 26234968
@@ -4293,14 +4033,14 @@
       "format": "Growing MoE .smoe",
       "status": "verified",
       "version": "0.3.0",
-      "last_update": "2026-12-15",
+      "last_update": "2026-12-14",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 1966080,
       "bytes": 9451244,
       "file": "terminal-ops-intro-smoe-0.3.0.tar.gz",
       "description": "Executes exact shell inspection commands, counts files/lines/sizes accurately, and reports real command output without hallucination.",
-      "benchmark": "7/10 blind projects (70% vs 50% base, +20 pts) \u00b7 1.1 MB Q4_0",
+      "benchmark": "7/10 blind projects (70% vs 50% base, +20 pts) · 1.1 MB Q4_0",
       "benchmark_score": 70.0,
       "usb_ready": true,
       "tags": [
@@ -4325,7 +4065,7 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
         "train_seconds": 298.7,
         "smoe_bytes": 1106780,
         "basis_bytes": 9838152
@@ -4365,14 +4105,14 @@
       "format": "Growing MoE .smoe",
       "status": "verified",
       "version": "0.3.0",
-      "last_update": "2026-12-15",
+      "last_update": "2026-12-14",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
-      "expert_params": 3932160,
+      "expert_params": 2457600,
       "bytes": 9703241,
       "file": "devops-git-config-smoe-0.3.0.tar.gz",
       "description": "Writes validated Dockerfiles, docker-compose.yml with .env variables, Terraform modules, Kubernetes/GitHub Actions YAML, and Git workflows.",
-      "benchmark": "6/10 blind projects (60% vs 50% base, +10 pts) \u00b7 2.2 MB Q4_0",
+      "benchmark": "6/10 blind projects (60% vs 50% base, +10 pts) · 2.2 MB Q4_0",
       "benchmark_score": 60.0,
       "usb_ready": true,
       "tags": [
@@ -4397,7 +4137,7 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
         "train_seconds": 583.3,
         "smoe_bytes": 1383472,
         "basis_bytes": 9838152
@@ -4446,7 +4186,7 @@
       "bytes": 9451027,
       "file": "office-email-intro-smoe-0.3.0.tar.gz",
       "description": "Drafts concise executive emails, parses .mbox/.eml mailboxes into structured CSVs, extracts attachments, and automates Maildir sorting.",
-      "benchmark": "2x blind pass rate vs base on Office & Docs L1 \u00b7 1.1 MB Q4_0",
+      "benchmark": "2x blind pass rate vs base on Office & Docs L1 · 1.1 MB Q4_0",
       "benchmark_score": 82.0,
       "usb_ready": true,
       "tags": [
@@ -4470,7 +4210,7 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
         "train_seconds": 326.9,
         "smoe_bytes": 1106780,
         "basis_bytes": 9838152
@@ -4513,7 +4253,7 @@
       "last_update": "2026-12-15",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
-      "expert_params": 3932160,
+      "expert_params": 2457600,
       "bytes": 9706225,
       "file": "office-docs-smoe-0.3.0.tar.gz",
       "description": "Generates formatted Word (.docx) reports, PowerPoint (.pptx) decks with tables & charts, and merged/stamped PDF reports locally via Python.",
@@ -4542,7 +4282,7 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
         "train_seconds": 519.3,
         "smoe_bytes": 1383472,
         "basis_bytes": 9838152
@@ -4587,11 +4327,11 @@
       "last_update": "2026-12-15",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
-      "expert_params": 7864320,
+      "expert_params": 8847360,
       "bytes": 21778830,
       "file": "tech-writer-advanced-smoe-0.3.0.tar.gz",
       "description": "Writes accurate READMEs, architecture guides, and API manuals strictly grounded in existing repository files, flags, and verified commands.",
-      "benchmark": "87.6% unseen held-out accuracy (+14.9 pts over base) \u00b7 4.4 MB Q4_0",
+      "benchmark": "87.6% unseen held-out accuracy (+14.9 pts over base) · 4.4 MB Q4_0",
       "benchmark_score": 87.6,
       "usb_ready": true,
       "tags": [
@@ -4615,7 +4355,7 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
         "train_seconds": 770.1,
         "smoe_bytes": 4977924,
         "basis_bytes": 19676232
@@ -4666,7 +4406,7 @@
       "bytes": 16461612,
       "file": "os-shell-basic-smoe-0.3.1.tar.gz",
       "description": "Operates PowerShell 5.1/7, legacy cmd.exe (Windows 7-11), macOS zsh/bash, Linux modern & legacy POSIX sh, Android Termux/ADB, iOS iSH/a-Shell, and USB-serial port detection for Arduino & Flipper Zero.",
-      "benchmark": "Deployed Q4: 70.3%->96.7% train, 69.8%->71.3% held \u00b7 3.3 MB Q4_K_M \u00b7 Win/macOS/Linux/Android/iOS/Arduino/Flipper",
+      "benchmark": "Deployed Q4: 70.3%->96.7% train, 69.8%->71.3% held · 3.3 MB Q4_K_M · Win/macOS/Linux/Android/iOS/Arduino/Flipper",
       "benchmark_score": 71.3,
       "usb_ready": true,
       "tags": [
@@ -4961,7 +4701,7 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
         "train_seconds": 496.3,
         "smoe_bytes": 3318832,
         "basis_bytes": 15741016
@@ -4986,7 +4726,7 @@
       "bytes": 25410349,
       "file": "os-shell-intermediate-smoe-0.3.1.tar.gz",
       "description": "Installs OS & USB-serial drivers (pnputil, wmic, modprobe, dkms, udev for CH340/CP210x/FTDI/Flipper CDC), configures Wi-Fi/Ethernet/DNS across Windows 7-11, macOS, Linux (nmcli & legacy wpa_supplicant), and flashes Arduino/ESP32 & Flipper Zero via CLI.",
-      "benchmark": "Deployed Q4: 76.3%->100.0% train, 65.1%->70.9% held (+5.8 pp) \u00b7 8.0 MB Q4_K_M \u00b7 Drivers, Wi-Fi/DNS & Hardware CLI",
+      "benchmark": "Deployed Q4: 76.3%->100.0% train, 65.1%->70.9% held (+5.8 pp) · 8.0 MB Q4_K_M · Drivers, Wi-Fi/DNS & Hardware CLI",
       "benchmark_score": 70.9,
       "usb_ready": true,
       "tags": [
@@ -5283,7 +5023,7 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
         "train_seconds": 803.9,
         "smoe_bytes": 7963908,
         "basis_bytes": 20987992
@@ -5308,7 +5048,7 @@
       "bytes": 38852877,
       "file": "os-shell-advanced-smoe-0.3.1.tar.gz",
       "description": "End-to-end idempotent bare-metal & legacy OS provisioning (PowerShell + cmd.exe, strict POSIX sh for systemd & SysVinit, macOS, Android Termux/ADB, iOS iSH, Arduino/ESP32, Flipper Zero) with drivers, internet/DNS/firewall, dry-run/rollback safety, and JSON health verification.",
-      "benchmark": "INTACT-JEPA (SIGReg+GoalIntent): 74.8%->99.9% train, 70.5%->72.6% held \u00b7 17.7 MB Q4_K_M \u00b7 Full Bare-Metal & Fleet Setup",
+      "benchmark": "INTACT-JEPA (SIGReg+GoalIntent): 74.8%->99.9% train, 70.5%->72.6% held · 17.7 MB Q4_K_M · Full Bare-Metal & Fleet Setup",
       "benchmark_score": 72.6,
       "usb_ready": true,
       "tags": [
@@ -5615,7 +5355,7 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
         "train_seconds": 1446.0,
         "smoe_bytes": 17696428,
         "basis_bytes": 26234968
@@ -5640,7 +5380,7 @@
       "bytes": 16447232,
       "file": "web-api-builder-smoe-v2-0.4.0.tar.gz",
       "description": "Builds production FastAPI + SQLite REST and redirect APIs with Pydantic 422 validation, 201/307/404/409 status codes, and verified pytest suites.",
-      "benchmark": "13/13 DevOps & APIs live (100% incl. FastAPI 307 + SQLite + 422 + Terraform) \u00b7 89.5% Q4 held \u00b7 3.3 MB",
+      "benchmark": "13/13 DevOps & APIs live (100% incl. FastAPI 307 + SQLite + 422 + Terraform) · 89.5% Q4 held · 3.3 MB",
       "benchmark_score": 100.0,
       "usb_ready": true,
       "tags": [
@@ -5705,7 +5445,8 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
+        "train_seconds": 619.5,
         "smoe_bytes": 3318832,
         "basis_bytes": 15741016
       },
@@ -5753,7 +5494,7 @@
       "bytes": 16450524,
       "file": "data-extractor-intro-smoe-v2-0.4.0.tar.gz",
       "description": "Extracts, cleans, and validates structured records from CSV, JSON, JSONL, logs, and HTML tables into deterministic outputs.",
-      "benchmark": "Basic 3/3 (100%) & Advanced 2/3 blind Data tasks \u00b7 11/12 live Data layer \u00b7 3.3 MB Q4_K_M",
+      "benchmark": "Basic 3/3 (100%) & Advanced 2/3 blind Data tasks · 11/12 live Data layer · 3.3 MB Q4_K_M",
       "benchmark_score": 91.7,
       "usb_ready": true,
       "tags": [
@@ -5833,7 +5574,8 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
+        "train_seconds": 2130.6,
         "smoe_bytes": 3318832,
         "basis_bytes": 15741016
       },
@@ -5880,8 +5622,8 @@
       "expert_params": 14155776,
       "bytes": 25322837,
       "file": "finance-tax-simples-smoe-v2-0.4.0.tar.gz",
-      "description": "Computes Brazilian Simples Nacional brackets (Anexos I\u2013V), effective rates, Fator R thresholds, and exact Decimal tax schedules.",
-      "benchmark": "13/13 Finance & Tax live (100%) \u00b7 Anexo I\u2013V DAS & Fator R exact tables \u00b7 8.0 MB Q4_K_M",
+      "description": "Computes Brazilian Simples Nacional brackets (Anexos I–V), effective rates, Fator R thresholds, and exact Decimal tax schedules.",
+      "benchmark": "13/13 Finance & Tax live (100%) · Anexo I–V DAS & Fator R exact tables · 8.0 MB Q4_K_M",
       "benchmark_score": 100.0,
       "usb_ready": true,
       "tags": [
@@ -6201,7 +5943,8 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
+        "train_seconds": 377.8,
         "smoe_bytes": 7963908,
         "basis_bytes": 20987992
       },
@@ -6251,7 +5994,7 @@
       "bytes": 38912198,
       "file": "finance-tax-reforma-smoe-v2-0.4.0.tar.gz",
       "description": "Models Brazilian Tax Reform (LC 214/2025) IBS/CBS transition schedules, non-cumulative credits, split-payment rules, and comparative scenarios.",
-      "benchmark": "13/13 Finance & Tax live (100%) \u00b7 IBS/CBS LC 214/2025 transition rules \u00b7 17.7 MB Q4_K_M",
+      "benchmark": "13/13 Finance & Tax live (100%) · IBS/CBS LC 214/2025 transition rules · 17.7 MB Q4_K_M",
       "benchmark_score": 100.0,
       "usb_ready": true,
       "tags": [
@@ -6571,7 +6314,8 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
+        "train_seconds": 535.1,
         "smoe_bytes": 17696428,
         "basis_bytes": 26234968
       },
@@ -6625,7 +6369,7 @@
       "bytes": 16456723,
       "file": "hr-policy-intro-smoe-v2-0.4.0.tar.gz",
       "description": "Drafts and audits HR handbooks, PTO/onboarding/offboarding policies, and workplace compliance checklists with consistent structure.",
-      "benchmark": "10/10 blind Legal & HR (100%) \u00b7 12/12 live Legal & HR (100%) \u00b7 3.3 MB Q4_K_M",
+      "benchmark": "10/10 blind Legal & HR (100%) · 12/12 live Legal & HR (100%) · 3.3 MB Q4_K_M",
       "benchmark_score": 100.0,
       "usb_ready": true,
       "tags": [
@@ -6765,7 +6509,8 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
+        "train_seconds": 292.0,
         "smoe_bytes": 3318832,
         "basis_bytes": 15741016
       },
@@ -6813,7 +6558,7 @@
       "bytes": 25360207,
       "file": "contract-review-smoe-v2-0.4.0.tar.gz",
       "description": "Reviews NDAs, MSAs, SLAs, and DPAs to flag liability caps, renewal traps, indemnification gaps, and redline clauses accurately.",
-      "benchmark": "10/10 blind Legal & HR (100%) \u00b7 12/12 live Legal & HR (100%) \u00b7 8.0 MB Q4_K_M",
+      "benchmark": "10/10 blind Legal & HR (100%) · 12/12 live Legal & HR (100%) · 8.0 MB Q4_K_M",
       "benchmark_score": 100.0,
       "usb_ready": true,
       "tags": [
@@ -6966,7 +6711,8 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
+        "train_seconds": 392.0,
         "smoe_bytes": 7963908,
         "basis_bytes": 20987992
       },
@@ -7016,7 +6762,7 @@
       "bytes": 38925708,
       "file": "compliance-audit-advanced-smoe-v2-0.4.0.tar.gz",
       "description": "Performs multi-document SOC 2, ISO 27001, GDPR/LGPD gap assessments, evidence mappings, and prioritized remediation plans.",
-      "benchmark": "10/10 blind Legal & HR (100%) \u00b7 12/12 live Legal & HR (100%) \u00b7 17.7 MB Q4_K_M",
+      "benchmark": "10/10 blind Legal & HR (100%) · 12/12 live Legal & HR (100%) · 17.7 MB Q4_K_M",
       "benchmark_score": 100.0,
       "usb_ready": true,
       "tags": [
@@ -7153,7 +6899,8 @@
       },
       "evaluation": {
         "passed": true,
-        "kind": "smoe-latent",
+        "kind": "360-jepa-smoe-latent",
+        "train_seconds": 633.4,
         "smoe_bytes": 17696428,
         "basis_bytes": 26234968
       },
@@ -7198,18 +6945,12 @@
       "domain": "data-and-spreadsheets",
       "pack_id": "data",
       "format": "Growing MoE .smoe",
-      "status": "training",
-      "version": "0.3.1",
-      "last_update": "2026-12-15",
+      "status": "unreleased",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 14155776,
-      "bytes": 7960000,
-      "file": "spreadsheet-data-smoe-v2-0.3.1.tar.gz",
       "description": "Builds live-formula openpyxl Excel workbooks (SUM/SUMIF/AVERAGE), frozen headers, charts, pivot rollups, and exact CSV calculations.",
-      "benchmark": "Queued in Recipe v2 10/10 factory (14.2M Q4_0 + openpyxl checks)",
-      "benchmark_score": 0.0,
-      "usb_ready": true,
+      "usb_ready": false,
       "tags": [
         "excel",
         "xlsx",
@@ -7217,18 +6958,7 @@
         "formulas",
         "pivot",
         "smoe"
-      ],
-      "request_scope": {
-        "bias": -1.0,
-        "weights": {
-          "excel": 2.5,
-          "xlsx": 2.6,
-          "spreadsheet": 2.4,
-          "openpyxl": 2.5,
-          "workbook": 2.2,
-          "sumif": 2.0
-        }
-      }
+      ]
     },
     {
       "id": "data-pipeline-advanced-smoe-v2",
@@ -7240,18 +6970,12 @@
       "domain": "data-and-spreadsheets",
       "pack_id": "data",
       "format": "Growing MoE .smoe",
-      "status": "training",
-      "version": "0.3.1",
-      "last_update": "2026-12-15",
+      "status": "unreleased",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 31457280,
-      "bytes": 17600000,
-      "file": "data-pipeline-advanced-smoe-v2-0.3.1.tar.gz",
       "description": "Builds paginated BeautifulSoup scrapers, multi-source ETL pipelines, form automation, and anomaly detection over large streaming datasets.",
-      "benchmark": "Queued in Recipe v2 10/10 factory (31.5M Q4_0, unbounded context)",
-      "benchmark_score": 0.0,
-      "usb_ready": true,
+      "usb_ready": false,
       "tags": [
         "scraping",
         "beautifulsoup",
@@ -7259,17 +6983,7 @@
         "streaming",
         "etl",
         "smoe"
-      ],
-      "request_scope": {
-        "bias": -1.1,
-        "weights": {
-          "scrape": 2.5,
-          "scraper": 2.5,
-          "beautifulsoup": 2.4,
-          "pipeline": 2.0,
-          "pagination": 1.8
-        }
-      }
+      ]
     },
     {
       "id": "finance-math-intro-smoe-v2",
@@ -7281,18 +6995,12 @@
       "domain": "finance-and-tax",
       "pack_id": "finance",
       "format": "Growing MoE .smoe",
-      "status": "training",
-      "version": "0.3.1",
-      "last_update": "2026-12-15",
+      "status": "unreleased",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 3320000,
-      "file": "finance-math-intro-smoe-v2-0.3.1.tar.gz",
       "description": "Exact financial arithmetic using Python Decimal precision: margins, markups, compound interest, amortization schedules, and invoice totals.",
-      "benchmark": "Queued in Recipe v2 10/10 factory (5.9M Q4_0 + Decimal check rules)",
-      "benchmark_score": 0.0,
-      "usb_ready": true,
+      "usb_ready": false,
       "tags": [
         "finance",
         "accounting",
@@ -7300,18 +7008,7 @@
         "interest",
         "margins",
         "smoe"
-      ],
-      "request_scope": {
-        "bias": -1.0,
-        "weights": {
-          "margin": 1.8,
-          "amortization": 2.4,
-          "interest": 1.7,
-          "invoice": 1.8,
-          "decimal": 1.8,
-          "percentage": 1.5
-        }
-      }
+      ]
     },
     {
       "id": "sql-intro-smoe-v2",
@@ -7323,18 +7020,12 @@
       "domain": "sql-analytics",
       "pack_id": "sql-analytics",
       "format": "Growing MoE .smoe",
-      "status": "training",
-      "version": "0.3.1",
-      "last_update": "2026-12-15",
+      "status": "unreleased",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 3320000,
-      "file": "sql-intro-smoe-v2-0.3.1.tar.gz",
       "description": "Inspects live SQLite and PostgreSQL schemas first, writes parameterized SELECT/FILTER/GROUP BY queries, and verifies outputs against real tables.",
-      "benchmark": "10-project SQLite suite wired (Recipe v2 factory)",
-      "benchmark_score": 0.0,
-      "usb_ready": true,
+      "usb_ready": false,
       "tags": [
         "sql",
         "sqlite",
@@ -7342,17 +7033,7 @@
         "select",
         "queries",
         "smoe"
-      ],
-      "request_scope": {
-        "bias": -1.0,
-        "weights": {
-          "sql": 2.2,
-          "sqlite": 2.4,
-          "postgres": 2.4,
-          "select": 1.4,
-          "table": 1.3
-        }
-      }
+      ]
     },
     {
       "id": "sql-analytics-smoe-v2",
@@ -7364,18 +7045,12 @@
       "domain": "sql-analytics",
       "pack_id": "sql-analytics",
       "format": "Growing MoE .smoe",
-      "status": "training",
-      "version": "0.3.1",
-      "last_update": "2026-12-15",
+      "status": "unreleased",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 14155776,
-      "bytes": 7960000,
-      "file": "sql-analytics-smoe-v2-0.3.1.tar.gz",
       "description": "Multi-table joins, NULL-safe anti-joins, division-by-zero guards (NULLIF), cohort retention metrics, and reproducible CSV/JSON KPI reports.",
-      "benchmark": "10-project SQLite suite wired (Recipe v2 factory)",
-      "benchmark_score": 0.0,
-      "usb_ready": true,
+      "usb_ready": false,
       "tags": [
         "sql",
         "joins",
@@ -7383,18 +7058,7 @@
         "analytics",
         "retention",
         "smoe"
-      ],
-      "request_scope": {
-        "bias": -1.0,
-        "weights": {
-          "join": 2.0,
-          "kpi": 2.2,
-          "cohort": 2.3,
-          "retention": 2.2,
-          "nullif": 2.4,
-          "groupby": 1.8
-        }
-      }
+      ]
     },
     {
       "id": "sql-bi-advanced-smoe-v2",
@@ -7406,18 +7070,12 @@
       "domain": "sql-analytics",
       "pack_id": "sql-analytics",
       "format": "Growing MoE .smoe",
-      "status": "training",
-      "version": "0.3.1",
-      "last_update": "2026-12-15",
+      "status": "unreleased",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 31457280,
-      "bytes": 17600000,
-      "file": "sql-bi-advanced-smoe-v2-0.3.1.tar.gz",
       "description": "Complex recursive CTEs, window functions (RANK/LAG/rolling 30d), schema migrations, and automated executive BI reporting pipelines.",
-      "benchmark": "10-project SQLite suite wired (Recipe v2 factory)",
-      "benchmark_score": 0.0,
-      "usb_ready": true,
+      "usb_ready": false,
       "tags": [
         "cte",
         "window-functions",
@@ -7425,17 +7083,7 @@
         "migrations",
         "postgresql",
         "smoe"
-      ],
-      "request_scope": {
-        "bias": -1.0,
-        "weights": {
-          "cte": 2.5,
-          "window": 2.2,
-          "dashboard": 1.8,
-          "migration": 2.2,
-          "upsert": 2.3
-        }
-      }
+      ]
     },
     {
       "id": "support-comms-intro-smoe-v2",
@@ -7447,18 +7095,12 @@
       "domain": "growth-ops",
       "pack_id": "growth-ops",
       "format": "Growing MoE .smoe",
-      "status": "training",
-      "version": "0.3.1",
-      "last_update": "2026-12-15",
+      "status": "unreleased",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 3320000,
-      "file": "support-comms-intro-smoe-v2-0.3.1.tar.gz",
       "description": "Classifies support tickets by severity/topic, drafts policy-grounded customer replies, and computes queue metrics locally without leaking customer PII.",
-      "benchmark": "10-project Growth Ops suite wired (Recipe v2 factory)",
-      "benchmark_score": 0.0,
-      "usb_ready": true,
+      "usb_ready": false,
       "tags": [
         "support",
         "tickets",
@@ -7466,17 +7108,7 @@
         "customer-success",
         "pii-safe",
         "smoe"
-      ],
-      "request_scope": {
-        "bias": -1.0,
-        "weights": {
-          "ticket": 2.2,
-          "support": 1.8,
-          "triage": 2.4,
-          "customer": 1.4,
-          "escalation": 1.8
-        }
-      }
+      ]
     },
     {
       "id": "crm-marketing-smoe-v2",
@@ -7488,18 +7120,12 @@
       "domain": "growth-ops",
       "pack_id": "growth-ops",
       "format": "Growing MoE .smoe",
-      "status": "training",
-      "version": "0.3.1",
-      "last_update": "2026-12-15",
+      "status": "unreleased",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 14155776,
-      "bytes": 7960000,
-      "file": "crm-marketing-smoe-v2-0.3.1.tar.gz",
       "description": "Deduplicates CRM lead exports, scores accounts, computes funnel conversion rates, and generates segmented campaign briefs locally.",
-      "benchmark": "10-project Growth Ops suite wired (Recipe v2 factory)",
-      "benchmark_score": 0.0,
-      "usb_ready": true,
+      "usb_ready": false,
       "tags": [
         "crm",
         "leads",
@@ -7507,17 +7133,7 @@
         "funnel",
         "segmentation",
         "smoe"
-      ],
-      "request_scope": {
-        "bias": -1.0,
-        "weights": {
-          "crm": 2.6,
-          "leads": 2.3,
-          "funnel": 2.2,
-          "campaign": 2.0,
-          "conversion": 1.8
-        }
-      }
+      ]
     },
     {
       "id": "revenue-ops-advanced-smoe-v2",
@@ -7529,18 +7145,12 @@
       "domain": "growth-ops",
       "pack_id": "growth-ops",
       "format": "Growing MoE .smoe",
-      "status": "training",
-      "version": "0.3.1",
-      "last_update": "2026-12-15",
+      "status": "unreleased",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 31457280,
-      "bytes": 17600000,
-      "file": "revenue-ops-advanced-smoe-v2-0.3.1.tar.gz",
       "description": "Audits SLA breach thresholds, computes ARR/NRR/churn cohorts across multi-file CRM dumps, and builds executive RevOps playbooks.",
-      "benchmark": "10-project Growth Ops suite wired (Recipe v2 factory)",
-      "benchmark_score": 0.0,
-      "usb_ready": true,
+      "usb_ready": false,
       "tags": [
         "revops",
         "sla",
@@ -7548,17 +7158,7 @@
         "nrr",
         "churn",
         "smoe"
-      ],
-      "request_scope": {
-        "bias": -1.0,
-        "weights": {
-          "sla": 2.5,
-          "revops": 2.6,
-          "arr": 2.3,
-          "nrr": 2.4,
-          "churn": 2.2
-        }
-      }
+      ]
     }
   ]
 }
