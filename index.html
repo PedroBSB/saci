@@ -352,7 +352,7 @@
       <a class="brand" href="./">
         <svg class="logo" viewBox="0 0 32 56" shape-rendering="crispEdges" role="img" aria-label="SACI mascot"><rect x="30" y="0" width="2" height="1" fill="#E3262E"/><rect x="29" y="1" width="2" height="1" fill="#E3262E"/><rect x="28" y="2" width="3" height="1" fill="#E3262E"/><rect x="24" y="3" width="6" height="1" fill="#E3262E"/><rect x="13" y="4" width="8" height="1" fill="#9E1520"/><rect x="21" y="4" width="8" height="1" fill="#E3262E"/><rect x="9" y="5" width="2" height="1" fill="#9E1520"/><rect x="11" y="5" width="16" height="1" fill="#E3262E"/><rect x="6" y="7" width="19" height="4" fill="#E3262E"/><rect x="4" y="11" width="23" height="5" fill="#E3262E"/><rect x="2" y="16" width="27" height="4" fill="#E3262E"/><rect x="5" y="20" width="21" height="10" fill="#3a2a22"/><rect x="8" y="22" width="2" height="2" fill="#F5F0E8"/><rect x="20" y="22" width="2" height="2" fill="#F5F0E8"/><rect x="13" y="28" width="5" height="2" fill="#F5F0E8"/><rect x="10" y="33" width="11" height="14" fill="#E3262E"/><rect x="16" y="47" width="4" height="7" fill="#3a2a22"/></svg>
         SACI<span class="dot">.</span>
-        <span class="ver">v0.4.2</span>
+        <span class="ver">v0.4.3</span>
       </a>
       <nav class="links" aria-label="Main">
         <a href="#pillars">How it works</a>
@@ -382,7 +382,7 @@
 <section class="hero" style="border-top:0">
   <div class="hero-grid">
     <div>
-      <a class="pill" href="docs.html#release-0-4-2"><span class="live-dot"></span> What’s new in 0.4.2 →</a>
+      <a class="pill" href="docs.html#release-0-4-3"><span class="live-dot"></span> What’s new in 0.4.3 →</a>
       <h1>A local assistant that <span class="hl">learns from you.</span></h1>
       <p class="lead">Read a folder of documents, build a spreadsheet or fix a project. SACI works on your device, brings in specialists when you need them and remembers the answers you teach it.</p>
       <div class="hero-ctas">
@@ -447,7 +447,7 @@
   </div>
   <div class="facts" aria-label="SACI at a glance">
     <a href="#marketplace"><strong>18</strong>available experts</a>
-    <a href="#benchmarks"><strong>15/15</strong>local release checks passed</a>
+    <a href="#benchmarks"><strong>100</strong>tasks tested locally</a>
     <a href="#portable"><strong>6</strong>platform builds</a>
     <a href="#cost"><strong>$0</strong>per local question</a>
   </div>
@@ -611,10 +611,41 @@
 
 <section id="benchmarks">
   <div class="eyebrow">Benchmarks</div>
-  <h2>What we tested</h2>
-  <p class="sec-lead">SACI 0.4.2 passed 15 local checks on an Apple M1 Max. We also checked all nine packs and verified the 18 available expert downloads.</p>
+  <h2>How SACI handled 100 tasks</h2>
+  <p class="sec-lead">SACI 0.4.3 passed <strong>99 of 100 tasks</strong> on an Apple M1 Max with the 4B setup. Version 0.4.2 passed 71 on the same tasks. We used these examples to find and fix bugs. One Python project timed out. It passed after two follow-up instructions.</p>
   <div class="split results">
     <div>
+      <table>
+        <caption>Tasks passed by version</caption>
+        <thead><tr><th scope="col">Task</th><th scope="col">0.4.2</th><th scope="col">0.4.3</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Direct answers</th><td>25/36</td><td>36/36</td></tr>
+          <tr><th scope="row">Office and Google Workspace</th><td>15/24</td><td>24/24</td></tr>
+          <tr><th scope="row">Saved documents</th><td>12/12</td><td>12/12</td></tr>
+          <tr><th scope="row">Learning and corrections</th><td>7/8</td><td>8/8</td></tr>
+          <tr><th scope="row">Code and data projects</th><td>12/20</td><td>19/20</td></tr>
+          <tr><th scope="row">Total</th><td>71/100</td><td>99/100</td></tr>
+        </tbody>
+      </table>
+      <p class="hint">Each project had 220 seconds to finish. Timeouts count as failures. We tested the editor connections locally with simulated hosts.</p>
+    </div>
+    <div class="memory">
+      <h3>Peak memory in CPU mode</h3>
+      <div class="measure"><span>Previous setting</span><strong>5.73 GB</strong></div>
+      <div class="bar" aria-hidden="true"><span></span></div>
+      <div class="measure"><span>Apple Silicon default since 0.4.1</span><strong>3.98 GB</strong></div>
+      <div class="bar lower" aria-hidden="true"><span></span></div>
+      <p>About <strong>30% less peak memory</strong> in a test that included startup and two short arithmetic questions. Both settings returned the right answers. Memory use varies with the device, files and task.</p>
+    </div>
+  </div>
+  <details>
+    <summary>How were the results checked?</summary>
+    <p>We checked requested facts and formats, recalculated formulas with different inputs and reopened saved documents. For projects, we inspected files and ran tests independently. The editor requests went through SACI’s local service. We also ran 18 tests with simulated editors, without signing in to Microsoft or Google accounts. <a href="docs.html#release-checks">Read the release notes →</a></p>
+    <p>These results cover the examples we tested. A passing answer can still contain errors. Check important details before using the result.</p>
+  </details>
+  <details>
+    <summary>Earlier release checks and recall times</summary>
+    <div class="results">
       <table>
         <caption>Local checks on the same computer</caption>
         <thead><tr><th scope="col">Release check</th><th scope="col">0.4.0</th><th scope="col">0.4.1</th><th scope="col">0.4.2</th></tr></thead>
@@ -627,23 +658,10 @@
       </table>
       <p class="hint">The disk check asked three arithmetic questions in a folder with 320 unrelated files. Each recall time is a single measurement for a previously taught answer. Timings vary between runs.</p>
     </div>
-    <div class="memory">
-      <h3>Peak memory in CPU mode</h3>
-      <div class="measure"><span>Previous setting</span><strong>5.73 GB</strong></div>
-      <div class="bar" aria-hidden="true"><span></span></div>
-      <div class="measure"><span>Apple Silicon default since 0.4.1</span><strong>3.98 GB</strong></div>
-      <div class="bar lower" aria-hidden="true"><span></span></div>
-      <p>About <strong>30% less peak memory</strong> in a test that included startup and two short arithmetic questions. Both settings returned the right answers. Memory use varies with the device, files and task.</p>
-    </div>
-  </div>
-  <details>
-    <summary>What did the release tests cover?</summary>
-    <p>The checks included an invoice reminder, arithmetic, learning, editor connections, document edits, spreadsheet formulas, tables and slides. Two project checks inspected a saved sales report and ran generated Python code.</p>
-    <p>A separate CPU run passed all 13 checks it covered. The 18 plugin integration tests used simulated editors. The tests also exercised the local server, without signing into Microsoft or Google accounts. <a href="docs.html#release-checks">Read the release checks →</a></p>
   </details>
   <details>
     <summary>How did SACI do on the 100 business tasks?</summary>
-    <p>The earlier 0.4.0 business benchmark recorded <strong>98 out of 100</strong> tasks passed, with 79 of 80 intermediate tasks and 19 of 20 advanced tasks. Six of the eight business areas passed every task. The local release checks above use a different set of requests. These results measure the whole assistant. They do not isolate the effect of adding an expert.</p>
+    <p>The earlier 0.4.0 business benchmark recorded <strong>98 out of 100</strong> tasks passed, with 79 of 80 intermediate tasks and 19 of 20 advanced tasks. Six of the eight business areas passed every task. The 0.4.3 tests use different requests. These results measure the whole assistant. They do not isolate the effect of adding an expert.</p>
   </details>
   <details>
     <summary>How much text can SACI read?</summary>
@@ -669,7 +687,7 @@
 
 <section id="install">
   <div class="eyebrow">Installation and portable USB</div>
-  <h2>Get SACI 0.4.2</h2>
+  <h2>Get SACI 0.4.3</h2>
   <p class="sec-lead">Start with 8 GB of memory and about 6 GB of free space during installation. Run the command for your system in a terminal. After the first download, you can work offline.</p>
   <div class="install-grid">
     <div class="install-box">
