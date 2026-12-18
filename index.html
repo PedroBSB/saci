@@ -15,14 +15,14 @@
     --muted: #5a5753;
     --line: #e6e3de;
     --line-strong: #d4cfc7;
-    --accent: #dc2f36;
+    --accent: #ca242d;
     --accent-hover: #be232a;
     --accent-soft: rgba(220, 47, 54, 0.09);
     --accent-text: #ffffff;
     --code-bg: #111113;
     --code-text: #f3f2ef;
     --code-muted: #9a9791;
-    --green: #0f8a5f;
+    --green: #096844;
     --green-soft: rgba(15, 138, 95, 0.11);
     --amber: #b45309;
     --amber-soft: rgba(180, 83, 9, 0.11);
@@ -192,23 +192,69 @@
   h3 { font-size: 18px; margin: 0 0 8px; font-weight: 720; }
   .sec-lead { font-size: 17.5px; color: var(--muted); max-width: 720px; margin: 0 0 32px; }
 
-  .grid { display: grid; gap: 18px; }
-  .g2 { grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); }
-  .g3 { grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); }
-  .g4 { grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); }
-  .card {
-    background: var(--bg-card); border: 1px solid var(--line);
+  .facts, .device-list { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 22px; }
+  .facts { padding-top: 30px; margin-top: 44px; border-top: 1px solid var(--line); }
+  .facts a { color: var(--muted); font-size: 14px; }
+  .facts strong { display: block; font-size: 32px; line-height: 1.25; letter-spacing: -.04em; color: var(--text); }
+  .facts a:hover strong, .category:hover strong { color: var(--accent); }
+  .grid, .split, .catalog { display: grid; gap: 18px; margin-top: 26px; }
+  .g2, .split { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .g3, .catalog { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .card, .category, .setup, .memory, .estimate {
+    background: var(--bg-card); border: 1px solid var(--line); min-width: 0;
     border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow-sm);
   }
-  .card.soft { background: var(--bg-elev); }
-  .card p { margin: 0; color: var(--muted); font-size: 15px; }
-  .card { min-width: 0; display: flex; flex-direction: column; }
-  .card > a { margin-top: auto; padding-top: 18px; font-weight: 650; }
-  a.card:hover { border-color: var(--accent); text-decoration: none; }
-  section, article, [id] { scroll-margin-top: 110px; }
-  .grid { margin-top: 26px; }
-  .resources { display: flex; gap: 8px 24px; flex-wrap: wrap; }
-  .install-help { margin: 22px 0 10px; }
+  .card, .category, .share > div { display: flex; flex-direction: column; }
+  .card p, .device-list p, .steps p, .split p, .category {
+    margin: 0; color: var(--muted); font-size: 15px; overflow-wrap: anywhere;
+  }
+  .card > a, .setup a, .resources a { font-weight: 650; font-size: 15px; }
+  .card > a { margin-top: auto; padding-top: 16px; }
+  section, article, [id] { scroll-margin-top: 118px; }
+  .split { gap: 30px; }
+  .setup { background: var(--bg-elev); align-items: center; }
+  .commands { display: grid; gap: 10px; min-width: 0; }
+  .subsection, .cost { padding-top: 32px; margin-top: 36px; border-top: 1px solid var(--line); }
+  .subsection h3, .cost h3 { font-size: 24px; line-height: 1.25; margin-bottom: 18px; }
+  .device-list strong { display: block; margin-bottom: 6px; }
+  .category { gap: 10px; }
+  .category:hover { border-color: var(--accent); text-decoration: none; }
+  .category-head { display: flex; justify-content: space-between; gap: 7px; font-size: 17px; color: var(--text); }
+  .levels { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; font-size: 12px; font-weight: 550; }
+  .levels b { font-weight: 650; padding: 3px 8px; border-radius: 6px; }
+  .verified { background: var(--green-soft); color: var(--green); }
+  .training { background: var(--amber-soft); color: var(--amber); }
+  .resources { display: flex; align-items: center; gap: 12px 24px; flex-wrap: wrap; margin-top: 24px; }
+  .steps { counter-reset: step; gap: 30px; }
+  .steps h3::before { counter-increment: step; content: counter(step, decimal-leading-zero); font-size: 14px; display: block; color: var(--accent); margin-bottom: 8px; }
+  .share p { margin-bottom: 14px; }
+  .share .cmd-line { margin-top: auto; }
+  .results { margin-bottom: 20px; }
+  .results table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+  caption { text-align: left; padding-bottom: 8px; font-weight: 720; font-size: 18px; }
+  th, td { padding: 10px 6px; border-bottom: 1px solid var(--line); }
+  th:first-child { padding-left: 0; }
+  tbody th { font-weight: 500; }
+  td, thead th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td:last-child { color: var(--green); font-weight: 700; }
+  .hint, .split .hint { margin: 14px 0 0; color: var(--muted); font-size: 14px; }
+  .memory { background: var(--bg-elev); }
+  .measure, .cost-inputs { display: flex; justify-content: space-between; gap: 14px; font-size: 14px; }
+  .measure { margin-top: 14px; font-variant-numeric: tabular-nums; }
+  .measure strong, output { flex-shrink: 0; font-weight: 700; }
+  .bar, .bar span { display: block; height: 10px; border-radius: 5px; background: var(--line); }
+  .bar { margin: 6px 0 16px; }
+  .bar span { background: var(--muted); }
+  .lower span { width: 69.5%; background: var(--green); }
+  .cost { align-items: center; }
+  .cost-inputs label { min-width: 0; flex: 1; font-weight: 600; }
+  .cost-inputs input { display: block; width: 100%; background: var(--bg-elev); color: var(--text); border-radius: 8px; padding: 8px; margin-top: 6px; font-size: 16px; border: 1px solid var(--line-strong); }
+  output { overflow-wrap: anywhere; max-width: 60%; }
+  .launch { margin-top: 16px; }
+  summary { gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
   /* Install Code Blocks */
   .install-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px; }
   .install-box { min-width: 0;
@@ -221,7 +267,7 @@
   }
   .cmd-line code {
     font: 13.5px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    overflow-x: auto; white-space: nowrap; min-width: 0;
+    overflow-wrap: anywhere; white-space: pre-wrap; min-width: 0;
   }
   .copy-btn {
     flex: 0 0 auto; background: #26262e; color: #f3f2ef; border: 1px solid #3c3c48;
@@ -251,16 +297,34 @@
   .foot-links a { color: var(--muted); }
   .foot-links a:hover { color: var(--text); }
 
+  @media (max-width: 990px) {
+    .g3, .catalog, .device-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .results, .cost, .steps { grid-template-columns: 1fr; }
+    .term-dots { display: none; }
+  }
   @media (max-width: 900px) {
     .hero-grid { grid-template-columns: 1fr; }
     nav.links { display: none; }
   }
+  @media (max-width: 700px) {
+    .split, .g2, .g3, .catalog, .device-list { grid-template-columns: minmax(0, 1fr); }
+    .facts { grid-template-columns: repeat(2, minmax(0,1fr)); margin-top: 28px; padding-top: 20px; }
+    .facts strong { font-size: 27px; }
+    .hero-grid { gap: 24px; }
+    .wrap { padding: 0 17px; }
+    .term-tab { padding: 6px 8px; }
+    .card, .setup, .memory, .estimate, .category { padding: 17px; }
+    .term-body { min-height: 232px; }
+    .results table, .cost-inputs, .measure { font-size: 13px; }
+    .split { gap: 20px; }
+    .btn { padding: 10px 14px; }
+  }
   @media (max-width: 600px) {
     .term-head { flex-wrap: wrap; }
-    .term-tabs { gap: 0; }
+    .term-tabs { gap: 2px; }
     .term-dots { display: none; }
     .nav-actions { gap: 5px; }
-    header { gap: 6px; }
+    header.nav { gap: 6px; }
     .brand { gap: 5px; }
     .legend { grid-template-columns: 1fr; text-align: center; }
     .mascot { margin: 0 auto; width: 96px; }
@@ -293,7 +357,9 @@
       <nav class="links" aria-label="Main">
         <a href="#pillars">How it works</a>
         <a href="#plugins">Plugins</a>
-        <a href="experts.html">Experts</a>
+        <a href="#marketplace">Experts</a>
+        <a href="#collaborative">Learn &amp; share</a>
+        <a href="#benchmarks">Results</a>
         <a href="docs.html">Docs</a>
       </nav>
       <div class="nav-actions">
@@ -305,7 +371,9 @@
   <div class="mobile-nav">
     <a href="#pillars">How it works</a>
     <a href="#plugins">Plugins</a>
-    <a href="experts.html">Experts</a>
+    <a href="#marketplace">Experts</a>
+    <a href="#collaborative">Learn &amp; share</a>
+    <a href="#benchmarks">Results</a>
     <a href="docs.html">Docs</a>
   </div>
 </div>
@@ -316,12 +384,12 @@
     <div>
       <a class="pill" href="docs.html#release-0-4-1"><span class="live-dot"></span> What’s new in 0.4.1 →</a>
       <h1>A local assistant that <span class="hl">learns from you.</span></h1>
-      <p class="lead">Ask questions about your files, check a spreadsheet or finish a coding project. SACI runs on your device and remembers the corrections you choose to teach it.</p>
+      <p class="lead">Read a folder of documents, build a spreadsheet or fix a project. SACI works on your device, brings in specialists when you need them and remembers the answers you teach it.</p>
       <div class="hero-ctas">
         <a class="btn primary" href="#install">Install SACI</a>
-        <a class="btn secondary" href="docs.html#start">Quick start →</a>
+        <a class="btn secondary" href="experts.html">Explore experts →</a>
       </div>
-      <div class="trust-strip">4B parameters by default · 27B optional</div>
+      <div class="trust-strip"><span>4B parameters by default · 27B optional</span><span>macOS · Linux · Windows · Android</span></div>
     </div>
     <div class="term-shell" aria-label="Example conversations">
       <div class="term-head">
@@ -330,6 +398,8 @@
           <button class="term-tab active" data-pane="pane-data" aria-pressed="true" type="button">Data</button>
           <button class="term-tab" data-pane="pane-files" aria-pressed="false" type="button">Documents</button>
           <button class="term-tab" data-pane="pane-code" aria-pressed="false" type="button">Code</button>
+          <button class="term-tab" data-pane="pane-ops" aria-pressed="false" type="button">Devices</button>
+          <button class="term-tab" data-pane="pane-teach" aria-pressed="false" type="button">Teach</button>
         </div>
       </div>
       <div class="term-body">
@@ -341,13 +411,14 @@
 
      Blue   ████████  8
      Red    ███████   7</div>
-        <div class="t-pane" id="pane-files" hidden><span class="t-dim">Example · Project notes</span>
+        <div class="t-pane" id="pane-files" hidden><span class="t-dim">Example · A folder of contracts</span>
 
-<span class="t-cmd">You</span>  When is the review, and who needs to attend?
+<span class="t-cmd">$</span> saci read contracts/ --save contracts.smem
 
-<span class="t-ok">SACI</span> Tuesday at 14:30. Bring the design lead and the project owner.
+<span class="t-cmd">$</span> saci ask "Which agreements renew in June? Give the dates and sources." --mem contracts.smem
 
-<span class="t-dim">From meeting-notes.txt, “Next steps”</span></div>
+<span class="t-ok">Jun 02</span>  Acme, section 9.2
+<span class="t-ok">Jun 18</span>  Northstar, section 14.1</div>
         <div class="t-pane" id="pane-code" hidden><span class="t-dim">Example · Python project</span>
 
 <span class="t-cmd">You</span>  Write a function to clean up tags. Ignore blanks, case and duplicates. Return a sorted list.
@@ -355,48 +426,251 @@
 <span class="t-ok">SACI</span> I added normalize() to normalize.py.
 
      [" C ", "b", "", "B"] → ["b", "c"]</div>
+        <div class="t-pane" id="pane-ops" hidden><span class="t-dim">Example · Device setup</span>
+
+<span class="t-cmd">$</span> saci expert pack os-device-ops
+
+<span class="t-cmd">$</span> saci do "Find my USB board and show me its serial port. Leave my settings unchanged."
+
+<span class="t-ok">SACI</span> The board is on /dev/ttyUSB0.
+     No settings changed.</div>
+        <div class="t-pane" id="pane-teach" hidden><span class="t-dim">Example · A correction across sessions</span>
+
+<span class="t-cmd">You</span>  What is the launch label for Nerola?
+<span class="t-cmd">You</span>  /teach NERO-482-Z
+
+<span class="t-dim">In a new chat</span>
+<span class="t-cmd">You</span>  What is the launch label for Nerola?
+<span class="t-ok">SACI</span> NERO-482-Z</div>
       </div>
     </div>
+  </div>
+  <div class="facts" aria-label="SACI at a glance">
+    <a href="#marketplace"><strong>19</strong>verified experts</a>
+    <a href="#benchmarks"><strong>15/15</strong>local release checks passed</a>
+    <a href="#portable"><strong>6</strong>platform builds</a>
+    <a href="#cost"><strong>$0</strong>per local question</a>
   </div>
 </section>
 
 <section id="pillars">
   <div class="eyebrow">How it works</div>
-  <h2>Choose what SACI learns</h2>
-  <div class="grid g3">
-    <article class="card" id="marketplace">
-      <h3>Add a specialist</h3>
-      <p>Pick from 19 verified experts for work such as writing, data analysis and software development. SACI can suggest one when a task needs it.</p>
-      <a href="experts.html">Browse experts →</a>
+  <h2>From a question to a finished project</h2>
+  <p class="sec-lead">Start with a request in everyday language. Ask for an answer you can check, or describe a file you want SACI to produce and how you’ll know it’s right.</p>
+  <div class="grid g2">
+    <article class="card">
+      <h3>Read long documents</h3>
+      <p>Point SACI at manuals, meeting notes or a whole folder of contracts. Save the reading once and return to it offline. Ask for the original passages so you can check the answer against the source.</p>
+      <a href="docs.html#docs">Read and reuse a folder →</a>
     </article>
     <article class="card">
-      <h3>Teach a correction</h3>
-      <p>Use <code>/teach</code> after a reply. For example, tell SACI your team’s fiscal year starts in February so it can recall that answer next time.</p>
-      <a href="docs.html#teach">Teach SACI →</a>
+      <h3>Plan, build and verify</h3>
+      <p>Ask for a sales report or a code change. Preview the steps with <code>/plan</code>, then use <code>/run</code>. SACI can edit files, run tests and try a repair when a check fails. Use <code>/undo</code> to restore the last file changes.</p>
+      <a href="docs.html#tasks">Control project actions →</a>
     </article>
-    <article class="card" id="collaborative">
-      <h3>Share with your team</h3>
-      <p>Export useful answers and rules for colleagues. You decide which material goes into the file and who gets a copy.</p>
-      <a href="docs.html#share">Share knowledge →</a>
+    <article class="card">
+      <h3>Bring in a specialist</h3>
+      <p>SACI suggests experts for the task at hand. A spreadsheet request might need a data specialist, while a failing test calls for a debugger. Choose individual downloads or a pack for related work.</p>
+      <a href="#marketplace">Compare the nine categories →</a>
+    </article>
+    <article class="card">
+      <h3>Keep working offline</h3>
+      <p>Download what you need before you travel. Run the same assistant on a laptop, an Android phone or a portable drive. Local files and saved readings remain available without a connection.</p>
+      <a href="#portable">Prepare a field kit →</a>
     </article>
   </div>
 </section>
 
 <section id="plugins">
-  <div class="eyebrow">Plugins</div>
+  <div class="eyebrow">Plugins and devices</div>
   <h2>Work in the apps you already use</h2>
-  <p class="sec-lead">Select text, cells or slides. Ask for an edit, a formula or a draft, then review the result before inserting it.</p>
+  <p class="sec-lead">Select text, cells or slides. Ask for a change, review the preview and decide what to insert. The editor connects to SACI on your computer.</p>
   <div class="grid g3">
-    <a class="card" href="docs.html#office"><h3>Microsoft Office ↗</h3><p>Word, Excel and PowerPoint</p></a>
-    <a class="card" href="docs.html#google"><h3>Google Workspace ↗</h3><p>Docs, Sheets and Slides</p></a>
-    <a class="card" href="docs.html#web"><h3>Browser chat ↗</h3><p>Ask about local files in a browser tab</p></a>
+    <article class="card">
+      <h3>Microsoft Office</h3>
+      <p>Rewrite a paragraph in Word, create a formula or a table in Excel, or turn an outline into PowerPoint slides. Open the SACI task pane in the document you’re editing.</p>
+      <a href="docs.html#office">Set up Office →</a>
+    </article>
+    <article class="card">
+      <h3>Google Workspace</h3>
+      <p>Summarize a selection in Docs, total rows by team in Sheets, or draft a presentation in Slides. The installer includes the three files for the Apps Script sidebar.</p>
+      <a href="docs.html#google">Connect Google Workspace →</a>
+    </article>
+    <article class="card">
+      <h3>Browser chat and extension</h3>
+      <p>Run <code>saci web</code> to chat about an attached file. With the separate browser extension, ask about the current page in Chrome, Edge or Firefox and preview changes to its text and layout.</p>
+      <a href="docs.html#web">Open browser chat →</a>
+    </article>
+  </div>
+  <div class="split setup">
+    <div><h3>Start the editor plugins</h3>
+      <p>Install once, then keep the server running while you work. For Google Workspace, run <code>saci plugins token</code> in a second terminal and paste the token in the sidebar. Keep it private.</p>
+      <a href="docs.html#plugins">Follow the setup guide →</a>
+    </div>
+    <div class="commands">
+      <div class="cmd-line"><code>saci plugins install</code><button class="copy-btn" type="button">Copy</button></div>
+      <div class="cmd-line"><code>saci plugins serve</code><button class="copy-btn" type="button">Copy</button></div>
+    </div>
+  </div>
+  <div id="portable" class="subsection">
+    <h3>Take SACI beyond the desktop</h3>
+    <div class="device-list">
+      <div><strong>Computers</strong><p>Apple Silicon and Intel Macs, Linux on x64 or ARM64, and Windows x64. Use a CPU or take advantage of GPU acceleration on Apple Silicon.</p></div>
+      <div><strong>Android phones</strong><p>Run SACI on ARM64 Android in Termux. Prepare a reading on your computer, then take it into the field to ask about a repair or service interval.</p></div>
+      <div><strong>Portable USB</strong><p>Put the programs for several platforms on one drive. They can share one set of downloads, saved readings and experts. <a href="#usb">Build a USB kit →</a></p></div>
+      <div><strong>Connected hardware</strong><p>Flipper Zero, Arduino and ESP32 can send requests over a USB serial connection. A paired computer or phone runs SACI and sends the response back.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="marketplace">
+  <div class="eyebrow">Experts marketplace</div>
+  <h2>19 verified experts across a growing catalog</h2>
+  <p class="sec-lead">Explore nine fields, from basic tasks to advanced projects. Each category links to its current listings. Verified downloads are marked separately from experts still in training.</p>
+  <div class="catalog">
+    <a class="category" href="experts.html?category=Software%20Engineering">
+      <span class="category-head"><strong>Software Engineering</strong><span aria-hidden="true">↗</span></span>
+      <span>Edit Python files, debug test failures and coordinate changes across a project.</span>
+      <span class="levels"><b class="verified">4 verified</b>Basic · Intermediate · Advanced</span>
+    </a>
+    <a class="category" href="experts.html?category=OS%2C%20Shell%20%26%20Device%20Setup">
+      <span class="category-head"><strong>OS, Shell &amp; Device Setup</strong><span aria-hidden="true">↗</span></span>
+      <span>Work with PowerShell and shell commands, diagnose drivers and set up devices.</span>
+      <span class="levels"><b class="verified">3 verified</b>Basic · Intermediate · Advanced</span>
+    </a>
+    <a class="category" href="experts.html?category=DevOps%20%26%20APIs">
+      <span class="category-head"><strong>DevOps &amp; APIs</strong><span aria-hidden="true">↗</span></span>
+      <span>Prepare Docker configurations, automate deployments and build web APIs.</span>
+      <span class="levels"><b class="verified">3 verified</b>Basic · Intermediate · Advanced</span>
+    </a>
+    <a class="category" href="experts.html?category=Office%20%26%20Documents">
+      <span class="category-head"><strong>Office &amp; Documents</strong><span aria-hidden="true">↗</span></span>
+      <span>Write business emails, prepare reports and turn notes into presentations.</span>
+      <span class="levels"><b class="verified">3 verified</b>Basic · Intermediate · Advanced</span>
+    </a>
+    <a class="category" href="experts.html?category=Data%20%26%20Spreadsheets">
+      <span class="category-head"><strong>Data &amp; Spreadsheets</strong><span aria-hidden="true">↗</span></span>
+      <span>Extract structured data from messy text and organize it into CSV or JSON.</span>
+      <span class="levels"><b class="verified">1 verified</b>Basic</span>
+    </a>
+    <a class="category" href="experts.html?category=Finance%20%26%20Tax">
+      <span class="category-head"><strong>Finance &amp; Tax</strong><span aria-hidden="true">↗</span></span>
+      <span>Organize financial records and review Brazilian small-business tax scenarios.</span>
+      <span class="levels"><b class="verified">2 verified</b>Intermediate · Advanced</span>
+    </a>
+    <a class="category" href="experts.html?category=SQL%20%26%20Analytics">
+      <span class="category-head"><strong>SQL &amp; Analytics</strong><span aria-hidden="true">↗</span></span>
+      <span>Write database queries, combine tables and prepare reporting metrics.</span>
+      <span class="levels"><b class="training">In training</b></span>
+    </a>
+    <a class="category" href="experts.html?category=Growth%20%26%20CRM%20Ops">
+      <span class="category-head"><strong>Growth &amp; CRM Ops</strong><span aria-hidden="true">↗</span></span>
+      <span>Sort support requests, identify duplicate leads and track renewals.</span>
+      <span class="levels"><b class="training">In training</b></span>
+    </a>
+    <a class="category" href="experts.html?category=Legal%20%26%20HR">
+      <span class="category-head"><strong>Legal &amp; HR</strong><span aria-hidden="true">↗</span></span>
+      <span>Build onboarding checklists, compare clauses and flag contract changes for review.</span>
+      <span class="levels"><b class="verified">3 verified</b>Basic · Intermediate · Advanced</span>
+    </a>
+  </div>
+  <div class="resources">
+    <a class="btn primary sm" href="experts.html">Browse all experts</a>
+    <a href="experts.html?upload=1">Share an expert →</a>
+    <a href="docs.html#marketplace">Install a pack →</a>
+  </div>
+  <p class="hint">In chat, try <code>/search-model spreadsheet</code> to find an expert. Use <code>/experts</code> to see what’s already installed.</p>
+</section>
+
+<section id="collaborative">
+  <div class="eyebrow">Collaborative learning</div>
+  <h2>Teach SACI once and share what worked</h2>
+  <p class="sec-lead">A correction can start on your laptop and become a resource for your team. You decide what to teach and which files to share.</p>
+  <div class="grid g3 steps">
+    <article>
+      <h3>Teach the right answer</h3>
+      <p>After an answer, type <code>/teach</code> followed by the correction. For a document, use <code>/correct</code>. A team convention can become a standing instruction with <code>/rule</code>.</p>
+    </article>
+    <article>
+      <h3>Learn from results</h3>
+      <p>SACI can reuse approaches that pass your project checks. With <code>/learn-from-experts human</code>, it can ask you for help. If you choose an outside service, the questions you send go to that service.</p>
+    </article>
+    <article>
+      <h3>Pass it on</h3>
+      <p>Review the material, then export a file to share by USB or through your team’s usual channel. A colleague can install it locally. Their own corrections take priority over imported answers.</p>
+    </article>
+  </div>
+  <div class="split share">
+    <div><h3>Export without personal answers</h3><p>The <code>--no-qa</code> option leaves out the question log and personal corrections. Review other saved rules and examples before sharing.</p>
+    <div class="cmd-line"><code>saci expert share team team.tar.gz --no-qa</code><button class="copy-btn" type="button">Copy</button></div></div>
+    <div><h3>Import on another computer</h3><p>Open a terminal in the folder containing the trusted archive. Once installed, the team expert is available for matching requests.</p>
+    <div class="cmd-line"><code>saci expert add team.tar.gz</code><button class="copy-btn" type="button">Copy</button></div></div>
+  </div>
+  <div class="resources"><a href="docs.html#teach">Teaching guide →</a><a href="docs.html#share">Choose what to share →</a></div>
+</section>
+
+<section id="benchmarks">
+  <div class="eyebrow">Benchmarks</div>
+  <h2>What improved in 0.4.1</h2>
+  <p class="sec-lead">The same 15 requests ran on both releases on an Apple M1 Max. The new version recalled a taught project label exactly in a fresh web chat and from the command line.</p>
+  <div class="split results">
+    <div>
+      <table>
+        <caption>Same tasks, same computer</caption>
+        <thead><tr><th scope="col">Release check</th><th scope="col">0.4.0</th><th scope="col">0.4.1</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Requests passed</th><td>13/15</td><td>15/15</td></tr>
+          <tr><th scope="row">Taught answer in terminal</th><td>2.15 s</td><td>0.011 s</td></tr>
+          <tr><th scope="row">Taught answer in web chat</th><td>0.96 s</td><td>0.001 s</td></tr>
+          <tr><th scope="row">Temporary copies left on disk</th><td>60 MiB</td><td>0 MiB</td></tr>
+        </tbody>
+      </table>
+      <p class="hint">The disk check asked three arithmetic questions in a folder with 320 unrelated files. The recall timings apply to a previously taught answer.</p>
+    </div>
+    <div class="memory">
+      <h3>Peak memory in CPU mode</h3>
+      <div class="measure"><span>Previous setting</span><strong>5.73 GB</strong></div>
+      <div class="bar" aria-hidden="true"><span></span></div>
+      <div class="measure"><span>New default on Apple Silicon</span><strong>3.98 GB</strong></div>
+      <div class="bar lower" aria-hidden="true"><span></span></div>
+      <p>About <strong>30% less peak memory</strong> in a test that included startup and two short arithmetic questions. Both settings returned the right answers. Memory use varies with the device, files and task.</p>
+    </div>
+  </div>
+  <details>
+    <summary>What did the release tests cover?</summary>
+    <p>The checks included an invoice reminder, arithmetic, learning, editor connections, document edits, spreadsheet formulas, tables and slides. Two project checks inspected a saved sales report and ran generated Python code.</p>
+    <p>A separate CPU run passed all 13 checks it covered. The 18 plugin integration tests used simulated editors. The tests also exercised the local server, without signing into Microsoft or Google accounts. <a href="docs.html#release-checks">Read the release checks →</a></p>
+  </details>
+  <details>
+    <summary>How did SACI do on the 100 business tasks?</summary>
+    <p>The earlier 0.4.0 business benchmark recorded <strong>98 out of 100</strong> tasks passed, with 79 of 80 intermediate tasks and 19 of 20 advanced tasks. Six of the eight business areas passed every task. The 0.4.1 release checks above use a different set of requests.</p>
+  </details>
+  <details>
+    <summary>How much text can SACI read?</summary>
+    <p>Earlier reading tests covered documents up to one million tokens. You can save a reading and ask several questions without starting over. Larger folders can take more time, memory and disk space. Check cited passages against the original files for important decisions.</p>
+    <p>For long material use <code>saci read</code>. Browser chat accepts up to 256 KiB per request including the conversation history. <a href="docs.html#docs">See document examples →</a></p>
+  </details>
+
+  <div class="split cost" id="cost">
+    <div>
+      <h3>What would a month of questions cost?</h3>
+      <p>SACI charges no per-question fee for local work. Compare it with your own usage-based service over 30 days. The starting price is an example. Hardware, electricity, commercial licenses and optional services are separate.</p>
+    </div>
+    <div class="estimate">
+      <div class="cost-inputs">
+        <label>Questions per day<input id="questions" type="number" min="0" step="1" value="1000" inputmode="numeric"></label>
+        <label>USD per question<input id="rate" type="number" min="0" step="any" value="0.60" inputmode="decimal"></label>
+      </div>
+      <div class="measure">Example service <output for="questions rate" id="monthly">$18,000.00</output></div>
+      <div class="measure">SACI local usage <strong>$0.00</strong></div>
+    </div>
   </div>
 </section>
 
 <section id="install">
-  <div class="eyebrow">Installation</div>
-  <h2>Get SACI</h2>
-  <p class="sec-lead">Run the command for your system in a terminal. Allow about 6 GB of free space during installation. After the initial download you can work offline.</p>
+  <div class="eyebrow">Installation and portable USB</div>
+  <h2>Get SACI 0.4.1</h2>
+  <p class="sec-lead">Start with 8 GB of memory and about 6 GB of free space during installation. Run the command for your system in a terminal. After the first download, you can work offline.</p>
   <div class="install-grid">
     <div class="install-box">
       <div class="os"><span>macOS, Linux &amp; Android (Termux)</span></div>
@@ -407,11 +681,30 @@
       <div class="cmd-line"><code>irm https://raw.githubusercontent.com/PedroBSB/saci/main/install/install.ps1 | iex</code><button class="copy-btn" type="button">Copy</button></div>
     </div>
   </div>
-  <p class="install-help">Run <code>saci</code> for terminal chat or <code>saci web</code> for the browser.</p>
+  <div class="install-grid launch">
+    <div class="install-box">
+      <div class="os">Start terminal chat</div>
+      <div class="cmd-line"><code>saci</code><button class="copy-btn" type="button">Copy</button></div>
+    </div>
+    <div class="install-box">
+      <div class="os">Open chat in a browser</div>
+      <div class="cmd-line"><code>saci web</code><button class="copy-btn" type="button">Copy</button></div>
+    </div>
+  </div>
   <div class="resources">
-    <a href="docs.html#usb">Portable USB setup</a>
-    <a href="https://github.com/PedroBSB/saci/releases/latest">Downloads and checksums</a>
-    <a id="benchmarks" href="docs.html#release-checks">Release test results</a>
+    <a href="docs.html#start">First run and updates →</a>
+    <a href="https://github.com/PedroBSB/saci/releases/latest">Downloads and checksums →</a>
+  </div>
+  <div class="split setup" id="usb">
+    <div>
+      <h3>Build a portable USB kit</h3>
+      <p>After installing SACI, download the USB helper. Run it from the folder you saved it in. Replace the example path with a new folder on your drive. The helper copies your installation and creates a launcher.</p>
+      <a href="prepare-usb.py" download>Download prepare-usb.py ↓</a>
+    </div>
+    <div class="commands">
+      <div class="cmd-line"><code>python3 prepare-usb.py "/Volumes/USB/SACI"</code><button class="copy-btn" type="button">Copy</button></div>
+      <p>Run <code>./saci.sh</code> on macOS, Linux or Android in Termux, or <code>saci.cmd</code> on Windows. To use the drive across operating systems, include each platform’s executable. <a href="docs.html#usb">See the multi-platform commands →</a></p>
+    </div>
   </div>
 </section>
 
@@ -420,7 +713,7 @@
     <svg class="mascot" viewBox="0 0 32 56" shape-rendering="crispEdges" role="img" aria-label="SACI mascot from Brazilian folklore"><rect x="30" y="0" width="2" height="1" fill="#E3262E"/><rect x="29" y="1" width="2" height="1" fill="#E3262E"/><rect x="28" y="2" width="3" height="1" fill="#E3262E"/><rect x="24" y="3" width="6" height="1" fill="#E3262E"/><rect x="13" y="4" width="8" height="1" fill="#9E1520"/><rect x="21" y="4" width="8" height="1" fill="#E3262E"/><rect x="9" y="5" width="2" height="1" fill="#9E1520"/><rect x="11" y="5" width="16" height="1" fill="#E3262E"/><rect x="6" y="7" width="19" height="4" fill="#E3262E"/><rect x="4" y="11" width="23" height="5" fill="#E3262E"/><rect x="2" y="16" width="27" height="4" fill="#E3262E"/><rect x="5" y="20" width="21" height="10" fill="#3a2a22"/><rect x="8" y="22" width="2" height="2" fill="#F5F0E8"/><rect x="20" y="22" width="2" height="2" fill="#F5F0E8"/><rect x="13" y="28" width="5" height="2" fill="#F5F0E8"/><rect x="10" y="33" width="11" height="14" fill="#E3262E"/><rect x="16" y="47" width="4" height="7" fill="#3a2a22"/></svg>
     <div>
       <h2>Where the name comes from</h2>
-      <p>SACI stands for Superior Automaton for Collaborative Intelligence. Its red cap is a nod to Saci-Pererê, a quick-witted figure in Brazilian folklore.</p>
+      <p>SACI stands for Superior Automaton for Collaborative Intelligence. The mascot takes its red cap from Saci-Pererê, a quick-witted figure in Brazilian folklore who travels in a whirlwind. The name reflects the idea of a small, resourceful assistant you can carry with you.</p>
     </div>
   </div>
 </section>
@@ -430,6 +723,10 @@
   <h2>Before you start</h2>
   <details><summary>What leaves my device?</summary><p>Local questions and files are processed on your device. Online editors, web searches, external tools and outside experts use their own services. <a href="docs.html#privacy">See what gets shared</a>.</p></details>
   <details><summary>Will SACI run on my computer?</summary><p>Start with 8 GB of memory. You can run SACI on a CPU. Apple Silicon can also use the GPU. <a href="docs.html#models">Choose a size</a>.</p></details>
+  <details><summary>How does SACI suggest an expert?</summary><p>When a request or a failed check points to a specialty, SACI can suggest a matching expert and show the install command. Choose whether to add it. To check a request yourself, run <code>saci expert explain "summarize this sales sheet"</code>.</p></details>
+  <details><summary>Can I share an expert privately?</summary><p>Yes. Send the exported archive directly to a colleague or put it on a shared drive. Publishing to the marketplace is optional. <a href="#collaborative">See how to export and import</a>.</p></details>
+  <details><summary>When will SACI ask me to update?</summary><p>Interactive chat normally checks for a new release at startup once per calendar day. If a release arrives after that check, type <code>/update</code> to check and install it now, then restart SACI. You can also run <code>saci update</code> from a terminal. Portable kits disable automatic checks.</p></details>
+  <details><summary>Can a small local assistant handle complex tasks?</summary><p>Specialists help with focused work such as testing a code change or reviewing a set of documents. Give SACI a clear outcome and a way to check it. For unfamiliar or open-ended questions, you can ask a person or an outside expert for help and teach SACI the verified answer.</p></details>
   <details><summary>Can SACI change my files?</summary><p>Project mode can edit files and run checks. Use <code>/plan</code> to preview the work or ask SACI to request approval first. <a href="docs.html#tasks">Control project actions</a>.</p></details>
 </section>
 
@@ -437,7 +734,7 @@
   <div class="cta">
     <div class="eyebrow">Licensing</div>
     <h2>Personal and commercial use</h2>
-    <p class="sec-lead" style="margin:0 auto 24px">Noncommercial use is free. Contact us for a commercial license.</p>
+    <p class="sec-lead" style="margin:0 auto 24px">Noncommercial personal use, study, research, teaching and evaluation are free. Use inside a for-profit organization requires a commercial license. Contact us about team deployments.</p>
     <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
       <a class="btn primary" href="mailto:pedro.melo.albuquerque@gmail.com?subject=Commercial%20license%20-%20SACI">Request a Commercial License</a>
       <a class="btn secondary" href="https://github.com/PedroBSB/saci/blob/main/LICENSE.md">Read License Agreement</a>
@@ -491,16 +788,36 @@
     });
   });
 
+  // Illustrative usage fees for a 30-day month.
+  var questions = document.getElementById("questions");
+  var rate = document.getElementById("rate");
+  var monthly = document.getElementById("monthly");
+  var dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+  function updateCost() {
+    var cost = questions.valueAsNumber * rate.valueAsNumber * 30;
+    monthly.value = questions.validity.valid && rate.validity.valid && Number.isFinite(cost)
+      ? dollars.format(cost) : "Check inputs";
+  }
+  questions.addEventListener("input", updateCost);
+  rate.addEventListener("input", updateCost);
+  updateCost();
+
   // Copy buttons
   document.querySelectorAll(".copy-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var code = btn.previousElementSibling;
       if (!code) return;
+      function selectCommand() {
+        var selection = window.getSelection();
+        if (selection) selection.selectAllChildren(code);
+        btn.textContent = "Selected";
+        setTimeout(function () { btn.textContent = "Copy"; }, 1800);
+      }
+      if (!navigator.clipboard) return selectCommand();
       navigator.clipboard.writeText(code.textContent).then(function () {
-        var old = btn.textContent;
         btn.textContent = "Copied";
-        setTimeout(function () { btn.textContent = old; }, 1400);
-      });
+        setTimeout(function () { btn.textContent = "Copy"; }, 1400);
+      }, selectCommand);
     });
   });
 })();
