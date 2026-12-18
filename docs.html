@@ -278,7 +278,7 @@ Where is the function compute_total defined?
 Which file in the reports folder is the longest?</code></pre>
 <h3>Keep typing while SACI works</h3>
 <p>You do not have to wait for an answer to finish. Type your next message and press Enter: SACI shows it as queued and sends it as soon as the current work ends. To stop the current work and send your message at once, press Ctrl+X and then Ctrl+S. Ctrl+C stops the current work without sending anything.</p></section><section id="docs"><h2>Work with documents</h2>
-<p>SACI reads documents in one pass and keeps the passages that matter, so length is not a problem. Reading a very long document takes longer, but uses the same small amount of memory.</p>
+<p>SACI reads documents in one pass and keeps selected passages for later questions. Large documents can take more time, memory and disk space. Check the cited passages when you need exact wording.</p>
 <h3>In the chat</h3>
 <div class="tablewrap"><table><thead><tr><th>Command</th><th>What it does</th><th>Example</th></tr></thead><tbody><tr><td><code>/read &lt;files or folders&gt;</code></td><td>Adds documents to the conversation. A folder adds every text file in it</td><td><code>/read contracts/ policy.txt</code></td></tr><tr><td><code>/docs</code></td><td>Lists what has been read in this conversation</td><td><code>/docs</code></td></tr><tr><td><code>/save &lt;file.smem&gt;</code></td><td>Saves what SACI has read, so you do not have to read it again</td><td><code>/save contracts.smem</code></td></tr><tr><td><code>/load &lt;file.smem&gt;</code></td><td>Loads a saved reading</td><td><code>/load contracts.smem</code></td></tr><tr><td><code>/clear</code></td><td>Forgets the documents of this conversation</td><td><code>/clear</code></td></tr></tbody></table></div>
 <p class="note">A saved reading is two files with the same name: <code>contracts.smem</code> and <code>contracts.scache</code>. Keep them together when you move or share a reading.</p>
@@ -364,7 +364,8 @@ saci mcp add files -- npx -y @modelcontextprotocol/server-filesystem &quot;$PWD&
 saci mcp add-remote learn https://learn.microsoft.com/api/mcp
 saci do &quot;Use the files connector to list the folders it may access.&quot; </code></pre>
 <p>In the chat, <code>/mcp</code>, <code>/mcp tools &lt;name&gt;</code> and <code>/mcp suggest &lt;task&gt;</code> do the same. In auto mode, SACI uses a connector's read-only tools without asking and asks before any other action.</p></section><section id="models"><h2>Parameter counts</h2>
-<p>The default has <strong>4 billion parameters</strong>. An optional <strong>27 billion</strong> version is available for computers with more memory. Run <code>saci pull</code> to see available downloads. In chat, enter <code>/model</code> to list installed options, then choose one by number.</p>
+<p>The standard installer includes <strong>4 billion parameters</strong>. Start with 8 GB of memory. Run <code>saci pull</code> to see available downloads. In chat, enter <code>/model</code> to list installed options, then choose one by number.</p>
+<p>The <strong>27 billion parameter</strong> setup requires at least 16 GB of memory and separately prepared local files. The 0.4.2 installer and download catalog provide the 4B options only.</p>
 </section><section id="web"><h2>The browser chat</h2>
 <pre><code>saci web
 saci web --port 9000

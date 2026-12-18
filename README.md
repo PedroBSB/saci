@@ -1,6 +1,6 @@
 # SACI
 
-A local assistant for documents, spreadsheets and coding projects. Add experts as you need them and teach SACI the corrections you want it to remember. Start with 4B parameters or choose 27B.
+A local assistant for documents, spreadsheets and coding projects. Add experts as you need them and teach SACI the corrections you want it to remember. The installer includes 4B parameters. The 27B setup requires separate local files.
 
 [Website](https://pedrobsb.github.io/saci/) · [Quick start](https://pedrobsb.github.io/saci/docs.html#start) · [Experts](https://pedrobsb.github.io/saci/experts.html) · [Latest release](https://github.com/PedroBSB/saci/releases/latest)
 
