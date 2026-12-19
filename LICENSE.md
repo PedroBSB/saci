@@ -15,7 +15,7 @@ government organisations may use it for their own noncommercial work.
 
 Any other use needs a separate paid commercial license. This includes use inside a for-profit
 organisation, use to deliver a product or service, and any use for commercial advantage.
-To obtain one, write to pedro.melo.albuquerque@gmail.com with the subject "Commercial license".
+To obtain one, write to help@runsaci.com with the subject "Commercial license".
 
 ## 3. What you may not do
 
