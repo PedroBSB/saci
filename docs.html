@@ -185,11 +185,14 @@ saci do &quot;Read the notes in client-acme and write open-actions.md with one l
 <section id="release-0-4-5">
 <h2>What’s new in SACI 0.4.5</h2>
 <ul>
-<li><strong>Cross-disciplinary research mode (<code>/research</code> and <code>saci research</code>).</strong> Searches papers, books and the web, produces the canonical baseline, explores novel ideas via same-field deep transfer (such as Riemann Hypothesis explicit formulas in mathematics), distant natural/scientific fields and assumption inversion, checks live prior art for every proposal, runs and verifies a Python prototype before showing code, and appends verbatim <strong>Sources, Papers &amp; Citations</strong>. <a href="#research">See how research mode works</a>.</li>
-<li><strong>Five installable research experts (v1.1.0).</strong> <code>computer-science-researcher</code>, <code>mathematical-researcher</code>, <code>business-researcher</code>, <code>natural-science-researcher</code> and <code>systems-engineering-researcher</code> with curated cross-field lenses, literature categories and evaluation criteria.</li>
-<li><strong>Expanded scholarly &amp; book search.</strong> Built-in support for arXiv, OpenAlex, Crossref DOI, Google Books, Open Library, Hacker News and web search, plus optional Google Web (<code>SACI_GOOGLE_API_KEY</code> + <code>SACI_GOOGLE_CX</code>) and Google Scholar (<code>SACI_SERPAPI_KEY</code> / SearXNG).</li>
-<li><strong>Per-call creative sampling.</strong> Default answers stay strictly deterministic while divergent research passes use controlled temperature, nucleus top-p and presence penalty.</li>
+<li><a href="#research">Research mode</a> compares approaches, searches for related work and saves a report with sources. Five optional experts cover different fields.</li>
+<li><a href="#briefing">Briefings from tables</a> turn actuals and targets into Word reports, editable PowerPoint slides or an offline HTML presentation.</li>
+<li>SACI can start supported file tasks without loading the full assistant. It can reuse recently selected experts when memory allows. Use <code>--low-memory</code> to keep only the current expert ready.</li>
+<li>Try the optional <a href="#generalist">Everyday Generalist</a> for writing, planning and everyday calculations.</li>
 </ul>
+<h3 id="release-checks">What we tested</h3>
+<p>Across five sample projects, we opened and checked five Word reports, five PowerPoint presentations and five offline HTML decks. We also ran 30 browser checks across the six Office and Google Workspace panes with simulated editor controls. Signed-in Microsoft and Google sessions remain unverified.</p>
+<p><a href="index.html#project-results">Read the 400-project test results</a> or <a href="https://github.com/PedroBSB/saci/releases/tag/v0.4.5">download 0.4.5 and its checksums</a>.</p>
 <h3>Release history</h3>
 <ul class="release-history">
 <li id="release-0-4-4"><a href="https://github.com/PedroBSB/saci/releases/tag/v0.4.4">0.4.4</a> added protected table workflows, local plan recovery (<code>/run continue</code>), folder-specific web recall, editor follow-ups, <code>--low-memory</code> CPU mode, and the 300-task evaluation (265/300).</li>
@@ -279,26 +282,54 @@ Where is the function compute_total defined?
 Which file in the reports folder is the longest?</code></pre>
 <h3>Keep typing while SACI works</h3>
 <p>You do not have to wait for an answer to finish. Type your next message and press Enter: SACI shows it as queued and sends it as soon as the current work ends. To stop the current work and send your message at once, press Ctrl+X and then Ctrl+S. Ctrl+C stops the current work without sending anything.</p></section><section id="research"><h2>Research mode and research experts</h2>
-<p>Standard answers aim for the single most likely textbook response. Use <code>/research</code> in chat (or <code>saci research</code> from the terminal) when you want SACI to search recent papers and posts, explore novel ideas borrowed from other fields and natural processes, challenge hidden assumptions, prototype algorithmic ideas in Python, and compare every novel approach honestly against the canonical baseline.</p>
-<h3>How the multi-stage pipeline works</h3>
-<ol>
-<li><strong>Live paper, book and web search:</strong> searches arXiv, OpenAlex, Crossref, Google Books, Open Library, Hacker News and the web—plus optional Google Web (<code>SACI_GOOGLE_API_KEY</code> + <code>SACI_GOOGLE_CX</code>) and Google Scholar (<code>SACI_SERPAPI_KEY</code> or SearXNG via <code>SACI_SEARCH_URL</code>)—for recent papers, books and cross-field work (skipped with <code>--offline</code> or <code>SACI_OFFLINE=1</code>).</li>
-<li><strong>Most likely baseline:</strong> generates the established canonical answer, distills the problem’s core structural invariant, and surfaces hidden assumptions taken for granted by standard approaches.</li>
-<li><strong>Same-field deep transfer, cross-disciplinary ideation and assumption inversion:</strong> runs creative exploration passes borrowing first from deep adjacent subfields within the same discipline (for example, Riemann Hypothesis explicit formulas, zeta zeros and algebraic geometry inside mathematics), then across distant donor fields (such as biology, physics and chemistry) asking what analogous problems exist in other fields, what natural processes can inspire a new algorithm, how those fields solve them, and what happens when we invert a core assumption or view the problem through a different lens.</li>
-<li><strong>Live prior-art and novelty check:</strong> searches arXiv, OpenAlex, Crossref, Google Books, Open Library and the web (plus Google/Google Scholar when configured) for every generated proposal to check whether the idea already exists, surfacing the closest prior art so each candidate is classified honestly as novel, partial overlap or known prior art.</li>
-<li><strong>Empirical verification in Python:</strong> for algorithmic and quantitative questions, writes, runs and verifies a local Python script comparing the canonical baseline against the novel prototypes on real edge cases and adversarial inputs, and shows the tested Python script and measured output only after execution succeeds (disable with <code>--no-code</code>).</li>
-<li><strong>Comparative synthesis with citations:</strong> compares every novel proposal against the canonical baseline in a structured matrix and appends the verbatim <strong>Sources, Papers &amp; Citations</strong> list with titles, authors, years and links.</li>
-</ol>
-<h3>Research experts</h3>
-<p>Install specialized research experts to tailor search categories, donor fields and evaluation criteria to your discipline. Each expert is routed automatically or chosen explicitly with <code>--expert &lt;id&gt;</code>:</p>
-<div class="tablewrap"><table><thead><tr><th>Expert ID</th><th>Discipline</th><th>Donor fields explored</th></tr></thead><tbody><tr><td><code>computer-science-researcher</code></td><td>Computer Science</td><td>Biology &amp; Neuroscience, Physics &amp; Wave Optics, Chemistry &amp; Reaction-Diffusion</td></tr><tr><td><code>mathematical-researcher</code></td><td>Mathematics</td><td>Biology &amp; Evolutionary Periodicity, Physics &amp; Spectral Interference, Chemistry &amp; Crystallography</td></tr><tr><td><code>business-researcher</code></td><td>Business &amp; Strategy</td><td>Evolutionary Ecology, Physics &amp; Complex Networks, Computer Science &amp; Mechanism Design</td></tr><tr><td><code>natural-science-researcher</code></td><td>Natural Sciences</td><td>Information Theory, Pure Mathematics &amp; Topology, Control Theory</td></tr><tr><td><code>systems-engineering-researcher</code></td><td>Systems Engineering</td><td>Biological Transport &amp; Physiology, Chemistry &amp; Thermodynamics, Economics &amp; Incentives</td></tr></tbody></table></div>
-<pre><code># In interactive chat
-/research Find a novel algorithm to check if a number is prime
-/research --expert mathematical-researcher --save prime-research.md Find a novel algorithm to check if a number is prime
-
-# From the terminal
-saci research "Find a novel algorithm to check if a number is prime"
-saci research --expert business-researcher --no-code "Design a novel pricing model for local-first software"</code></pre>
+<p>Use <code>/research</code> in chat or <code>saci research</code> in a terminal. SACI starts with a common approach, suggests alternatives and looks for related work. The report can include papers, books and web pages. Open the sources to check whether they support the conclusions. An empty search cannot establish that an idea is new.</p>
+<pre><code>/research --no-code --save queues.md How do hospitals and airports reduce waiting times?
+saci research --offline --no-code "Compare two ways to forecast demand in a small shop"</code></pre>
+<p>Online research sends search terms to external services. Use <code>--offline</code> to skip live searches. SACI can also run generated Python in the working folder. Use <code>--no-code</code> to skip that step. Choose a new filename with <code>--save</code> to avoid overwriting an existing report.</p>
+<p>Search sources include arXiv, OpenAlex, Crossref, Google Books and Open Library. Optional providers use <code>SACI_GOOGLE_API_KEY</code> with <code>SACI_GOOGLE_CX</code>, or <code>SACI_SERPAPI_KEY</code>. Keep keys out of shared files.</p>
+<h3 id="research-experts">Five optional research experts</h3>
+<p>Research works without an extra download. To add a field, download one archive below. Open a terminal in your downloads folder and run the matching command. Leave the archive compressed.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Download</th><th scope="col">Install from the same folder</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/PedroBSB/saci/releases/download/v0.4.5/computer-science-researcher-1.1.0.tar.gz">Computer science</a></td><td><code>saci expert add ./computer-science-researcher-1.1.0.tar.gz</code></td></tr>
+<tr><td><a href="https://github.com/PedroBSB/saci/releases/download/v0.4.5/mathematical-researcher-1.1.0.tar.gz">Mathematics</a></td><td><code>saci expert add ./mathematical-researcher-1.1.0.tar.gz</code></td></tr>
+<tr><td><a href="https://github.com/PedroBSB/saci/releases/download/v0.4.5/business-researcher-1.1.0.tar.gz">Business</a></td><td><code>saci expert add ./business-researcher-1.1.0.tar.gz</code></td></tr>
+<tr><td><a href="https://github.com/PedroBSB/saci/releases/download/v0.4.5/natural-science-researcher-1.1.0.tar.gz">Natural science</a></td><td><code>saci expert add ./natural-science-researcher-1.1.0.tar.gz</code></td></tr>
+<tr><td><a href="https://github.com/PedroBSB/saci/releases/download/v0.4.5/systems-engineering-researcher-1.1.0.tar.gz">Systems engineering</a></td><td><code>saci expert add ./systems-engineering-researcher-1.1.0.tar.gz</code></td></tr>
+</tbody></table></div>
+<p>Run <code>saci expert list</code> to check the installation. SACI can choose a field automatically, or you can name an installed expert.</p>
+<pre><code>saci research --expert business-researcher --no-code "Compare pricing options for a repair shop"</code></pre>
+</section><section id="generalist"><h2>Everyday Generalist</h2>
+<p>This experimental 1.54 MB download adds 442,368 trainable parameters to the default 4B setup. It covers everyday writing, planning, calculations, language, reasoning and computing. Training used two approaches to each of 48 original problems. No private chats were used.</p>
+<p>With and without the expert, SACI gave nine complete answers, two partial answers and one incorrect answer on the same 12 held-out questions. This small test showed no overall gain. Installation is optional.</p>
+<p><a href="https://github.com/PedroBSB/saci/releases/download/v0.4.5/everyday-general-intro-smoe-0.1.0.tar.gz">Download Everyday Generalist 0.1.0</a> and verify the archive against <a href="https://github.com/PedroBSB/saci/releases/download/v0.4.5/SHA256SUMS">SHA256SUMS</a>. Rename the verified file to <code>everyday.tar.gz</code>. From the download folder, run</p>
+<pre><code>saci expert add ./everyday.tar.gz
+saci expert explain "Write a short congratulations note for a teammate."</code></pre>
+<p>To turn it off, find its ID in <code>saci expert list</code> and run <code>saci expert off &lt;id&gt;</code> with that ID.</p>
+</section><section id="briefing"><h2>Build a briefing from a table</h2>
+<p>Save a file called <code>results.csv</code> in your project folder. Include a header, a label for each row and numeric values for the actual and target columns.</p>
+<pre><code>Team,Actual,Target
+North,105,100
+South,87,90
+East,92,92</code></pre>
+<p>Save this companion file as <code>brief.md</code> in the same folder. It supplies the business context, proposed decision and next step.</p>
+<pre><code># December service review
+Audience: Service managers
+Period: December 2026
+Metric: Orders completed
+Unit: orders
+Goal: Higher is better
+Decision: Test a second afternoon pickup in South for a week.
+Context: A new pickup schedule began on 1 December.
+Risk: Extra pickups could increase overtime.
+Action: Review order counts and overtime after the trial.
+Owner: Sam Lee
+Due: 8 January 2027
+Source: December dispatch log</code></pre>
+<p>Open a terminal in that folder. Run one command for each format you need.</p>
+<pre><code>saci do "Create a PowerPoint presentation named review.pptx from results.csv and brief.md comparing actuals with targets"
+saci do "Write a Word report named review.docx from results.csv and brief.md comparing actuals with targets"
+saci do "Create an offline HTML presentation named review.html from results.csv and brief.md comparing actuals with targets"</code></pre>
+<p>Check the result against the source. North is five above target, South is three below and East is on target. Replace the sample figures and brief with your own before sharing.</p>
 </section><section id="docs"><h2>Work with documents</h2>
 <p>SACI reads documents in one pass and keeps selected passages for later questions. Large documents can take more time, memory and disk space. Check the cited passages when you need exact wording.</p>
 <h3>In the chat</h3>

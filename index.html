@@ -480,6 +480,16 @@
       <p>Download what you need before you travel. Run the same assistant on a laptop, an Android phone or a portable drive. Local files and saved readings remain available without a connection.</p>
       <a href="#portable">Prepare a field kit →</a>
     </article>
+    <article class="card">
+      <h3>Compare ideas with sources</h3>
+      <p>Ask <code>/research</code> how other teams have reduced waiting times. Compare approaches across fields, follow the paper and book links, and save a report for review.</p>
+      <a href="docs.html#research">Try a research question →</a>
+    </article>
+    <article class="card">
+      <h3>Turn results into a briefing</h3>
+      <p>Give SACI a table of actuals and targets. Ask for a Word report, an editable PowerPoint presentation or a standalone HTML deck. Check the figures against the table before sharing.</p>
+      <a href="docs.html#briefing">Try a sample project →</a>
+    </article>
   </div>
 </section>
 
@@ -527,8 +537,8 @@
 
 <section id="marketplace">
   <div class="eyebrow">Experts marketplace</div>
-  <h2>18 experts you can install today</h2>
-  <p class="sec-lead">Browse nine fields. Seven have downloads for the default 4B setup. A pack installs the available experts in that field, and you can switch each one on or off. <a href="docs.html#marketplace">See what each pack includes →</a></p>
+  <h2>18 catalog experts across nine fields</h2>
+  <p class="sec-lead">Seven fields have downloads for the default 4B setup. A pack installs the available experts in that field, and you can switch each one on or off. <a href="docs.html#marketplace">See what each pack includes →</a></p>
   <div class="catalog">
     <a class="category" href="experts.html?category=Software%20Engineering">
       <span class="category-head"><strong>Software Engineering</strong><span aria-hidden="true">↗</span></span>
@@ -577,10 +587,11 @@
     </a>
   </div>
   <div class="resources">
-    <a class="btn primary sm" href="experts.html">Browse all experts</a>
+    <a class="btn primary sm" href="experts.html">Browse the catalog</a>
     <a href="experts.html?upload=1">Share an expert →</a>
     <a href="docs.html#marketplace">Install a pack →</a>
   </div>
+  <p>Also available as separate downloads are <a href="docs.html#research-experts">five research experts</a> and the experimental <a href="docs.html#generalist">Everyday Generalist</a>. Install only the ones you need.</p>
   <p class="hint">In chat, try <code>/search-model spreadsheet</code> to find an expert. Use <code>/experts</code> to see what’s already installed.</p>
 </section>
 
@@ -613,7 +624,30 @@
 
 <section id="benchmarks">
   <div class="eyebrow">Benchmarks</div>
-  <h2>How SACI handled 300 tasks</h2>
+  <h2>What SACI finished on the first attempt</h2>
+  <div id="project-results">
+    <p class="sec-lead">During development of 0.4.5 we tested 400 new projects in four rounds. Each round used new inputs across the same 20 types of work, including reports, presentations, spreadsheets and code fixes.</p>
+    <div class="split">
+      <div>
+        <table>
+          <caption>Projects completed without a repair or retry</caption>
+          <thead><tr><th scope="col">Round</th><th scope="col">First attempt</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1</th><td>80/100</td></tr>
+            <tr><th scope="row">2</th><td>95/100</td></tr>
+            <tr><th scope="row">3</th><td>99/100</td></tr>
+            <tr><th scope="row">4</th><td>100/100</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3>What those numbers mean</h3>
+        <p>Each project started in a fresh folder with a single request. We checked the saved files independently. The program and checks changed between rounds, and we stopped after the first perfect round.</p>
+        <p>These projects used recurring formats and synthetic data. In a separate, earlier set of 100 open-ended requests, 44 were complete, 33 were partial and 23 failed. Give SACI a concrete example of the result you expect and review unfamiliar work.</p>
+      </div>
+    </div>
+  </div>
+  <h3>Earlier comparison on 300 tasks</h3>
   <p class="sec-lead">SACI 0.4.4 passed <strong>265 of 300 tasks</strong> on an Apple M1 Max with the 4B setup. We repeated 100 requests from the last release and added 200 more. The largest gap was in projects with several rules to satisfy at once.</p>
   <div class="split results">
     <div>
