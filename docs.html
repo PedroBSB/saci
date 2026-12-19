@@ -229,8 +229,10 @@ saci expert list</code></pre>
 saci plugins serve</code></pre>
 <h3 id="office">Word, Excel and PowerPoint</h3>
 <ol>
-<li>Allow the local certificate when prompted. Restart your desktop app, then look for SACI on the Home tab or under Developer Add-ins.</li>
-<li>In Office on the web, upload the generated <code>office/manifest.xml</code> under My Add-ins. If the pane fails to open, check that <code>https://localhost:8766/office/taskpane.html</code> opens without a certificate warning.</li>
+<li>Run <code>saci plugins install</code> and allow the local certificate when prompted, then run <code>saci plugins serve</code>.</li>
+<li><strong>Local sideloading:</strong> restart your desktop app and open <b>SACI</b> on the Home tab (or under Developer Add-ins). In Office on the web, upload <code>~/.saci/plugins/office/manifest.xml</code> under My Add-ins.</li>
+<li><strong>Hosted / Microsoft Marketplace add-in:</strong> open <b>SACI</b> from the Home tab, expand <b>Connection</b>, keep <code>https://localhost:8766</code> (or enter your SACI server URL), paste the token printed by <code>saci plugins token</code>, and click <b>Save and test</b>.</li>
+<li>If the task pane cannot reach <code>https://localhost:8766</code>, open <code>https://localhost:8766/office/taskpane.html</code> in your browser to confirm the local certificate is trusted.</li>
 <li>Select text, a cell range or slides. Ask for a change and review the result before inserting it.</li>
 </ol>
 <h3 id="google">Google Docs, Sheets and Slides</h3>
@@ -475,7 +477,7 @@ saci web --page my-chat.html</code></pre>
 <div class="tablewrap"><table><thead><tr><th>Problem</th><th>What to do</th></tr></thead><tbody><tr><td><code>saci</code> is not found after installing</td><td>Open a new terminal window, so it picks up the new setting. This can happen when the install ran from a script or another program instead of your own terminal</td></tr><tr><td>The model download stopped</td><td>Run <code>saci pull</code> to list available packages and retry the download</td></tr><tr><td>"The download is damaged"</td><td>The file did not arrive intact. Run the same command again</td></tr><tr><td>Answers are slow</td><td>Close other heavy programs. A computer with a graphics chip is faster</td></tr><tr><td>An answer missed something in a long document</td><td>Ask more specifically, or read again with <code>--question</code></td></tr><tr><td>SACI is doing something you did not want</td><td>Press Ctrl+C. Switch to ask mode with Shift+Tab</td></tr><tr><td>You want to start clean</td><td><code>/clear</code> forgets the documents of the conversation. <code>saci context forget</code> deletes everything it learned</td></tr></tbody></table></div>
 <p>For a commercial license or support, write to <a href="mailto:pedro.melo.albuquerque@gmail.com?subject=SACI">pedro.melo.albuquerque@gmail.com</a>. SACI is free for noncommercial use. See the <a href="https://github.com/PedroBSB/saci/blob/main/LICENSE.md">license agreement</a>.</p></section></main>
 </div>
-<footer><p>© 2026 SACI. All rights reserved.</p></footer>
+<footer><p>© 2026 SACI. All rights reserved. · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></p></footer>
 </div>
 </body>
 </html>

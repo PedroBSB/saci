@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="saci-token" content="">
+  <title>SACI</title>
+  <link rel="stylesheet" href="taskpane.css">
+  <!-- Office requires office.js from Microsoft's CDN. Your document text never goes there: requests go to SACI on this computer. -->
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <script src="taskpane.js" defer></script>
+</head>
+<body>
+  <header>
+    <span class="dot" aria-hidden="true"></span><strong>SACI</strong>
+    <span id="status" class="status">connecting…</span>
+  </header>
+  <main>
+    <details id="settings" hidden>
+      <summary>Connection</summary>
+      <p class="fre">SACI runs privately on your computer. Start <code>saci plugins serve</code>, then paste the token from <code>saci plugins token</code>. <a href="https://runsaci.com/docs.html#office" target="_blank" rel="noopener">Setup guide</a></p>
+      <label class="field">Server URL
+        <input id="server-url" type="url" value="https://localhost:8766" placeholder="https://localhost:8766" autocomplete="off" spellcheck="false">
+      </label>
+      <label class="field">Access token
+        <input id="token" type="password" placeholder="Paste token from saci plugins token" autocomplete="off">
+      </label>
+      <div class="row">
+        <button id="save" class="primary" type="button">Save and test</button>
+        <button id="reset" type="button">Reset</button>
+      </div>
+    </details>
+    <div class="row">
+      <label for="scope">Use</label>
+      <select id="scope">
+        <option value="selection">the selection</option>
+        <option value="document">the whole document</option>
+      </select>
+    </div>
+    <div id="actions" class="actions" aria-label="Quick actions"></div>
+    <textarea id="prompt" rows="3" placeholder="Ask SACI… e.g. rewrite more formally"></textarea>
+    <div class="row">
+      <label for="output">Answer as</label>
+      <select id="output">
+        <option value="text">text</option>
+        <option value="formula">a formula</option>
+        <option value="table">a table</option>
+        <option value="slides">slides</option>
+      </select>
+      <button id="ask" class="primary" type="button">Ask</button>
+      <button id="stop" type="button" hidden>Stop</button>
+    </div>
+    <p id="note" class="note" role="status"></p>
+    <section id="result" hidden>
+      <textarea id="answer" rows="10" aria-label="SACI's answer (you can edit it before inserting)"></textarea>
+      <div id="preview" class="preview"></div>
+      <div id="inserts" class="actions"></div>
+      <button id="follow" type="button" hidden></button>
+    </section>
+  </main>
+  <footer>
+    <span id="privacy-note">Runs on this computer. Nothing is sent to a cloud.</span>
+    <span class="links">
+      <a href="https://runsaci.com/docs.html#office" target="_blank" rel="noopener">Help</a> ·
+      <a href="https://runsaci.com/privacy.html" target="_blank" rel="noopener">Privacy</a>
+    </span>
+  </footer>
+</body>
+</html>

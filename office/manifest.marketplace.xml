@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Production Microsoft Marketplace (AppSource) manifest for SACI for Word, Excel and PowerPoint.
+     All static UI assets are hosted over public HTTPS (GitHub Pages). Document content is sent only
+     to the SACI server configured by the user in the task pane (default: https://localhost:8766 on
+     the user's computer via `saci plugins serve`). -->
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+           xsi:type="TaskPaneApp">
+  <Id>6f0d2b9e-3c1a-4e5f-9b7d-5a1c2e8f4d30</Id>
+  <Version>0.4.6.0</Version>
+  <ProviderName>SACI</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="SACI"/>
+  <Description DefaultValue="Local AI assistant for Word, Excel and PowerPoint: summarise, rewrite, create formulas, tables and slides using SACI on your computer."/>
+  <IconUrl DefaultValue="https://runsaci.com/office/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://runsaci.com/office/icon-64.png"/>
+  <SupportUrl DefaultValue="https://runsaci.com/docs.html#office"/>
+  <AppDomains>
+    <AppDomain>https://runsaci.com</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Document"/>
+    <Host Name="Workbook"/>
+    <Host Name="Presentation"/>
+  </Hosts>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://runsaci.com/office/taskpane.html"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Document">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="SACI.GetStarted.Title"/>
+            <Description resid="SACI.GetStarted.Description"/>
+            <LearnMoreUrl resid="SACI.LearnMore.Url"/>
+          </GetStarted>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="SACI.Group">
+                <Label resid="SACI.Group.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="SACI.Icon.16"/>
+                  <bt:Image size="32" resid="SACI.Icon.32"/>
+                  <bt:Image size="80" resid="SACI.Icon.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="SACI.Open">
+                  <Label resid="SACI.Open.Label"/>
+                  <Supertip>
+                    <Title resid="SACI.Open.Label"/>
+                    <Description resid="SACI.Open.Tooltip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="SACI.Icon.16"/>
+                    <bt:Image size="32" resid="SACI.Icon.32"/>
+                    <bt:Image size="80" resid="SACI.Icon.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>SACI.Taskpane</TaskpaneId>
+                    <SourceLocation resid="SACI.Taskpane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+      <Host xsi:type="Workbook">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="SACI.GetStarted.Title"/>
+            <Description resid="SACI.GetStarted.Description"/>
+            <LearnMoreUrl resid="SACI.LearnMore.Url"/>
+          </GetStarted>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="SACI.Group">
+                <Label resid="SACI.Group.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="SACI.Icon.16"/>
+                  <bt:Image size="32" resid="SACI.Icon.32"/>
+                  <bt:Image size="80" resid="SACI.Icon.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="SACI.Open">
+                  <Label resid="SACI.Open.Label"/>
+                  <Supertip>
+                    <Title resid="SACI.Open.Label"/>
+                    <Description resid="SACI.Open.Tooltip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="SACI.Icon.16"/>
+                    <bt:Image size="32" resid="SACI.Icon.32"/>
+                    <bt:Image size="80" resid="SACI.Icon.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>SACI.Taskpane</TaskpaneId>
+                    <SourceLocation resid="SACI.Taskpane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+      <Host xsi:type="Presentation">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="SACI.GetStarted.Title"/>
+            <Description resid="SACI.GetStarted.Description"/>
+            <LearnMoreUrl resid="SACI.LearnMore.Url"/>
+          </GetStarted>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="SACI.Group">
+                <Label resid="SACI.Group.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="SACI.Icon.16"/>
+                  <bt:Image size="32" resid="SACI.Icon.32"/>
+                  <bt:Image size="80" resid="SACI.Icon.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="SACI.Open">
+                  <Label resid="SACI.Open.Label"/>
+                  <Supertip>
+                    <Title resid="SACI.Open.Label"/>
+                    <Description resid="SACI.Open.Tooltip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="SACI.Icon.16"/>
+                    <bt:Image size="32" resid="SACI.Icon.32"/>
+                    <bt:Image size="80" resid="SACI.Icon.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>SACI.Taskpane</TaskpaneId>
+                    <SourceLocation resid="SACI.Taskpane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="SACI.Icon.16" DefaultValue="https://runsaci.com/office/icon-16.png"/>
+        <bt:Image id="SACI.Icon.32" DefaultValue="https://runsaci.com/office/icon-32.png"/>
+        <bt:Image id="SACI.Icon.80" DefaultValue="https://runsaci.com/office/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="SACI.LearnMore.Url" DefaultValue="https://runsaci.com/docs.html#office"/>
+        <bt:Url id="SACI.Taskpane.Url" DefaultValue="https://runsaci.com/office/taskpane.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="SACI.GetStarted.Title" DefaultValue="Get started with SACI"/>
+        <bt:String id="SACI.Group.Label" DefaultValue="SACI"/>
+        <bt:String id="SACI.Open.Label" DefaultValue="SACI"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="SACI.GetStarted.Description" DefaultValue="Open SACI from the Home tab to summarise, rewrite, build formulas, tables and slides using SACI on your computer."/>
+        <bt:String id="SACI.Open.Tooltip" DefaultValue="Ask SACI about your selection or the whole document."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>
