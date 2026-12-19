@@ -118,7 +118,7 @@
   <p class="lead"><a href="#start">Install SACI</a>, <a href="#ask">ask your first question</a> or <a href="#plugins">connect your editor</a>.</p>
 </div>
 <div class="layout">
-  <aside class="toc"><a href="#goal">What SACI is</a><a href="#who">Who it is for</a><a href="#scenarios">Business scenarios</a><a href="#start">Getting started</a><a href="#release-0-4-5">What’s new</a><a href="#marketplace">Expert packs</a><a href="#plugins">Plugins</a><a href="#usb">USB and mobile</a><a href="#ways">Three ways to use it</a><a href="#ask">Ask questions</a><a href="#research">Research mode</a><a href="#docs">Work with documents</a><a href="#tasks">Get tasks done</a><a href="#teach">Teach and correct</a><a href="#share">Keep and share what it learned</a><a href="#tools">Connect other tools</a><a href="#models">Parameter counts</a><a href="#web">The browser chat</a><a href="#privacy">Privacy: what stays and what leaves</a><a href="#ref">Command reference</a><a href="#limits">Limits to keep in mind</a><a href="#help">Troubleshooting</a></aside>
+  <aside class="toc"><a href="#goal">What SACI is</a><a href="#who">Who it is for</a><a href="#scenarios">Business scenarios</a><a href="#start">Getting started</a><a href="#release-0-4-6">What’s new</a><a href="#marketplace">Expert packs</a><a href="#plugins">Plugins</a><a href="#usb">USB and mobile</a><a href="#ways">Three ways to use it</a><a href="#ask">Ask questions</a><a href="#research">Research mode</a><a href="#harness">Agent harness</a><a href="#docs">Work with documents</a><a href="#tasks">Get tasks done</a><a href="#teach">Teach and correct</a><a href="#share">Keep and share what it learned</a><a href="#tools">Connect other tools</a><a href="#models">Parameter counts</a><a href="#web">The browser chat</a><a href="#privacy">Privacy: what stays and what leaves</a><a href="#ref">Command reference</a><a href="#limits">Limits to keep in mind</a><a href="#help">Troubleshooting</a></aside>
   <main class="doc"><section id="goal"><h2>What SACI is</h2>
 <p class="lead">SACI works on your computer. Ask a question, attach a document or describe the project you want it to complete. For example, ask it to check a sales file, total the orders by customer and save a report.</p>
 <p>You can work offline after installation. Online tools and external services are optional. <a href="#privacy">Check what leaves your device</a>.</p></section><section id="who"><h2>Who it is for</h2>
@@ -158,7 +158,7 @@ saci do &quot;Read the notes in client-acme and write open-actions.md with one l
 <h3>What you need</h3>
 <p>A computer with 8 GB of memory or more and about 6 GB of free disk space during installation. SACI runs on Macs (Apple Silicon and Intel), Linux (x86_64 and arm64), Windows 10 or 11, and Android phones through the Termux app.</p>
 <h3>Install</h3>
-<p>The standard installer downloads the latest published version. Open a terminal (PowerShell on Windows) and run the command for your system. <a href="https://github.com/PedroBSB/saci/releases/tag/v0.4.5">SACI 0.4.5 release notes and downloads</a>.</p>
+<p>The standard installer downloads the latest published version. Open a terminal (PowerShell on Windows) and run the command for your system. <a href="https://github.com/PedroBSB/saci/releases/tag/v0.4.6">SACI 0.4.6 release notes and downloads</a>.</p>
 <p class="os">macOS, Linux and Android (Termux)</p>
 <pre><code>curl -fsSL https://raw.githubusercontent.com/PedroBSB/saci/main/install/install.sh | sh</code></pre>
 <p class="os">Windows (PowerShell)</p>
@@ -182,19 +182,18 @@ saci do &quot;Read the notes in client-acme and write open-actions.md with one l
 <h3>Check the installation</h3>
 <pre><code>saci doctor</code></pre>
 <p>This prints the version, where SACI keeps its files, which model is installed and whether it is ready.</p></section>
-<section id="release-0-4-5">
-<h2>What’s new in SACI 0.4.5</h2>
+<section id="release-0-4-6">
+<h2>What’s new in SACI 0.4.6</h2>
 <ul>
-<li><a href="#research">Research mode</a> compares approaches, searches for related work and saves a report with sources. Five optional experts cover different fields.</li>
-<li><a href="#briefing">Briefings from tables</a> turn actuals and targets into Word reports, editable PowerPoint slides or an offline HTML presentation.</li>
-<li>SACI can start supported file tasks without loading the full assistant. It can reuse recently selected experts when memory allows. Use <code>--low-memory</code> to keep only the current expert ready.</li>
-<li>Try the optional <a href="#generalist">Everyday Generalist</a> for writing, planning and everyday calculations.</li>
+<li><strong>Engineering harness across all SACI modes.</strong> Adds path-scoped project contracts (<code>.saci/rules.json</code>), isolated git worktree execution (<code>saci do --worktree</code>), cold-context adversarial auditing (<code>saci do --audit</code>, <code>/audit</code>, and <code>/research</code> Stage 6.5), automatic identical-failure loop breaking in <code>/ralph</code>, default subprocess secret stripping, 8-point pre-flight checks (<code>saci harness check</code> / <code>/harness</code>), and durable Markdown execution receipts (<code>--receipt receipt.md</code>). <a href="#harness">See how the agent harness works</a>.</li>
+<li><strong>Automatic contract sensor gating.</strong> When a folder contains <code>.saci/rules.json</code>, SACI automatically runs matching sensors whenever files are edited across chat, <code>saci do</code> and browser chat, triggering bounded self-repair on failure.</li>
 </ul>
-<h3 id="release-checks">What we tested</h3>
+<h3 id="release-checks">What we tested in 0.4.5</h3>
 <p>Across five sample projects, we opened and checked five Word reports, five PowerPoint presentations and five offline HTML decks. We also ran 30 browser checks across the six Office and Google Workspace panes with simulated editor controls. Signed-in Microsoft and Google sessions remain unverified.</p>
 <p><a href="index.html#project-results">Read the 400-project test results</a> or <a href="https://github.com/PedroBSB/saci/releases/tag/v0.4.5">download 0.4.5 and its checksums</a>.</p>
 <h3>Release history</h3>
 <ul class="release-history">
+<li id="release-0-4-5"><a href="https://github.com/PedroBSB/saci/releases/tag/v0.4.5">0.4.5</a> added cross-disciplinary research mode (<code>/research</code> and <code>saci research</code>), five installable research experts (v1.1.0), scholarly/book search (arXiv, OpenAlex, Crossref, Google Books, Open Library, Hacker News, optional Google/Scholar), live prior-art checking, Python verification, and per-call creative sampling.</li>
 <li id="release-0-4-4"><a href="https://github.com/PedroBSB/saci/releases/tag/v0.4.4">0.4.4</a> added protected table workflows, local plan recovery (<code>/run continue</code>), folder-specific web recall, editor follow-ups, <code>--low-memory</code> CPU mode, and the 300-task evaluation (265/300).</li>
 <li id="release-0-4-3"><a href="https://github.com/PedroBSB/saci/releases/tag/v0.4.3">0.4.3</a> improved short answers, spreadsheet formulas, presentation drafts and local project checks.</li>
 <li id="release-0-4-2"><a href="https://github.com/PedroBSB/saci/releases/tag/v0.4.2">0.4.2</a> improved update prompts, expert pack installation and suggestions. It also kept simultaneous project checks separate.</li>
@@ -236,7 +235,7 @@ saci plugins serve</code></pre>
 </ol>
 <h3 id="google">Google Docs, Sheets and Slides</h3>
 <ol>
-<li>In the target document open Extensions → Apps Script. Locate the <code>google/0.4.5</code> folder printed by the installer.</li>
+<li>In the target document open Extensions → Apps Script. Locate the <code>google/0.4.6</code> folder printed by the installer.</li>
 <li>Copy the contents of <code>Code.gs</code>. Add an HTML file named <code>Sidebar</code> and paste <code>Sidebar.html</code>. Enable the manifest in Project Settings and replace <code>appsscript.json</code> with the supplied version. Refresh these three files after upgrading.</li>
 <li>Save, reload your document, open SACI under Extensions and authorize the script.</li>
 <li>Run <code>saci plugins token</code> in a second terminal. Paste the token into Connection in the sidebar. Choose port 8765 and select <b>Save and test</b>. Keep the token private. If the browser blocks local requests, choose <b>Use the SACI window</b>.</li>
@@ -287,6 +286,9 @@ Which file in the reports folder is the longest?</code></pre>
 saci research --offline --no-code "Compare two ways to forecast demand in a small shop"</code></pre>
 <p>Online research sends search terms to external services. Use <code>--offline</code> to skip live searches. SACI can also run generated Python in the working folder. Use <code>--no-code</code> to skip that step. Choose a new filename with <code>--save</code> to avoid overwriting an existing report.</p>
 <p>Search sources include arXiv, OpenAlex, Crossref, Google Books and Open Library. Optional providers use <code>SACI_GOOGLE_API_KEY</code> with <code>SACI_GOOGLE_CX</code>, or <code>SACI_SERPAPI_KEY</code>. Keep keys out of shared files.</p>
+<ul>
+<li><strong>Comparative synthesis, cold-context audit and citations:</strong> compares every novel proposal against the canonical baseline in a structured matrix, runs an independent cold-context adversarial audit against raw Python stdout and prior art (disable with <code>--no-audit</code>), and appends the verbatim <strong>Sources, Papers &amp; Citations</strong> list with titles, authors, years and links.</li>
+</ul>
 <h3 id="research-experts">Five optional research experts</h3>
 <p>Research works without an extra download. To add a field, download one archive below. Open a terminal in your downloads folder and run the matching command. Leave the archive compressed.</p>
 <div class="tablewrap"><table><thead><tr><th scope="col">Download</th><th scope="col">Install from the same folder</th></tr></thead><tbody>
@@ -297,6 +299,8 @@ saci research --offline --no-code "Compare two ways to forecast demand in a smal
 <tr><td><a href="https://github.com/PedroBSB/saci/releases/download/v0.4.5/systems-engineering-researcher-1.1.0.tar.gz">Systems engineering</a></td><td><code>saci expert add ./systems-engineering-researcher-1.1.0.tar.gz</code></td></tr>
 </tbody></table></div>
 <p>Run <code>saci expert list</code> to check the installation. SACI can choose a field automatically, or you can name an installed expert.</p>
+<pre><code>/research --expert mathematical-researcher --save prime-research.md --receipt receipt.md Find a novel algorithm to check if a number is prime
+</code></pre>
 <pre><code>saci research --expert business-researcher --no-code "Compare pricing options for a repair shop"</code></pre>
 </section><section id="generalist"><h2>Everyday Generalist</h2>
 <p>This experimental 1.54 MB download adds 442,368 trainable parameters to the default 4B setup. It covers everyday writing, planning, calculations, language, reasoning and computing. Training used two approaches to each of 48 original problems. No private chats were used.</p>
@@ -330,6 +334,19 @@ Source: December dispatch log</code></pre>
 saci do "Write a Word report named review.docx from results.csv and brief.md comparing actuals with targets"
 saci do "Create an offline HTML presentation named review.html from results.csv and brief.md comparing actuals with targets"</code></pre>
 <p>Check the result against the source. North is five above target, South is three below and East is on target. Replace the sample figures and brief with your own before sharing.</p>
+</section><section id="harness"><h2>Agent harness: worktrees, contracts, audit and receipts</h2>
+<p>For unattended or high-stakes engineering tasks, SACI provides a disciplined execution harness so safety and verification are enforced by deterministic tooling rather than prose reminders:</p>
+<div class="tablewrap"><table><thead><tr><th>Capability</th><th>How to use it</th><th>What it enforces</th></tr></thead><tbody><tr><td><strong>Path-scoped contracts</strong></td><td><code>.saci/rules.json</code> (scaffold with <code>saci harness init</code>)</td><td>Attaches concise rules (capped at 150 lines), <code>max_files</code> bounds, and deterministic shell sensors to matching path globs (such as <code>src/auth/**</code>).</td></tr><tr><td><strong>Git worktree isolation</strong></td><td><code>saci do --worktree "&lt;task&gt;"</code></td><td>Runs all file edits in an ephemeral <code>saci/patch-*</code> git worktree so your primary checkout stays completely untouched until checks pass.</td></tr><tr><td><strong>Cold-context adversarial audit</strong></td><td><code>saci do --audit</code> or <code>/audit</code> in chat</td><td>Evaluates only the task contract, raw git diff, and raw sensor stdout in a zero-history context—plus deterministic checks for failed exit codes, scope bounds, and hardcoded secrets.</td></tr><tr><td><strong>Identical-failure loop breaker</strong></td><td>Active automatically in <code>/ralph</code></td><td>Halts retry loops immediately after three consecutive identical sensor failures (resetting if expert escalation switches experts) instead of burning time and tokens.</td></tr><tr><td><strong>Secret-stripped subprocesses</strong></td><td>Active automatically on all tool runs</td><td>Strips external API and cloud secret tokens from shell and Python child processes by default (opt out with <code>SACI_PASS_SECRETS=1</code>).</td></tr><tr><td><strong>Durable execution receipts</strong></td><td><code>--receipt receipt.md</code> (or automatic under <code>.saci/receipts/</code>)</td><td>Writes a 15-second-scannable Markdown receipt recording input hash, sensor exit codes, line counts, git SHA, and auditor verdict.</td></tr></tbody></table></div>
+<pre><code># Check 8-point pre-flight harness readiness in any project folder
+saci harness check
+saci harness init
+
+# Run an isolated, audited autonomous task with a durable receipt
+saci do --worktree --audit --receipt receipt.md "Fix session timeout handling in src/auth/session.py"
+
+# In interactive chat: inspect uncommitted changes with the cold-context auditor
+/audit
+/harness</code></pre>
 </section><section id="docs"><h2>Work with documents</h2>
 <p>SACI reads documents in one pass and keeps selected passages for later questions. Large documents can take more time, memory and disk space. Check the cited passages when you need exact wording.</p>
 <h3>In the chat</h3>
