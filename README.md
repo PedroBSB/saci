@@ -24,7 +24,7 @@ Already using SACI? Run `saci update` or type `/update` in chat, then restart. [
 
 ## Causal Semantics
 
-Ask “Did my ad campaign cause sales to rise?” SACI 0.5.4 can recommend [Causal Semantics](https://runsaci.com/experts.html#causal-semantics) on the default 4B model or Pro. Install it with `saci expert add causal-semantics`. To use the analysis tools, follow the [runtime setup and worked example](https://runsaci.com/docs.html#causal-semantics).
+Ask “How can I estimate the causal effect of my ad campaign on sales?” SACI 0.5.4 can recommend [Causal Semantics](https://runsaci.com/experts.html#causal-semantics) on the default 4B model or Pro. Install it with `saci expert add causal-semantics`. To use the analysis tools, follow the [runtime setup and worked example](https://runsaci.com/docs.html#causal-semantics).
 
 ## Connect your editor
 

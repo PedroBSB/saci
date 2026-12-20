@@ -242,6 +242,10 @@ saci expert list</code></pre>
 <p>Why do ice cream sales and drownings rise together? Hot weather can increase both ice cream purchases and time spent swimming. The <a href="experts.html#causal-semantics">Causal Semantics expert</a> helps you identify shared causes, propose a graph and decide which evidence to collect.</p>
 <p>In a new chat, ask <strong>Could a confounder explain the correlation between ice cream sales and drownings?</strong> SACI can recommend the expert on either the default 4B model or Pro. You can also search with <code>/search-model causal inference</code>. Accept the suggestion with <code>/experts add causal-semantics</code>, or run this in a terminal.</p>
 <pre><code>saci expert add causal-semantics</code></pre>
+<h3>Check which expert SACI will use</h3>
+<p>Once the expert is installed, SACI skips the installation offer. Ask about the <em>causal effect</em> or a possible <em>confounder</em>. In 0.5.4, a short question such as “Did my ad campaign cause sales to rise?” can trigger a recommendation but still go to the base model after installation. Check the selection before relying on the answer.</p>
+<pre><code>saci expert explain "How can I estimate the causal effect of my ad campaign on sales?"</code></pre>
+<p>Check that the active router picks <code>causal-semantics</code>. On a default installation, read the <code>word-scope pick</code> line. For a campaign, compare sales with a suitable control group and consider other changes such as seasonality or discounts. A sales increase alone cannot tell you what the campaign caused.</p>
 <h3>Enable the analysis tools</h3>
 <p>The package includes a separate Python runtime for Model Context Protocol (MCP) tools. On macOS or Linux, review the included <code>install_runtime.sh</code> and run the <code>sh</code> command printed when you install the expert. The script creates a Python environment, downloads dependencies and registers the tools with SACI. Stay online for setup and the first analysis, which may download a sentence embedding model from Hugging Face.</p>
 <pre><code>saci mcp tools causal-semantics
