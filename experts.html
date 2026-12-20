@@ -456,7 +456,7 @@
       </div>
 
       <div class="app-hint">
-        <span><a href="docs.html#release-0-5-4">SACI 0.5.4</a> can recommend <a href="experts.html#causal-semantics" id="causalCard">Causal Semantics</a> when you ask about cause and effect. <a href="docs.html#causal-semantics">See the setup guide</a>.</span>
+        <span><a href="docs.html#release-0-5-4">SACI 0.5.4</a> can recommend <a href="experts.html#causal-semantics" id="causalCard">Causal Semantics</a> when you ask about cause and effect. <a href="docs.html#causal-semantics">See the setup guide</a> or <a href="docs.html#retirement-401k">explore the 401(k) example</a>.</span>
         <span><code>saci expert packs</code> · <code>saci expert list</code></span>
       </div>
 
@@ -1024,7 +1024,7 @@
         '<button class="btn secondary" id="copyChat" type="button">Copy chat command</button>' +
         (pack ? '<h3>Install the pack (' + packCount(pack) + ' of ' + pack.experts.length + ' available)</h3><pre class="codebox">saci expert pack ' + esc(e.pack_id) + '</pre>' : '') +
         '<pre class="codebox">saci expert add ' + esc(e.id) + '</pre>' +
-        (e.id === "causal-semantics" ? '<h3>Enable the local tools</h3><p>Review and run the <code>install_runtime.sh</code> command shown after installation. Stay online for setup and the first analysis to download Python dependencies and model files. <a href="docs.html#causal-semantics">Setup and example</a></p><pre class="codebox">saci mcp tools causal-semantics</pre>' : '') +
+        (e.id === "causal-semantics" ? '<h3>Enable the local tools</h3><p>Review and run the <code>install_runtime.sh</code> command shown after installation. Stay online for setup and the first analysis to download Python dependencies and model files. <a href="docs.html#causal-semantics">Setup guide</a> · <a href="docs.html#retirement-401k">401(k) study, code and results</a></p><pre class="codebox">saci mcp tools causal-semantics</pre>' : '') +
         '<h3>Install from an archive</h3><p>Replace the path below with the location of your downloaded file.</p>' +
         '<pre class="codebox">saci expert add /path/to/expert.tar.gz</pre>' +
         '<h3>Check which expert a prompt would use</h3>' +

@@ -1,0 +1,176 @@
+{
+  "source": "https://raw.githubusercontent.com/MartinSpindler/hdm/51557106c20501459b3520810a2897eaccc4c33c/data/pension.rda",
+  "sha256": "5c279644a2cc19af43ad6e15d6f70eb7ec4868103855dc6dfbba5766a6e49970",
+  "n": 9915,
+  "eligible": 3682,
+  "enrolled": 2594,
+  "raw_gap_usd": 19559.344749778058,
+  "specifications": [
+    {
+      "reference": "Belloni et al. (2017) / Kaido & W\u00fcthrich (2020)",
+      "formulas": [
+        "net_tfa ~ p401 + inc + age + fsize + educ + db + marr + twoearn + ira + hown",
+        "p401 ~ e401 + inc + age + fsize + educ + db + marr + twoearn + ira + hown"
+      ],
+      "outcome": "net_tfa",
+      "exposure": "p401",
+      "estimator": "2SLS",
+      "first_stage": 0.69450608304638,
+      "coefficient_usd": 9672.622865945239,
+      "hc1_se": 2126.8973132051165,
+      "interval_95": [
+        5503.90413206321,
+        13841.341599827269
+      ]
+    },
+    {
+      "reference": "Ura (2021)",
+      "formulas": [
+        "net_tfa ~ p401 + inc + age + fsize + educ + db + marr + twoearn + ira + hown + I(age^2)",
+        "p401 ~ e401 + inc + age + fsize + educ + db + marr + twoearn + ira + hown + I(age^2)"
+      ],
+      "outcome": "net_tfa",
+      "exposure": "p401",
+      "estimator": "2SLS",
+      "first_stage": 0.6949821248112257,
+      "coefficient_usd": 10089.355904168498,
+      "hc1_se": 2091.2148323942542,
+      "interval_95": [
+        5990.57483267576,
+        14188.136975661237
+      ]
+    },
+    {
+      "reference": "Chen & Hsiang (2019)",
+      "formulas": [
+        "net_nifa ~ p401 + inc + age + fsize + educ + db + marr + twoearn + ira + hown",
+        "p401 ~ e401 + inc + age + fsize + educ + db + marr + twoearn + ira + hown"
+      ],
+      "outcome": "net_nifa",
+      "exposure": "p401",
+      "estimator": "2SLS",
+      "first_stage": 0.69450608304638,
+      "coefficient_usd": -3323.9514152469997,
+      "hc1_se": 2092.6162955822615,
+      "interval_95": [
+        -7425.479354588231,
+        777.5765240942324
+      ]
+    },
+    {
+      "reference": "Chen, Huang & Tien (2021)",
+      "formulas": [
+        "tw ~ p401 + inc + age + fsize + educ + db + marr + twoearn + ira + hown",
+        "p401 ~ e401 + inc + age + fsize + educ + db + marr + twoearn + ira + hown"
+      ],
+      "outcome": "tw",
+      "exposure": "p401",
+      "estimator": "2SLS",
+      "first_stage": 0.69450608304638,
+      "coefficient_usd": 4438.896531022649,
+      "hc1_se": 3129.575824367368,
+      "interval_95": [
+        -1695.0720847373932,
+        10572.86514678269
+      ]
+    },
+    {
+      "reference": "Ahrens et al. (2023) / Fingerhut et al. (2022)",
+      "formulas": [
+        "net_tfa ~ e401 + inc + age + fsize + educ + db + marr + twoearn + pira + hown"
+      ],
+      "outcome": "net_tfa",
+      "exposure": "e401",
+      "estimator": "OLS",
+      "first_stage": null,
+      "coefficient_usd": 5896.1984211623985,
+      "hc1_se": 1524.0336589590152,
+      "interval_95": [
+        2909.0924496027287,
+        8883.304392722068
+      ]
+    },
+    {
+      "reference": "Aouar, Pham & Rotaru (2024)",
+      "formulas": [
+        "tfa ~ e401 + inc + age + fsize + educ + db + marr + twoearn + pira + hown"
+      ],
+      "outcome": "tfa",
+      "exposure": "e401",
+      "estimator": "OLS",
+      "first_stage": null,
+      "coefficient_usd": 5900.648690334072,
+      "hc1_se": 1480.2003532496835,
+      "interval_95": [
+        2999.4559979646924,
+        8801.841382703451
+      ]
+    }
+  ],
+  "dependence": {
+    "variables": [
+      "e401",
+      "net_tfa"
+    ],
+    "controls": [
+      "inc",
+      "age",
+      "fsize",
+      "educ",
+      "db",
+      "marr",
+      "twoearn",
+      "pira",
+      "hown"
+    ],
+    "n_total": 9915,
+    "alpha": 0.01,
+    "permutations": 999,
+    "seed": 1991,
+    "n": 9915,
+    "dropped": 0,
+    "raw": {
+      "method": "unadjusted",
+      "status": "ok",
+      "spearman_rho": 0.29412809888133246,
+      "kendall_tau_b": 0.24093719726243124,
+      "folded_rank_r": 0.12713072132529604,
+      "folded_p": 0.001,
+      "copula_l1_grid": 0.2434547740514494,
+      "spearman_p": 0.001,
+      "copula_p": 0.001,
+      "p_value": 0.003,
+      "rejected": true
+    },
+    "status": "ok",
+    "adjusted": {
+      "method": "approximate_quadratic_residuals",
+      "status": "ok",
+      "spearman_rho": 0.15310475358913217,
+      "kendall_tau_b": 0.10280936581895646,
+      "folded_rank_r": 0.17184593594625588,
+      "folded_p": 0.001,
+      "copula_l1_grid": 0.15035043901910566,
+      "spearman_p": 0.001,
+      "copula_p": 0.001,
+      "p_value": 0.003,
+      "rejected": true
+    }
+  },
+  "semantic_prior": 0.7561761140823364,
+  "evidence_check": {
+    "status": "dependence_detected",
+    "semantic_prior": 0.7561761140823364,
+    "omitted": [],
+    "review": [
+      "Residual tests assume adequate adjustment and exchangeable errors."
+    ],
+    "interpretation": "Association alone cannot establish causal direction or an intervention effect."
+  },
+  "limits": [
+    "No randomized assignment is established by these data.",
+    "The rank diagnostic allows curved controls. Dollar coefficients use the stated linear formulas.",
+    "The IV interpretation requires conditional exogeneity, exclusion and a relevant first stage.",
+    "All fits are unweighted. The HC1 intervals assume independent rows."
+  ]
+}

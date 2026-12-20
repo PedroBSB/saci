@@ -238,12 +238,13 @@ saci expert list</code></pre>
 <p>In chat, try <code>/search-model business email</code>. In a terminal, use <code>saci expert ladder</code> to see available levels. You can still work on spreadsheets through the <a href="#plugins">editor plugins</a> while the dedicated spreadsheet expert is unavailable. See <a href="#share">how to share your own work</a>.</p>
 </section>
 <section id="causal-semantics">
-<h2>Causal Semantics 0.1.6</h2>
+<h2>Causal Semantics 0.1.7</h2>
+<p>Compare Spearman and Kendall rank correlations before and after adjustment. Check for U-shaped relationships and changes in spread that a single correlation can miss. <a href="#retirement-401k">See the 401(k) example with code and measured results</a>.</p>
 <p>Why do ice cream sales and drownings rise together? Hot weather can increase both ice cream purchases and time spent swimming. The <a href="experts.html#causal-semantics">Causal Semantics expert</a> helps you identify shared causes, propose a graph and decide which evidence to collect.</p>
 <p>In a new chat, ask <strong>Could a confounder explain the correlation between ice cream sales and drownings?</strong> SACI can recommend the expert on either the default 4B model or Pro. You can also search with <code>/search-model causal inference</code>. Accept the suggestion with <code>/experts add causal-semantics</code>, or run this in a terminal.</p>
 <pre><code>saci expert add causal-semantics</code></pre>
 <h3>Check which expert SACI will use</h3>
-<p>Once the expert is installed, SACI skips the installation offer. Ask about the <em>causal effect</em> or a possible <em>confounder</em>. In 0.5.4, a short question such as “Did my ad campaign cause sales to rise?” can trigger a recommendation but still go to the base model after installation. Check the selection before relying on the answer.</p>
+<p>Once the expert is installed, SACI skips the installation offer. Ask about the <em>causal effect</em> or a possible <em>confounder</em>. Use the command below to verify the selection. If you have an older release of the expert, repeat the installation and runtime steps to get 0.1.7.</p>
 <pre><code>saci expert explain "How can I estimate the causal effect of my ad campaign on sales?"</code></pre>
 <p>Check that the active router picks <code>causal-semantics</code>. On a default installation, read the <code>word-scope pick</code> line. For a campaign, compare sales with a suitable control group and consider other changes such as seasonality or discounts. A sales increase alone cannot tell you what the campaign caused.</p>
 <h3>Enable the analysis tools</h3>
@@ -251,7 +252,36 @@ saci expert list</code></pre>
 <pre><code>saci mcp tools causal-semantics
 saci mcp call causal-semantics edge_prior '{"cause":"number of churches","effect":"number of crimes"}'</code></pre>
 <p>For a dataset, describe your question and supply a catalog of columns. The tools can map those variables to a proposed graph, consider confounders and instruments, and fit a Bayesian structural equation model with data. A score from 0 to 1 is a prior for a proposed link. A high score alone cannot establish causation.</p>
-<p><a href="https://github.com/PedroBSB/saci/releases/download/v0.5.4/causal-semantics-0.1.6.tar.gz">Download the expert archive</a> · <a href="https://github.com/PedroBSB/saci/releases/download/v0.5.4/SHA256SUMS">Verify the checksum</a></p>
+<p><a href="https://github.com/PedroBSB/saci/releases/download/v0.5.4/causal-semantics-0.1.7.tar.gz">Download the expert archive</a> · <a href="https://github.com/PedroBSB/saci/releases/download/v0.5.4/SHA256SUMS">Verify the checksum</a></p>
+<h3>Check a pair in your CSV</h3>
+<pre><code>saci mcp call causal-semantics check_dependence '{"data_csv":"/absolute/path/to/data.csv","cause":"campaign","effect":"sales","controls":["season"]}'</code></pre>
+<p>Choose pre-exposure controls justified by the graph. For ordered observations, include <code>"time_ordered":true</code> to skip independent-row permutation tests. The expert keeps the semantic prior separate from the associations it measures.</p>
+<p>In 100 simulations per case, the combined screen detected 100 U-shaped relationships and flagged 0 independent samples. For weak linear relationships it detected 48, compared with 71 for Pearson. <a href="https://github.com/PedroBSB/saci/releases/download/causal-semantics-v0.1.7/dependence.md">Read the simulation results</a>.</p>
+</section>
+<section id="retirement-401k">
+<h2>401(k) eligibility and savings</h2>
+<p>In a sample of 9,915 households, those eligible for a 401(k) had <strong>$19,559 more in net financial assets</strong> on average. After adjusting for nine household characteristics, the estimated gap fell to <strong>$5,896</strong>. What else might explain the difference?</p>
+<details><summary>Watch the code and results in a 15-second terminal demo</summary>
+<img src="examples/retirement_401k.gif" width="1200" height="676" loading="lazy" style="display:block;width:100%;height:auto;margin:16px 0" alt="SACI compares 401(k) eligibility with net financial assets. Spearman falls from 0.294 to 0.153 and Kendall tau-b from 0.241 to 0.103 after adjustment. The mean gap drops from $19,559 to $5,896."></details>
+<h3>Run the example locally</h3>
+<p>Set up <a href="#causal-semantics">Causal Semantics 0.1.7</a> first. Its runtime includes the script below. It downloads the public <a href="https://rdrr.io/cran/hdm/man/pension.html">hdm pension dataset</a>, verifies its checksum and runs the analysis locally.</p>
+<pre><code>rt="$HOME/.saci/runtimes/causal-semantics"
+"$rt/.venv/bin/python" "$rt/examples/retirement_401k.py" --output results.json</code></pre>
+<p><a href="https://github.com/PedroBSB/saci/blob/main/examples/retirement_401k.py">Read the Python code</a> · <a href="examples/retirement_401k.json">All formulas and results</a> · <a href="examples/retirement_401k.gif">Open the GIF</a></p>
+<h3>What changes with adjustment?</h3>
+<p>The <a href="https://docs.doubleml.org/dev/examples/py_double_ml_pension.html">1991 SIPP sample</a> includes 3,682 eligible households and 2,594 participating households. With adjustment, Spearman’s ρ fell from 0.294 to 0.153 and Kendall’s τ-b from 0.241 to 0.103. These describe associations. Neither identifies an effect.</p>
+<p>The rank check allows curved relationships with the controls. For the dollar estimates, we used the linear formulas below. Eligibility models include income, age, family size, education, defined-benefit coverage, marriage, two earners, IRA participation and homeownership. Participation models use IRA balance in place of IRA participation and use eligibility as an instrument.</p>
+<div class="tablewrap"><table><thead><tr><th>Comparison</th><th>Outcome</th><th>Estimate</th><th>95% interval</th></tr></thead><tbody>
+<tr><td>Participation (IV)</td><td><code>net_tfa</code></td><td>$9,673</td><td>$5,504 to $13,841</td></tr>
+<tr><td>Participation (IV) with age²</td><td><code>net_tfa</code></td><td>$10,089</td><td>$5,991 to $14,188</td></tr>
+<tr><td>Participation (IV)</td><td><code>net_nifa</code></td><td>−$3,324</td><td>−$7,425 to $778</td></tr>
+<tr><td>Participation (IV)</td><td><code>tw</code></td><td>$4,439</td><td>−$1,695 to $10,573</td></tr>
+<tr><td>Eligibility (OLS)</td><td><code>net_tfa</code></td><td>$5,896</td><td>$2,909 to $8,883</td></tr>
+<tr><td>Eligibility (OLS)</td><td><code>tfa</code></td><td>$5,901</td><td>$2,999 to $8,802</td></tr>
+</tbody></table></div>
+<p><code>net_tfa</code> is net financial assets, <code>net_nifa</code> is the separate net asset measure supplied by the dataset, <code>tw</code> is total wealth and <code>tfa</code> is financial assets. Eight reference rows give six distinct specifications. These are our unweighted estimates using ordinary least squares and two-stage least squares. The HC1 intervals assume independent observations. The original papers used their own estimators.</p>
+<p>The dataset describes <code>net_nifa</code> as net non-401(k) financial assets. Simply subtracting the 401(k) balance from net financial assets gives a different value for 2,432 households. We used the supplied column for the comparison.</p>
+<p>Eligibility and enrollment answer different questions. To interpret the participation coefficient causally, eligibility must predict participation, be independent of unobserved savings determinants after adjustment, and influence savings only through participation. A complier interpretation also requires monotonicity. The data alone cannot verify those assumptions.</p>
 </section>
 <section id="plugins"><h2>Connect your editor</h2>
 <p>Run the first command to set up the plugins. Run the second when you want to use them and keep that terminal open.</p>
