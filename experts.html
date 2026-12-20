@@ -456,7 +456,7 @@
       </div>
 
       <div class="app-hint">
-        <span>Choose one expert or a pack. A pack installs only the available experts. <a href="docs.html#updates">Update to 0.4.4</a> before installing Office or DevOps.</span>
+        <span><a href="docs.html#release-0-5-4">SACI 0.5.4</a> can recommend <a href="experts.html#causal-semantics" id="causalCard">Causal Semantics</a> when you ask about cause and effect. <a href="docs.html#causal-semantics">See the setup guide</a>.</span>
         <span><code>saci expert packs</code> · <code>saci expert list</code></span>
       </div>
 
@@ -1009,7 +1009,8 @@
           '<div class="kv"><div class="k">Category</div><div class="v">' + esc(e.category) + '</div></div>' +
           '<div class="kv"><div class="k">Sub-Category</div><div class="v">' + esc(e.subcategory) + '</div></div>' +
           '<div class="kv"><div class="k">Level</div><div class="v">' + LEVEL_META[levelKey(e)].badge + '</div></div>' +
-          '<div class="kv"><div class="k">Parameters</div><div class="v">' + fmtParams(e.expert_params) + '</div></div>' +
+          (e.base_model === "any" ? '<div class="kv"><div class="k">Compatible models</div><div class="v">4B and Pro</div></div>' :
+           '<div class="kv"><div class="k">Parameters</div><div class="v">' + fmtParams(e.expert_params) + '</div></div>') +
           '<div class="kv"><div class="k">Version</div><div class="v">v' + esc(e.version) + ' · ' + esc(e.last_update) + '</div></div>' +
           '<div class="kv"><div class="k">Portable use</div><div class="v">' + (e.usb_ready ? "Available" : "Unavailable") + '</div></div>' +
         '</div>';
@@ -1022,7 +1023,9 @@
         '<button class="btn primary" id="copyTerminal" type="button">Copy terminal command</button> ' +
         '<button class="btn secondary" id="copyChat" type="button">Copy chat command</button>' +
         (pack ? '<h3>Install the pack (' + packCount(pack) + ' of ' + pack.experts.length + ' available)</h3><pre class="codebox">saci expert pack ' + esc(e.pack_id) + '</pre>' : '') +
-        '<h3>Install offline</h3><p>Replace the path below with the location of your downloaded file.</p>' +
+        '<pre class="codebox">saci expert add ' + esc(e.id) + '</pre>' +
+        (e.id === "causal-semantics" ? '<h3>Enable the local tools</h3><p>Review and run the <code>install_runtime.sh</code> command shown after installation. Stay online for setup and the first analysis to download Python dependencies and model files. <a href="docs.html#causal-semantics">Setup and example</a></p><pre class="codebox">saci mcp tools causal-semantics</pre>' : '') +
+        '<h3>Install from an archive</h3><p>Replace the path below with the location of your downloaded file.</p>' +
         '<pre class="codebox">saci expert add /path/to/expert.tar.gz</pre>' +
         '<h3>Check which expert a prompt would use</h3>' +
         '<pre class="codebox">saci expert explain "your prompt here"</pre>';
@@ -1032,6 +1035,7 @@
       body.innerHTML =
         '<h3>' + esc(availability(e)) + '</h3>' +
         '<p>This package passed its own expert evaluation. It was checked against the release catalog. Individual evaluations use different tasks, so their scores cannot be compared directly.</p>' +
+        (e.benchmark ? '<p>' + esc(e.benchmark) + '</p>' : '') +
         '<h3>Download checksum</h3><pre class="codebox">' + esc(e.sha256 || "Unavailable") + '</pre>';
     } else if (state.activeTab === "comments") {
       var listHtml = comments.length
@@ -1248,7 +1252,7 @@
   }
 
   // Boot from ./experts.json
-  fetch("experts.json")
+  fetch("experts.json", {cache: "no-cache"})
     .then(function (r) { return r.json(); })
     .then(function (data) {
       state.categories = data.categories || [];
@@ -1265,6 +1269,10 @@
       document.getElementById("searchInput").value = state.filters.q;
       renderPacksBar();
       renderAll();
+      document.getElementById("causalCard").addEventListener("click", function (event) {
+        event.preventDefault();
+        openDetail("causal-semantics", "overview");
+      });
       if (params.get("upload") === "1") openUpload();
       if (location.hash && location.hash.length > 1) openDetail(location.hash.slice(1), "overview");
       hydrateGitHubLiveStats();

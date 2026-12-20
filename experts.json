@@ -1,7 +1,7 @@
 {
   "format": "saci-marketplace/1",
-  "updated": "2026-12-17",
-  "marketplace_url": "https://pedrobsb.github.io/saci/experts.html",
+  "updated": "2026-12-19",
+  "marketplace_url": "https://runsaci.com/experts.html",
   "github_repo": "PedroBSB/saci",
   "categories": [
     {
@@ -103,6 +103,15 @@
         "Drivers, Internet & Mobile",
         "Full Device Provisioning & Hardware"
       ]
+    },
+    {
+      "id": "Causal Inference & Analytics",
+      "pack_id": "causal",
+      "icon": "graph",
+      "description": "Causal graphs from questions and data catalogs, semantic causal priors grounded in theory and evidence, confounders, natural instruments and Bayesian SEM for observational data.",
+      "subcategories": [
+        "Causal Discovery & Priors"
+      ]
     }
   ],
   "packs": [
@@ -194,6 +203,14 @@
         "os-shell-basic-smoe",
         "os-shell-intermediate-smoe",
         "os-shell-advanced-smoe"
+      ]
+    },
+    {
+      "id": "causal",
+      "title": "Causal Inference & Analytics",
+      "category": "Causal Inference & Analytics",
+      "experts": [
+        "causal-semantics"
       ]
     }
   ],
@@ -3426,6 +3443,136 @@
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
       }
+    },
+    {
+      "id": "causal-semantics",
+      "name": "Causal Semantics",
+      "author": "saci-official",
+      "category": "Causal Inference & Analytics",
+      "subcategory": "Causal Discovery & Priors",
+      "complexity_tier": "advanced",
+      "domain": "causal-inference",
+      "pack_id": "causal",
+      "format": "Knowledge + MCP runtime (360-JEPA)",
+      "status": "verified",
+      "version": "0.1.6",
+      "last_update": "2026-12-19",
+      "base_model": "any",
+      "base_params": 0,
+      "expert_params": 0,
+      "bytes": 7039646,
+      "file": "causal-semantics-0.1.6.tar.gz",
+      "description": "Explore whether one variable influences another. Map a question to dataset columns, propose a causal graph and check for confounders and possible instruments. Bayesian SEM and data analysis require the included local MCP runtime.",
+      "benchmark": "Held-out edge priors had mean absolute error 0.1168 against a 0.2083 constant baseline. A proposed relationship still needs independent evidence.",
+      "benchmark_score": 88.3,
+      "usb_ready": false,
+      "tags": [
+        "causal",
+        "confounding",
+        "instrumental-variables",
+        "sem",
+        "observational-data",
+        "jepa",
+        "mcp"
+      ],
+      "request_scope": {
+        "bias": -1.6,
+        "weights": {
+          "causal": 1.8,
+          "causality": 1.8,
+          "causation": 1.8,
+          "cause": 1.4,
+          "causes": 1.4,
+          "caused": 1.2,
+          "effect": 0.9,
+          "effects": 0.9,
+          "affect": 0.9,
+          "affects": 0.9,
+          "impact": 0.7,
+          "drives": 0.8,
+          "confound": 1.8,
+          "confounds": 1.8,
+          "confounded": 1.8,
+          "confounder": 1.9,
+          "confounders": 1.9,
+          "confounding": 1.9,
+          "spurious": 1.8,
+          "correlation": 1.5,
+          "correlated": 1.5,
+          "correlates": 1.1,
+          "instrument": 1.4,
+          "instruments": 1.4,
+          "instrumental": 1.7,
+          "endogeneity": 1.7,
+          "endogenous": 1.4,
+          "identification": 1.0,
+          "sem": 1.6,
+          "dag": 1.6,
+          "graph": 0.6,
+          "structural": 0.9,
+          "granger": 1.6,
+          "backdoor": 1.6,
+          "counterfactual": 1.3,
+          "intervention": 1.2,
+          "treatment": 0.8,
+          "observational": 1.3,
+          "omitted": 1.4,
+          "selection": 0.7,
+          "reverse": 0.6,
+          "randomized": 0.8,
+          "experiment": 0.6,
+          "incremental": 1.0,
+          "incrementality": 1.8,
+          "uplift": 1.8,
+          "attribution": 0.9,
+          "elasticity": 0.8,
+          "mediation": 1.2,
+          "mediator": 1.2,
+          "discovery": 0.8,
+          "prior": 0.6,
+          "variables": 0.4,
+          "predict": 0.3,
+          "forecast": 0.3,
+          "why": 0.4,
+          "bayesian": 0.5,
+          "campaign": 0.4,
+          "sales": 0.25,
+          "churn": 0.45,
+          "causalidade": 1.9,
+          "causou": 1.7,
+          "causa": 1.1,
+          "efeito": 0.8,
+          "contrafactual": 1.8
+        }
+      },
+      "evaluation": {
+        "passed": true,
+        "kind": "causal-semantics-heldout",
+        "pi_mae": 0.1168,
+        "pi_mae_constant": 0.2083,
+        "pi_corr": 0.7282,
+        "sign_acc": 0.7737,
+        "marketing_in_range": 1.0,
+        "theory_top1_unseen": 0.8569725864123957
+      },
+      "sha256": "c8410bc50f1ea411ea39f6c8d4b10037245f6d71d02f6f9b00749ff68af87375",
+      "skill": "causal-graph-from-question",
+      "operation": "analyze",
+      "inputs": [
+        "question",
+        "catalog_csv",
+        "data_csv (optional)"
+      ],
+      "outputs": [
+        "graph formula",
+        "edge priors",
+        "explanations",
+        "Bayesian SEM summary"
+      ],
+      "required_tools": [
+        "causal-semantics"
+      ],
+      "limits": "priors are text/evidence based; never a substitute for identification; Granger updates direction only"
     }
   ],
   "in_training": [
@@ -7159,6 +7306,136 @@
         "churn",
         "smoe"
       ]
+    },
+    {
+      "id": "causal-semantics",
+      "name": "Causal Semantics",
+      "author": "saci-official",
+      "category": "Causal Inference & Analytics",
+      "subcategory": "Causal Discovery & Priors",
+      "complexity_tier": "advanced",
+      "domain": "causal-inference",
+      "pack_id": "causal",
+      "format": "Knowledge + MCP runtime (360-JEPA)",
+      "status": "verified",
+      "version": "0.1.6",
+      "last_update": "2026-12-19",
+      "base_model": "any",
+      "base_params": 0,
+      "expert_params": 0,
+      "bytes": 7039646,
+      "file": "causal-semantics-0.1.6.tar.gz",
+      "description": "Explore whether one variable influences another. Map a question to dataset columns, propose a causal graph and check for confounders and possible instruments. Bayesian SEM and data analysis require the included local MCP runtime.",
+      "benchmark": "Held-out edge priors had mean absolute error 0.1168 against a 0.2083 constant baseline. A proposed relationship still needs independent evidence.",
+      "benchmark_score": 88.3,
+      "usb_ready": false,
+      "tags": [
+        "causal",
+        "confounding",
+        "instrumental-variables",
+        "sem",
+        "observational-data",
+        "jepa",
+        "mcp"
+      ],
+      "request_scope": {
+        "bias": -1.6,
+        "weights": {
+          "causal": 1.8,
+          "causality": 1.8,
+          "causation": 1.8,
+          "cause": 1.4,
+          "causes": 1.4,
+          "caused": 1.2,
+          "effect": 0.9,
+          "effects": 0.9,
+          "affect": 0.9,
+          "affects": 0.9,
+          "impact": 0.7,
+          "drives": 0.8,
+          "confound": 1.8,
+          "confounds": 1.8,
+          "confounded": 1.8,
+          "confounder": 1.9,
+          "confounders": 1.9,
+          "confounding": 1.9,
+          "spurious": 1.8,
+          "correlation": 1.5,
+          "correlated": 1.5,
+          "correlates": 1.1,
+          "instrument": 1.4,
+          "instruments": 1.4,
+          "instrumental": 1.7,
+          "endogeneity": 1.7,
+          "endogenous": 1.4,
+          "identification": 1.0,
+          "sem": 1.6,
+          "dag": 1.6,
+          "graph": 0.6,
+          "structural": 0.9,
+          "granger": 1.6,
+          "backdoor": 1.6,
+          "counterfactual": 1.3,
+          "intervention": 1.2,
+          "treatment": 0.8,
+          "observational": 1.3,
+          "omitted": 1.4,
+          "selection": 0.7,
+          "reverse": 0.6,
+          "randomized": 0.8,
+          "experiment": 0.6,
+          "incremental": 1.0,
+          "incrementality": 1.8,
+          "uplift": 1.8,
+          "attribution": 0.9,
+          "elasticity": 0.8,
+          "mediation": 1.2,
+          "mediator": 1.2,
+          "discovery": 0.8,
+          "prior": 0.6,
+          "variables": 0.4,
+          "predict": 0.3,
+          "forecast": 0.3,
+          "why": 0.4,
+          "bayesian": 0.5,
+          "campaign": 0.4,
+          "sales": 0.25,
+          "churn": 0.45,
+          "causalidade": 1.9,
+          "causou": 1.7,
+          "causa": 1.1,
+          "efeito": 0.8,
+          "contrafactual": 1.8
+        }
+      },
+      "evaluation": {
+        "passed": true,
+        "kind": "causal-semantics-heldout",
+        "pi_mae": 0.1168,
+        "pi_mae_constant": 0.2083,
+        "pi_corr": 0.7282,
+        "sign_acc": 0.7737,
+        "marketing_in_range": 1.0,
+        "theory_top1_unseen": 0.8569725864123957
+      },
+      "sha256": "c8410bc50f1ea411ea39f6c8d4b10037245f6d71d02f6f9b00749ff68af87375",
+      "skill": "causal-graph-from-question",
+      "operation": "analyze",
+      "inputs": [
+        "question",
+        "catalog_csv",
+        "data_csv (optional)"
+      ],
+      "outputs": [
+        "graph formula",
+        "edge priors",
+        "explanations",
+        "Bayesian SEM summary"
+      ],
+      "required_tools": [
+        "causal-semantics"
+      ],
+      "limits": "priors are text/evidence based; never a substitute for identification; Granger updates direction only"
     }
   ]
 }
