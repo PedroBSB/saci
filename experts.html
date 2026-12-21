@@ -1269,10 +1269,6 @@
       document.getElementById("searchInput").value = state.filters.q;
       renderPacksBar();
       renderAll();
-      document.getElementById("causalCard").addEventListener("click", function (event) {
-        event.preventDefault();
-        openDetail("causal-semantics", "overview");
-      });
       if (params.get("upload") === "1") openUpload();
       if (location.hash && location.hash.length > 1) openDetail(location.hash.slice(1), "overview");
       hydrateGitHubLiveStats();
