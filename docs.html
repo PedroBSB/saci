@@ -118,7 +118,7 @@
   <p class="lead"><a href="#start">Install SACI</a>, <a href="#ask">ask your first question</a> or <a href="#plugins">connect your editor</a>.</p>
 </div>
 <div class="layout">
-  <aside class="toc"><a href="#goal">What SACI is</a><a href="#who">Who it is for</a><a href="#scenarios">Business scenarios</a><a href="#start">Getting started</a><a href="#release-0-5-4">What’s new</a><a href="#marketplace">Expert packs</a><a href="#causal-semantics">Causal Semantics</a><a href="#plugins">Plugins</a><a href="#usb">USB and mobile</a><a href="#ways">Three ways to use it</a><a href="#ask">Ask questions</a><a href="#research">Research mode</a><a href="#harness">Agent harness</a><a href="#docs">Work with documents</a><a href="#tasks">Get tasks done</a><a href="#teach">Teach and correct</a><a href="#share">Keep and share what it learned</a><a href="#tools">Connect other tools</a><a href="#models">Parameter counts</a><a href="#web">The browser chat</a><a href="#privacy">Privacy: what stays and what leaves</a><a href="#ref">Command reference</a><a href="#limits">Limits to keep in mind</a><a href="#help">Troubleshooting</a></aside>
+  <aside class="toc"><a href="#goal">What SACI is</a><a href="#who">Who it is for</a><a href="#scenarios">Business scenarios</a><a href="#start">Getting started</a><a href="#release-0-5-5">What’s new</a><a href="#marketplace">Expert packs</a><a href="#causal-semantics">Causal Semantics</a><a href="#plugins">Plugins</a><a href="#usb">USB and mobile</a><a href="#ways">Three ways to use it</a><a href="#ask">Ask questions</a><a href="#research">Research mode</a><a href="#harness">Agent harness</a><a href="#docs">Work with documents</a><a href="#tasks">Get tasks done</a><a href="#teach">Teach and correct</a><a href="#share">Keep and share what it learned</a><a href="#tools">Connect other tools</a><a href="#models">Parameter counts</a><a href="#web">The browser chat</a><a href="#privacy">Privacy: what stays and what leaves</a><a href="#ref">Command reference</a><a href="#limits">Limits to keep in mind</a><a href="#help">Troubleshooting</a></aside>
   <main class="doc"><section id="goal"><h2>What SACI is</h2>
 <p class="lead">SACI works on your computer. Ask a question, attach a document or describe the project you want it to complete. For example, ask it to check a sales file, total the orders by customer and save a report.</p>
 <p>You can work offline after installation. Online tools and external services are optional. <a href="#privacy">Check what leaves your device</a>.</p></section><section id="who"><h2>Who it is for</h2>
@@ -158,7 +158,7 @@ saci do &quot;Read the notes in client-acme and write open-actions.md with one l
 <h3>What you need</h3>
 <p>A computer with 8 GB of memory or more and about 6 GB of free disk space during installation. SACI runs on Macs (Apple Silicon and Intel), Linux (x86_64 and arm64), Windows 10 or 11, and Android phones through the Termux app.</p>
 <h3>Install</h3>
-<p>The standard installer downloads the latest published version. Open a terminal (PowerShell on Windows) and run the command for your system. <a href="https://github.com/PedroBSB/saci/releases/tag/v0.5.4">SACI 0.5.4 release notes and downloads</a>.</p>
+<p>The standard installer downloads the latest published version. Open a terminal (PowerShell on Windows) and run the command for your system. <a href="https://github.com/PedroBSB/saci/releases/tag/v0.5.5">SACI 0.5.5 release notes and downloads</a>.</p>
 <p class="os">macOS, Linux and Android (Termux)</p>
 <pre><code>curl -fsSL https://raw.githubusercontent.com/PedroBSB/saci/main/install/install.sh | sh</code></pre>
 <p class="os">Windows (PowerShell)</p>
@@ -182,10 +182,16 @@ saci do &quot;Read the notes in client-acme and write open-actions.md with one l
 <h3>Check the installation</h3>
 <pre><code>saci doctor</code></pre>
 <p>This prints the version, where SACI keeps its files, which model is installed and whether it is ready.</p></section>
-<section id="release-0-5-4">
-<h2>What’s new in SACI 0.5.4</h2>
+<section id="release-0-5-5">
+<h2>What’s new in SACI 0.5.5</h2>
+<h3>Pick up a conversation</h3>
+<p>Run <code>saci chat --continue</code> in the original folder. If SACI asked for a missing detail, such as a forecast destination, give it the answer directly. If you say <code>Continue without running tests</code>, SACI revisits the plan with your new condition. Accepting an offer to rewrite or translate text keeps the work in chat.</p>
+<h3>Reuse verified steps offline</h3>
+<p>When a repair passes its checks, SACI can remember the sequence of steps for a similar job in the same workspace and language. The shared sequence leaves out earlier filenames, commands and answers. A requirement such as “the result must never be negative” still allows SACI to reuse the steps when you request tests.</p>
+<p>For an explicit list or duration, SACI can often calculate the result directly. The following example returns <code>7</code>.</p>
+<pre><code>saci --brief -p "Find the median of [6, 2, 12, 8]. Give only the number."</code></pre>
 <h3>Continue from a proposal</h3>
-<p>Ask how to improve a project, then say <code>Implement all</code>. SACI keeps your original goal, uses the previous recommendations and works through the changes locally. When the task needs a specialist, SACI can suggest one from the catalog. Try the new <a href="#causal-semantics">Causal Semantics expert</a> for questions about cause and effect.</p>
+<p>Ask how to improve a project, then say <code>Implement all</code>. SACI keeps your original goal, uses the previous recommendations and works through the changes locally. When the task needs a specialist, SACI can suggest one from the catalog. Try the <a href="#causal-semantics">Causal Semantics expert</a> for questions about cause and effect.</p>
 <p>Say <code>Implement all but make sure it improves before release</code> to request a before-and-after check. An existing <code>benchmark.py</code> at the project root can report metrics such as <code>accuracy: 42/50</code>. SACI keeps the release pending if the measurement is missing, flat or worse, or recommendations remain unresolved. A passing test suite alone cannot prove faster inference or better accuracy. Review the changes before shipping.</p>
 <h3>Use SACI in a script</h3>
 <pre><code>saci --brief --json -p "What is 12 times 17?"
@@ -194,13 +200,16 @@ saci --consensus --effort medium --local-first -p "What is the capital of Austra
 <h3 id="consensus">One answer from Claude, Codex and Agy</h3>
 <p>Sign in to recent versions of the <code>claude</code>, <code>codex</code> and <code>agy</code> command-line tools. Start a chat with <code>saci --consensus</code> or type <code>/consensus on</code> during a chat. To try a single question, run the command below.</p>
 <pre><code>saci ask --consensus "What is the capital of Australia?"</code></pre>
-<p>Each agent answers independently. Two identical answers win. Otherwise SACI gives each answer equal weight, combines compatible details and flags unresolved disagreements. For a project, use <code>saci do --consensus "Create a CSV parser and test it"</code>. SACI uses the shared proposal as advice while keeping its usual permissions and checks.</p>
-<p><strong>Privacy and cost.</strong> Each eligible prompt goes to three outside services and may incur charges. Keep private information out of the prompt. SACI does not append chat history, project files or its own draft. Document sessions and offline mode stay local. Type <code>/consensus</code> to see the status and location of the local log, which contains your prompts and each agent’s answer. Type <code>/consensus off</code> to stop consultations. The mode resets when you leave the chat.</p>
-<p>SACI can reuse supported standalone answers on later turns. You can correct a result with <code>/teach</code>. If an agent fails, SACI answers locally. Incomplete rounds and unresolved disagreements do not become corrections. Set <code>SACI_NO_LEARNING=1</code> to keep the log without automatic learning.</p>
-<h3 id="release-checks">What we tested in 0.5.4</h3>
-<p>608 Rust tests passed and two were skipped. All three agents responded to each of five live prompts. Four answers were recalled in new processes without another consultation. A two-file coding task improved from 0/2 to 2/2. A broader project to improve SACI itself remained incomplete. These results do not establish frontier-model accuracy.</p>
+<p>Each agent answers independently. Two identical answers win. When you explicitly request a number, equivalent forms such as <code>7</code> and <code>7.00</code> can also count as a match. Otherwise SACI gives each answer equal weight, combines compatible details and flags unresolved disagreements. For a project, use <code>saci do --consensus "Create a CSV parser and test it"</code>. SACI uses the shared proposal as advice while keeping its usual permissions and checks.</p>
+<p><strong>Privacy and cost.</strong> Each eligible prompt goes to three outside services and may incur charges. Keep private information out of the prompt. SACI does not append chat history, project files or its own draft. Document sessions and offline mode stay local. Type <code>/consensus</code> to see the status and, when tracing is on, the path to the local log of prompts and provider replies. Type <code>/consensus off</code> to stop consultations. The mode resets when you leave the chat.</p>
+<p>Use <code>saci trace status</code> to check diagnostic logging. The default is off for <code>saci</code> and on for the optional <code>saci-dev</code> launcher. Both use the same executable and profile. The trace setting controls raw provider logs. Saved conversations and learning have separate controls.</p>
+<p>SACI can reuse supported standalone answers on later turns. You can correct a result with <code>/teach</code>. If an agent fails, SACI answers locally. Incomplete rounds and unresolved disagreements do not become corrections. Set <code>SACI_NO_LEARNING=1</code> to disable automatic learning.</p>
+<h3 id="release-checks">What we tested in 0.5.5</h3>
+<p>The original offline evaluation covered 200 short questions. With the same calibration profile, 0.5.4 answered 173 correctly and the initial 0.5.5 candidate answered 174. Consensus answered 198 correctly. After reviewing mistakes, we repeated the same questions and the revised build scored 175. That’s 88.4% of consensus accuracy, below the 95% target. The recheck used known questions. Multi-step word problems remain difficult.</p>
+<p>SACI repaired five small Python projects with consensus and then fixed a different bug in each offline. The Rust suite passed 623 tests with two ignored. All 12 Python campaign tests passed. <a href="https://github.com/PedroBSB/saci/releases/tag/v0.5.5">Read the release notes</a>.</p>
 <h3>Release history</h3>
 <ul class="release-history">
+<li id="release-0-5-4"><a href="https://github.com/PedroBSB/saci/releases/tag/v0.5.4">0.5.4</a> added expert recommendations and before-and-after checks for project improvements.</li>
 <li id="release-0-5-3"><a href="https://github.com/PedroBSB/saci/releases/tag/v0.5.3">0.5.3</a> introduced optional consensus with Claude, Codex and Agy.</li>
 <li id="release-0-5-2">0.5.2 improved coding and research expert routing and checks for missing files.</li>
 <li id="release-0-5-1">0.5.1 kept repository paths in coding tasks and improved file creation with documents loaded.</li>
@@ -252,7 +261,7 @@ saci expert list</code></pre>
 <pre><code>saci mcp tools causal-semantics
 saci mcp call causal-semantics edge_prior '{"cause":"number of churches","effect":"number of crimes"}'</code></pre>
 <p>For a dataset, describe your question and supply a catalog of columns. The tools can map those variables to a proposed graph, consider confounders and instruments, and fit a Bayesian structural equation model with data. A score from 0 to 1 is a prior for a proposed link. A high score alone cannot establish causation.</p>
-<p><a href="https://github.com/PedroBSB/saci/releases/download/v0.5.4/causal-semantics-0.1.7.tar.gz">Download the expert archive</a> · <a href="https://github.com/PedroBSB/saci/releases/download/v0.5.4/SHA256SUMS">Verify the checksum</a></p>
+<p><a href="https://github.com/PedroBSB/saci/releases/download/v0.5.5/causal-semantics-0.1.7.tar.gz">Download the expert archive</a> · <a href="https://github.com/PedroBSB/saci/releases/download/v0.5.5/SHA256SUMS">Verify the checksum</a></p>
 <h3>Check a pair in your CSV</h3>
 <pre><code>saci mcp call causal-semantics check_dependence '{"data_csv":"/absolute/path/to/data.csv","cause":"campaign","effect":"sales","controls":["season"]}'</code></pre>
 <p>Choose pre-exposure controls justified by the graph. For ordered observations, include <code>"time_ordered":true</code> to skip independent-row permutation tests. The expert keeps the semantic prior separate from the associations it measures.</p>
@@ -297,7 +306,7 @@ saci plugins serve</code></pre>
 </ol>
 <h3 id="google">Google Docs, Sheets and Slides</h3>
 <ol>
-<li>In the target document open Extensions → Apps Script. Locate the <code>google/0.5.4</code> folder printed by the installer.</li>
+<li>In the target document open Extensions → Apps Script. Locate the <code>google/0.5.5</code> folder printed by the installer.</li>
 <li>Copy the contents of <code>Code.gs</code>. Add an HTML file named <code>Sidebar</code> and paste <code>Sidebar.html</code>. Enable the manifest in Project Settings and replace <code>appsscript.json</code> with the supplied version. Refresh these three files after upgrading.</li>
 <li>Save, reload your document, open SACI under Extensions and authorize the script.</li>
 <li>Run <code>saci plugins token</code> in a second terminal. Paste the token into Connection in the sidebar. Choose port 8765 and select <b>Save and test</b>. Keep the token private. If the browser blocks local requests, choose <b>Use the SACI window</b>.</li>
@@ -360,11 +369,11 @@ saci research --offline --no-code "Compare two ways to forecast demand in a smal
 <h3 id="research-experts">Five optional research experts</h3>
 <p>Research works without an extra download. To add a field, download one archive below. Open a terminal in your downloads folder and run the matching command. Leave the archive compressed.</p>
 <div class="tablewrap"><table><thead><tr><th scope="col">Download</th><th scope="col">Install from the same folder</th></tr></thead><tbody>
-<tr><td><a href="https://github.com/PedroBSB/saci/releases/download/v0.5.4/computer-science-researcher-1.2.0.tar.gz">Computer science</a></td><td><code>saci expert add ./computer-science-researcher-1.2.0.tar.gz</code></td></tr>
-<tr><td><a href="https://github.com/PedroBSB/saci/releases/download/v0.5.4/mathematical-researcher-1.2.0.tar.gz">Mathematics</a></td><td><code>saci expert add ./mathematical-researcher-1.2.0.tar.gz</code></td></tr>
-<tr><td><a href="https://github.com/PedroBSB/saci/releases/download/v0.5.4/business-researcher-1.2.0.tar.gz">Business</a></td><td><code>saci expert add ./business-researcher-1.2.0.tar.gz</code></td></tr>
-<tr><td><a href="https://github.com/PedroBSB/saci/releases/download/v0.5.4/natural-science-researcher-1.2.0.tar.gz">Natural science</a></td><td><code>saci expert add ./natural-science-researcher-1.2.0.tar.gz</code></td></tr>
-<tr><td><a href="https://github.com/PedroBSB/saci/releases/download/v0.5.4/systems-engineering-researcher-1.2.0.tar.gz">Systems engineering</a></td><td><code>saci expert add ./systems-engineering-researcher-1.2.0.tar.gz</code></td></tr>
+<tr><td><a href="https://github.com/PedroBSB/saci/releases/download/v0.5.5/computer-science-researcher-1.2.0.tar.gz">Computer science</a></td><td><code>saci expert add ./computer-science-researcher-1.2.0.tar.gz</code></td></tr>
+<tr><td><a href="https://github.com/PedroBSB/saci/releases/download/v0.5.5/mathematical-researcher-1.2.0.tar.gz">Mathematics</a></td><td><code>saci expert add ./mathematical-researcher-1.2.0.tar.gz</code></td></tr>
+<tr><td><a href="https://github.com/PedroBSB/saci/releases/download/v0.5.5/business-researcher-1.2.0.tar.gz">Business</a></td><td><code>saci expert add ./business-researcher-1.2.0.tar.gz</code></td></tr>
+<tr><td><a href="https://github.com/PedroBSB/saci/releases/download/v0.5.5/natural-science-researcher-1.2.0.tar.gz">Natural science</a></td><td><code>saci expert add ./natural-science-researcher-1.2.0.tar.gz</code></td></tr>
+<tr><td><a href="https://github.com/PedroBSB/saci/releases/download/v0.5.5/systems-engineering-researcher-1.2.0.tar.gz">Systems engineering</a></td><td><code>saci expert add ./systems-engineering-researcher-1.2.0.tar.gz</code></td></tr>
 </tbody></table></div>
 <p>Run <code>saci expert list</code> to check the installation. SACI can choose a field automatically, or you can name an installed expert.</p>
 <pre><code>/research --expert mathematical-researcher --save prime-research.md --receipt receipt.md Find a novel algorithm to check if a number is prime

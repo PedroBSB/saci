@@ -22,9 +22,15 @@ Run `saci` in a terminal or `saci web` in a browser. After the initial download,
 
 Already using SACI? Run `saci update` or type `/update` in chat, then restart. [How update prompts work](https://runsaci.com/docs.html#updates)
 
+## SACI 0.5.5
+
+Resume a conversation with `saci chat --continue` in the same folder. Supply a missing detail, accept a proposed rewrite or add a condition to a pending plan. SACI can also reuse verified steps for related repairs offline.
+
+[Release notes and evaluation limits](https://github.com/PedroBSB/saci/releases/tag/v0.5.5) · [Downloads and checksums](https://github.com/PedroBSB/saci/releases/latest)
+
 ## Causal Semantics 0.1.7
 
-Ask “How can I estimate the causal effect of my ad campaign on sales?” SACI 0.5.4 can recommend [Causal Semantics](https://runsaci.com/experts.html#causal-semantics) on the default 4B model or Pro. Install it with `saci expert add causal-semantics`. To use the analysis tools, follow the [runtime setup and worked example](https://runsaci.com/docs.html#causal-semantics).
+Ask “How can I estimate the causal effect of my ad campaign on sales?” SACI 0.5.5 can recommend [Causal Semantics](https://runsaci.com/experts.html#causal-semantics) on the default 4B model or Pro. Install it with `saci expert add causal-semantics`. To use the analysis tools, follow the [runtime setup and worked example](https://runsaci.com/docs.html#causal-semantics).
 
 [401(k) example and results](https://runsaci.com/docs.html#retirement-401k) · [Python script](examples/retirement_401k.py) · [Terminal GIF](examples/retirement_401k.gif)
 
