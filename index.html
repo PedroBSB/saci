@@ -450,8 +450,8 @@
     </div>
   </div>
   <div class="facts" aria-label="SACI at a glance">
-    <a href="#marketplace"><strong>18</strong>available experts</a>
-    <a href="#benchmarks"><strong>300</strong>tasks tested locally</a>
+    <a href="#marketplace"><strong>19</strong>available experts</a>
+    <a href="#benchmarks"><strong>200</strong>questions tested offline</a>
     <a href="#portable"><strong>6</strong>platform builds</a>
     <a href="#cost"><strong>$0</strong>per local question</a>
   </div>
@@ -475,7 +475,7 @@
     <article class="card">
       <h3>Bring in a specialist</h3>
       <p>SACI suggests experts for the task at hand. For example, you can add a specialist to investigate a failing test or help write a business email. Choose individual downloads or a pack for related work.</p>
-      <a href="#marketplace">Compare the nine categories →</a>
+      <a href="#marketplace">Compare the ten categories →</a>
     </article>
     <article class="card">
       <h3>Keep working offline</h3>
@@ -631,8 +631,29 @@
 
 <section id="benchmarks">
   <div class="eyebrow">Benchmarks</div>
-  <h2>What SACI finished on the first attempt</h2>
+  <h2>How did SACI 0.5.5 do offline?</h2>
+  <p class="sec-lead">We compared local answers with a majority vote from Claude, Codex and Agy on the same 200 short questions. We used the same calibration profile for each local build.</p>
+  <div class="split results" id="offline-results">
+    <div>
+      <table>
+        <caption>Correct answers out of 200</caption>
+        <thead><tr><th scope="col">Run</th><th scope="col">Correct</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">SACI 0.5.4</th><td>173</td></tr>
+          <tr><th scope="row">0.5.5 initial candidate</th><td>174</td></tr>
+          <tr><th scope="row">0.5.5 after fixes</th><td>175</td></tr>
+          <tr><th scope="row">Three-agent consensus</th><td>198</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3>Where the gap remains</h3>
+      <p>After reviewing errors, we tested the fixes on the same questions. SACI reached <strong>88.4% of consensus accuracy</strong>, below our 95% target. One more answer was correct on the recheck. That small change tells us little about performance on new questions.</p>
+      <p>Multi-step word problems accounted for nine of the 15 misses on the second set. <a href="docs.html#release-checks">See what we tested in 0.5.5 →</a></p>
+    </div>
+  </div>
   <div id="project-results">
+    <h3>Earlier first-attempt results on 400 projects</h3>
     <p class="sec-lead">During development of 0.4.5 we tested 400 new projects in four rounds. Each round used new inputs across the same 20 types of work, including reports, presentations, spreadsheets and code fixes.</p>
     <div class="split">
       <div>
@@ -810,7 +831,7 @@
 <section id="faq">
   <div class="eyebrow">Common questions</div>
   <h2>Before you start</h2>
-  <details><summary>What leaves my device?</summary><p>Local questions and files are processed on your device. Online editors, web searches, external tools and outside experts use their own services. <a href="docs.html#privacy">See what gets shared</a>.</p></details>
+  <details><summary>What leaves my device?</summary><p>Local questions and files are processed on your device. Online editors, web searches, external tools and outside experts use their own services. If you enable <a href="docs.html#consensus">consensus</a>, each eligible prompt goes to Claude, Codex and Agy and may incur charges. <a href="docs.html#privacy">See what gets shared</a>.</p></details>
   <details><summary>Will SACI run on my computer?</summary><p>Start with 8 GB of memory. You can run SACI on a CPU. Apple Silicon can also use the GPU. <a href="docs.html#models">Check the requirements for each size</a>.</p></details>
   <details><summary>How does SACI suggest an expert?</summary><p>When a request or a failed check points to a specialty, SACI can suggest a matching expert and show the install command. Choose whether to add it. To check a request yourself, run <code>saci expert explain "summarize this sales sheet"</code>.</p></details>
   <details><summary>Can I share an expert privately?</summary><p>Yes. Send the exported archive directly to a colleague or put it on a shared drive. Publishing to the marketplace is optional. <a href="#collaborative">See how to export and import</a>.</p></details>

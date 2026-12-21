@@ -26,6 +26,10 @@ Already using SACI? Run `saci update` or type `/update` in chat, then restart. [
 
 Resume a conversation with `saci chat --continue` in the same folder. Supply a missing detail, accept a proposed rewrite or add a condition to a pending plan. SACI can also reuse verified steps for related repairs offline.
 
+The [offline recheck](https://runsaci.com/#offline-results) scored 175/200 on previously evaluated questions. Consensus scored 198/200. The local result fell short of the 95% relative target.
+
+[Optional consensus](https://runsaci.com/docs.html#consensus) sends eligible prompts to Claude, Codex and Agy and may incur charges. Run `saci trace status` to check whether SACI is saving raw replies locally.
+
 [Release notes and evaluation limits](https://github.com/PedroBSB/saci/releases/tag/v0.5.5) · [Downloads and checksums](https://github.com/PedroBSB/saci/releases/latest)
 
 ## Causal Semantics 0.1.7
