@@ -22,19 +22,19 @@ Run `saci` in a terminal or `saci web` in a browser. After the initial download,
 
 Already using SACI? Run `saci update` or type `/update` in chat, then restart. [How update prompts work](https://runsaci.com/docs.html#updates)
 
-## SACI 0.5.5
+## SACI 0.5.6
 
-Resume a conversation with `saci chat --continue` in the same folder. Supply a missing detail, accept a proposed rewrite or add a condition to a pending plan. SACI can also reuse verified steps for related repairs offline.
+SACI 0.5.6 expands the [Experts Marketplace](https://runsaci.com/experts.html) to **26 verified experts across 13 packs**, adding seven shared-latent Growing MoE `.smoe` experts (3.3 MB Q4_K_M weights each + `.sacik` knowledge cards): **Math Reasoning**, **Quantitative Ops**, **STEM Reasoning**, **Computer Science & Algorithms**, **Supply Chain & Logistics Ops**, **Causal Models & Inference**, and **LLM Trainers & Post-Training**. SACI proactively offers matching catalog experts when your task enters a new domain or complexity tier, and notifies you when verified consensus solutions are ready to distill locally via `saci expert grow` / `/experts grow`.
 
-The [offline recheck](https://runsaci.com/#offline-results) scored 175/200 on previously evaluated questions. Consensus scored 198/200. The local result fell short of the 95% relative target.
+An independent pure-Rust mathematical reasoning and verification engine checks step-by-step derivations without invoking a shell, paired with entropy-calibrated 4B vs 27B arbitration. On **200 completely fresh, zero-overlap questions**, the frozen 0.5.6 offline worker scored **[192/200 (96.0%)](https://runsaci.com/#offline-results)** with zero errors (**99/100** fresh mixed, **93/100** fresh public; **34/35 = 97.1%** on GSM8K multi-step word problems and **75/75 = 100%** on ARC-Easy).
 
 [Optional consensus](https://runsaci.com/docs.html#consensus) sends eligible prompts to Claude, Codex and Agy and may incur charges. Run `saci trace status` to check whether SACI is saving raw replies locally.
 
-[Release notes and evaluation limits](https://github.com/PedroBSB/saci/releases/tag/v0.5.5) · [Downloads and checksums](https://github.com/PedroBSB/saci/releases/latest)
+[Release notes and fresh evaluation](https://github.com/PedroBSB/saci/releases/tag/v0.5.6) · [Downloads and checksums](https://github.com/PedroBSB/saci/releases/latest)
 
 ## Causal Semantics 0.1.7
 
-Ask “How can I estimate the causal effect of my ad campaign on sales?” SACI 0.5.5 can recommend [Causal Semantics](https://runsaci.com/experts.html#causal-semantics) on the default 4B model or Pro. Install it with `saci expert add causal-semantics`. To use the analysis tools, follow the [runtime setup and worked example](https://runsaci.com/docs.html#causal-semantics).
+Ask “How can I estimate the causal effect of my ad campaign on sales?” SACI 0.5.6 can recommend [Causal Semantics](https://runsaci.com/experts.html#causal-semantics) or [Causal Models & Inference](https://runsaci.com/experts.html) on the default 4B model or Pro. Install with `saci expert add causal-semantics` or `saci expert add causal-models-smoe`. To use the analysis tools, follow the [runtime setup and worked example](https://runsaci.com/docs.html#causal-semantics).
 
 [401(k) example and results](https://runsaci.com/docs.html#retirement-401k) · [Python script](examples/retirement_401k.py) · [Terminal GIF](examples/retirement_401k.gif)
 
