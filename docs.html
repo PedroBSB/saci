@@ -264,13 +264,14 @@ saci expert list</code></pre>
 <p>In chat, try <code>/search-model business email</code>. In a terminal, use <code>saci expert ladder</code> to see available levels. You can still work on spreadsheets through the <a href="#plugins">editor plugins</a> while the dedicated spreadsheet expert is unavailable. See <a href="#share">how to share your own work</a>.</p>
 </section>
 <section id="causal-semantics">
-<h2>Causal Semantics 0.1.7</h2>
+<h2>Causal Semantics 0.1.8</h2>
+<p>Ask whether X causes Y in your data and get a verdict: causal, reverse or no path. The expert also names the controls to adjust for and the variables to leave alone. <a href="#causal-discovery">See an example and the test results</a>.</p>
 <p>Compare Spearman and Kendall rank correlations before and after adjustment. Check for U-shaped relationships and changes in spread that a single correlation can miss. <a href="#retirement-401k">See the 401(k) example with code and measured results</a>.</p>
 <p>Why do ice cream sales and drownings rise together? Hot weather can increase both ice cream purchases and time spent swimming. The <a href="experts.html#causal-semantics">Causal Semantics expert</a> helps you identify shared causes, propose a graph and decide which evidence to collect.</p>
 <p>In a new chat, ask <strong>Could a confounder explain the correlation between ice cream sales and drownings?</strong> SACI can recommend the expert on either the default 4B model or Pro. You can also search with <code>/search-model causal inference</code>. Accept the suggestion with <code>/experts add causal-semantics</code>, or run this in a terminal.</p>
 <pre><code>saci expert add causal-semantics</code></pre>
 <h3>Check which expert SACI will use</h3>
-<p>Once the expert is installed, SACI skips the installation offer. Ask about the <em>causal effect</em> or a possible <em>confounder</em>. Use the command below to verify the selection. If you have an older release of the expert, repeat the installation and runtime steps to get 0.1.7.</p>
+<p>Once the expert is installed, SACI skips the installation offer. Ask about the <em>causal effect</em> or a possible <em>confounder</em>. Use the command below to verify the selection. If you have an older release of the expert, repeat the installation and runtime steps to get 0.1.8.</p>
 <pre><code>saci expert explain "How can I estimate the causal effect of my ad campaign on sales?"</code></pre>
 <p>Check that the active router picks <code>causal-semantics</code>. On a default installation, read the <code>word-scope pick</code> line. For a campaign, compare sales with a suitable control group and consider other changes such as seasonality or discounts. A sales increase alone cannot tell you what the campaign caused.</p>
 <h3>Enable the analysis tools</h3>
@@ -278,7 +279,23 @@ saci expert list</code></pre>
 <pre><code>saci mcp tools causal-semantics
 saci mcp call causal-semantics edge_prior '{"cause":"number of churches","effect":"number of crimes"}'</code></pre>
 <p>For a dataset, describe your question and supply a catalog of columns. The tools can map those variables to a proposed graph, consider confounders and instruments, and fit a Bayesian structural equation model with data. A score from 0 to 1 is a prior for a proposed link. A high score alone cannot establish causation.</p>
-<p><a href="https://github.com/PedroBSB/saci/releases/download/v0.5.6/causal-semantics-0.1.7.tar.gz">Download the expert archive</a> · <a href="https://github.com/PedroBSB/saci/releases/download/v0.5.6/SHA256SUMS">Verify the checksum</a></p>
+<p><a href="https://github.com/PedroBSB/saci/releases/download/causal-semantics-v0.1.8/causal-semantics-0.1.8.tar.gz">Download the expert archive</a> · <a href="https://github.com/PedroBSB/saci/releases/download/causal-semantics-v0.1.8/SHA256SUMS">Verify the checksum</a></p>
+<h3 id="causal-discovery">Ask what causes what in your data</h3>
+<p>Give the tool two CSV files. The catalog has a <code>name</code> and a <code>description</code> for each column. The data file has the rows. Use full paths.</p>
+<pre><code>saci mcp call causal-semantics analyze_question '{"question":"Do ice cream sales cause drownings?","catalog_csv":"/absolute/path/to/catalog.csv","data_csv":"/absolute/path/to/beach.csv"}'</code></pre>
+<p>On 800 simulated days where heat drives both, the report starts like this.</p>
+<pre><code>Verdict: no causal path between ice_cream and drownings in the proposed graph (links from 800 rows, order from saci)
+  Adjust for: temperature
+  This is a hypothesis. Observational rows cannot prove it.</code></pre>
+<p>Your local SACI model sorts the variables from causes to effects, and three shuffled lists vote. The rows then choose the links, using up to 12 variables. If a description says when something was measured, such as “week 2”, that date fixes the order. Add dates when you have them.</p>
+<p>We tested 100 scenarios with a known answer: 40 from the literature, 30 logical chains and 30 generated graphs. Most rows are simulated. A run passes only when the columns, the verdict, the controls and any instrument are all right.</p>
+<div class="tablewrap"><table><thead><tr><th>Test</th><th>0.1.7</th><th>0.1.8</th></tr></thead><tbody>
+<tr><td>All scenarios, three datasets each</td><td>108 of 300</td><td>266 of 300</td></tr>
+<tr><td>Half kept apart from tuning</td><td>57 of 150</td><td>126 of 150</td></tr>
+<tr><td>Only 300 rows</td><td>36 of 100</td><td>88 of 100</td></tr>
+<tr><td>No data, descriptions only</td><td>36 of 100</td><td>59 of 100</td></tr>
+</tbody></table></div>
+<p>The same author wrote the scenarios and the expert. Expect lower scores on messy real data. Hidden common causes, feedback loops and weak effects can produce a wrong graph. Without data, the expert rarely recognizes that there is no effect (6 of 25). It still misses some known cases, including chocolate and Nobel prizes. <a href="https://github.com/PedroBSB/saci/releases/download/causal-semantics-v0.1.8/scenarios.md">Read every result and the failures</a>.</p>
 <h3>Check a pair in your CSV</h3>
 <pre><code>saci mcp call causal-semantics check_dependence '{"data_csv":"/absolute/path/to/data.csv","cause":"campaign","effect":"sales","controls":["season"]}'</code></pre>
 <p>Choose pre-exposure controls justified by the graph. For ordered observations, include <code>"time_ordered":true</code> to skip independent-row permutation tests. The expert keeps the semantic prior separate from the associations it measures.</p>
@@ -290,7 +307,7 @@ saci mcp call causal-semantics edge_prior '{"cause":"number of churches","effect
 <details><summary>Watch the code and results in a 15-second terminal demo</summary>
 <img src="examples/retirement_401k.gif" width="1200" height="676" loading="lazy" style="display:block;width:100%;height:auto;margin:16px 0" alt="SACI compares 401(k) eligibility with net financial assets. Spearman falls from 0.294 to 0.153 and Kendall tau-b from 0.241 to 0.103 after adjustment. The mean gap drops from $19,559 to $5,896."></details>
 <h3>Run the example locally</h3>
-<p>Set up <a href="#causal-semantics">Causal Semantics 0.1.7</a> first. Its runtime includes the script below. It downloads the public <a href="https://rdrr.io/cran/hdm/man/pension.html">hdm pension dataset</a>, verifies its checksum and runs the analysis locally.</p>
+<p>Set up <a href="#causal-semantics">Causal Semantics 0.1.8</a> first. Its runtime includes the script below. It downloads the public <a href="https://rdrr.io/cran/hdm/man/pension.html">hdm pension dataset</a>, verifies its checksum and runs the analysis locally.</p>
 <pre><code>rt="$HOME/.saci/runtimes/causal-semantics"
 "$rt/.venv/bin/python" "$rt/examples/retirement_401k.py" --output results.json</code></pre>
 <p><a href="https://github.com/PedroBSB/saci/blob/main/examples/retirement_401k.py">Read the Python code</a> · <a href="examples/retirement_401k.json">All formulas and results</a> · <a href="examples/retirement_401k.gif">Open the GIF</a></p>

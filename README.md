@@ -38,7 +38,9 @@ An independent pure-Rust mathematical reasoning and verification engine checks s
 
 [Release notes and fresh evaluation](https://github.com/PedroBSB/saci/releases/tag/v0.5.6) · [Downloads and checksums](https://github.com/PedroBSB/saci/releases/latest)
 
-## Causal Semantics 0.1.7
+## Causal Semantics 0.1.8
+
+Ask whether X causes Y in your CSV and get a verdict (causal, reverse or no path) with the controls to adjust for. On 100 mostly simulated scenarios with a known answer, it passed 266 of 300 runs, up from 108 in 0.1.7. [Example, results and limits](https://runsaci.com/docs.html#causal-discovery) · [Release](https://github.com/PedroBSB/saci/releases/tag/causal-semantics-v0.1.8)
 
 Ask “How can I estimate the causal effect of my ad campaign on sales?” SACI 0.5.6 can recommend [Causal Semantics](https://runsaci.com/experts.html#causal-semantics) or [Causal Models & Inference](https://runsaci.com/experts.html) on the default 4B model or Pro. Install with `saci expert add causal-semantics` or `saci expert add causal-models-smoe`. To use the analysis tools, follow the [runtime setup and worked example](https://runsaci.com/docs.html#causal-semantics).
 

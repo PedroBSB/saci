@@ -1,6 +1,6 @@
 {
   "format": "saci-marketplace/1",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "marketplace_url": "https://runsaci.com/experts.html",
   "github_repo": "PedroBSB/saci",
   "categories": [
@@ -3513,15 +3513,15 @@
       "pack_id": "causal",
       "format": "Knowledge + MCP runtime (360-JEPA)",
       "status": "verified",
-      "version": "0.1.7",
-      "last_update": "2026-12-20",
+      "version": "0.1.8",
+      "last_update": "2026-12-21",
       "base_model": "any",
       "base_params": 0,
       "expert_params": 0,
-      "bytes": 7051649,
-      "file": "causal-semantics-0.1.7.tar.gz",
-      "description": "Test a causal hypothesis against your data. Compare Spearman and Kendall ranks, find nonlinear dependence and check whether a relationship survives adjustment for common causes. The included local MCP runtime supports graph analysis and Bayesian SEM.",
-      "benchmark": "Held-out semantic priors on 1,348 pairs had Spearman rho 0.601 and Kendall tau-b 0.481. On 100 simulations per case, the dependence screen detected 100 curved relationships and flagged 0 independent samples. Association alone cannot establish causality.",
+      "bytes": 7075025,
+      "file": "causal-semantics-0.1.8.tar.gz",
+      "description": "Ask whether X causes Y in your data. SACI proposes which variables come first, your rows choose the links, and you get a verdict: causal, reverse or no path, with the controls to adjust for. Also compares Spearman and Kendall ranks, finds nonlinear dependence and fits Bayesian SEM on your machine.",
+      "benchmark": "On 100 scenarios with a known answer, mostly simulated, 0.1.8 passed 266 of 300 runs. Version 0.1.7 passed 108. On the half kept apart from tuning it passed 126 of 150, up from 57. Without data it passed 59 of 100 and rarely recognized that there is no effect. A verdict is a hypothesis, not proof.",
       "benchmark_score": 88.3,
       "usb_ready": false,
       "tags": [
@@ -3625,6 +3625,8 @@
       },
       "evaluation": {
         "passed": true,
+        "scenarios_test": 0.84,
+        "scenarios_test_0_1_7": 0.38,
         "kind": "causal-semantics-heldout",
         "pi_mae": 0.1168,
         "pi_mae_constant": 0.2083,
@@ -3639,7 +3641,7 @@
         "marketing_in_range": 1.0,
         "theory_top1_unseen": 0.8569725864123957
       },
-      "sha256": "2bb8515d5303c150a0f824d407d4f7a8e28a796c44fbca14e2b7f5cc06dc7318",
+      "sha256": "8f585f17cfcaac57b4d87cdc36c7ba54b32029bb56d763c68a27aa59ab4af044",
       "skill": "causal-graph-from-question",
       "operation": "analyze",
       "inputs": [
@@ -3648,6 +3650,7 @@
         "data_csv (optional)"
       ],
       "outputs": [
+        "causal verdict and controls",
         "graph formula",
         "edge priors",
         "explanations",
@@ -8547,15 +8550,15 @@
       "pack_id": "causal",
       "format": "Knowledge + MCP runtime (360-JEPA)",
       "status": "verified",
-      "version": "0.1.7",
-      "last_update": "2026-12-20",
+      "version": "0.1.8",
+      "last_update": "2026-12-21",
       "base_model": "any",
       "base_params": 0,
       "expert_params": 0,
-      "bytes": 7051649,
-      "file": "causal-semantics-0.1.7.tar.gz",
-      "description": "Test a causal hypothesis against your data. Compare Spearman and Kendall ranks, find nonlinear dependence and check whether a relationship survives adjustment for common causes. The included local MCP runtime supports graph analysis and Bayesian SEM.",
-      "benchmark": "Held-out semantic priors on 1,348 pairs had Spearman rho 0.601 and Kendall tau-b 0.481. On 100 simulations per case, the dependence screen detected 100 curved relationships and flagged 0 independent samples. Association alone cannot establish causality.",
+      "bytes": 7075025,
+      "file": "causal-semantics-0.1.8.tar.gz",
+      "description": "Ask whether X causes Y in your data. SACI proposes which variables come first, your rows choose the links, and you get a verdict: causal, reverse or no path, with the controls to adjust for. Also compares Spearman and Kendall ranks, finds nonlinear dependence and fits Bayesian SEM on your machine.",
+      "benchmark": "On 100 scenarios with a known answer, mostly simulated, 0.1.8 passed 266 of 300 runs. Version 0.1.7 passed 108. On the half kept apart from tuning it passed 126 of 150, up from 57. Without data it passed 59 of 100 and rarely recognized that there is no effect. A verdict is a hypothesis, not proof.",
       "benchmark_score": 88.3,
       "usb_ready": false,
       "tags": [
@@ -8659,6 +8662,8 @@
       },
       "evaluation": {
         "passed": true,
+        "scenarios_test": 0.84,
+        "scenarios_test_0_1_7": 0.38,
         "kind": "causal-semantics-heldout",
         "pi_mae": 0.1168,
         "pi_mae_constant": 0.2083,
@@ -8673,7 +8678,7 @@
         "marketing_in_range": 1.0,
         "theory_top1_unseen": 0.8569725864123957
       },
-      "sha256": "2bb8515d5303c150a0f824d407d4f7a8e28a796c44fbca14e2b7f5cc06dc7318",
+      "sha256": "8f585f17cfcaac57b4d87cdc36c7ba54b32029bb56d763c68a27aa59ab4af044",
       "skill": "causal-graph-from-question",
       "operation": "analyze",
       "inputs": [
@@ -8682,6 +8687,7 @@
         "data_csv (optional)"
       ],
       "outputs": [
+        "causal verdict and controls",
         "graph formula",
         "edge priors",
         "explanations",
