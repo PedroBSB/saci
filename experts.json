@@ -1,6 +1,6 @@
 {
   "format": "saci-marketplace/1",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "marketplace_url": "https://runsaci.com/experts.html",
   "github_repo": "PedroBSB/saci",
   "categories": [
@@ -292,7 +292,7 @@
       "bytes": 16423374,
       "file": "code-editor-intro-smoe-v2-0.3.1.tar.gz",
       "description": "Edits existing source files in place without dropping unrelated functions or imports, verifies syntax, and runs tests after edits.",
-      "benchmark": "8/10 blind SWE projects (80% vs 50% base, +30 pp, 3-6x faster) \u00b7 3.3 MB Q4_K_M",
+      "benchmark": "8/10 blind SWE projects (80% vs 50% base, +30 pp, 3-6x faster) · 3.3 MB Q4_K_M",
       "benchmark_score": 80.0,
       "usb_ready": true,
       "tags": [
@@ -303,14 +303,123 @@
         "usb-ready"
       ],
       "request_scope": {
-        "bias": -1.0,
+        "bias": -2.4106,
         "weights": {
-          "edit": 1.5,
-          "function": 1.6,
-          "python": 1.4,
-          "file": 1.2,
-          "refactor": 1.6,
-          "script": 1.4
+          "py": 2.3503,
+          "and": -2.0632,
+          "add": 1.6061,
+          "afterwards": 1.2253,
+          "strings_util": 0.88,
+          "a": -0.8348,
+          "to": 0.8189,
+          "pytest": -0.7535,
+          "geometry": 0.7133,
+          "stats_util": 0.6913,
+          "with": -0.6611,
+          "the": -0.6258,
+          "function": 0.619,
+          "i": -0.521,
+          "stock": 0.5127,
+          "them": -0.51,
+          "what": -0.4759,
+          "make": 0.4592,
+          "no": -0.4532,
+          "has": -0.4403,
+          "return": 0.4205,
+          "failing": 0.4205,
+          "empty": 0.416,
+          "fix": -0.4095,
+          "o": -0.4005,
+          "pass": -0.3975,
+          "how": -0.3901,
+          "my": -0.3869,
+          "every": -0.3833,
+          "can": -0.3786,
+          "package": -0.3691,
+          "__init__": -0.3691,
+          "_nums3": -0.3557,
+          "is_palindrome": 0.3552,
+          "also": 0.3496,
+          "vowel": 0.3496,
+          "accepts": 0.3496,
+          "default": 0.3496,
+          "y_is_vowel": 0.3496,
+          "xs": 0.3474,
+          "mean": 0.3411,
+          "in": -0.3333,
+          "instead": 0.3328,
+          "everything": 0.3296,
+          "else": 0.3182,
+          "you": -0.3178,
+          "negative": 0.3131,
+          "sides": 0.3131,
+          "write": -0.313,
+          "y": 0.3129,
+          "false": 0.3067,
+          "de": -0.2922,
+          "raise": 0.2902,
+          "count_vowels": 0.2637,
+          "rect_area": 0.2635,
+          "spaces": 0.2599,
+          "true": 0.259,
+          "inventory_util": 0.2586,
+          "case": 0.2547,
+          "ignoring": 0.2547,
+          "me": -0.2506,
+          "valueerror": 0.2248,
+          "this": -0.2141,
+          "covering": -0.2113,
+          "2": -0.1634,
+          "save": -0.1628,
+          "create": -0.1553,
+          "s": 0.1541,
+          "limit": 0.1513,
+          "low_stock": 0.1513,
+          "fewer": 0.1513,
+          "circle_perimeter": 0.1479,
+          "que": -0.1455,
+          "than": 0.1432,
+          "do": -0.1337,
+          "from": -0.1224,
+          "are": -0.1202,
+          "is": -0.1201,
+          "tests": -0.1194,
+          "change": 0.1124,
+          "3": -0.1096,
+          "keep": 0.1065,
+          "um": -0.1042,
+          "an": 0.1025,
+          "there": -0.0959,
+          "0": 0.0941,
+          "e": -0.093,
+          "at": -0.0898,
+          "run": 0.0875,
+          "sorted": 0.0874,
+          "of": -0.0774,
+          "items": 0.0761,
+          "r": 0.0748,
+          "problem": -0.0743,
+          "mode": 0.0704,
+          "uma": -0.0682,
+          "adds": 0.0661,
+          "dicts": 0.0661,
+          "common": 0.0655,
+          "com": -0.0645,
+          "debug": -0.0635,
+          "they": -0.0591,
+          "together": 0.0559,
+          "sure": -0.0539,
+          "1": -0.0532,
+          "find": -0.046,
+          "by": -0.0442,
+          "build": -0.034,
+          "se": -0.0312,
+          "value": 0.0221,
+          "on": -0.022,
+          "one": -0.02,
+          "para": -0.0102,
+          "explain": -0.0061,
+          "when": 0.0033
         }
       },
       "evaluation": {
@@ -343,6 +452,13 @@
         "router_keys_file": null,
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.9277,
+          "after": 0.9868,
+          "rows": 5
+        }
       }
     },
     {
@@ -364,7 +480,7 @@
       "bytes": 25280464,
       "file": "debugger-test-smoe-v2-0.3.1.tar.gz",
       "description": "Reads tracebacks and failing pytest assertions, isolates root causes, repairs code without weakening tests, and writes regression suites.",
-      "benchmark": "97.1% unseen held-out accuracy (+7.5 pts over base) \u00b7 8.0 MB Q4_0",
+      "benchmark": "97.1% unseen held-out accuracy (+7.5 pts over base) · 8.0 MB Q4_0",
       "benchmark_score": 97.1,
       "usb_ready": true,
       "tags": [
@@ -375,14 +491,102 @@
         "smoe"
       ],
       "request_scope": {
-        "bias": -1.0,
+        "bias": -2.7047,
         "weights": {
-          "pytest": 2.4,
-          "traceback": 2.2,
-          "bug": 1.8,
-          "debug": 2.0,
-          "test": 1.5,
-          "assertion": 1.8
+          "fix": 2.1321,
+          "find": 1.4081,
+          "py": 1.3028,
+          "a": -1.209,
+          "tests": 1.191,
+          "to": -1.1689,
+          "the": -0.9347,
+          "them": 0.924,
+          "inventory_util": 0.8333,
+          "with": -0.7779,
+          "bug": 0.7584,
+          "and": 0.7065,
+          "make": -0.6284,
+          "as": -0.6093,
+          "pytest": 0.6066,
+          "there": 0.553,
+          "how": -0.4823,
+          "what": -0.4576,
+          "package": -0.4442,
+          "__init__": -0.4442,
+          "debug": 0.4241,
+          "problem": 0.4072,
+          "of": -0.3988,
+          "geometry": 0.3933,
+          "i": -0.3707,
+          "fail": 0.3497,
+          "cause": 0.3409,
+          "add": -0.3294,
+          "o": -0.3107,
+          "can": -0.3052,
+          "s": -0.2781,
+          "covering": 0.2759,
+          "that": -0.2577,
+          "create": -0.2387,
+          "de": -0.2076,
+          "so": 0.1958,
+          "me": -0.1874,
+          "afterwards": -0.1763,
+          "my": -0.172,
+          "you": -0.1675,
+          "strings_util": 0.1565,
+          "test_stats_util_cases": 0.1436,
+          "list": -0.1388,
+          "write": 0.1375,
+          "keep": -0.1366,
+          "are": -0.1361,
+          "save": -0.1327,
+          "pass": 0.1198,
+          "for": -0.1153,
+          "at": -0.1032,
+          "test_strings_util_cases": 0.0949,
+          "do": -0.0931,
+          "que": -0.0925,
+          "on": -0.088,
+          "many": -0.0838,
+          "forgets": 0.0834,
+          "already": 0.0834,
+          "add_stock": 0.0834,
+          "e": -0.0793,
+          "it": 0.0788,
+          "returning": -0.0765,
+          "when": -0.0656,
+          "valueerror": -0.0649,
+          "run": 0.0613,
+          "nameerror": 0.0495,
+          "circle_area": 0.0495,
+          "calling": 0.0495,
+          "returns": 0.0475,
+          "which": -0.0472,
+          "this": -0.0451,
+          "an": -0.0432,
+          "stats_util": 0.0427,
+          "fails": 0.0405,
+          "test_geometry_cases": 0.039,
+          "um": -0.036,
+          "1": -0.0332,
+          "com": -0.0324,
+          "each": -0.0311,
+          "in": -0.0292,
+          "gives": 0.0242,
+          "else": -0.023,
+          "sure": -0.0213,
+          "uma": -0.0204,
+          "they": -0.0188,
+          "raise": -0.0188,
+          "every": 0.0184,
+          "5": 0.0164,
+          "no": 0.0163,
+          "or": -0.0124,
+          "removals": 0.0122,
+          "remove_stock": 0.0122,
+          "refuses": 0.0122,
+          "valid": 0.0063,
+          "build": -0.0043
         }
       },
       "evaluation": {
@@ -417,6 +621,13 @@
         "router_keys_file": null,
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.8967,
+          "after": 0.9713,
+          "rows": 12
+        }
       }
     },
     {
@@ -438,7 +649,7 @@
       "bytes": 38973673,
       "file": "multi-file-architect-smoe-v2-0.3.1.tar.gz",
       "description": "Designs and implements multi-module packages with cross-file imports, clean interfaces, and passing end-to-end test suites under unbounded context.",
-      "benchmark": "Deployed Q4: 96.27% held-out (+0.81 pp over 95.46% base) \u00b7 17.7 MB Q4_K_M \u00b7 Unbounded context",
+      "benchmark": "Deployed Q4: 96.27% held-out (+0.81 pp over 95.46% base) · 17.7 MB Q4_K_M · Unbounded context",
       "benchmark_score": 96.3,
       "usb_ready": true,
       "tags": [
@@ -586,6 +797,13 @@
         "train_seconds": 9987.2,
         "smoe_bytes": 17696428,
         "basis_bytes": 26234968
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.9546,
+          "after": 0.9627,
+          "rows": 14
+        }
       }
     },
     {
@@ -607,7 +825,7 @@
       "bytes": 9451244,
       "file": "terminal-ops-intro-smoe-0.3.0.tar.gz",
       "description": "Executes exact shell inspection commands, counts files/lines/sizes accurately, and reports real command output without hallucination.",
-      "benchmark": "7/10 blind projects (70% vs 50% base, +20 pts) \u00b7 1.1 MB Q4_0",
+      "benchmark": "7/10 blind projects (70% vs 50% base, +20 pts) · 1.1 MB Q4_0",
       "benchmark_score": 70.0,
       "usb_ready": true,
       "tags": [
@@ -620,14 +838,84 @@
         "verified"
       ],
       "request_scope": {
-        "bias": -1.0,
+        "bias": -3.0765,
         "weights": {
-          "shell": 2.0,
-          "terminal": 2.0,
-          "bash": 2.0,
-          "command": 1.4,
-          "grep": 1.8,
-          "logs": 1.4
+          "here": 1.6137,
+          "a": -1.3713,
+          "many": 1.3129,
+          "file": 1.1995,
+          "files": 1.1605,
+          "lines": 1.1464,
+          "folder": 1.0347,
+          "this": 0.9369,
+          "py": 0.9113,
+          "largest": 0.8391,
+          "bytes": 0.8257,
+          "the": -0.6523,
+          "how": 0.6304,
+          "i": -0.5568,
+          "not": 0.5256,
+          "python": 0.5124,
+          "to": -0.5091,
+          "and": -0.5053,
+          "sorted": 0.4797,
+          "there": 0.4452,
+          "request": 0.4298,
+          "number": 0.4284,
+          "count": 0.4241,
+          "what": -0.3857,
+          "can": -0.3725,
+          "you": -0.364,
+          "for": -0.3297,
+          "list": 0.3221,
+          "o": -0.3079,
+          "my": -0.2742,
+          "folders": 0.2737,
+          "exit": 0.2589,
+          "subfolders": 0.258,
+          "by": 0.2567,
+          "total": 0.2464,
+          "first": 0.2262,
+          "tests": -0.2205,
+          "me": -0.2205,
+          "com": -0.2034,
+          "on": -0.1936,
+          "as": -0.1872,
+          "de": -0.1843,
+          "are": 0.1747,
+          "which": 0.1662,
+          "current": 0.1599,
+          "completed": 0.1599,
+          "operations": 0.1599,
+          "actual": 0.1599,
+          "step": 0.1306,
+          "that": -0.1303,
+          "make": -0.1288,
+          "save": -0.124,
+          "s": -0.1151,
+          "que": -0.0975,
+          "from": -0.0938,
+          "its": 0.0937,
+          "add": -0.08,
+          "in": 0.0789,
+          "user": 0.0737,
+          "one": -0.0721,
+          "every": -0.072,
+          "check": 0.0704,
+          "code": 0.0701,
+          "most": 0.0644,
+          "run": -0.0557,
+          "corrected": 0.0452,
+          "attempt": 0.0452,
+          "2": -0.0387,
+          "results": 0.0362,
+          "um": -0.0234,
+          "into": -0.0229,
+          "read": 0.0206,
+          "uma": -0.0166,
+          "have": -0.0077,
+          "it": 0.0072,
+          "data": 0.0044
         }
       },
       "evaluation": {
@@ -658,6 +946,13 @@
         "router_keys_file": null,
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.5849,
+          "after": 0.6101,
+          "rows": 4
+        }
       }
     },
     {
@@ -679,7 +974,7 @@
       "bytes": 9703241,
       "file": "devops-git-config-smoe-0.3.0.tar.gz",
       "description": "Writes validated Dockerfiles, docker-compose.yml with .env variables, Terraform modules, Kubernetes/GitHub Actions YAML, and Git workflows.",
-      "benchmark": "6/10 blind projects (60% vs 50% base, +10 pts) \u00b7 2.2 MB Q4_0",
+      "benchmark": "6/10 blind projects (60% vs 50% base, +10 pts) · 2.2 MB Q4_0",
       "benchmark_score": 60.0,
       "usb_ready": true,
       "tags": [
@@ -692,14 +987,173 @@
         "verified"
       ],
       "request_scope": {
-        "bias": -1.1,
+        "bias": -2.8318,
         "weights": {
-          "dockerfile": 2.5,
-          "docker": 2.2,
-          "compose": 2.2,
-          "terraform": 2.5,
-          "yaml": 1.6,
-          "kubernetes": 2.0
+          "app": 1.3747,
+          "in": -1.3563,
+          "commit": 1.222,
+          "write": 1.0849,
+          "message": 0.9374,
+          "create": 0.9007,
+          "file": 0.876,
+          "i": -0.7831,
+          "and": 0.7718,
+          "main": 0.7591,
+          "with": 0.7545,
+          "as": -0.7524,
+          "an": 0.6539,
+          "commits": 0.6433,
+          "repository": 0.6433,
+          "v2": 0.642,
+          "last": 0.6365,
+          "to": -0.5795,
+          "tests": -0.5339,
+          "image": 0.5303,
+          "can": -0.5227,
+          "my": -0.5223,
+          "ipynb": 0.5176,
+          "python": 0.5158,
+          "you": -0.5157,
+          "the": -0.5099,
+          "tf": 0.5029,
+          "apply": 0.5029,
+          "fmt": 0.5029,
+          "validate": 0.5029,
+          "terraform": 0.5029,
+          "variables": 0.5029,
+          "put": 0.476,
+          "outputs": 0.4748,
+          "was": 0.4734,
+          "me": -0.4647,
+          "print": 0.4635,
+          "save": -0.4489,
+          "change": 0.4481,
+          "not": 0.4344,
+          "csv": 0.4288,
+          "data": 0.3965,
+          "only": 0.3958,
+          "plots": 0.3856,
+          "jupyter": 0.3856,
+          "loads": 0.3856,
+          "notebook": 0.3856,
+          "statistics": 0.3856,
+          "shows": 0.3782,
+          "actual": 0.3737,
+          "then": 0.3725,
+          "code": 0.3662,
+          "make": -0.362,
+          "check": 0.3321,
+          "excel": 0.3315,
+          "one": 0.317,
+          "de": -0.3148,
+          "committed": 0.3109,
+          "__pycache__": 0.3109,
+          "are": -0.3053,
+          "yml": 0.2974,
+          "docker": 0.2974,
+          "compose": 0.2974,
+          "config": 0.2974,
+          "gitignore": 0.2911,
+          "o": -0.2848,
+          "have": 0.2839,
+          "xlsx": 0.2782,
+          "this": 0.2744,
+          "never": 0.2692,
+          "time": 0.269,
+          "every": -0.2609,
+          "deployment": 0.2497,
+          "kubernetes": 0.2497,
+          "yaml": 0.2497,
+          "web": 0.2497,
+          "replicas": 0.2497,
+          "memo": 0.2455,
+          "action": 0.2455,
+          "which": -0.2432,
+          "at": -0.2401,
+          "8000": 0.2397,
+          "too": 0.2331,
+          "request": 0.231,
+          "by": -0.223,
+          "service": 0.212,
+          "com": -0.205,
+          "s": -0.1963,
+          "does": 0.1928,
+          "into": -0.177,
+          "pytest": -0.1737,
+          "bulleted": 0.1719,
+          "document": 0.1707,
+          "port": 0.161,
+          "word": 0.1598,
+          "each": -0.1551,
+          "0": 0.1515,
+          "docx": 0.1495,
+          "of": -0.1471,
+          "que": -0.1277,
+          "many": 0.1274,
+          "um": -0.1255,
+          "py": 0.1103,
+          "give": -0.1095,
+          "worked": 0.1043,
+          "switch": 0.1021,
+          "feature": 0.1021,
+          "branch": 0.1021,
+          "is": -0.1018,
+          "uma": -0.0984,
+          "user": 0.0971,
+          "summary": 0.0936,
+          "orders_report": 0.0904,
+          "explain": -0.0887,
+          "variable": 0.0875,
+          "over": 0.0873,
+          "or": -0.0853,
+          "from": 0.0833,
+          "slide": -0.0829,
+          "do": 0.0822,
+          "when": -0.0777,
+          "first": -0.0706,
+          "sheet": 0.0704,
+          "back": 0.066,
+          "has": -0.0632,
+          "email": -0.0583,
+          "operations": 0.0558,
+          "current": 0.0558,
+          "completed": 0.0558,
+          "header": -0.0532,
+          "between": -0.0482,
+          "it": 0.0476,
+          "for": 0.0439,
+          "items": 0.0386,
+          "txt": -0.0365,
+          "report": -0.0363,
+          "se": -0.0337,
+          "1": 0.0306,
+          "exit": 0.0291,
+          "units": -0.0284,
+          "should": -0.018,
+          "planned": 0.0179,
+          "orders": 0.0176,
+          "why": -0.0169,
+          "grafana": 0.0167,
+          "volumes": 0.0167,
+          "prometheus": 0.0167,
+          "container": 0.0167,
+          "sales_2026": 0.0136,
+          "deck": -0.0119,
+          "step": 0.0107,
+          "title": 0.0093,
+          "para": -0.0086,
+          "price": -0.0078,
+          "type": 0.0076,
+          "_dec": 0.0049,
+          "a": -0.0034,
+          "5": -0.0018,
+          "sort": 0.0018,
+          "ts": 0.0018,
+          "partition": 0.0018,
+          "dynamodb": 0.0018,
+          "demand": 0.0018,
+          "pk": 0.0018,
+          "billing": 0.0018
         }
       },
       "evaluation": {
@@ -732,6 +1186,13 @@
         "router_keys_file": null,
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.8617,
+          "after": 0.8671,
+          "rows": 16
+        }
       }
     },
     {
@@ -753,7 +1214,7 @@
       "bytes": 9451027,
       "file": "office-email-intro-smoe-0.3.0.tar.gz",
       "description": "Drafts concise executive emails, parses .mbox/.eml mailboxes into structured CSVs, extracts attachments, and automates Maildir sorting.",
-      "benchmark": "2x blind pass rate vs base on Office & Docs L1 \u00b7 1.1 MB Q4_0",
+      "benchmark": "2x blind pass rate vs base on Office & Docs L1 · 1.1 MB Q4_0",
       "benchmark_score": 82.0,
       "usb_ready": true,
       "tags": [
@@ -765,14 +1226,136 @@
         "smoe"
       ],
       "request_scope": {
-        "bias": -1.0,
+        "bias": -3.4657,
         "weights": {
-          "email": 2.3,
-          "mailbox": 2.2,
-          "mbox": 2.4,
-          "eml": 2.2,
-          "draft": 1.4,
-          "attachment": 1.6
+          "subject": 1.4469,
+          "message": 1.249,
+          "file": 0.8503,
+          "eml": 0.7986,
+          "name": 0.7962,
+          "original": 0.7786,
+          "inbox": 0.727,
+          "attachment": 0.7094,
+          "example": 0.5892,
+          "sender": 0.5817,
+          "address": 0.581,
+          "the": -0.5776,
+          "mail": 0.5349,
+          "into": 0.5255,
+          "email": 0.5072,
+          "i": -0.4919,
+          "first": 0.4598,
+          "attachments": 0.4466,
+          "every": 0.4365,
+          "from": 0.4196,
+          "can": -0.3925,
+          "what": -0.3639,
+          "send": 0.3407,
+          "only": 0.3349,
+          "my": -0.333,
+          "folder": 0.3268,
+          "o": -0.3165,
+          "sent": 0.2891,
+          "emails": 0.2807,
+          "org": 0.2743,
+          "request": 0.2496,
+          "py": -0.2395,
+          "de": -0.2363,
+          "maildir": 0.2312,
+          "starts": 0.2312,
+          "move": 0.2312,
+          "subfolder": 0.2312,
+          "a": -0.2233,
+          "volunteers": 0.2184,
+          "own": 0.2184,
+          "greets": 0.2184,
+          "volunteered": 0.2184,
+          "whose": 0.218,
+          "others": 0.2164,
+          "addresses": 0.2153,
+          "oldest": 0.2153,
+          "senders": 0.2153,
+          "of": -0.2064,
+          "mbox": 0.1958,
+          "works": 0.1933,
+          "bruno": 0.1825,
+          "it": -0.18,
+          "says": 0.1768,
+          "hours": 0.1753,
+          "named": 0.1709,
+          "invoices": 0.1683,
+          "leave": 0.1652,
+          "now": -0.1648,
+          "costa": 0.1625,
+          "thank": 0.1532,
+          "s": -0.1479,
+          "they": 0.1399,
+          "invoice": 0.1394,
+          "dd": 0.1378,
+          "yyyy": 0.1378,
+          "mm": 0.1378,
+          "date": 0.1378,
+          "make": -0.1349,
+          "to": -0.1318,
+          "for": -0.1237,
+          "columns": 0.1233,
+          "_nums3": -0.117,
+          "is": -0.1168,
+          "com": 0.1099,
+          "room": -0.1097,
+          "meeting": -0.1079,
+          "report": -0.1007,
+          "15": -0.0939,
+          "env": 0.0934,
+          "smtp_user": 0.0934,
+          "port": 0.0934,
+          "smtp": 0.0934,
+          "host": 0.0934,
+          "settings": 0.0934,
+          "actual": 0.0911,
+          "smtp_port": 0.0911,
+          "completed": 0.0911,
+          "smtp_password": 0.0911,
+          "smtp_host": 0.0911,
+          "current": 0.0911,
+          "operations": 0.0911,
+          "telling": -0.0878,
+          "user": 0.086,
+          "2": -0.0847,
+          "on": -0.0845,
+          "its": 0.0802,
+          "csv": 0.076,
+          "assistant": 0.0746,
+          "reply": 0.0726,
+          "pdf": 0.0724,
+          "add": -0.0694,
+          "server": 0.0676,
+          "tests": -0.0672,
+          "files": 0.0667,
+          "with": 0.0655,
+          "que": -0.0644,
+          "code": 0.0635,
+          "um": -0.0616,
+          "summary": 0.0596,
+          "their": 0.0547,
+          "step": 0.0546,
+          "re": 0.0546,
+          "saved": 0.052,
+          "tuesday": 0.052,
+          "proper": 0.052,
+          "uma": -0.0474,
+          "references": 0.0473,
+          "saying": 0.0421,
+          "person": 0.0326,
+          "and": -0.0259,
+          "password": 0.019,
+          "per": 0.0044,
+          "experts": 0.0036,
+          "training": 0.0036,
+          "pedroalbuquerque": 0.0036,
+          "hint": 0.0036,
+          "resonant_memory_lm": 0.0036,
+          "se": -0.0005
         }
       },
       "evaluation": {
@@ -803,6 +1386,13 @@
         "router_keys_file": null,
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.8519,
+          "after": 0.9074,
+          "rows": 1
+        }
       }
     },
     {
@@ -837,14 +1427,168 @@
         "smoe"
       ],
       "request_scope": {
-        "bias": -1.0,
+        "bias": -2.5097,
         "weights": {
-          "docx": 2.5,
-          "word": 1.8,
-          "pptx": 2.5,
-          "powerpoint": 2.4,
-          "slides": 1.8,
-          "pdf": 2.2
+          "pdf": 2.4072,
+          "a": -1.3569,
+          "line": 1.1889,
+          "header": 1.0945,
+          "create": 0.8519,
+          "page": 0.828,
+          "results": 0.8089,
+          "table": 0.7977,
+          "pptx": 0.7854,
+          "heading": 0.7643,
+          "make": -0.7044,
+          "row": 0.6949,
+          "included": 0.6901,
+          "slide": 0.678,
+          "save": 0.6742,
+          "title": 0.6627,
+          "csv": 0.6216,
+          "what": -0.5546,
+          "how": -0.5418,
+          "i": -0.5293,
+          "each": 0.5273,
+          "is": -0.5184,
+          "py": -0.4988,
+          "it": 0.4975,
+          "pages": 0.4836,
+          "speaker": 0.4678,
+          "goes": 0.4678,
+          "docx": 0.4655,
+          "s": -0.4515,
+          "com": -0.4383,
+          "bullet": 0.4091,
+          "the": -0.4052,
+          "can": -0.3939,
+          "you": -0.3888,
+          "o": -0.3763,
+          "must": 0.3675,
+          "my": -0.3626,
+          "me": -0.3591,
+          "in": -0.3584,
+          "n": 0.3575,
+          "units": -0.3559,
+          "northwind": 0.3553,
+          "acme": 0.3553,
+          "inc": 0.3553,
+          "ltd": 0.3553,
+          "md": 0.3548,
+          "document": 0.3531,
+          "order": 0.3445,
+          "combined": 0.3438,
+          "items": 0.3432,
+          "on": -0.3015,
+          "of": 0.2919,
+          "or": 0.2916,
+          "payslip_protected": 0.29,
+          "payslip": 0.29,
+          "protect": 0.29,
+          "open": 0.2799,
+          "de": -0.2792,
+          "keep": -0.2755,
+          "ask": 0.2739,
+          "are": -0.2594,
+          "by": 0.2512,
+          "price": -0.2484,
+          "style": 0.2451,
+          "exactly": 0.2206,
+          "notes": 0.2204,
+          "chart": -0.2089,
+          "4": 0.2076,
+          "word": 0.2009,
+          "top": 0.1991,
+          "holding": 0.1988,
+          "https": -0.1947,
+          "sheet": -0.1901,
+          "manual": 0.1881,
+          "write": 0.185,
+          "data": -0.1801,
+          "first": -0.1735,
+          "start": 0.1667,
+          "_dec": -0.1629,
+          "name": -0.1552,
+          "tests": -0.1543,
+          "_nums3": -0.1471,
+          "stock_report": 0.1461,
+          "unit_price": 0.146,
+          "tables": 0.146,
+          "nothing": 0.146,
+          "plan": 0.1431,
+          "contract": 0.1396,
+          "for": -0.1327,
+          "qty": 0.1314,
+          "toscrape": -0.1295,
+          "appendix": 0.1247,
+          "product": 0.1228,
+          "body": 0.1217,
+          "after": 0.1206,
+          "password": 0.1201,
+          "stock": 0.1162,
+          "merge": 0.1142,
+          "que": -0.1141,
+          "which": -0.1133,
+          "borders": 0.1107,
+          "budget": 0.1107,
+          "invoice": 0.1106,
+          "grid": 0.1049,
+          "team": 0.0988,
+          "methods": 0.0981,
+          "xlsx": -0.098,
+          "as": 0.0973,
+          "below": 0.0968,
+          "pages_2_4": 0.0961,
+          "um": -0.0935,
+          "extract": 0.0874,
+          "followed": 0.0873,
+          "slides": 0.0873,
+          "6": 0.0854,
+          "all": 0.084,
+          "its": 0.0786,
+          "2": 0.0754,
+          "categories": -0.0747,
+          "uma": -0.074,
+          "total": -0.0731,
+          "paragraph": -0.0706,
+          "bulleted": 0.0705,
+          "explain": -0.0686,
+          "many": -0.0677,
+          "into": 0.0673,
+          "bold": 0.0659,
+          "this": -0.0654,
+          "mdqh44eqqc": 0.0624,
+          "adfexk72ny": 0.0624,
+          "rows": 0.0617,
+          "region": 0.0611,
+          "run": -0.0596,
+          "outline": 0.0552,
+          "270": 0.0505,
+          "excerpt": 0.0488,
+          "do": -0.0464,
+          "them": -0.043,
+          "give": -0.0421,
+          "columns": 0.0373,
+          "place": 0.0314,
+          "1": -0.0259,
+          "2026": -0.0255,
+          "2025": -0.0255,
+          "sales": 0.0252,
+          "so": -0.0237,
+          "month": -0.0232,
+          "se": -0.017,
+          "at": 0.0167,
+          "e": -0.0158,
+          "everything": -0.0133,
+          "deck": 0.0058,
+          "upside": 0.0055,
+          "degrees": 0.0055,
+          "scan_fixed": 0.0055,
+          "sideways": 0.0055,
+          "clockwise": 0.0055,
+          "rotate": 0.0055,
+          "same": 0.002,
+          "category": -0.0017
         }
       },
       "evaluation": {
@@ -877,6 +1621,13 @@
         "router_keys_file": null,
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.8732,
+          "after": 0.8748,
+          "rows": 10
+        }
       }
     },
     {
@@ -898,7 +1649,7 @@
       "bytes": 21778830,
       "file": "tech-writer-advanced-smoe-0.3.0.tar.gz",
       "description": "Writes accurate READMEs, architecture guides, and API manuals strictly grounded in existing repository files, flags, and verified commands.",
-      "benchmark": "87.6% unseen held-out accuracy (+14.9 pts over base) \u00b7 4.4 MB Q4_0",
+      "benchmark": "87.6% unseen held-out accuracy (+14.9 pts over base) · 4.4 MB Q4_0",
       "benchmark_score": 87.6,
       "usb_ready": true,
       "tags": [
@@ -910,14 +1661,83 @@
         "verified"
       ],
       "request_scope": {
-        "bias": -1.1,
+        "bias": -3.587,
         "weights": {
-          "readme": 2.4,
-          "documentation": 2.2,
-          "docs": 1.7,
-          "changelog": 2.0,
-          "manual": 1.6,
-          "guide": 1.4
+          "readme": 1.524,
+          "project": 1.4637,
+          "md": 1.3931,
+          "this": 0.9951,
+          "use": 0.7371,
+          "the": -0.5757,
+          "usage": 0.5527,
+          "document": 0.4769,
+          "i": -0.4376,
+          "does": 0.418,
+          "request": 0.4176,
+          "run": 0.4046,
+          "example": 0.3934,
+          "in": -0.356,
+          "and": -0.3555,
+          "function": 0.3497,
+          "for": 0.3492,
+          "tests": 0.3186,
+          "of": -0.3151,
+          "my": -0.3001,
+          "a": -0.2992,
+          "file": 0.2688,
+          "each": 0.2674,
+          "write": 0.2525,
+          "you": -0.251,
+          "me": -0.2131,
+          "can": -0.202,
+          "completed": 0.1976,
+          "current": 0.1976,
+          "operations": 0.1976,
+          "actual": 0.1976,
+          "de": -0.1884,
+          "o": -0.1804,
+          "as": -0.171,
+          "step": 0.1661,
+          "import": 0.1589,
+          "test": 0.1257,
+          "results": 0.1245,
+          "user": 0.1149,
+          "resonant_memory_lm": 0.1008,
+          "training": 0.1008,
+          "experts": 0.1008,
+          "doc": 0.1008,
+          "pedroalbuquerque": 0.1008,
+          "runs": 0.0934,
+          "documents": 0.0929,
+          "read": 0.0926,
+          "how": 0.0909,
+          "users": 0.0814,
+          "print": 0.0726,
+          "agent": 0.0723,
+          "python": 0.0722,
+          "data": 0.0679,
+          "module": 0.0548,
+          "add": -0.0523,
+          "if": 0.0517,
+          "make": -0.0456,
+          "files": 0.0455,
+          "one": -0.0406,
+          "save": -0.0406,
+          "um": -0.0364,
+          "path": 0.0331,
+          "every": -0.0329,
+          "que": -0.0285,
+          "work": 0.0265,
+          "what": 0.0262,
+          "check": 0.0236,
+          "py": -0.022,
+          "many": -0.0186,
+          "asks": 0.0176,
+          "com": -0.0122,
+          "it": 0.0092,
+          "uma": -0.0049,
+          "s": -0.0028,
+          "is": -0.0011
         }
       },
       "evaluation": {
@@ -952,6 +1772,13 @@
         "router_keys_file": null,
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.7274,
+          "after": 0.876,
+          "rows": 8
+        }
       }
     },
     {
@@ -973,7 +1800,7 @@
       "bytes": 16461612,
       "file": "os-shell-basic-smoe-0.3.1.tar.gz",
       "description": "Operates PowerShell 5.1/7, legacy cmd.exe (Windows 7-11), macOS zsh/bash, Linux modern & legacy POSIX sh, Android Termux/ADB, iOS iSH/a-Shell, and USB-serial port detection for Arduino & Flipper Zero.",
-      "benchmark": "Deployed Q4: 70.3%->96.7% train, 69.8%->71.3% held \u00b7 3.3 MB Q4_K_M \u00b7 Win/macOS/Linux/Android/iOS/Arduino/Flipper",
+      "benchmark": "Deployed Q4: 70.3%->96.7% train, 69.8%->71.3% held · 3.3 MB Q4_K_M · Win/macOS/Linux/Android/iOS/Arduino/Flipper",
       "benchmark_score": 71.3,
       "usb_ready": true,
       "tags": [
@@ -1272,6 +2099,13 @@
         "train_seconds": 496.3,
         "smoe_bytes": 3318832,
         "basis_bytes": 15741016
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.698,
+          "after": 0.7129,
+          "rows": 1
+        }
       }
     },
     {
@@ -1293,7 +2127,7 @@
       "bytes": 25410349,
       "file": "os-shell-intermediate-smoe-0.3.1.tar.gz",
       "description": "Installs OS & USB-serial drivers (pnputil, wmic, modprobe, dkms, udev for CH340/CP210x/FTDI/Flipper CDC), configures Wi-Fi/Ethernet/DNS across Windows 7-11, macOS, Linux (nmcli & legacy wpa_supplicant), and flashes Arduino/ESP32 & Flipper Zero via CLI.",
-      "benchmark": "Deployed Q4: 76.3%->100.0% train, 65.1%->70.9% held (+5.8 pp) \u00b7 8.0 MB Q4_K_M \u00b7 Drivers, Wi-Fi/DNS & Hardware CLI",
+      "benchmark": "Deployed Q4: 76.3%->100.0% train, 65.1%->70.9% held (+5.8 pp) · 8.0 MB Q4_K_M · Drivers, Wi-Fi/DNS & Hardware CLI",
       "benchmark_score": 70.9,
       "usb_ready": true,
       "tags": [
@@ -1594,6 +2428,13 @@
         "train_seconds": 803.9,
         "smoe_bytes": 7963908,
         "basis_bytes": 20987992
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.6508,
+          "after": 0.709,
+          "rows": 1
+        }
       }
     },
     {
@@ -1615,7 +2456,7 @@
       "bytes": 38852877,
       "file": "os-shell-advanced-smoe-0.3.1.tar.gz",
       "description": "End-to-end idempotent bare-metal & legacy OS provisioning (PowerShell + cmd.exe, strict POSIX sh for systemd & SysVinit, macOS, Android Termux/ADB, iOS iSH, Arduino/ESP32, Flipper Zero) with drivers, internet/DNS/firewall, dry-run/rollback safety, and JSON health verification.",
-      "benchmark": "INTACT-JEPA (SIGReg+GoalIntent): 74.8%->99.9% train, 70.5%->72.6% held \u00b7 17.7 MB Q4_K_M \u00b7 Full Bare-Metal & Fleet Setup",
+      "benchmark": "INTACT-JEPA (SIGReg+GoalIntent): 74.8%->99.9% train, 70.5%->72.6% held · 17.7 MB Q4_K_M · Full Bare-Metal & Fleet Setup",
       "benchmark_score": 72.6,
       "usb_ready": true,
       "tags": [
@@ -1926,6 +2767,13 @@
         "train_seconds": 1446.0,
         "smoe_bytes": 17696428,
         "basis_bytes": 26234968
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.7051,
+          "after": 0.7262,
+          "rows": 1
+        }
       }
     },
     {
@@ -1947,7 +2795,7 @@
       "bytes": 16447232,
       "file": "web-api-builder-smoe-v2-0.4.0.tar.gz",
       "description": "Builds production FastAPI + SQLite REST and redirect APIs with Pydantic 422 validation, 201/307/404/409 status codes, and verified pytest suites.",
-      "benchmark": "13/13 DevOps & APIs live (100% incl. FastAPI 307 + SQLite + 422 + Terraform) \u00b7 89.5% Q4 held \u00b7 3.3 MB",
+      "benchmark": "13/13 DevOps & APIs live (100% incl. FastAPI 307 + SQLite + 422 + Terraform) · 89.5% Q4 held · 3.3 MB",
       "benchmark_score": 100.0,
       "usb_ready": true,
       "tags": [
@@ -2040,6 +2888,13 @@
         "router_keys_file": "router_keys.json",
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.8675,
+          "after": 0.8945,
+          "rows": 8
+        }
       }
     },
     {
@@ -2061,7 +2916,7 @@
       "bytes": 16450524,
       "file": "data-extractor-intro-smoe-v2-0.4.0.tar.gz",
       "description": "Extracts, cleans, and validates structured records from CSV, JSON, JSONL, logs, and HTML tables into deterministic outputs.",
-      "benchmark": "Basic 3/3 (100%) & Advanced 2/3 blind Data tasks \u00b7 11/12 live Data layer \u00b7 3.3 MB Q4_K_M",
+      "benchmark": "Basic 3/3 (100%) & Advanced 2/3 blind Data tasks · 11/12 live Data layer · 3.3 MB Q4_K_M",
       "benchmark_score": 91.7,
       "usb_ready": true,
       "tags": [
@@ -2169,6 +3024,13 @@
         "router_keys_file": "router_keys.json",
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.943,
+          "after": 0.9535,
+          "rows": 6
+        }
       }
     },
     {
@@ -2182,16 +3044,16 @@
       "pack_id": "finance",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.4.0",
-      "last_update": "2026-12-17",
+      "version": "0.5.8",
+      "last_update": "2026-12-22",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 14155776,
-      "bytes": 25322837,
-      "file": "finance-tax-simples-smoe-v2-0.4.0.tar.gz",
-      "description": "Computes Brazilian Simples Nacional brackets (Anexos I\u2013V), effective rates, Fator R thresholds, and exact Decimal tax schedules.",
-      "benchmark": "13/13 Finance & Tax live (100%) \u00b7 Anexo I\u2013V DAS & Fator R exact tables \u00b7 8.0 MB Q4_K_M",
-      "benchmark_score": 100.0,
+      "bytes": 20951804,
+      "file": "finance-tax-simples-smoe-v2-0.5.8.tar.gz",
+      "description": "Computes Brazilian Simples Nacional brackets (Anexos I–V), effective rates, Fator R thresholds, and exact Decimal tax schedules.",
+      "benchmark": "Held-back 57.9% -> 62.9% (+5.1 pp, 16 questions) · 0.5.8",
+      "benchmark_score": 62.9,
       "usb_ready": true,
       "tags": [
         "accounting",
@@ -2511,11 +3373,11 @@
       "evaluation": {
         "passed": true,
         "kind": "360-jepa-smoe-latent",
-        "train_seconds": 377.8,
+        "train_seconds": 1953.9,
         "smoe_bytes": 7963908,
-        "basis_bytes": 20987992
+        "basis_bytes": 15741000
       },
-      "sha256": "07237bd2955425d98bfb5bc53739fad2e99b627457108f39b12647ce1abe0fd0",
+      "sha256": "35c55d32db588a1ae01969881a48a426c8971b9acfe46424c571989700bdbbe8",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -2536,10 +3398,17 @@
         "experts_per_layer": 1,
         "latent_dim": 512,
         "basis_file": "latent_basis.bin",
-        "basis_sha256": "fc158bbe8e60789970103180aad9cbca3841f189d1151c1423a43e8bf1034918",
+        "basis_sha256": "2edb63ece209ea56d768728b10c135073993012ce4d4ce6902bf25d904661e86",
         "router_keys_file": "router_keys.json",
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.5786,
+          "after": 0.6293,
+          "rows": 16
+        }
       }
     },
     {
@@ -2553,16 +3422,16 @@
       "pack_id": "finance",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.4.0",
-      "last_update": "2026-12-17",
+      "version": "0.5.8",
+      "last_update": "2026-12-22",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 31457280,
-      "bytes": 38912198,
-      "file": "finance-tax-reforma-smoe-v2-0.4.0.tar.gz",
+      "bytes": 38883330,
+      "file": "finance-tax-reforma-smoe-v2-0.5.8.tar.gz",
       "description": "Models Brazilian Tax Reform (LC 214/2025) IBS/CBS transition schedules, non-cumulative credits, split-payment rules, and comparative scenarios.",
-      "benchmark": "13/13 Finance & Tax live (100%) \u00b7 IBS/CBS LC 214/2025 transition rules \u00b7 17.7 MB Q4_K_M",
-      "benchmark_score": 100.0,
+      "benchmark": "Held-back 59.1% -> 65.7% (+6.7 pp, 16 questions) · 0.5.8",
+      "benchmark_score": 65.7,
       "usb_ready": true,
       "tags": [
         "cbs",
@@ -2882,11 +3751,11 @@
       "evaluation": {
         "passed": true,
         "kind": "360-jepa-smoe-latent",
-        "train_seconds": 535.1,
+        "train_seconds": 2863.3,
         "smoe_bytes": 17696428,
         "basis_bytes": 26234968
       },
-      "sha256": "187c1600a16824d26050e5e4d75e7355fe9970c86d74a7ce5b921915f54439f8",
+      "sha256": "654c2c8d15e36237c766123ceacd2962eec7bd95a0f33f9c6ae284b252fa3f3d",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -2915,6 +3784,13 @@
         "router_keys_file": "router_keys.json",
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.5906,
+          "after": 0.6573,
+          "rows": 16
+        }
       }
     },
     {
@@ -2936,7 +3812,7 @@
       "bytes": 16456723,
       "file": "hr-policy-intro-smoe-v2-0.4.0.tar.gz",
       "description": "Drafts and audits HR handbooks, PTO/onboarding/offboarding policies, and workplace compliance checklists with consistent structure.",
-      "benchmark": "10/10 blind Legal & HR (100%) \u00b7 12/12 live Legal & HR (100%) \u00b7 3.3 MB Q4_K_M",
+      "benchmark": "10/10 blind Legal & HR (100%) · 12/12 live Legal & HR (100%) · 3.3 MB Q4_K_M",
       "benchmark_score": 100.0,
       "usb_ready": true,
       "tags": [
@@ -3104,6 +3980,13 @@
         "router_keys_file": "router_keys.json",
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.75,
+          "after": 0.9062,
+          "rows": 1
+        }
       }
     },
     {
@@ -3125,7 +4008,7 @@
       "bytes": 25360207,
       "file": "contract-review-smoe-v2-0.4.0.tar.gz",
       "description": "Reviews NDAs, MSAs, SLAs, and DPAs to flag liability caps, renewal traps, indemnification gaps, and redline clauses accurately.",
-      "benchmark": "10/10 blind Legal & HR (100%) \u00b7 12/12 live Legal & HR (100%) \u00b7 8.0 MB Q4_K_M",
+      "benchmark": "10/10 blind Legal & HR (100%) · 12/12 live Legal & HR (100%) · 8.0 MB Q4_K_M",
       "benchmark_score": 100.0,
       "usb_ready": true,
       "tags": [
@@ -3308,6 +4191,13 @@
         "router_keys_file": "router_keys.json",
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.8824,
+          "after": 0.9412,
+          "rows": 1
+        }
       }
     },
     {
@@ -3329,7 +4219,7 @@
       "bytes": 38925708,
       "file": "compliance-audit-advanced-smoe-v2-0.4.0.tar.gz",
       "description": "Performs multi-document SOC 2, ISO 27001, GDPR/LGPD gap assessments, evidence mappings, and prioritized remediation plans.",
-      "benchmark": "10/10 blind Legal & HR (100%) \u00b7 12/12 live Legal & HR (100%) \u00b7 17.7 MB Q4_K_M",
+      "benchmark": "10/10 blind Legal & HR (100%) · 12/12 live Legal & HR (100%) · 17.7 MB Q4_K_M",
       "benchmark_score": 100.0,
       "usb_ready": true,
       "tags": [
@@ -3500,6 +4390,13 @@
         "router_keys_file": "router_keys.json",
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.75,
+          "after": 0.875,
+          "rows": 1
+        }
       }
     },
     {
@@ -3673,16 +4570,16 @@
       "pack_id": "reasoning-math",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.6",
-      "last_update": "2026-12-20",
+      "version": "0.5.8",
+      "last_update": "2026-12-22",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11594588,
-      "file": "math-reasoning-smoe-0.5.6.tar.gz",
+      "bytes": 11589365,
+      "file": "math-reasoning-smoe-0.5.8.tar.gz",
       "description": "Step-by-step verified mathematical word problems and multi-step equation synthesis.",
-      "benchmark": "Held-back 82.0% -> 93.6% (+11.6 pp) \u00b7 3.3 MB Q4_K_M + .sacik cards",
-      "benchmark_score": 93.6,
+      "benchmark": "Held-back 82.0% -> 94.3% (+12.3 pp, 16 questions) · 0.5.8",
+      "benchmark_score": 94.3,
       "usb_ready": true,
       "tags": [
         "math",
@@ -3935,11 +4832,11 @@
       "evaluation": {
         "passed": true,
         "kind": "360-jepa-smoe-latent",
-        "train_seconds": 454.5,
+        "train_seconds": 930.6,
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "2a607e1dbb96e63af3930f966fd3e9e0da749bba7b86af81be5918f9b6ddd2a0",
+      "sha256": "8f192701d81d8707245ce5c5e23e2b40088733a51b0b33d86625ad78bd04496b",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -3962,6 +4859,19 @@
         "router_keys_file": null,
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.82,
+          "after": 0.9432,
+          "rows": 16
+        },
+        "final_answers": {
+          "n": 18,
+          "before": 17,
+          "after": 17,
+          "source": "0.5.8 end-to-end: held-back questions SACI answered with this expert, with vs without it"
+        }
       }
     },
     {
@@ -3975,16 +4885,16 @@
       "pack_id": "reasoning-math",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.6",
-      "last_update": "2026-12-20",
+      "version": "0.5.8",
+      "last_update": "2026-12-22",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11587674,
-      "file": "quant-ops-smoe-0.5.6.tar.gz",
+      "bytes": 10963416,
+      "file": "quant-ops-smoe-0.5.8.tar.gz",
       "description": "Exact quantitative operations: overnight intervals, weighted & moving averages, MAE, ratios, inclusion-exclusion, and percentages.",
-      "benchmark": "Held-back 83.4% -> 84.4% (+0.9 pp) \u00b7 3.3 MB Q4_K_M + .sacik cards",
-      "benchmark_score": 84.4,
+      "benchmark": "Held-back 83.4% -> 84.8% (+1.4 pp, 12 questions) · 0.5.8",
+      "benchmark_score": 84.8,
       "usb_ready": true,
       "tags": [
         "quantitative",
@@ -4187,11 +5097,11 @@
       "evaluation": {
         "passed": true,
         "kind": "360-jepa-smoe-latent",
-        "train_seconds": 342.3,
+        "train_seconds": 624.2,
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "93aae960f7a418b7b18fd5af26965affc94df2a9d774597057aa20cbfa52d019",
+      "sha256": "1b6799c29cd9e142982bf91fcbeceaa2eacb8943fe331f8154488f07e52998b3",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -4214,6 +5124,19 @@
         "router_keys_file": null,
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.8341,
+          "after": 0.8482,
+          "rows": 12
+        },
+        "final_answers": {
+          "n": 0,
+          "before": 0,
+          "after": 0,
+          "source": "0.5.8 end-to-end: held-back questions SACI answered with this expert, with vs without it"
+        }
       }
     },
     {
@@ -4235,7 +5158,7 @@
       "bytes": 11597041,
       "file": "stem-reasoning-smoe-0.5.6.tar.gz",
       "description": "Calibrated STEM, physics, astronomy, geography, and conceptual analytical reasoning with bundled verification cards.",
-      "benchmark": "Held-back 91.7% -> 93.8% (+2.1 pp) \u00b7 3.3 MB Q4_K_M + .sacik cards",
+      "benchmark": "Held-back 91.7% -> 93.8% (+2.1 pp) · 3.3 MB Q4_K_M + .sacik cards",
       "benchmark_score": 93.8,
       "usb_ready": true,
       "tags": [
@@ -4300,6 +5223,19 @@
         "router_keys_file": null,
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.9167,
+          "after": 0.9375,
+          "rows": 16
+        },
+        "final_answers": {
+          "n": 20,
+          "before": 15,
+          "after": 14,
+          "source": "0.5.8 end-to-end: held-back questions SACI answered with this expert, with vs without it"
+        }
       }
     },
     {
@@ -4313,16 +5249,16 @@
       "pack_id": "cs-ai",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.6",
-      "last_update": "2026-12-20",
+      "version": "0.5.8",
+      "last_update": "2026-12-22",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11594083,
-      "file": "cs-algorithms-smoe-0.5.6.tar.gz",
+      "bytes": 11586122,
+      "file": "cs-algorithms-smoe-0.5.8.tar.gz",
       "description": "Binary/bit arithmetic, graph & tree bounds, OS paging, relational inner joins, and Python evaluation.",
-      "benchmark": "Held-back 84.7% -> 87.3% (+2.6 pp) \u00b7 3.3 MB Q4_K_M + .sacik cards",
-      "benchmark_score": 87.3,
+      "benchmark": "Held-back 81.3% -> 87.8% (+6.6 pp, 16 questions) · 0.5.8",
+      "benchmark_score": 87.8,
       "usb_ready": true,
       "tags": [
         "computer-science",
@@ -4454,11 +5390,11 @@
       "evaluation": {
         "passed": true,
         "kind": "360-jepa-smoe-latent",
-        "train_seconds": 256.3,
+        "train_seconds": 586.2,
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "58f846d7055a86ed47bccae38057d73dde104c67291ccac14d34a9fc710d7516",
+      "sha256": "e0cf4d6ab1b78c461f12665ab64e98691c6d6a32a0fb9f66d0acf0bdca6b78c3",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -4481,6 +5417,19 @@
         "router_keys_file": null,
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.8127,
+          "after": 0.8784,
+          "rows": 16
+        },
+        "final_answers": {
+          "n": 0,
+          "before": 0,
+          "after": 0,
+          "source": "0.5.8 end-to-end: held-back questions SACI answered with this expert, with vs without it"
+        }
       }
     },
     {
@@ -4494,16 +5443,16 @@
       "pack_id": "cs-ai",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.6",
-      "last_update": "2026-12-20",
+      "version": "0.5.8",
+      "last_update": "2026-12-22",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11594669,
-      "file": "llm-training-smoe-0.5.6.tar.gz",
+      "bytes": 11587930,
+      "file": "llm-training-smoe-0.5.8.tar.gz",
       "description": "LoRA & Growing MoE (.smoe) parameter budgets, KV-cache sizing, batch/step schedules, DPO/GRPO/RAFT, and leakage hygiene.",
-      "benchmark": "Held-back 83.9% -> 85.6% (+1.7 pp) \u00b7 3.3 MB Q4_K_M + .sacik cards",
-      "benchmark_score": 85.6,
+      "benchmark": "Held-back 79.4% -> 89.3% (+9.9 pp, 16 questions) · 0.5.8",
+      "benchmark_score": 89.3,
       "usb_ready": true,
       "tags": [
         "llm",
@@ -4674,11 +5623,11 @@
       "evaluation": {
         "passed": true,
         "kind": "360-jepa-smoe-latent",
-        "train_seconds": 276.0,
+        "train_seconds": 689.7,
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "1a1d2e6b2af126e5cf8b59d3f1f7ad145fdf11e898eb21b2b679f763920e5f93",
+      "sha256": "c043c72ffde7940cf5ad5f16d0df75067c83a5467bcbcc550784894e7923d56f",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -4701,6 +5650,19 @@
         "router_keys_file": null,
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.7936,
+          "after": 0.8928,
+          "rows": 16
+        },
+        "final_answers": {
+          "n": 0,
+          "before": 0,
+          "after": 0,
+          "source": "0.5.8 end-to-end: held-back questions SACI answered with this expert, with vs without it"
+        }
       }
     },
     {
@@ -4722,7 +5684,7 @@
       "bytes": 11589408,
       "file": "supply-chain-ops-smoe-0.5.6.tar.gz",
       "description": "Reorder points (ROP), MRP net requirements, fleet dispatch capacity, cargo weight limits, on-time fill rates, and demand forecasts.",
-      "benchmark": "Held-back 83.0% -> 85.7% (+2.8 pp) \u00b7 3.3 MB Q4_K_M + .sacik cards",
+      "benchmark": "Held-back 83.0% -> 85.7% (+2.8 pp) · 3.3 MB Q4_K_M + .sacik cards",
       "benchmark_score": 85.7,
       "usb_ready": true,
       "tags": [
@@ -4874,6 +5836,19 @@
         "router_keys_file": null,
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.8296,
+          "after": 0.8571,
+          "rows": 12
+        },
+        "final_answers": {
+          "n": 8,
+          "before": 7,
+          "after": 7,
+          "source": "0.5.8 end-to-end: held-back questions SACI answered with this expert, with vs without it"
+        }
       }
     },
     {
@@ -4887,16 +5862,16 @@
       "pack_id": "causal",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.6",
-      "last_update": "2026-12-20",
+      "version": "0.5.8",
+      "last_update": "2026-12-22",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11597530,
-      "file": "causal-models-smoe-0.5.6.tar.gz",
+      "bytes": 11590502,
+      "file": "causal-models-smoe-0.5.8.tar.gz",
       "description": "DAGs, confounders vs colliders vs mediators, backdoor adjustment, difference-in-differences, and Wald IV/2SLS estimation.",
-      "benchmark": "Held-back 81.1% -> 82.8% (+1.7 pp) \u00b7 3.3 MB Q4_K_M + .sacik cards",
-      "benchmark_score": 82.8,
+      "benchmark": "Held-back 81.5% -> 88.1% (+6.6 pp, 16 questions) · 0.5.8",
+      "benchmark_score": 88.1,
       "usb_ready": true,
       "tags": [
         "causal",
@@ -5027,11 +6002,11 @@
       "evaluation": {
         "passed": true,
         "kind": "360-jepa-smoe-latent",
-        "train_seconds": 250.5,
+        "train_seconds": 667.5,
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "abec6b0747c9dc0a8192f8493519a2e82e27dd2460938e13e0244cb75818a68b",
+      "sha256": "835a521e2d46ec0710c344ac09072853f7c95b28e56bbb62791be0c9ef219335",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -5054,6 +6029,19 @@
         "router_keys_file": null,
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.8154,
+          "after": 0.8815,
+          "rows": 16
+        },
+        "final_answers": {
+          "n": 0,
+          "before": 0,
+          "after": 0,
+          "source": "0.5.8 end-to-end: held-back questions SACI answered with this expert, with vs without it"
+        }
       }
     }
   ],
@@ -5329,7 +6317,7 @@
       "bytes": 16423374,
       "file": "code-editor-intro-smoe-v2-0.3.1.tar.gz",
       "description": "Edits existing source files in place without dropping unrelated functions or imports, verifies syntax, and runs tests after edits.",
-      "benchmark": "8/10 blind SWE projects (80% vs 50% base, +30 pp, 3-6x faster) \u00b7 3.3 MB Q4_K_M",
+      "benchmark": "8/10 blind SWE projects (80% vs 50% base, +30 pp, 3-6x faster) · 3.3 MB Q4_K_M",
       "benchmark_score": 80.0,
       "usb_ready": true,
       "tags": [
@@ -5340,14 +6328,123 @@
         "usb-ready"
       ],
       "request_scope": {
-        "bias": -1.0,
+        "bias": -2.4106,
         "weights": {
-          "edit": 1.5,
-          "function": 1.6,
-          "python": 1.4,
-          "file": 1.2,
-          "refactor": 1.6,
-          "script": 1.4
+          "py": 2.3503,
+          "and": -2.0632,
+          "add": 1.6061,
+          "afterwards": 1.2253,
+          "strings_util": 0.88,
+          "a": -0.8348,
+          "to": 0.8189,
+          "pytest": -0.7535,
+          "geometry": 0.7133,
+          "stats_util": 0.6913,
+          "with": -0.6611,
+          "the": -0.6258,
+          "function": 0.619,
+          "i": -0.521,
+          "stock": 0.5127,
+          "them": -0.51,
+          "what": -0.4759,
+          "make": 0.4592,
+          "no": -0.4532,
+          "has": -0.4403,
+          "return": 0.4205,
+          "failing": 0.4205,
+          "empty": 0.416,
+          "fix": -0.4095,
+          "o": -0.4005,
+          "pass": -0.3975,
+          "how": -0.3901,
+          "my": -0.3869,
+          "every": -0.3833,
+          "can": -0.3786,
+          "package": -0.3691,
+          "__init__": -0.3691,
+          "_nums3": -0.3557,
+          "is_palindrome": 0.3552,
+          "also": 0.3496,
+          "vowel": 0.3496,
+          "accepts": 0.3496,
+          "default": 0.3496,
+          "y_is_vowel": 0.3496,
+          "xs": 0.3474,
+          "mean": 0.3411,
+          "in": -0.3333,
+          "instead": 0.3328,
+          "everything": 0.3296,
+          "else": 0.3182,
+          "you": -0.3178,
+          "negative": 0.3131,
+          "sides": 0.3131,
+          "write": -0.313,
+          "y": 0.3129,
+          "false": 0.3067,
+          "de": -0.2922,
+          "raise": 0.2902,
+          "count_vowels": 0.2637,
+          "rect_area": 0.2635,
+          "spaces": 0.2599,
+          "true": 0.259,
+          "inventory_util": 0.2586,
+          "case": 0.2547,
+          "ignoring": 0.2547,
+          "me": -0.2506,
+          "valueerror": 0.2248,
+          "this": -0.2141,
+          "covering": -0.2113,
+          "2": -0.1634,
+          "save": -0.1628,
+          "create": -0.1553,
+          "s": 0.1541,
+          "limit": 0.1513,
+          "low_stock": 0.1513,
+          "fewer": 0.1513,
+          "circle_perimeter": 0.1479,
+          "que": -0.1455,
+          "than": 0.1432,
+          "do": -0.1337,
+          "from": -0.1224,
+          "are": -0.1202,
+          "is": -0.1201,
+          "tests": -0.1194,
+          "change": 0.1124,
+          "3": -0.1096,
+          "keep": 0.1065,
+          "um": -0.1042,
+          "an": 0.1025,
+          "there": -0.0959,
+          "0": 0.0941,
+          "e": -0.093,
+          "at": -0.0898,
+          "run": 0.0875,
+          "sorted": 0.0874,
+          "of": -0.0774,
+          "items": 0.0761,
+          "r": 0.0748,
+          "problem": -0.0743,
+          "mode": 0.0704,
+          "uma": -0.0682,
+          "adds": 0.0661,
+          "dicts": 0.0661,
+          "common": 0.0655,
+          "com": -0.0645,
+          "debug": -0.0635,
+          "they": -0.0591,
+          "together": 0.0559,
+          "sure": -0.0539,
+          "1": -0.0532,
+          "find": -0.046,
+          "by": -0.0442,
+          "build": -0.034,
+          "se": -0.0312,
+          "value": 0.0221,
+          "on": -0.022,
+          "one": -0.02,
+          "para": -0.0102,
+          "explain": -0.0061,
+          "when": 0.0033
         }
       },
       "evaluation": {
@@ -5380,6 +6477,13 @@
         "router_keys_file": null,
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.9277,
+          "after": 0.9868,
+          "rows": 5
+        }
       }
     },
     {
@@ -5401,7 +6505,7 @@
       "bytes": 25280464,
       "file": "debugger-test-smoe-v2-0.3.1.tar.gz",
       "description": "Reads tracebacks and failing pytest assertions, isolates root causes, repairs code without weakening tests, and writes regression suites.",
-      "benchmark": "97.1% unseen held-out accuracy (+7.5 pts over base) \u00b7 8.0 MB Q4_0",
+      "benchmark": "97.1% unseen held-out accuracy (+7.5 pts over base) · 8.0 MB Q4_0",
       "benchmark_score": 97.1,
       "usb_ready": true,
       "tags": [
@@ -5412,14 +6516,102 @@
         "smoe"
       ],
       "request_scope": {
-        "bias": -1.0,
+        "bias": -2.7047,
         "weights": {
-          "pytest": 2.4,
-          "traceback": 2.2,
-          "bug": 1.8,
-          "debug": 2.0,
-          "test": 1.5,
-          "assertion": 1.8
+          "fix": 2.1321,
+          "find": 1.4081,
+          "py": 1.3028,
+          "a": -1.209,
+          "tests": 1.191,
+          "to": -1.1689,
+          "the": -0.9347,
+          "them": 0.924,
+          "inventory_util": 0.8333,
+          "with": -0.7779,
+          "bug": 0.7584,
+          "and": 0.7065,
+          "make": -0.6284,
+          "as": -0.6093,
+          "pytest": 0.6066,
+          "there": 0.553,
+          "how": -0.4823,
+          "what": -0.4576,
+          "package": -0.4442,
+          "__init__": -0.4442,
+          "debug": 0.4241,
+          "problem": 0.4072,
+          "of": -0.3988,
+          "geometry": 0.3933,
+          "i": -0.3707,
+          "fail": 0.3497,
+          "cause": 0.3409,
+          "add": -0.3294,
+          "o": -0.3107,
+          "can": -0.3052,
+          "s": -0.2781,
+          "covering": 0.2759,
+          "that": -0.2577,
+          "create": -0.2387,
+          "de": -0.2076,
+          "so": 0.1958,
+          "me": -0.1874,
+          "afterwards": -0.1763,
+          "my": -0.172,
+          "you": -0.1675,
+          "strings_util": 0.1565,
+          "test_stats_util_cases": 0.1436,
+          "list": -0.1388,
+          "write": 0.1375,
+          "keep": -0.1366,
+          "are": -0.1361,
+          "save": -0.1327,
+          "pass": 0.1198,
+          "for": -0.1153,
+          "at": -0.1032,
+          "test_strings_util_cases": 0.0949,
+          "do": -0.0931,
+          "que": -0.0925,
+          "on": -0.088,
+          "many": -0.0838,
+          "forgets": 0.0834,
+          "already": 0.0834,
+          "add_stock": 0.0834,
+          "e": -0.0793,
+          "it": 0.0788,
+          "returning": -0.0765,
+          "when": -0.0656,
+          "valueerror": -0.0649,
+          "run": 0.0613,
+          "nameerror": 0.0495,
+          "circle_area": 0.0495,
+          "calling": 0.0495,
+          "returns": 0.0475,
+          "which": -0.0472,
+          "this": -0.0451,
+          "an": -0.0432,
+          "stats_util": 0.0427,
+          "fails": 0.0405,
+          "test_geometry_cases": 0.039,
+          "um": -0.036,
+          "1": -0.0332,
+          "com": -0.0324,
+          "each": -0.0311,
+          "in": -0.0292,
+          "gives": 0.0242,
+          "else": -0.023,
+          "sure": -0.0213,
+          "uma": -0.0204,
+          "they": -0.0188,
+          "raise": -0.0188,
+          "every": 0.0184,
+          "5": 0.0164,
+          "no": 0.0163,
+          "or": -0.0124,
+          "removals": 0.0122,
+          "remove_stock": 0.0122,
+          "refuses": 0.0122,
+          "valid": 0.0063,
+          "build": -0.0043
         }
       },
       "evaluation": {
@@ -5454,6 +6646,13 @@
         "router_keys_file": null,
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.8967,
+          "after": 0.9713,
+          "rows": 12
+        }
       }
     },
     {
@@ -5475,7 +6674,7 @@
       "bytes": 38973673,
       "file": "multi-file-architect-smoe-v2-0.3.1.tar.gz",
       "description": "Designs and implements multi-module packages with cross-file imports, clean interfaces, and passing end-to-end test suites under unbounded context.",
-      "benchmark": "Deployed Q4: 96.27% held-out (+0.81 pp over 95.46% base) \u00b7 17.7 MB Q4_K_M \u00b7 Unbounded context",
+      "benchmark": "Deployed Q4: 96.27% held-out (+0.81 pp over 95.46% base) · 17.7 MB Q4_K_M · Unbounded context",
       "benchmark_score": 96.3,
       "usb_ready": true,
       "tags": [
@@ -5623,6 +6822,13 @@
         "train_seconds": 9987.2,
         "smoe_bytes": 17696428,
         "basis_bytes": 26234968
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.9546,
+          "after": 0.9627,
+          "rows": 14
+        }
       }
     },
     {
@@ -5644,7 +6850,7 @@
       "bytes": 9451244,
       "file": "terminal-ops-intro-smoe-0.3.0.tar.gz",
       "description": "Executes exact shell inspection commands, counts files/lines/sizes accurately, and reports real command output without hallucination.",
-      "benchmark": "7/10 blind projects (70% vs 50% base, +20 pts) \u00b7 1.1 MB Q4_0",
+      "benchmark": "7/10 blind projects (70% vs 50% base, +20 pts) · 1.1 MB Q4_0",
       "benchmark_score": 70.0,
       "usb_ready": true,
       "tags": [
@@ -5657,14 +6863,84 @@
         "verified"
       ],
       "request_scope": {
-        "bias": -1.0,
+        "bias": -3.0765,
         "weights": {
-          "shell": 2.0,
-          "terminal": 2.0,
-          "bash": 2.0,
-          "command": 1.4,
-          "grep": 1.8,
-          "logs": 1.4
+          "here": 1.6137,
+          "a": -1.3713,
+          "many": 1.3129,
+          "file": 1.1995,
+          "files": 1.1605,
+          "lines": 1.1464,
+          "folder": 1.0347,
+          "this": 0.9369,
+          "py": 0.9113,
+          "largest": 0.8391,
+          "bytes": 0.8257,
+          "the": -0.6523,
+          "how": 0.6304,
+          "i": -0.5568,
+          "not": 0.5256,
+          "python": 0.5124,
+          "to": -0.5091,
+          "and": -0.5053,
+          "sorted": 0.4797,
+          "there": 0.4452,
+          "request": 0.4298,
+          "number": 0.4284,
+          "count": 0.4241,
+          "what": -0.3857,
+          "can": -0.3725,
+          "you": -0.364,
+          "for": -0.3297,
+          "list": 0.3221,
+          "o": -0.3079,
+          "my": -0.2742,
+          "folders": 0.2737,
+          "exit": 0.2589,
+          "subfolders": 0.258,
+          "by": 0.2567,
+          "total": 0.2464,
+          "first": 0.2262,
+          "tests": -0.2205,
+          "me": -0.2205,
+          "com": -0.2034,
+          "on": -0.1936,
+          "as": -0.1872,
+          "de": -0.1843,
+          "are": 0.1747,
+          "which": 0.1662,
+          "current": 0.1599,
+          "completed": 0.1599,
+          "operations": 0.1599,
+          "actual": 0.1599,
+          "step": 0.1306,
+          "that": -0.1303,
+          "make": -0.1288,
+          "save": -0.124,
+          "s": -0.1151,
+          "que": -0.0975,
+          "from": -0.0938,
+          "its": 0.0937,
+          "add": -0.08,
+          "in": 0.0789,
+          "user": 0.0737,
+          "one": -0.0721,
+          "every": -0.072,
+          "check": 0.0704,
+          "code": 0.0701,
+          "most": 0.0644,
+          "run": -0.0557,
+          "corrected": 0.0452,
+          "attempt": 0.0452,
+          "2": -0.0387,
+          "results": 0.0362,
+          "um": -0.0234,
+          "into": -0.0229,
+          "read": 0.0206,
+          "uma": -0.0166,
+          "have": -0.0077,
+          "it": 0.0072,
+          "data": 0.0044
         }
       },
       "evaluation": {
@@ -5695,6 +6971,13 @@
         "router_keys_file": null,
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.5849,
+          "after": 0.6101,
+          "rows": 4
+        }
       }
     },
     {
@@ -5716,7 +6999,7 @@
       "bytes": 9703241,
       "file": "devops-git-config-smoe-0.3.0.tar.gz",
       "description": "Writes validated Dockerfiles, docker-compose.yml with .env variables, Terraform modules, Kubernetes/GitHub Actions YAML, and Git workflows.",
-      "benchmark": "6/10 blind projects (60% vs 50% base, +10 pts) \u00b7 2.2 MB Q4_0",
+      "benchmark": "6/10 blind projects (60% vs 50% base, +10 pts) · 2.2 MB Q4_0",
       "benchmark_score": 60.0,
       "usb_ready": true,
       "tags": [
@@ -5729,14 +7012,173 @@
         "verified"
       ],
       "request_scope": {
-        "bias": -1.1,
+        "bias": -2.8318,
         "weights": {
-          "dockerfile": 2.5,
-          "docker": 2.2,
-          "compose": 2.2,
-          "terraform": 2.5,
-          "yaml": 1.6,
-          "kubernetes": 2.0
+          "app": 1.3747,
+          "in": -1.3563,
+          "commit": 1.222,
+          "write": 1.0849,
+          "message": 0.9374,
+          "create": 0.9007,
+          "file": 0.876,
+          "i": -0.7831,
+          "and": 0.7718,
+          "main": 0.7591,
+          "with": 0.7545,
+          "as": -0.7524,
+          "an": 0.6539,
+          "commits": 0.6433,
+          "repository": 0.6433,
+          "v2": 0.642,
+          "last": 0.6365,
+          "to": -0.5795,
+          "tests": -0.5339,
+          "image": 0.5303,
+          "can": -0.5227,
+          "my": -0.5223,
+          "ipynb": 0.5176,
+          "python": 0.5158,
+          "you": -0.5157,
+          "the": -0.5099,
+          "tf": 0.5029,
+          "apply": 0.5029,
+          "fmt": 0.5029,
+          "validate": 0.5029,
+          "terraform": 0.5029,
+          "variables": 0.5029,
+          "put": 0.476,
+          "outputs": 0.4748,
+          "was": 0.4734,
+          "me": -0.4647,
+          "print": 0.4635,
+          "save": -0.4489,
+          "change": 0.4481,
+          "not": 0.4344,
+          "csv": 0.4288,
+          "data": 0.3965,
+          "only": 0.3958,
+          "plots": 0.3856,
+          "jupyter": 0.3856,
+          "loads": 0.3856,
+          "notebook": 0.3856,
+          "statistics": 0.3856,
+          "shows": 0.3782,
+          "actual": 0.3737,
+          "then": 0.3725,
+          "code": 0.3662,
+          "make": -0.362,
+          "check": 0.3321,
+          "excel": 0.3315,
+          "one": 0.317,
+          "de": -0.3148,
+          "committed": 0.3109,
+          "__pycache__": 0.3109,
+          "are": -0.3053,
+          "yml": 0.2974,
+          "docker": 0.2974,
+          "compose": 0.2974,
+          "config": 0.2974,
+          "gitignore": 0.2911,
+          "o": -0.2848,
+          "have": 0.2839,
+          "xlsx": 0.2782,
+          "this": 0.2744,
+          "never": 0.2692,
+          "time": 0.269,
+          "every": -0.2609,
+          "deployment": 0.2497,
+          "kubernetes": 0.2497,
+          "yaml": 0.2497,
+          "web": 0.2497,
+          "replicas": 0.2497,
+          "memo": 0.2455,
+          "action": 0.2455,
+          "which": -0.2432,
+          "at": -0.2401,
+          "8000": 0.2397,
+          "too": 0.2331,
+          "request": 0.231,
+          "by": -0.223,
+          "service": 0.212,
+          "com": -0.205,
+          "s": -0.1963,
+          "does": 0.1928,
+          "into": -0.177,
+          "pytest": -0.1737,
+          "bulleted": 0.1719,
+          "document": 0.1707,
+          "port": 0.161,
+          "word": 0.1598,
+          "each": -0.1551,
+          "0": 0.1515,
+          "docx": 0.1495,
+          "of": -0.1471,
+          "que": -0.1277,
+          "many": 0.1274,
+          "um": -0.1255,
+          "py": 0.1103,
+          "give": -0.1095,
+          "worked": 0.1043,
+          "switch": 0.1021,
+          "feature": 0.1021,
+          "branch": 0.1021,
+          "is": -0.1018,
+          "uma": -0.0984,
+          "user": 0.0971,
+          "summary": 0.0936,
+          "orders_report": 0.0904,
+          "explain": -0.0887,
+          "variable": 0.0875,
+          "over": 0.0873,
+          "or": -0.0853,
+          "from": 0.0833,
+          "slide": -0.0829,
+          "do": 0.0822,
+          "when": -0.0777,
+          "first": -0.0706,
+          "sheet": 0.0704,
+          "back": 0.066,
+          "has": -0.0632,
+          "email": -0.0583,
+          "operations": 0.0558,
+          "current": 0.0558,
+          "completed": 0.0558,
+          "header": -0.0532,
+          "between": -0.0482,
+          "it": 0.0476,
+          "for": 0.0439,
+          "items": 0.0386,
+          "txt": -0.0365,
+          "report": -0.0363,
+          "se": -0.0337,
+          "1": 0.0306,
+          "exit": 0.0291,
+          "units": -0.0284,
+          "should": -0.018,
+          "planned": 0.0179,
+          "orders": 0.0176,
+          "why": -0.0169,
+          "grafana": 0.0167,
+          "volumes": 0.0167,
+          "prometheus": 0.0167,
+          "container": 0.0167,
+          "sales_2026": 0.0136,
+          "deck": -0.0119,
+          "step": 0.0107,
+          "title": 0.0093,
+          "para": -0.0086,
+          "price": -0.0078,
+          "type": 0.0076,
+          "_dec": 0.0049,
+          "a": -0.0034,
+          "5": -0.0018,
+          "sort": 0.0018,
+          "ts": 0.0018,
+          "partition": 0.0018,
+          "dynamodb": 0.0018,
+          "demand": 0.0018,
+          "pk": 0.0018,
+          "billing": 0.0018
         }
       },
       "evaluation": {
@@ -5769,6 +7211,13 @@
         "router_keys_file": null,
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.8617,
+          "after": 0.8671,
+          "rows": 16
+        }
       }
     },
     {
@@ -5790,7 +7239,7 @@
       "bytes": 9451027,
       "file": "office-email-intro-smoe-0.3.0.tar.gz",
       "description": "Drafts concise executive emails, parses .mbox/.eml mailboxes into structured CSVs, extracts attachments, and automates Maildir sorting.",
-      "benchmark": "2x blind pass rate vs base on Office & Docs L1 \u00b7 1.1 MB Q4_0",
+      "benchmark": "2x blind pass rate vs base on Office & Docs L1 · 1.1 MB Q4_0",
       "benchmark_score": 82.0,
       "usb_ready": true,
       "tags": [
@@ -5802,14 +7251,136 @@
         "smoe"
       ],
       "request_scope": {
-        "bias": -1.0,
+        "bias": -3.4657,
         "weights": {
-          "email": 2.3,
-          "mailbox": 2.2,
-          "mbox": 2.4,
-          "eml": 2.2,
-          "draft": 1.4,
-          "attachment": 1.6
+          "subject": 1.4469,
+          "message": 1.249,
+          "file": 0.8503,
+          "eml": 0.7986,
+          "name": 0.7962,
+          "original": 0.7786,
+          "inbox": 0.727,
+          "attachment": 0.7094,
+          "example": 0.5892,
+          "sender": 0.5817,
+          "address": 0.581,
+          "the": -0.5776,
+          "mail": 0.5349,
+          "into": 0.5255,
+          "email": 0.5072,
+          "i": -0.4919,
+          "first": 0.4598,
+          "attachments": 0.4466,
+          "every": 0.4365,
+          "from": 0.4196,
+          "can": -0.3925,
+          "what": -0.3639,
+          "send": 0.3407,
+          "only": 0.3349,
+          "my": -0.333,
+          "folder": 0.3268,
+          "o": -0.3165,
+          "sent": 0.2891,
+          "emails": 0.2807,
+          "org": 0.2743,
+          "request": 0.2496,
+          "py": -0.2395,
+          "de": -0.2363,
+          "maildir": 0.2312,
+          "starts": 0.2312,
+          "move": 0.2312,
+          "subfolder": 0.2312,
+          "a": -0.2233,
+          "volunteers": 0.2184,
+          "own": 0.2184,
+          "greets": 0.2184,
+          "volunteered": 0.2184,
+          "whose": 0.218,
+          "others": 0.2164,
+          "addresses": 0.2153,
+          "oldest": 0.2153,
+          "senders": 0.2153,
+          "of": -0.2064,
+          "mbox": 0.1958,
+          "works": 0.1933,
+          "bruno": 0.1825,
+          "it": -0.18,
+          "says": 0.1768,
+          "hours": 0.1753,
+          "named": 0.1709,
+          "invoices": 0.1683,
+          "leave": 0.1652,
+          "now": -0.1648,
+          "costa": 0.1625,
+          "thank": 0.1532,
+          "s": -0.1479,
+          "they": 0.1399,
+          "invoice": 0.1394,
+          "dd": 0.1378,
+          "yyyy": 0.1378,
+          "mm": 0.1378,
+          "date": 0.1378,
+          "make": -0.1349,
+          "to": -0.1318,
+          "for": -0.1237,
+          "columns": 0.1233,
+          "_nums3": -0.117,
+          "is": -0.1168,
+          "com": 0.1099,
+          "room": -0.1097,
+          "meeting": -0.1079,
+          "report": -0.1007,
+          "15": -0.0939,
+          "env": 0.0934,
+          "smtp_user": 0.0934,
+          "port": 0.0934,
+          "smtp": 0.0934,
+          "host": 0.0934,
+          "settings": 0.0934,
+          "actual": 0.0911,
+          "smtp_port": 0.0911,
+          "completed": 0.0911,
+          "smtp_password": 0.0911,
+          "smtp_host": 0.0911,
+          "current": 0.0911,
+          "operations": 0.0911,
+          "telling": -0.0878,
+          "user": 0.086,
+          "2": -0.0847,
+          "on": -0.0845,
+          "its": 0.0802,
+          "csv": 0.076,
+          "assistant": 0.0746,
+          "reply": 0.0726,
+          "pdf": 0.0724,
+          "add": -0.0694,
+          "server": 0.0676,
+          "tests": -0.0672,
+          "files": 0.0667,
+          "with": 0.0655,
+          "que": -0.0644,
+          "code": 0.0635,
+          "um": -0.0616,
+          "summary": 0.0596,
+          "their": 0.0547,
+          "step": 0.0546,
+          "re": 0.0546,
+          "saved": 0.052,
+          "tuesday": 0.052,
+          "proper": 0.052,
+          "uma": -0.0474,
+          "references": 0.0473,
+          "saying": 0.0421,
+          "person": 0.0326,
+          "and": -0.0259,
+          "password": 0.019,
+          "per": 0.0044,
+          "experts": 0.0036,
+          "training": 0.0036,
+          "pedroalbuquerque": 0.0036,
+          "hint": 0.0036,
+          "resonant_memory_lm": 0.0036,
+          "se": -0.0005
         }
       },
       "evaluation": {
@@ -5840,6 +7411,13 @@
         "router_keys_file": null,
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.8519,
+          "after": 0.9074,
+          "rows": 1
+        }
       }
     },
     {
@@ -5874,14 +7452,168 @@
         "smoe"
       ],
       "request_scope": {
-        "bias": -1.0,
+        "bias": -2.5097,
         "weights": {
-          "docx": 2.5,
-          "word": 1.8,
-          "pptx": 2.5,
-          "powerpoint": 2.4,
-          "slides": 1.8,
-          "pdf": 2.2
+          "pdf": 2.4072,
+          "a": -1.3569,
+          "line": 1.1889,
+          "header": 1.0945,
+          "create": 0.8519,
+          "page": 0.828,
+          "results": 0.8089,
+          "table": 0.7977,
+          "pptx": 0.7854,
+          "heading": 0.7643,
+          "make": -0.7044,
+          "row": 0.6949,
+          "included": 0.6901,
+          "slide": 0.678,
+          "save": 0.6742,
+          "title": 0.6627,
+          "csv": 0.6216,
+          "what": -0.5546,
+          "how": -0.5418,
+          "i": -0.5293,
+          "each": 0.5273,
+          "is": -0.5184,
+          "py": -0.4988,
+          "it": 0.4975,
+          "pages": 0.4836,
+          "speaker": 0.4678,
+          "goes": 0.4678,
+          "docx": 0.4655,
+          "s": -0.4515,
+          "com": -0.4383,
+          "bullet": 0.4091,
+          "the": -0.4052,
+          "can": -0.3939,
+          "you": -0.3888,
+          "o": -0.3763,
+          "must": 0.3675,
+          "my": -0.3626,
+          "me": -0.3591,
+          "in": -0.3584,
+          "n": 0.3575,
+          "units": -0.3559,
+          "northwind": 0.3553,
+          "acme": 0.3553,
+          "inc": 0.3553,
+          "ltd": 0.3553,
+          "md": 0.3548,
+          "document": 0.3531,
+          "order": 0.3445,
+          "combined": 0.3438,
+          "items": 0.3432,
+          "on": -0.3015,
+          "of": 0.2919,
+          "or": 0.2916,
+          "payslip_protected": 0.29,
+          "payslip": 0.29,
+          "protect": 0.29,
+          "open": 0.2799,
+          "de": -0.2792,
+          "keep": -0.2755,
+          "ask": 0.2739,
+          "are": -0.2594,
+          "by": 0.2512,
+          "price": -0.2484,
+          "style": 0.2451,
+          "exactly": 0.2206,
+          "notes": 0.2204,
+          "chart": -0.2089,
+          "4": 0.2076,
+          "word": 0.2009,
+          "top": 0.1991,
+          "holding": 0.1988,
+          "https": -0.1947,
+          "sheet": -0.1901,
+          "manual": 0.1881,
+          "write": 0.185,
+          "data": -0.1801,
+          "first": -0.1735,
+          "start": 0.1667,
+          "_dec": -0.1629,
+          "name": -0.1552,
+          "tests": -0.1543,
+          "_nums3": -0.1471,
+          "stock_report": 0.1461,
+          "unit_price": 0.146,
+          "tables": 0.146,
+          "nothing": 0.146,
+          "plan": 0.1431,
+          "contract": 0.1396,
+          "for": -0.1327,
+          "qty": 0.1314,
+          "toscrape": -0.1295,
+          "appendix": 0.1247,
+          "product": 0.1228,
+          "body": 0.1217,
+          "after": 0.1206,
+          "password": 0.1201,
+          "stock": 0.1162,
+          "merge": 0.1142,
+          "que": -0.1141,
+          "which": -0.1133,
+          "borders": 0.1107,
+          "budget": 0.1107,
+          "invoice": 0.1106,
+          "grid": 0.1049,
+          "team": 0.0988,
+          "methods": 0.0981,
+          "xlsx": -0.098,
+          "as": 0.0973,
+          "below": 0.0968,
+          "pages_2_4": 0.0961,
+          "um": -0.0935,
+          "extract": 0.0874,
+          "followed": 0.0873,
+          "slides": 0.0873,
+          "6": 0.0854,
+          "all": 0.084,
+          "its": 0.0786,
+          "2": 0.0754,
+          "categories": -0.0747,
+          "uma": -0.074,
+          "total": -0.0731,
+          "paragraph": -0.0706,
+          "bulleted": 0.0705,
+          "explain": -0.0686,
+          "many": -0.0677,
+          "into": 0.0673,
+          "bold": 0.0659,
+          "this": -0.0654,
+          "mdqh44eqqc": 0.0624,
+          "adfexk72ny": 0.0624,
+          "rows": 0.0617,
+          "region": 0.0611,
+          "run": -0.0596,
+          "outline": 0.0552,
+          "270": 0.0505,
+          "excerpt": 0.0488,
+          "do": -0.0464,
+          "them": -0.043,
+          "give": -0.0421,
+          "columns": 0.0373,
+          "place": 0.0314,
+          "1": -0.0259,
+          "2026": -0.0255,
+          "2025": -0.0255,
+          "sales": 0.0252,
+          "so": -0.0237,
+          "month": -0.0232,
+          "se": -0.017,
+          "at": 0.0167,
+          "e": -0.0158,
+          "everything": -0.0133,
+          "deck": 0.0058,
+          "upside": 0.0055,
+          "degrees": 0.0055,
+          "scan_fixed": 0.0055,
+          "sideways": 0.0055,
+          "clockwise": 0.0055,
+          "rotate": 0.0055,
+          "same": 0.002,
+          "category": -0.0017
         }
       },
       "evaluation": {
@@ -5914,6 +7646,13 @@
         "router_keys_file": null,
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.8732,
+          "after": 0.8748,
+          "rows": 10
+        }
       }
     },
     {
@@ -5935,7 +7674,7 @@
       "bytes": 21778830,
       "file": "tech-writer-advanced-smoe-0.3.0.tar.gz",
       "description": "Writes accurate READMEs, architecture guides, and API manuals strictly grounded in existing repository files, flags, and verified commands.",
-      "benchmark": "87.6% unseen held-out accuracy (+14.9 pts over base) \u00b7 4.4 MB Q4_0",
+      "benchmark": "87.6% unseen held-out accuracy (+14.9 pts over base) · 4.4 MB Q4_0",
       "benchmark_score": 87.6,
       "usb_ready": true,
       "tags": [
@@ -5947,14 +7686,83 @@
         "verified"
       ],
       "request_scope": {
-        "bias": -1.1,
+        "bias": -3.587,
         "weights": {
-          "readme": 2.4,
-          "documentation": 2.2,
-          "docs": 1.7,
-          "changelog": 2.0,
-          "manual": 1.6,
-          "guide": 1.4
+          "readme": 1.524,
+          "project": 1.4637,
+          "md": 1.3931,
+          "this": 0.9951,
+          "use": 0.7371,
+          "the": -0.5757,
+          "usage": 0.5527,
+          "document": 0.4769,
+          "i": -0.4376,
+          "does": 0.418,
+          "request": 0.4176,
+          "run": 0.4046,
+          "example": 0.3934,
+          "in": -0.356,
+          "and": -0.3555,
+          "function": 0.3497,
+          "for": 0.3492,
+          "tests": 0.3186,
+          "of": -0.3151,
+          "my": -0.3001,
+          "a": -0.2992,
+          "file": 0.2688,
+          "each": 0.2674,
+          "write": 0.2525,
+          "you": -0.251,
+          "me": -0.2131,
+          "can": -0.202,
+          "completed": 0.1976,
+          "current": 0.1976,
+          "operations": 0.1976,
+          "actual": 0.1976,
+          "de": -0.1884,
+          "o": -0.1804,
+          "as": -0.171,
+          "step": 0.1661,
+          "import": 0.1589,
+          "test": 0.1257,
+          "results": 0.1245,
+          "user": 0.1149,
+          "resonant_memory_lm": 0.1008,
+          "training": 0.1008,
+          "experts": 0.1008,
+          "doc": 0.1008,
+          "pedroalbuquerque": 0.1008,
+          "runs": 0.0934,
+          "documents": 0.0929,
+          "read": 0.0926,
+          "how": 0.0909,
+          "users": 0.0814,
+          "print": 0.0726,
+          "agent": 0.0723,
+          "python": 0.0722,
+          "data": 0.0679,
+          "module": 0.0548,
+          "add": -0.0523,
+          "if": 0.0517,
+          "make": -0.0456,
+          "files": 0.0455,
+          "one": -0.0406,
+          "save": -0.0406,
+          "um": -0.0364,
+          "path": 0.0331,
+          "every": -0.0329,
+          "que": -0.0285,
+          "work": 0.0265,
+          "what": 0.0262,
+          "check": 0.0236,
+          "py": -0.022,
+          "many": -0.0186,
+          "asks": 0.0176,
+          "com": -0.0122,
+          "it": 0.0092,
+          "uma": -0.0049,
+          "s": -0.0028,
+          "is": -0.0011
         }
       },
       "evaluation": {
@@ -5989,6 +7797,13 @@
         "router_keys_file": null,
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.7274,
+          "after": 0.876,
+          "rows": 8
+        }
       }
     },
     {
@@ -6010,7 +7825,7 @@
       "bytes": 16461612,
       "file": "os-shell-basic-smoe-0.3.1.tar.gz",
       "description": "Operates PowerShell 5.1/7, legacy cmd.exe (Windows 7-11), macOS zsh/bash, Linux modern & legacy POSIX sh, Android Termux/ADB, iOS iSH/a-Shell, and USB-serial port detection for Arduino & Flipper Zero.",
-      "benchmark": "Deployed Q4: 70.3%->96.7% train, 69.8%->71.3% held \u00b7 3.3 MB Q4_K_M \u00b7 Win/macOS/Linux/Android/iOS/Arduino/Flipper",
+      "benchmark": "Deployed Q4: 70.3%->96.7% train, 69.8%->71.3% held · 3.3 MB Q4_K_M · Win/macOS/Linux/Android/iOS/Arduino/Flipper",
       "benchmark_score": 71.3,
       "usb_ready": true,
       "tags": [
@@ -6309,6 +8124,13 @@
         "train_seconds": 496.3,
         "smoe_bytes": 3318832,
         "basis_bytes": 15741016
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.698,
+          "after": 0.7129,
+          "rows": 1
+        }
       }
     },
     {
@@ -6330,7 +8152,7 @@
       "bytes": 25410349,
       "file": "os-shell-intermediate-smoe-0.3.1.tar.gz",
       "description": "Installs OS & USB-serial drivers (pnputil, wmic, modprobe, dkms, udev for CH340/CP210x/FTDI/Flipper CDC), configures Wi-Fi/Ethernet/DNS across Windows 7-11, macOS, Linux (nmcli & legacy wpa_supplicant), and flashes Arduino/ESP32 & Flipper Zero via CLI.",
-      "benchmark": "Deployed Q4: 76.3%->100.0% train, 65.1%->70.9% held (+5.8 pp) \u00b7 8.0 MB Q4_K_M \u00b7 Drivers, Wi-Fi/DNS & Hardware CLI",
+      "benchmark": "Deployed Q4: 76.3%->100.0% train, 65.1%->70.9% held (+5.8 pp) · 8.0 MB Q4_K_M · Drivers, Wi-Fi/DNS & Hardware CLI",
       "benchmark_score": 70.9,
       "usb_ready": true,
       "tags": [
@@ -6631,6 +8453,13 @@
         "train_seconds": 803.9,
         "smoe_bytes": 7963908,
         "basis_bytes": 20987992
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.6508,
+          "after": 0.709,
+          "rows": 1
+        }
       }
     },
     {
@@ -6652,7 +8481,7 @@
       "bytes": 38852877,
       "file": "os-shell-advanced-smoe-0.3.1.tar.gz",
       "description": "End-to-end idempotent bare-metal & legacy OS provisioning (PowerShell + cmd.exe, strict POSIX sh for systemd & SysVinit, macOS, Android Termux/ADB, iOS iSH, Arduino/ESP32, Flipper Zero) with drivers, internet/DNS/firewall, dry-run/rollback safety, and JSON health verification.",
-      "benchmark": "INTACT-JEPA (SIGReg+GoalIntent): 74.8%->99.9% train, 70.5%->72.6% held \u00b7 17.7 MB Q4_K_M \u00b7 Full Bare-Metal & Fleet Setup",
+      "benchmark": "INTACT-JEPA (SIGReg+GoalIntent): 74.8%->99.9% train, 70.5%->72.6% held · 17.7 MB Q4_K_M · Full Bare-Metal & Fleet Setup",
       "benchmark_score": 72.6,
       "usb_ready": true,
       "tags": [
@@ -6963,6 +8792,13 @@
         "train_seconds": 1446.0,
         "smoe_bytes": 17696428,
         "basis_bytes": 26234968
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.7051,
+          "after": 0.7262,
+          "rows": 1
+        }
       }
     },
     {
@@ -6984,7 +8820,7 @@
       "bytes": 16447232,
       "file": "web-api-builder-smoe-v2-0.4.0.tar.gz",
       "description": "Builds production FastAPI + SQLite REST and redirect APIs with Pydantic 422 validation, 201/307/404/409 status codes, and verified pytest suites.",
-      "benchmark": "13/13 DevOps & APIs live (100% incl. FastAPI 307 + SQLite + 422 + Terraform) \u00b7 89.5% Q4 held \u00b7 3.3 MB",
+      "benchmark": "13/13 DevOps & APIs live (100% incl. FastAPI 307 + SQLite + 422 + Terraform) · 89.5% Q4 held · 3.3 MB",
       "benchmark_score": 100.0,
       "usb_ready": true,
       "tags": [
@@ -7077,6 +8913,13 @@
         "router_keys_file": "router_keys.json",
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.8675,
+          "after": 0.8945,
+          "rows": 8
+        }
       }
     },
     {
@@ -7098,7 +8941,7 @@
       "bytes": 16450524,
       "file": "data-extractor-intro-smoe-v2-0.4.0.tar.gz",
       "description": "Extracts, cleans, and validates structured records from CSV, JSON, JSONL, logs, and HTML tables into deterministic outputs.",
-      "benchmark": "Basic 3/3 (100%) & Advanced 2/3 blind Data tasks \u00b7 11/12 live Data layer \u00b7 3.3 MB Q4_K_M",
+      "benchmark": "Basic 3/3 (100%) & Advanced 2/3 blind Data tasks · 11/12 live Data layer · 3.3 MB Q4_K_M",
       "benchmark_score": 91.7,
       "usb_ready": true,
       "tags": [
@@ -7206,6 +9049,13 @@
         "router_keys_file": "router_keys.json",
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.943,
+          "after": 0.9535,
+          "rows": 6
+        }
       }
     },
     {
@@ -7219,16 +9069,16 @@
       "pack_id": "finance",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.4.0",
-      "last_update": "2026-12-17",
+      "version": "0.5.8",
+      "last_update": "2026-12-22",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 14155776,
-      "bytes": 25322837,
-      "file": "finance-tax-simples-smoe-v2-0.4.0.tar.gz",
-      "description": "Computes Brazilian Simples Nacional brackets (Anexos I\u2013V), effective rates, Fator R thresholds, and exact Decimal tax schedules.",
-      "benchmark": "13/13 Finance & Tax live (100%) \u00b7 Anexo I\u2013V DAS & Fator R exact tables \u00b7 8.0 MB Q4_K_M",
-      "benchmark_score": 100.0,
+      "bytes": 20951804,
+      "file": "finance-tax-simples-smoe-v2-0.5.8.tar.gz",
+      "description": "Computes Brazilian Simples Nacional brackets (Anexos I–V), effective rates, Fator R thresholds, and exact Decimal tax schedules.",
+      "benchmark": "Held-back 57.9% -> 62.9% (+5.1 pp, 16 questions) · 0.5.8",
+      "benchmark_score": 62.9,
       "usb_ready": true,
       "tags": [
         "accounting",
@@ -7548,11 +9398,11 @@
       "evaluation": {
         "passed": true,
         "kind": "360-jepa-smoe-latent",
-        "train_seconds": 377.8,
+        "train_seconds": 1953.9,
         "smoe_bytes": 7963908,
-        "basis_bytes": 20987992
+        "basis_bytes": 15741000
       },
-      "sha256": "07237bd2955425d98bfb5bc53739fad2e99b627457108f39b12647ce1abe0fd0",
+      "sha256": "35c55d32db588a1ae01969881a48a426c8971b9acfe46424c571989700bdbbe8",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -7573,10 +9423,17 @@
         "experts_per_layer": 1,
         "latent_dim": 512,
         "basis_file": "latent_basis.bin",
-        "basis_sha256": "fc158bbe8e60789970103180aad9cbca3841f189d1151c1423a43e8bf1034918",
+        "basis_sha256": "2edb63ece209ea56d768728b10c135073993012ce4d4ce6902bf25d904661e86",
         "router_keys_file": "router_keys.json",
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.5786,
+          "after": 0.6293,
+          "rows": 16
+        }
       }
     },
     {
@@ -7590,16 +9447,16 @@
       "pack_id": "finance",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.4.0",
-      "last_update": "2026-12-17",
+      "version": "0.5.8",
+      "last_update": "2026-12-22",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 31457280,
-      "bytes": 38912198,
-      "file": "finance-tax-reforma-smoe-v2-0.4.0.tar.gz",
+      "bytes": 38883330,
+      "file": "finance-tax-reforma-smoe-v2-0.5.8.tar.gz",
       "description": "Models Brazilian Tax Reform (LC 214/2025) IBS/CBS transition schedules, non-cumulative credits, split-payment rules, and comparative scenarios.",
-      "benchmark": "13/13 Finance & Tax live (100%) \u00b7 IBS/CBS LC 214/2025 transition rules \u00b7 17.7 MB Q4_K_M",
-      "benchmark_score": 100.0,
+      "benchmark": "Held-back 59.1% -> 65.7% (+6.7 pp, 16 questions) · 0.5.8",
+      "benchmark_score": 65.7,
       "usb_ready": true,
       "tags": [
         "cbs",
@@ -7919,11 +9776,11 @@
       "evaluation": {
         "passed": true,
         "kind": "360-jepa-smoe-latent",
-        "train_seconds": 535.1,
+        "train_seconds": 2863.3,
         "smoe_bytes": 17696428,
         "basis_bytes": 26234968
       },
-      "sha256": "187c1600a16824d26050e5e4d75e7355fe9970c86d74a7ce5b921915f54439f8",
+      "sha256": "654c2c8d15e36237c766123ceacd2962eec7bd95a0f33f9c6ae284b252fa3f3d",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -7952,6 +9809,13 @@
         "router_keys_file": "router_keys.json",
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.5906,
+          "after": 0.6573,
+          "rows": 16
+        }
       }
     },
     {
@@ -7973,7 +9837,7 @@
       "bytes": 16456723,
       "file": "hr-policy-intro-smoe-v2-0.4.0.tar.gz",
       "description": "Drafts and audits HR handbooks, PTO/onboarding/offboarding policies, and workplace compliance checklists with consistent structure.",
-      "benchmark": "10/10 blind Legal & HR (100%) \u00b7 12/12 live Legal & HR (100%) \u00b7 3.3 MB Q4_K_M",
+      "benchmark": "10/10 blind Legal & HR (100%) · 12/12 live Legal & HR (100%) · 3.3 MB Q4_K_M",
       "benchmark_score": 100.0,
       "usb_ready": true,
       "tags": [
@@ -8141,6 +10005,13 @@
         "router_keys_file": "router_keys.json",
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.75,
+          "after": 0.9062,
+          "rows": 1
+        }
       }
     },
     {
@@ -8162,7 +10033,7 @@
       "bytes": 25360207,
       "file": "contract-review-smoe-v2-0.4.0.tar.gz",
       "description": "Reviews NDAs, MSAs, SLAs, and DPAs to flag liability caps, renewal traps, indemnification gaps, and redline clauses accurately.",
-      "benchmark": "10/10 blind Legal & HR (100%) \u00b7 12/12 live Legal & HR (100%) \u00b7 8.0 MB Q4_K_M",
+      "benchmark": "10/10 blind Legal & HR (100%) · 12/12 live Legal & HR (100%) · 8.0 MB Q4_K_M",
       "benchmark_score": 100.0,
       "usb_ready": true,
       "tags": [
@@ -8345,6 +10216,13 @@
         "router_keys_file": "router_keys.json",
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.8824,
+          "after": 0.9412,
+          "rows": 1
+        }
       }
     },
     {
@@ -8366,7 +10244,7 @@
       "bytes": 38925708,
       "file": "compliance-audit-advanced-smoe-v2-0.4.0.tar.gz",
       "description": "Performs multi-document SOC 2, ISO 27001, GDPR/LGPD gap assessments, evidence mappings, and prioritized remediation plans.",
-      "benchmark": "10/10 blind Legal & HR (100%) \u00b7 12/12 live Legal & HR (100%) \u00b7 17.7 MB Q4_K_M",
+      "benchmark": "10/10 blind Legal & HR (100%) · 12/12 live Legal & HR (100%) · 17.7 MB Q4_K_M",
       "benchmark_score": 100.0,
       "usb_ready": true,
       "tags": [
@@ -8537,6 +10415,13 @@
         "router_keys_file": "router_keys.json",
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.75,
+          "after": 0.875,
+          "rows": 1
+        }
       }
     },
     {
@@ -8710,16 +10595,16 @@
       "pack_id": "reasoning-math",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.6",
-      "last_update": "2026-12-20",
+      "version": "0.5.8",
+      "last_update": "2026-12-22",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11594588,
-      "file": "math-reasoning-smoe-0.5.6.tar.gz",
+      "bytes": 11589365,
+      "file": "math-reasoning-smoe-0.5.8.tar.gz",
       "description": "Step-by-step verified mathematical word problems and multi-step equation synthesis.",
-      "benchmark": "Held-back 82.0% -> 93.6% (+11.6 pp) \u00b7 3.3 MB Q4_K_M + .sacik cards",
-      "benchmark_score": 93.6,
+      "benchmark": "Held-back 82.0% -> 94.3% (+12.3 pp, 16 questions) · 0.5.8",
+      "benchmark_score": 94.3,
       "usb_ready": true,
       "tags": [
         "math",
@@ -8972,11 +10857,11 @@
       "evaluation": {
         "passed": true,
         "kind": "360-jepa-smoe-latent",
-        "train_seconds": 454.5,
+        "train_seconds": 930.6,
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "2a607e1dbb96e63af3930f966fd3e9e0da749bba7b86af81be5918f9b6ddd2a0",
+      "sha256": "8f192701d81d8707245ce5c5e23e2b40088733a51b0b33d86625ad78bd04496b",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -8999,6 +10884,19 @@
         "router_keys_file": null,
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.82,
+          "after": 0.9432,
+          "rows": 16
+        },
+        "final_answers": {
+          "n": 18,
+          "before": 17,
+          "after": 17,
+          "source": "0.5.8 end-to-end: held-back questions SACI answered with this expert, with vs without it"
+        }
       }
     },
     {
@@ -9012,16 +10910,16 @@
       "pack_id": "reasoning-math",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.6",
-      "last_update": "2026-12-20",
+      "version": "0.5.8",
+      "last_update": "2026-12-22",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11587674,
-      "file": "quant-ops-smoe-0.5.6.tar.gz",
+      "bytes": 10963416,
+      "file": "quant-ops-smoe-0.5.8.tar.gz",
       "description": "Exact quantitative operations: overnight intervals, weighted & moving averages, MAE, ratios, inclusion-exclusion, and percentages.",
-      "benchmark": "Held-back 83.4% -> 84.4% (+0.9 pp) \u00b7 3.3 MB Q4_K_M + .sacik cards",
-      "benchmark_score": 84.4,
+      "benchmark": "Held-back 83.4% -> 84.8% (+1.4 pp, 12 questions) · 0.5.8",
+      "benchmark_score": 84.8,
       "usb_ready": true,
       "tags": [
         "quantitative",
@@ -9224,11 +11122,11 @@
       "evaluation": {
         "passed": true,
         "kind": "360-jepa-smoe-latent",
-        "train_seconds": 342.3,
+        "train_seconds": 624.2,
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "93aae960f7a418b7b18fd5af26965affc94df2a9d774597057aa20cbfa52d019",
+      "sha256": "1b6799c29cd9e142982bf91fcbeceaa2eacb8943fe331f8154488f07e52998b3",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -9251,6 +11149,19 @@
         "router_keys_file": null,
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.8341,
+          "after": 0.8482,
+          "rows": 12
+        },
+        "final_answers": {
+          "n": 0,
+          "before": 0,
+          "after": 0,
+          "source": "0.5.8 end-to-end: held-back questions SACI answered with this expert, with vs without it"
+        }
       }
     },
     {
@@ -9272,7 +11183,7 @@
       "bytes": 11597041,
       "file": "stem-reasoning-smoe-0.5.6.tar.gz",
       "description": "Calibrated STEM, physics, astronomy, geography, and conceptual analytical reasoning with bundled verification cards.",
-      "benchmark": "Held-back 91.7% -> 93.8% (+2.1 pp) \u00b7 3.3 MB Q4_K_M + .sacik cards",
+      "benchmark": "Held-back 91.7% -> 93.8% (+2.1 pp) · 3.3 MB Q4_K_M + .sacik cards",
       "benchmark_score": 93.8,
       "usb_ready": true,
       "tags": [
@@ -9337,6 +11248,19 @@
         "router_keys_file": null,
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.9167,
+          "after": 0.9375,
+          "rows": 16
+        },
+        "final_answers": {
+          "n": 20,
+          "before": 15,
+          "after": 14,
+          "source": "0.5.8 end-to-end: held-back questions SACI answered with this expert, with vs without it"
+        }
       }
     },
     {
@@ -9350,16 +11274,16 @@
       "pack_id": "cs-ai",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.6",
-      "last_update": "2026-12-20",
+      "version": "0.5.8",
+      "last_update": "2026-12-22",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11594083,
-      "file": "cs-algorithms-smoe-0.5.6.tar.gz",
+      "bytes": 11586122,
+      "file": "cs-algorithms-smoe-0.5.8.tar.gz",
       "description": "Binary/bit arithmetic, graph & tree bounds, OS paging, relational inner joins, and Python evaluation.",
-      "benchmark": "Held-back 84.7% -> 87.3% (+2.6 pp) \u00b7 3.3 MB Q4_K_M + .sacik cards",
-      "benchmark_score": 87.3,
+      "benchmark": "Held-back 81.3% -> 87.8% (+6.6 pp, 16 questions) · 0.5.8",
+      "benchmark_score": 87.8,
       "usb_ready": true,
       "tags": [
         "computer-science",
@@ -9491,11 +11415,11 @@
       "evaluation": {
         "passed": true,
         "kind": "360-jepa-smoe-latent",
-        "train_seconds": 256.3,
+        "train_seconds": 586.2,
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "58f846d7055a86ed47bccae38057d73dde104c67291ccac14d34a9fc710d7516",
+      "sha256": "e0cf4d6ab1b78c461f12665ab64e98691c6d6a32a0fb9f66d0acf0bdca6b78c3",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -9518,6 +11442,19 @@
         "router_keys_file": null,
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.8127,
+          "after": 0.8784,
+          "rows": 16
+        },
+        "final_answers": {
+          "n": 0,
+          "before": 0,
+          "after": 0,
+          "source": "0.5.8 end-to-end: held-back questions SACI answered with this expert, with vs without it"
+        }
       }
     },
     {
@@ -9531,16 +11468,16 @@
       "pack_id": "cs-ai",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.6",
-      "last_update": "2026-12-20",
+      "version": "0.5.8",
+      "last_update": "2026-12-22",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11594669,
-      "file": "llm-training-smoe-0.5.6.tar.gz",
+      "bytes": 11587930,
+      "file": "llm-training-smoe-0.5.8.tar.gz",
       "description": "LoRA & Growing MoE (.smoe) parameter budgets, KV-cache sizing, batch/step schedules, DPO/GRPO/RAFT, and leakage hygiene.",
-      "benchmark": "Held-back 83.9% -> 85.6% (+1.7 pp) \u00b7 3.3 MB Q4_K_M + .sacik cards",
-      "benchmark_score": 85.6,
+      "benchmark": "Held-back 79.4% -> 89.3% (+9.9 pp, 16 questions) · 0.5.8",
+      "benchmark_score": 89.3,
       "usb_ready": true,
       "tags": [
         "llm",
@@ -9711,11 +11648,11 @@
       "evaluation": {
         "passed": true,
         "kind": "360-jepa-smoe-latent",
-        "train_seconds": 276.0,
+        "train_seconds": 689.7,
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "1a1d2e6b2af126e5cf8b59d3f1f7ad145fdf11e898eb21b2b679f763920e5f93",
+      "sha256": "c043c72ffde7940cf5ad5f16d0df75067c83a5467bcbcc550784894e7923d56f",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -9738,6 +11675,19 @@
         "router_keys_file": null,
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.7936,
+          "after": 0.8928,
+          "rows": 16
+        },
+        "final_answers": {
+          "n": 0,
+          "before": 0,
+          "after": 0,
+          "source": "0.5.8 end-to-end: held-back questions SACI answered with this expert, with vs without it"
+        }
       }
     },
     {
@@ -9759,7 +11709,7 @@
       "bytes": 11589408,
       "file": "supply-chain-ops-smoe-0.5.6.tar.gz",
       "description": "Reorder points (ROP), MRP net requirements, fleet dispatch capacity, cargo weight limits, on-time fill rates, and demand forecasts.",
-      "benchmark": "Held-back 83.0% -> 85.7% (+2.8 pp) \u00b7 3.3 MB Q4_K_M + .sacik cards",
+      "benchmark": "Held-back 83.0% -> 85.7% (+2.8 pp) · 3.3 MB Q4_K_M + .sacik cards",
       "benchmark_score": 85.7,
       "usb_ready": true,
       "tags": [
@@ -9911,6 +11861,19 @@
         "router_keys_file": null,
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.8296,
+          "after": 0.8571,
+          "rows": 12
+        },
+        "final_answers": {
+          "n": 8,
+          "before": 7,
+          "after": 7,
+          "source": "0.5.8 end-to-end: held-back questions SACI answered with this expert, with vs without it"
+        }
       }
     },
     {
@@ -9924,16 +11887,16 @@
       "pack_id": "causal",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.6",
-      "last_update": "2026-12-20",
+      "version": "0.5.8",
+      "last_update": "2026-12-22",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11597530,
-      "file": "causal-models-smoe-0.5.6.tar.gz",
+      "bytes": 11590502,
+      "file": "causal-models-smoe-0.5.8.tar.gz",
       "description": "DAGs, confounders vs colliders vs mediators, backdoor adjustment, difference-in-differences, and Wald IV/2SLS estimation.",
-      "benchmark": "Held-back 81.1% -> 82.8% (+1.7 pp) \u00b7 3.3 MB Q4_K_M + .sacik cards",
-      "benchmark_score": 82.8,
+      "benchmark": "Held-back 81.5% -> 88.1% (+6.6 pp, 16 questions) · 0.5.8",
+      "benchmark_score": 88.1,
       "usb_ready": true,
       "tags": [
         "causal",
@@ -10064,11 +12027,11 @@
       "evaluation": {
         "passed": true,
         "kind": "360-jepa-smoe-latent",
-        "train_seconds": 250.5,
+        "train_seconds": 667.5,
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "abec6b0747c9dc0a8192f8493519a2e82e27dd2460938e13e0244cb75818a68b",
+      "sha256": "835a521e2d46ec0710c344ac09072853f7c95b28e56bbb62791be0c9ef219335",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -10091,6 +12054,19 @@
         "router_keys_file": null,
         "zero_expert_margin": 0.15,
         "jepa_aligned": true
+      },
+      "measured": {
+        "held_back": {
+          "before": 0.8154,
+          "after": 0.8815,
+          "rows": 16
+        },
+        "final_answers": {
+          "n": 0,
+          "before": 0,
+          "after": 0,
+          "source": "0.5.8 end-to-end: held-back questions SACI answered with this expert, with vs without it"
+        }
       }
     },
     {

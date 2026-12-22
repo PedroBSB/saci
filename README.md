@@ -22,6 +22,12 @@ Run `saci` in a terminal or `saci web` in a browser. After the initial download,
 
 Already using SACI? Run `saci update` or type `/update` in chat, then restart. [How update prompts work](https://runsaci.com/docs.html#updates)
 
+## SACI 0.5.8
+
+SACI now suggests an expert only when installing it was measured to improve SACI's own final answers, and every suggestion states the measurement. In 0.5.8 no catalog expert meets that bar yet, so SACI makes no proactive expert suggestions; experts stay installable from `/search-model` and the [Experts Marketplace](https://runsaci.com/experts.html). Seven experts were retrained (math, quantitative ops, causal models, computer science, LLM training and two finance-tax experts). SQL checks now work on Python 3.10, and mistyped workspace paths resolve inside the working folder. On the frozen 200-question offline set SACI 0.5.8 scores 192/200, the same as 0.5.6.
+
+[Release notes and tests](https://github.com/PedroBSB/saci/releases/tag/v0.5.8) · [Downloads and checksums](https://github.com/PedroBSB/saci/releases/latest)
+
 ## SACI 0.5.7
 
 After SACI suggests improvements to a project, pick the ones you want by number: “Do 1 and 2”, “implement 1, 3” or “do the first two”. SACI implements only those items, checks the project and reports what changed. In 0.5.6 these replies were answered as chat. Before code work starts, SACI names the software-engineering expert to enable or install; after installing it, enter “do it” to rerun the task. Documentation items are now completed as Markdown edits. Project checks stop after `SACI_CHECK_SECONDS` (default 300 s), so a slow test suite no longer stops SACI from responding.
