@@ -22,6 +22,12 @@ Run `saci` in a terminal or `saci web` in a browser. After the initial download,
 
 Already using SACI? Run `saci update` or type `/update` in chat, then restart. [How update prompts work](https://runsaci.com/docs.html#updates)
 
+## SACI 0.5.9
+
+SACI 0.5.9 adds deterministic domain-aware expert routing with anti-bleed precedence, enables `router_v2`, `expert_v2` and `expert_escalate` by default, and resumes proactive expert suggestions for four experts that passed blind final-answer evaluation under the strict `n ≥ 5` rule (quoting exact numbers): **SME Tax Compliance (Simples/MEI) v2** (6/6 vs 2/6 without), **Tax Reform & Litigation v2** (5/6 vs 4/6 without), **LLM Trainers & Post-Training SMOE** (18/22 vs 15/22 without) and **Computer Science & Algorithms SMOE** (19/22 vs 18/22 without). The other 22 catalog experts stay installable without automatic suggestions until they show blind final-answer gains. Five expert packages ship updated universal domain formula cards (fixing the missing `+ safety_stock` term in Supply Chain MRP). On the untouched 116-question 0.5.8 held-back set, 0.5.9 reverses 0.5.8's 100 → 98 regression to 99 → 101 (+2).
+
+[Release notes and tests](https://github.com/PedroBSB/saci/releases/tag/v0.5.9) · [Downloads and checksums](https://github.com/PedroBSB/saci/releases/latest)
+
 ## SACI 0.5.8
 
 SACI now suggests an expert only when installing it was measured to improve SACI's own final answers, and every suggestion states the measurement. In 0.5.8 no catalog expert meets that bar yet, so SACI makes no proactive expert suggestions; experts stay installable from `/search-model` and the [Experts Marketplace](https://runsaci.com/experts.html). Seven experts were retrained (math, quantitative ops, causal models, computer science, LLM training and two finance-tax experts). SQL checks now work on Python 3.10, and mistyped workspace paths resolve inside the working folder. On the frozen 200-question offline set SACI 0.5.8 scores 192/200, the same as 0.5.6.

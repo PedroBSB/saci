@@ -3044,13 +3044,13 @@
       "pack_id": "finance",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.8",
+      "version": "0.5.9",
       "last_update": "2026-12-22",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 14155776,
-      "bytes": 20951804,
-      "file": "finance-tax-simples-smoe-v2-0.5.8.tar.gz",
+      "bytes": 20951437,
+      "file": "finance-tax-simples-smoe-v2-0.5.9.tar.gz",
       "description": "Computes Brazilian Simples Nacional brackets (Anexos I–V), effective rates, Fator R thresholds, and exact Decimal tax schedules.",
       "benchmark": "Held-back 57.9% -> 62.9% (+5.1 pp, 16 questions) · 0.5.8",
       "benchmark_score": 62.9,
@@ -3377,7 +3377,7 @@
         "smoe_bytes": 7963908,
         "basis_bytes": 15741000
       },
-      "sha256": "35c55d32db588a1ae01969881a48a426c8971b9acfe46424c571989700bdbbe8",
+      "sha256": "b1754faa1673cac51425cb45e77a366af91cde1fd4198d47c505ab1d755c8777",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -3408,6 +3408,12 @@
           "before": 0.5786,
           "after": 0.6293,
           "rows": 16
+        },
+        "final_answers": {
+          "n": 6,
+          "before": 2,
+          "after": 6,
+          "source": "0.5.9 blind end-to-end (v059_blind_100): held-back Simples Nacional questions with vs without expert"
         }
       }
     },
@@ -3790,6 +3796,12 @@
           "before": 0.5906,
           "after": 0.6573,
           "rows": 16
+        },
+        "final_answers": {
+          "n": 6,
+          "before": 4,
+          "after": 5,
+          "source": "0.5.9 blind end-to-end (v059_blind_100): held-back Reforma Tributaria questions with vs without expert"
         }
       }
     },
@@ -4885,13 +4897,13 @@
       "pack_id": "reasoning-math",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.8",
+      "version": "0.5.9",
       "last_update": "2026-12-22",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 10963416,
-      "file": "quant-ops-smoe-0.5.8.tar.gz",
+      "bytes": 10963368,
+      "file": "quant-ops-smoe-0.5.9.tar.gz",
       "description": "Exact quantitative operations: overnight intervals, weighted & moving averages, MAE, ratios, inclusion-exclusion, and percentages.",
       "benchmark": "Held-back 83.4% -> 84.8% (+1.4 pp, 12 questions) · 0.5.8",
       "benchmark_score": 84.8,
@@ -5101,7 +5113,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "1b6799c29cd9e142982bf91fcbeceaa2eacb8943fe331f8154488f07e52998b3",
+      "sha256": "dc942b17945f36f2e8f630cb717baacad6a6dab6ccfd394c5f17403a12861323",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -5249,13 +5261,13 @@
       "pack_id": "cs-ai",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.8",
+      "version": "0.5.9",
       "last_update": "2026-12-22",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11586122,
-      "file": "cs-algorithms-smoe-0.5.8.tar.gz",
+      "bytes": 11586554,
+      "file": "cs-algorithms-smoe-0.5.9.tar.gz",
       "description": "Binary/bit arithmetic, graph & tree bounds, OS paging, relational inner joins, and Python evaluation.",
       "benchmark": "Held-back 81.3% -> 87.8% (+6.6 pp, 16 questions) · 0.5.8",
       "benchmark_score": 87.8,
@@ -5394,7 +5406,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "e0cf4d6ab1b78c461f12665ab64e98691c6d6a32a0fb9f66d0acf0bdca6b78c3",
+      "sha256": "4c0cfd00791d8ef2ad357089790c8f9f917461e3a2b87b0b0a1347262cbfed03",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -5425,10 +5437,10 @@
           "rows": 16
         },
         "final_answers": {
-          "n": 0,
-          "before": 0,
-          "after": 0,
-          "source": "0.5.8 end-to-end: held-back questions SACI answered with this expert, with vs without it"
+          "n": 22,
+          "before": 18,
+          "after": 19,
+          "source": "0.5.9 blind end-to-end (0.5.8 held-back n=16 + v059_blind_100 n=6): with vs without expert"
         }
       }
     },
@@ -5443,13 +5455,13 @@
       "pack_id": "cs-ai",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.8",
+      "version": "0.5.9",
       "last_update": "2026-12-22",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11587930,
-      "file": "llm-training-smoe-0.5.8.tar.gz",
+      "bytes": 11588178,
+      "file": "llm-training-smoe-0.5.9.tar.gz",
       "description": "LoRA & Growing MoE (.smoe) parameter budgets, KV-cache sizing, batch/step schedules, DPO/GRPO/RAFT, and leakage hygiene.",
       "benchmark": "Held-back 79.4% -> 89.3% (+9.9 pp, 16 questions) · 0.5.8",
       "benchmark_score": 89.3,
@@ -5627,7 +5639,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "c043c72ffde7940cf5ad5f16d0df75067c83a5467bcbcc550784894e7923d56f",
+      "sha256": "95f02e94c33084446181cff72c80bd31739e03c1e0318bdb44a49447c93277f4",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -5658,10 +5670,10 @@
           "rows": 16
         },
         "final_answers": {
-          "n": 0,
-          "before": 0,
-          "after": 0,
-          "source": "0.5.8 end-to-end: held-back questions SACI answered with this expert, with vs without it"
+          "n": 22,
+          "before": 15,
+          "after": 18,
+          "source": "0.5.9 blind end-to-end (0.5.8 held-back n=16 + v059_blind_100 n=6): with vs without expert"
         }
       }
     },
@@ -5676,13 +5688,13 @@
       "pack_id": "supply-chain",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.6",
-      "last_update": "2026-12-20",
+      "version": "0.5.9",
+      "last_update": "2026-12-22",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11589408,
-      "file": "supply-chain-ops-smoe-0.5.6.tar.gz",
+      "bytes": 11589831,
+      "file": "supply-chain-ops-smoe-0.5.9.tar.gz",
       "description": "Reorder points (ROP), MRP net requirements, fleet dispatch capacity, cargo weight limits, on-time fill rates, and demand forecasts.",
       "benchmark": "Held-back 83.0% -> 85.7% (+2.8 pp) · 3.3 MB Q4_K_M + .sacik cards",
       "benchmark_score": 85.7,
@@ -5813,7 +5825,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "dce16a47f44182fed4f1465477c63d61c5192d652804ab6afc61de7ce620867e",
+      "sha256": "5c2526a99d4df09137be55a1a93fbe71e9bcb77de706c462a8a9c8bde6713309",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -9069,13 +9081,13 @@
       "pack_id": "finance",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.8",
+      "version": "0.5.9",
       "last_update": "2026-12-22",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 14155776,
-      "bytes": 20951804,
-      "file": "finance-tax-simples-smoe-v2-0.5.8.tar.gz",
+      "bytes": 20951437,
+      "file": "finance-tax-simples-smoe-v2-0.5.9.tar.gz",
       "description": "Computes Brazilian Simples Nacional brackets (Anexos I–V), effective rates, Fator R thresholds, and exact Decimal tax schedules.",
       "benchmark": "Held-back 57.9% -> 62.9% (+5.1 pp, 16 questions) · 0.5.8",
       "benchmark_score": 62.9,
@@ -9402,7 +9414,7 @@
         "smoe_bytes": 7963908,
         "basis_bytes": 15741000
       },
-      "sha256": "35c55d32db588a1ae01969881a48a426c8971b9acfe46424c571989700bdbbe8",
+      "sha256": "b1754faa1673cac51425cb45e77a366af91cde1fd4198d47c505ab1d755c8777",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -9433,6 +9445,12 @@
           "before": 0.5786,
           "after": 0.6293,
           "rows": 16
+        },
+        "final_answers": {
+          "n": 6,
+          "before": 2,
+          "after": 6,
+          "source": "0.5.9 blind end-to-end (v059_blind_100): held-back Simples Nacional questions with vs without expert"
         }
       }
     },
@@ -9815,6 +9833,12 @@
           "before": 0.5906,
           "after": 0.6573,
           "rows": 16
+        },
+        "final_answers": {
+          "n": 6,
+          "before": 4,
+          "after": 5,
+          "source": "0.5.9 blind end-to-end (v059_blind_100): held-back Reforma Tributaria questions with vs without expert"
         }
       }
     },
@@ -10910,13 +10934,13 @@
       "pack_id": "reasoning-math",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.8",
+      "version": "0.5.9",
       "last_update": "2026-12-22",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 10963416,
-      "file": "quant-ops-smoe-0.5.8.tar.gz",
+      "bytes": 10963368,
+      "file": "quant-ops-smoe-0.5.9.tar.gz",
       "description": "Exact quantitative operations: overnight intervals, weighted & moving averages, MAE, ratios, inclusion-exclusion, and percentages.",
       "benchmark": "Held-back 83.4% -> 84.8% (+1.4 pp, 12 questions) · 0.5.8",
       "benchmark_score": 84.8,
@@ -11126,7 +11150,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "1b6799c29cd9e142982bf91fcbeceaa2eacb8943fe331f8154488f07e52998b3",
+      "sha256": "dc942b17945f36f2e8f630cb717baacad6a6dab6ccfd394c5f17403a12861323",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -11274,13 +11298,13 @@
       "pack_id": "cs-ai",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.8",
+      "version": "0.5.9",
       "last_update": "2026-12-22",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11586122,
-      "file": "cs-algorithms-smoe-0.5.8.tar.gz",
+      "bytes": 11586554,
+      "file": "cs-algorithms-smoe-0.5.9.tar.gz",
       "description": "Binary/bit arithmetic, graph & tree bounds, OS paging, relational inner joins, and Python evaluation.",
       "benchmark": "Held-back 81.3% -> 87.8% (+6.6 pp, 16 questions) · 0.5.8",
       "benchmark_score": 87.8,
@@ -11419,7 +11443,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "e0cf4d6ab1b78c461f12665ab64e98691c6d6a32a0fb9f66d0acf0bdca6b78c3",
+      "sha256": "4c0cfd00791d8ef2ad357089790c8f9f917461e3a2b87b0b0a1347262cbfed03",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -11450,10 +11474,10 @@
           "rows": 16
         },
         "final_answers": {
-          "n": 0,
-          "before": 0,
-          "after": 0,
-          "source": "0.5.8 end-to-end: held-back questions SACI answered with this expert, with vs without it"
+          "n": 22,
+          "before": 18,
+          "after": 19,
+          "source": "0.5.9 blind end-to-end (0.5.8 held-back n=16 + v059_blind_100 n=6): with vs without expert"
         }
       }
     },
@@ -11468,13 +11492,13 @@
       "pack_id": "cs-ai",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.8",
+      "version": "0.5.9",
       "last_update": "2026-12-22",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11587930,
-      "file": "llm-training-smoe-0.5.8.tar.gz",
+      "bytes": 11588178,
+      "file": "llm-training-smoe-0.5.9.tar.gz",
       "description": "LoRA & Growing MoE (.smoe) parameter budgets, KV-cache sizing, batch/step schedules, DPO/GRPO/RAFT, and leakage hygiene.",
       "benchmark": "Held-back 79.4% -> 89.3% (+9.9 pp, 16 questions) · 0.5.8",
       "benchmark_score": 89.3,
@@ -11652,7 +11676,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "c043c72ffde7940cf5ad5f16d0df75067c83a5467bcbcc550784894e7923d56f",
+      "sha256": "95f02e94c33084446181cff72c80bd31739e03c1e0318bdb44a49447c93277f4",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -11683,10 +11707,10 @@
           "rows": 16
         },
         "final_answers": {
-          "n": 0,
-          "before": 0,
-          "after": 0,
-          "source": "0.5.8 end-to-end: held-back questions SACI answered with this expert, with vs without it"
+          "n": 22,
+          "before": 15,
+          "after": 18,
+          "source": "0.5.9 blind end-to-end (0.5.8 held-back n=16 + v059_blind_100 n=6): with vs without expert"
         }
       }
     },
@@ -11701,13 +11725,13 @@
       "pack_id": "supply-chain",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.6",
-      "last_update": "2026-12-20",
+      "version": "0.5.9",
+      "last_update": "2026-12-22",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11589408,
-      "file": "supply-chain-ops-smoe-0.5.6.tar.gz",
+      "bytes": 11589831,
+      "file": "supply-chain-ops-smoe-0.5.9.tar.gz",
       "description": "Reorder points (ROP), MRP net requirements, fleet dispatch capacity, cargo weight limits, on-time fill rates, and demand forecasts.",
       "benchmark": "Held-back 83.0% -> 85.7% (+2.8 pp) · 3.3 MB Q4_K_M + .sacik cards",
       "benchmark_score": 85.7,
@@ -11838,7 +11862,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "dce16a47f44182fed4f1465477c63d61c5192d652804ab6afc61de7ce620867e",
+      "sha256": "5c2526a99d4df09137be55a1a93fbe71e9bcb77de706c462a8a9c8bde6713309",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [

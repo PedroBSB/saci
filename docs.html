@@ -118,7 +118,7 @@
   <p class="lead"><a href="#start">Install SACI</a>, <a href="#ask">ask your first question</a> or <a href="#plugins">connect your editor</a>.</p>
 </div>
 <div class="layout">
-  <aside class="toc"><a href="#goal">What SACI is</a><a href="#who">Who it is for</a><a href="#scenarios">Business scenarios</a><a href="#start">Getting started</a><a href="#release-0-5-8">What’s new</a><a href="#marketplace">Expert packs</a><a href="#causal-semantics">Causal Semantics</a><a href="#plugins">Plugins</a><a href="#usb">USB and mobile</a><a href="#ways">Three ways to use it</a><a href="#ask">Ask questions</a><a href="#research">Research mode</a><a href="#harness">Agent harness</a><a href="#docs">Work with documents</a><a href="#tasks">Get tasks done</a><a href="#teach">Teach and correct</a><a href="#share">Keep and share what it learned</a><a href="#tools">Connect other tools</a><a href="#models">Parameter counts</a><a href="#web">The browser chat</a><a href="#privacy">Privacy: what stays and what leaves</a><a href="#ref">Command reference</a><a href="#limits">Limits to keep in mind</a><a href="#help">Troubleshooting</a></aside>
+  <aside class="toc"><a href="#goal">What SACI is</a><a href="#who">Who it is for</a><a href="#scenarios">Business scenarios</a><a href="#start">Getting started</a><a href="#release-0-5-9">What’s new</a><a href="#marketplace">Expert packs</a><a href="#causal-semantics">Causal Semantics</a><a href="#plugins">Plugins</a><a href="#usb">USB and mobile</a><a href="#ways">Three ways to use it</a><a href="#ask">Ask questions</a><a href="#research">Research mode</a><a href="#harness">Agent harness</a><a href="#docs">Work with documents</a><a href="#tasks">Get tasks done</a><a href="#teach">Teach and correct</a><a href="#share">Keep and share what it learned</a><a href="#tools">Connect other tools</a><a href="#models">Parameter counts</a><a href="#web">The browser chat</a><a href="#privacy">Privacy: what stays and what leaves</a><a href="#ref">Command reference</a><a href="#limits">Limits to keep in mind</a><a href="#help">Troubleshooting</a></aside>
   <main class="doc"><section id="goal"><h2>What SACI is</h2>
 <p class="lead">SACI works on your computer. Ask a question, attach a document or describe the project you want it to complete. For example, ask it to check a sales file, total the orders by customer and save a report.</p>
 <p>You can work offline after installation. Online tools and external services are optional. <a href="#privacy">Check what leaves your device</a>.</p></section><section id="who"><h2>Who it is for</h2>
@@ -158,7 +158,7 @@ saci do &quot;Read the notes in client-acme and write open-actions.md with one l
 <h3>What you need</h3>
 <p>A computer with 8 GB of memory or more and about 6 GB of free disk space during installation. SACI runs on Macs (Apple Silicon and Intel), Linux (x86_64 and arm64), Windows 10 or 11, and Android phones through the Termux app.</p>
 <h3>Install</h3>
-<p>The standard installer downloads the latest published version. Open a terminal (PowerShell on Windows) and run the command for your system. <a href="https://github.com/PedroBSB/saci/releases/tag/v0.5.8">SACI 0.5.8 release notes and downloads</a>.</p>
+<p>The standard installer downloads the latest published version. Open a terminal (PowerShell on Windows) and run the command for your system. <a href="https://github.com/PedroBSB/saci/releases/tag/v0.5.9">SACI 0.5.9 release notes and downloads</a>.</p>
 <p class="os">macOS, Linux and Android (Termux)</p>
 <pre><code>curl -fsSL https://raw.githubusercontent.com/PedroBSB/saci/main/install/install.sh | sh</code></pre>
 <p class="os">Windows (PowerShell)</p>
@@ -182,8 +182,15 @@ saci do &quot;Read the notes in client-acme and write open-actions.md with one l
 <h3>Check the installation</h3>
 <pre><code>saci doctor</code></pre>
 <p>This prints the version, where SACI keeps its files, which model is installed and whether it is ready.</p></section>
-<section id="release-0-5-8">
-<h2>What’s new in SACI 0.5.8</h2>
+<section id="release-0-5-9">
+<h2>What’s new in SACI 0.5.9</h2>
+<h3>Blind-verified expert recommendations resume for four experts</h3>
+<p>Keeping the strict 0.5.8 evidence rule intact (at least 5 held-back questions with a measurable final-answer gain, quoting the exact numbers), SACI 0.5.9 introduces deterministic domain-aware routing with anti-bleed precedence and enables <code>router_v2</code>, <code>expert_v2</code>, and <code>expert_escalate</code> by default. Four experts passed blind final-answer evaluation and now trigger automatic suggestions across <code>saci ask</code>, <code>saci do</code>, and chat: <strong>SME Tax Compliance (Simples/MEI) v2</strong> (6/6 vs 2/6 without), <strong>Tax Reform &amp; Litigation v2</strong> (5/6 vs 4/6 without), <strong>LLM Trainers &amp; Post-Training SMOE</strong> (18/22 vs 15/22 without), and <strong>Computer Science &amp; Algorithms SMOE</strong> (19/22 vs 18/22 without). The other 22 catalog experts stay installable from <code>/search-model</code> and the <a href="experts.html">Experts Marketplace</a> without automatic suggestions until they show blind final-answer gains.</p>
+<h3>Cleaner routing, CLI execution and five updated expert packages</h3>
+<p>Domain routing hits 97/100 exact (99/100 same-field) on 100 unseen blind tasks with zero non-technical false positives on everyday prompts, and never falls back to suggesting a weaker secondary expert once the best-matching expert is already installed. Five expert packages (<code>supply-chain-ops-smoe</code>, <code>cs-algorithms-smoe</code>, <code>quant-ops-smoe</code>, <code>llm-training-smoe</code>, and <code>finance-tax-simples-smoe-v2</code>) ship updated universal domain formula cards (fixing the missing <code>+ safety_stock</code> term in Supply Chain MRP) while preserving all trained <code>.smoe</code> weights and latent bases bit-for-bit. Exact-arithmetic checks now support <code>sqrt</code>/logarithms and Portuguese math wording, brief mode normalizes option-letter answers, and file-name extraction ignores prose backticks.</p>
+<h3 id="release-checks">What we tested in 0.5.9</h3>
+<p>On the untouched 116-question 0.5.8 held-back set, 0.5.9 reversed 0.5.8’s 100 &rarr; 98 regression to <strong>99 &rarr; 101 (+2, +3 better / -1 worse)</strong>. On a completely fresh 100-task blind suite across all 11 fields, blind domain <code>ask</code> accuracy rose from <strong>35/46 (76.1%) to 43/46 (93.5%)</strong> (+8), while multi-step blind <code>saci do</code> projects stayed flat/negative (31/54 &rarr; 26/54), confirming why those 22 experts remain unrecommended. <a href="https://github.com/PedroBSB/saci/releases/tag/v0.5.9">Read the release notes</a>.</p>
+<h3 id="release-0-5-8">Strict expert suggestion rule (from 0.5.8)</h3>
 <h3>Expert suggestions only when they measurably improve answers</h3>
 <p>SACI now suggests installing or enabling an expert only when installing it was measured to improve SACI’s own final answers: on at least 5 held-back questions that SACI answered with the expert, it got more right than without it. Each suggestion states the measurement. The rule covers every place SACI suggests an expert, including the recommendation before it changes project code. If you name an expert yourself (“Use expert X …”), SACI still uses it.</p>
 <p>In 0.5.8 no catalog expert meets the rule yet, so SACI makes no proactive expert suggestions. In an end-to-end test on 116 held-back questions, SACI answered 100 correctly without its Growing MoE experts and 98 with them; only 4 answers changed. The experts improve the model’s token-level predictions, but SACI’s exact-arithmetic engine and answer checks already settle most short answers. Experts stay installable from <code>/search-model</code> and the <a href="experts.html">Experts Marketplace</a>.</p>
@@ -191,7 +198,7 @@ saci do &quot;Read the notes in client-acme and write open-actions.md with one l
 <p>Math Reasoning, Quantitative Ops, Causal Models &amp; Inference, Computer Science &amp; Algorithms, LLM Trainers &amp; Post-Training, SME Tax Simples and Tax Reform &amp; Litigation were retrained from more verified data, new question types or full-length training, and each beat its previous version on held-back accuracy and held-back data bits. Quantitative Ops uses a description-length weight prior that cuts its download by 20%.</p>
 <h3>Fixes</h3>
 <p>SQL checks no longer reject correct answers on Python 3.10, and a workspace path the model copies with a typo now resolves inside the working folder.</p>
-<h3 id="release-checks">What we tested in 0.5.8</h3>
+<h3 id="release-checks-0-5-8">What we tested in 0.5.8</h3>
 <p>On the frozen 200-question offline set from 0.5.6, the 0.5.8 worker scored 192/200 with either the 0.5.6 or the 0.5.8 experts, the same as 0.5.6, and no answer changed between expert versions. <a href="https://github.com/PedroBSB/saci/releases/tag/v0.5.8">Read the release notes</a>.</p>
 <h3 id="release-0-5-7">Do 1 and 2 (from 0.5.7)</h3>
 <h3>“Do 1 and 2” starts the work</h3>
@@ -234,6 +241,7 @@ saci expert grow</code></pre>
 <p>SACI can reuse supported standalone answers on later turns and queue independently verified consensus solutions for local Growing MoE distillation (<code>/experts grow</code>). You can correct a result with <code>/teach</code>. If an agent fails, SACI answers locally. Incomplete rounds and unresolved disagreements do not become corrections. Set <code>SACI_NO_LEARNING=1</code> to disable automatic learning.</p>
 <h3>Release history</h3>
 <ul class="release-history">
+<li id="release-0-5-8-hist"><a href="https://github.com/PedroBSB/saci/releases/tag/v0.5.8">0.5.8</a> required measured final-answer gains before suggesting experts, updated seven experts and fixed Python 3.10 SQL checks.</li>
 <li id="release-0-5-7-hist"><a href="https://github.com/PedroBSB/saci/releases/tag/v0.5.7">0.5.7</a> made “Do 1 and 2” start the work, recommended experts before code tasks and time-limited project checks.</li>
 <li id="release-0-5-6-hist"><a href="https://github.com/PedroBSB/saci/releases/tag/v0.5.6">0.5.6</a> added seven Growing MoE experts, a verified math engine and 96% accuracy on 200 fresh offline questions.</li>
 <li id="release-0-5-5-hist"><a href="https://github.com/PedroBSB/saci/releases/tag/v0.5.5">0.5.5</a> added conversation recovery (<code>--continue</code>), offline procedure reuse, diagnostic trace controls and documented offline evaluation limits (87.5% on 200 questions).</li>
