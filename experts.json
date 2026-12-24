@@ -1,6 +1,6 @@
 {
   "format": "saci-marketplace/1",
-  "updated": "2026-12-22",
+  "updated": "2026-12-24",
   "marketplace_url": "https://runsaci.com/experts.html",
   "github_repo": "PedroBSB/saci",
   "categories": [
@@ -3044,16 +3044,16 @@
       "pack_id": "finance",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.9",
-      "last_update": "2026-12-22",
+      "version": "0.5.10",
+      "last_update": "2026-12-23",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 14155776,
-      "bytes": 20951437,
-      "file": "finance-tax-simples-smoe-v2-0.5.9.tar.gz",
-      "description": "Computes Brazilian Simples Nacional brackets (Anexos I–V), effective rates, Fator R thresholds, and exact Decimal tax schedules.",
-      "benchmark": "Held-back 57.9% -> 62.9% (+5.1 pp, 16 questions) · 0.5.8",
-      "benchmark_score": 62.9,
+      "bytes": 20951481,
+      "file": "finance-tax-simples-smoe-v2-0.5.10.tar.gz",
+      "description": "Computes Brazilian Simples Nacional brackets (Anexos I–V), effective rates, Fator R thresholds, and exact Decimal tax schedules. MEI limits by year; IRPJ and CSLL under lucro presumido.",
+      "benchmark": "55 of 60 questions right with this expert, 22 without · 0.5.10",
+      "benchmark_score": 91.7,
       "usb_ready": true,
       "tags": [
         "accounting",
@@ -3368,7 +3368,25 @@
           "t": 0.0093,
           "small": -0.0093,
           "todo": 0.0091
-        }
+        },
+        "subjects": [
+          "boleto do das",
+          "como mei",
+          "guia do das",
+          "limite do mei",
+          "lucro presumido",
+          "mei limit",
+          "mei revenue",
+          "pagar de das",
+          "presumed profit",
+          "sair do mei",
+          "simples nacional",
+          "sou mei",
+          "teto do mei",
+          "um das de",
+          "valor do das",
+          "virar mei"
+        ]
       },
       "evaluation": {
         "passed": true,
@@ -3377,7 +3395,7 @@
         "smoe_bytes": 7963908,
         "basis_bytes": 15741000
       },
-      "sha256": "b1754faa1673cac51425cb45e77a366af91cde1fd4198d47c505ab1d755c8777",
+      "sha256": "30f3ef70be66fb724b5362c7ebcf7f53026e335b39a4a3f95f5bb47c0bfeec68",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -3410,10 +3428,12 @@
           "rows": 16
         },
         "final_answers": {
-          "n": 6,
-          "before": 2,
-          "after": 6,
-          "source": "0.5.9 blind end-to-end (v059_blind_100): held-back Simples Nacional questions with vs without expert"
+          "n": 60,
+          "before": 22,
+          "after": 55,
+          "better": 34,
+          "worse": 1,
+          "source": "0.5.10 test of 2026-12-24: the same questions with and without this expert"
         }
       }
     },
@@ -3428,16 +3448,16 @@
       "pack_id": "finance",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.8",
-      "last_update": "2026-12-22",
+      "version": "0.5.10",
+      "last_update": "2026-12-23",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 31457280,
-      "bytes": 38883330,
-      "file": "finance-tax-reforma-smoe-v2-0.5.8.tar.gz",
-      "description": "Models Brazilian Tax Reform (LC 214/2025) IBS/CBS transition schedules, non-cumulative credits, split-payment rules, and comparative scenarios.",
-      "benchmark": "Held-back 59.1% -> 65.7% (+6.7 pp, 16 questions) · 0.5.8",
-      "benchmark_score": 65.7,
+      "bytes": 38883649,
+      "file": "finance-tax-reforma-smoe-v2-0.5.10.tar.gz",
+      "description": "Models Brazilian Tax Reform (LC 214/2025) IBS/CBS transition schedules, non-cumulative credits, split-payment rules, and comparative scenarios. Year-by-year transition calendar and IBS/CBS credits.",
+      "benchmark": "51 of 58 questions right with this expert, 35 without · 0.5.10",
+      "benchmark_score": 87.9,
       "usb_ready": true,
       "tags": [
         "cbs",
@@ -3752,7 +3772,23 @@
           "decis": 0.0051,
           "mesmo": 0.005,
           "cancelamento": 0.0046
-        }
+        },
+        "subjects": [
+          "crédito de cbs",
+          "crédito de ibs",
+          "fim do icms",
+          "icms acaba",
+          "imposto seletivo",
+          "iss acaba",
+          "iva dual",
+          "novo imposto",
+          "pis and cofins",
+          "pis e cofins",
+          "pis/cofins",
+          "reforma tributária",
+          "split payment",
+          "tax reform"
+        ]
       },
       "evaluation": {
         "passed": true,
@@ -3761,7 +3797,7 @@
         "smoe_bytes": 17696428,
         "basis_bytes": 26234968
       },
-      "sha256": "654c2c8d15e36237c766123ceacd2962eec7bd95a0f33f9c6ae284b252fa3f3d",
+      "sha256": "54148a61dabeaf256697d64afcc24bcd43e99401a4d656a370c6b007309f7bb0",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -3798,10 +3834,12 @@
           "rows": 16
         },
         "final_answers": {
-          "n": 6,
-          "before": 4,
-          "after": 5,
-          "source": "0.5.9 blind end-to-end (v059_blind_100): held-back Reforma Tributaria questions with vs without expert"
+          "n": 58,
+          "before": 35,
+          "after": 51,
+          "better": 19,
+          "worse": 3,
+          "source": "0.5.10 test of 2026-12-24: the same questions with and without this expert"
         }
       }
     },
@@ -3816,16 +3854,16 @@
       "pack_id": "legal-hr",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.4.0",
-      "last_update": "2026-12-17",
+      "version": "0.5.10",
+      "last_update": "2026-12-23",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 16456723,
-      "file": "hr-policy-intro-smoe-v2-0.4.0.tar.gz",
-      "description": "Drafts and audits HR handbooks, PTO/onboarding/offboarding policies, and workplace compliance checklists with consistent structure.",
-      "benchmark": "10/10 blind Legal & HR (100%) · 12/12 live Legal & HR (100%) · 3.3 MB Q4_K_M",
-      "benchmark_score": 100.0,
+      "bytes": 16457389,
+      "file": "hr-policy-intro-smoe-v2-0.5.10.tar.gz",
+      "description": "Drafts and audits HR handbooks, PTO/onboarding/offboarding policies, and workplace compliance checklists with consistent structure. Brazilian CLT: vacation, 13th salary, overtime, FGTS, notice and dismissal.",
+      "benchmark": "39 of 56 questions right with this expert, 4 without · 0.5.10",
+      "benchmark_score": 69.6,
       "usb_ready": true,
       "tags": [
         "handbook",
@@ -3959,8 +3997,44 @@
           "file": -0.0071,
           "simple": -0.0039,
           "10": -0.0032,
-          "int": 0.0028
-        }
+          "int": 0.0028,
+          "clt": 3.2,
+          "fgts": 3.2,
+          "13": 1.6,
+          "rias": 3.2,
+          "extra": 1.6,
+          "extras": 1.6,
+          "sal": 1.2,
+          "rio": 0.8
+        },
+        "subjects": [
+          "13o salário",
+          "13º salário",
+          "acerto da demissão",
+          "adicional de férias",
+          "aviso prévio",
+          "carteira assinada",
+          "décimo terceiro",
+          "fui demitida",
+          "fui demitido",
+          "férias proporcionais",
+          "férias vencidas",
+          "hora extra",
+          "horas extras",
+          "meu 13º",
+          "meu fgts",
+          "minha rescisão",
+          "multa do fgts",
+          "pedi demissão",
+          "pedir demissão",
+          "pela clt",
+          "receber de férias",
+          "recebo de férias",
+          "rescisão trabalhista",
+          "sem justa causa",
+          "um terço de férias",
+          "vender férias"
+        ]
       },
       "evaluation": {
         "passed": true,
@@ -3969,7 +4043,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 15741016
       },
-      "sha256": "fcaafe5b87b5c3fde74e0a75a00255aeaf6d5be040824846a11fc0c42266d213",
+      "sha256": "4317754a9c89a974f30027657fd19f2485608125e57a4e2b9bd5b142a75cf5f7",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -3998,6 +4072,14 @@
           "before": 0.75,
           "after": 0.9062,
           "rows": 1
+        },
+        "final_answers": {
+          "n": 56,
+          "before": 4,
+          "after": 39,
+          "better": 35,
+          "worse": 0,
+          "source": "0.5.10 test of 2026-12-24: the same questions with and without this expert"
         }
       }
     },
@@ -4012,16 +4094,16 @@
       "pack_id": "legal-hr",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.4.0",
-      "last_update": "2026-12-17",
+      "version": "0.5.10",
+      "last_update": "2026-12-23",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 14155776,
-      "bytes": 25360207,
-      "file": "contract-review-smoe-v2-0.4.0.tar.gz",
-      "description": "Reviews NDAs, MSAs, SLAs, and DPAs to flag liability caps, renewal traps, indemnification gaps, and redline clauses accurately.",
-      "benchmark": "10/10 blind Legal & HR (100%) · 12/12 live Legal & HR (100%) · 8.0 MB Q4_K_M",
-      "benchmark_score": 100.0,
+      "bytes": 25360623,
+      "file": "contract-review-smoe-v2-0.5.10.tar.gz",
+      "description": "Reviews NDAs, MSAs, SLAs, and DPAs to flag liability caps, renewal traps, indemnification gaps, and redline clauses accurately. Late payment: penalty and pro rata interest.",
+      "benchmark": "17 of 24 questions right with this expert, 11 without · 0.5.10",
+      "benchmark_score": 70.8,
       "usb_ready": true,
       "tags": [
         "contracts",
@@ -4169,7 +4251,29 @@
           "short": -0.0012,
           "mean": -0.0005,
           "number": -0.0004
-        }
+        },
+        "subjects": [
+          "aluguel atrasado",
+          "boleto atrasado",
+          "cláusula de",
+          "cláusulas do contrato",
+          "daily interest",
+          "juros de mora",
+          "juros por atraso",
+          "late fee",
+          "late payment",
+          "late payment fee",
+          "late penalty",
+          "multa de mora",
+          "multa por atraso",
+          "non-disclosure agreement",
+          "overdue invoice",
+          "overdue payment",
+          "pagamento atrasado",
+          "pro rata die",
+          "review this contract",
+          "review this nda"
+        ]
       },
       "evaluation": {
         "passed": true,
@@ -4178,7 +4282,7 @@
         "smoe_bytes": 7963908,
         "basis_bytes": 20987992
       },
-      "sha256": "1c39cae06bc628dca101253c53cdaf05c09688e239049d812dea2ba05bc032ac",
+      "sha256": "2be34b5dfbf88eef84f859a9ce427c284b36682d7c9c6ac0ae56f1ce78a312d2",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -4209,6 +4313,14 @@
           "before": 0.8824,
           "after": 0.9412,
           "rows": 1
+        },
+        "final_answers": {
+          "n": 24,
+          "before": 11,
+          "after": 17,
+          "better": 6,
+          "worse": 0,
+          "source": "0.5.10 test of 2026-12-24: the same questions with and without this expert"
         }
       }
     },
@@ -4223,16 +4335,16 @@
       "pack_id": "legal-hr",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.4.0",
-      "last_update": "2026-12-17",
+      "version": "0.5.10",
+      "last_update": "2026-12-23",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 31457280,
-      "bytes": 38925708,
-      "file": "compliance-audit-advanced-smoe-v2-0.4.0.tar.gz",
-      "description": "Performs multi-document SOC 2, ISO 27001, GDPR/LGPD gap assessments, evidence mappings, and prioritized remediation plans.",
-      "benchmark": "10/10 blind Legal & HR (100%) · 12/12 live Legal & HR (100%) · 17.7 MB Q4_K_M",
-      "benchmark_score": 100.0,
+      "bytes": 38925805,
+      "file": "compliance-audit-advanced-smoe-v2-0.5.10.tar.gz",
+      "description": "Performs multi-document SOC 2, ISO 27001, GDPR/LGPD gap assessments, evidence mappings, and prioritized remediation plans. LGPD and GDPR deadlines and maximum fines.",
+      "benchmark": "21 of 24 questions right with this expert, 1 without · 0.5.10",
+      "benchmark_score": 87.5,
       "usb_ready": true,
       "tags": [
         "audit",
@@ -4364,7 +4476,21 @@
           "es": -0.0139,
           "tribut": -0.0115,
           "after": -0.009
-        }
+        },
+        "subjects": [
+          "avisar a anpd",
+          "comunicar a anpd",
+          "dados vazados",
+          "data breach",
+          "gdpr fine",
+          "lgpd fine",
+          "multa da lgpd",
+          "pela lgpd",
+          "personal data leak",
+          "segundo a lgpd",
+          "under the gdpr",
+          "vazamento de dados"
+        ]
       },
       "evaluation": {
         "passed": true,
@@ -4373,7 +4499,7 @@
         "smoe_bytes": 17696428,
         "basis_bytes": 26234968
       },
-      "sha256": "eef98459ebd8d39dfda01e102dc42d9e1a1e52de493f807d7f4249b60346a3b4",
+      "sha256": "3ac6d7eae7dff1c8517723d2a491ae96d3835071848cfdc33ce34b0183049c60",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -4408,6 +4534,14 @@
           "before": 0.75,
           "after": 0.875,
           "rows": 1
+        },
+        "final_answers": {
+          "n": 24,
+          "before": 1,
+          "after": 21,
+          "better": 20,
+          "worse": 0,
+          "source": "0.5.10 test of 2026-12-24: the same questions with and without this expert"
         }
       }
     },
@@ -4897,16 +5031,16 @@
       "pack_id": "reasoning-math",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.9",
-      "last_update": "2026-12-22",
+      "version": "0.5.10",
+      "last_update": "2026-12-23",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 10963368,
-      "file": "quant-ops-smoe-0.5.9.tar.gz",
-      "description": "Exact quantitative operations: overnight intervals, weighted & moving averages, MAE, ratios, inclusion-exclusion, and percentages.",
-      "benchmark": "Held-back 83.4% -> 84.8% (+1.4 pp, 12 questions) · 0.5.8",
-      "benchmark_score": 84.8,
+      "bytes": 10963212,
+      "file": "quant-ops-smoe-0.5.10.tar.gz",
+      "description": "Exact quantitative operations: overnight intervals, weighted & moving averages, MAE, ratios, inclusion-exclusion, and percentages. Real return after inflation; NPV with payments as negative flows.",
+      "benchmark": "35 of 38 questions right with this expert, 29 without · 0.5.10",
+      "benchmark_score": 92.1,
       "usb_ready": true,
       "tags": [
         "quantitative",
@@ -5103,8 +5237,43 @@
           "summary": -0.0117,
           "now": -0.0072,
           "91": 0.0072,
-          "bitcoin": -0.0051
-        }
+          "bitcoin": -0.0051,
+          "loan": 2.6,
+          "mortgage": 2.6,
+          "monthly": 1.2,
+          "payment": 1.0,
+          "deposit": 1.4,
+          "deposits": 1.4,
+          "invested": 1.4,
+          "interest": 1.4,
+          "compounded": 1.6
+        },
+        "subjects": [
+          "after inflation",
+          "break even",
+          "break-even",
+          "cash flows",
+          "compound annual growth",
+          "covers all costs",
+          "descontada a inflação",
+          "descontando a inflação",
+          "fluxo de caixa",
+          "fluxos de caixa",
+          "ganho real",
+          "inflation was",
+          "mean absolute error",
+          "média ponderada",
+          "poder de compra",
+          "ponto de equilíbrio",
+          "present value",
+          "purchasing power",
+          "real gain",
+          "real return",
+          "rendimento real",
+          "retorno real",
+          "valor presente",
+          "weighted average"
+        ]
       },
       "evaluation": {
         "passed": true,
@@ -5113,7 +5282,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "dc942b17945f36f2e8f630cb717baacad6a6dab6ccfd394c5f17403a12861323",
+      "sha256": "482bd804164de2c9b4f09ef1fa6f4693bbf097ac5cb0f8ee1e8db53431a9e599",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -5144,10 +5313,12 @@
           "rows": 12
         },
         "final_answers": {
-          "n": 0,
-          "before": 0,
-          "after": 0,
-          "source": "0.5.8 end-to-end: held-back questions SACI answered with this expert, with vs without it"
+          "n": 38,
+          "before": 29,
+          "after": 35,
+          "better": 6,
+          "worse": 0,
+          "source": "0.5.10 test of 2026-12-24: the same questions with and without this expert"
         }
       }
     },
@@ -5455,16 +5626,16 @@
       "pack_id": "cs-ai",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.9",
-      "last_update": "2026-12-22",
+      "version": "0.5.10",
+      "last_update": "2026-12-23",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11588178,
-      "file": "llm-training-smoe-0.5.9.tar.gz",
-      "description": "LoRA & Growing MoE (.smoe) parameter budgets, KV-cache sizing, batch/step schedules, DPO/GRPO/RAFT, and leakage hygiene.",
-      "benchmark": "Held-back 79.4% -> 89.3% (+9.9 pp, 16 questions) · 0.5.8",
-      "benchmark_score": 89.3,
+      "bytes": 11588425,
+      "file": "llm-training-smoe-0.5.10.tar.gz",
+      "description": "LoRA & Growing MoE (.smoe) parameter budgets, KV-cache sizing, batch/step schedules, DPO/GRPO/RAFT, and leakage hygiene. Training compute, time and cost; size of quantized and mixture-of-experts models.",
+      "benchmark": "43 of 49 questions right with this expert, 27 without · 0.5.10",
+      "benchmark_score": 87.8,
       "usb_ready": true,
       "tags": [
         "llm",
@@ -5530,7 +5701,7 @@
           "trainable": 0.2993,
           "adapter": 0.2993,
           "rank": 0.2993,
-          "gpus": 0.2032,
+          "gpus": 1.4,
           "m": -0.2007,
           "explain": -0.1994,
           "csv": -0.1932,
@@ -5575,7 +5746,7 @@
           "examples": 0.1079,
           "during": 0.1002,
           "bytes": 0.0931,
-          "weight": 0.089,
+          "weight": 1.0,
           "email": -0.0813,
           "total": -0.0804,
           "256": 0.0765,
@@ -5629,8 +5800,54 @@
           "sheet": -0.0061,
           "384": 0.0052,
           "example": -0.0023,
-          "_op": 0.0023
-        }
+          "_op": 0.0023,
+          "flops": 2.6,
+          "gpu": 1.4,
+          "tokens": 1.2,
+          "utilization": 1.6,
+          "quantized": 2.6,
+          "bits": 1.0,
+          "weights": 1.0,
+          "experts": 1.6,
+          "active": 1.0
+        },
+        "subjects": [
+          "13b model",
+          "70b model",
+          "7b model",
+          "8b model",
+          "bilhões de parâmetros",
+          "billion parameters",
+          "em 4 bits",
+          "em 8 bits",
+          "embedding matrix",
+          "fine-tune a model",
+          "fine-tuning a model",
+          "gpu hours",
+          "gpu-hour",
+          "horas de gpu",
+          "in 4-bit",
+          "in 8-bit",
+          "kv cache",
+          "language model",
+          "learning rate",
+          "llm training",
+          "mixture of experts",
+          "mixture-of-experts",
+          "modelo de 70b",
+          "modelo de 7b",
+          "modelo de 8b",
+          "modelo de linguagem",
+          "modelo quantizado",
+          "output tokens",
+          "prompt tokens",
+          "quantization",
+          "quantização",
+          "quantized model",
+          "taxa de aprendizado",
+          "trainable parameters",
+          "training tokens"
+        ]
       },
       "evaluation": {
         "passed": true,
@@ -5639,7 +5856,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "95f02e94c33084446181cff72c80bd31739e03c1e0318bdb44a49447c93277f4",
+      "sha256": "fe174eeffa780dabefd972102d26c1781da209a39cb10f28be37a2d727283e22",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -5670,10 +5887,12 @@
           "rows": 16
         },
         "final_answers": {
-          "n": 22,
-          "before": 15,
-          "after": 18,
-          "source": "0.5.9 blind end-to-end (0.5.8 held-back n=16 + v059_blind_100 n=6): with vs without expert"
+          "n": 49,
+          "before": 27,
+          "after": 43,
+          "better": 17,
+          "worse": 1,
+          "source": "0.5.10 test of 2026-12-24: the same questions with and without this expert"
         }
       }
     },
@@ -5688,16 +5907,16 @@
       "pack_id": "supply-chain",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.9",
-      "last_update": "2026-12-22",
+      "version": "0.5.10",
+      "last_update": "2026-12-23",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11589831,
-      "file": "supply-chain-ops-smoe-0.5.9.tar.gz",
-      "description": "Reorder points (ROP), MRP net requirements, fleet dispatch capacity, cargo weight limits, on-time fill rates, and demand forecasts.",
-      "benchmark": "Held-back 83.0% -> 85.7% (+2.8 pp) · 3.3 MB Q4_K_M + .sacik cards",
-      "benchmark_score": 85.7,
+      "bytes": 11589933,
+      "file": "supply-chain-ops-smoe-0.5.10.tar.gz",
+      "description": "Reorder points (ROP), MRP net requirements, fleet dispatch capacity, cargo weight limits, on-time fill rates, and demand forecasts. Production lots, inventory cost and safety stock with variable lead time.",
+      "benchmark": "17 of 24 questions right with this expert, 8 without · 0.5.10",
+      "benchmark_score": 70.8,
       "usb_ready": true,
       "tags": [
         "supply-chain",
@@ -5816,7 +6035,32 @@
           "help": -0.0063,
           "table": -0.0054,
           "tell": -0.0015
-        }
+        },
+        "subjects": [
+          "custo de estoque",
+          "estoque de segurança",
+          "estoque mínimo",
+          "holding cost",
+          "how many pallets",
+          "how many trucks",
+          "inventory cost",
+          "lote de compra",
+          "lote de produção",
+          "lote econômico",
+          "order quantity",
+          "ponto de pedido",
+          "production lot",
+          "quantos caminhões",
+          "quantos paletes",
+          "quantos pallets",
+          "reorder point",
+          "repor estoque",
+          "repor o estoque",
+          "safety stock",
+          "should i reorder",
+          "supplier lead time",
+          "when to reorder"
+        ]
       },
       "evaluation": {
         "passed": true,
@@ -5825,7 +6069,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "5c2526a99d4df09137be55a1a93fbe71e9bcb77de706c462a8a9c8bde6713309",
+      "sha256": "458f12b5d06b0bf9f3be6b7a52bdbbdbf1804d02d9022570badabea868902216",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -5856,10 +6100,12 @@
           "rows": 12
         },
         "final_answers": {
-          "n": 8,
-          "before": 7,
-          "after": 7,
-          "source": "0.5.8 end-to-end: held-back questions SACI answered with this expert, with vs without it"
+          "n": 24,
+          "before": 8,
+          "after": 17,
+          "better": 10,
+          "worse": 1,
+          "source": "0.5.10 test of 2026-12-24: the same questions with and without this expert"
         }
       }
     },
@@ -5874,16 +6120,16 @@
       "pack_id": "causal",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.8",
-      "last_update": "2026-12-22",
+      "version": "0.5.10",
+      "last_update": "2026-12-23",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11590502,
-      "file": "causal-models-smoe-0.5.8.tar.gz",
-      "description": "DAGs, confounders vs colliders vs mediators, backdoor adjustment, difference-in-differences, and Wald IV/2SLS estimation.",
-      "benchmark": "Held-back 81.5% -> 88.1% (+6.6 pp, 16 questions) · 0.5.8",
-      "benchmark_score": 88.1,
+      "bytes": 11590721,
+      "file": "causal-models-smoe-0.5.10.tar.gz",
+      "description": "DAGs, confounders vs colliders vs mediators, backdoor adjustment, difference-in-differences, and Wald IV/2SLS estimation. Relative risk, odds ratio and number needed to treat.",
+      "benchmark": "23 of 24 questions right with this expert, 14 without · 0.5.10",
+      "benchmark_score": 95.8,
       "usb_ready": true,
       "tags": [
         "causal",
@@ -6009,7 +6255,28 @@
           "all": 0.005,
           "example": -0.0042,
           "es": -0.0029
-        }
+        },
+        "subjects": [
+          "absolute risk",
+          "control group",
+          "control patients",
+          "correlation or causation",
+          "correlation vs causation",
+          "correlação não é causa",
+          "grupo de controle",
+          "grupo placebo",
+          "number needed to treat",
+          "número necessário para tratar",
+          "odds ratio",
+          "placebo group",
+          "razão de chances",
+          "really cause",
+          "relative risk",
+          "risco absoluto",
+          "risco relativo",
+          "risk ratio",
+          "risk reduction"
+        ]
       },
       "evaluation": {
         "passed": true,
@@ -6018,7 +6285,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "835a521e2d46ec0710c344ac09072853f7c95b28e56bbb62791be0c9ef219335",
+      "sha256": "f0f1793d78cc9495f3ce53f62aa444013084c4cd183ed9cd946eab51482c33d1",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -6049,10 +6316,12 @@
           "rows": 16
         },
         "final_answers": {
-          "n": 0,
-          "before": 0,
-          "after": 0,
-          "source": "0.5.8 end-to-end: held-back questions SACI answered with this expert, with vs without it"
+          "n": 24,
+          "before": 14,
+          "after": 23,
+          "better": 9,
+          "worse": 0,
+          "source": "0.5.10 test of 2026-12-24: the same questions with and without this expert"
         }
       }
     }
@@ -9081,16 +9350,16 @@
       "pack_id": "finance",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.9",
-      "last_update": "2026-12-22",
+      "version": "0.5.10",
+      "last_update": "2026-12-23",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 14155776,
-      "bytes": 20951437,
-      "file": "finance-tax-simples-smoe-v2-0.5.9.tar.gz",
-      "description": "Computes Brazilian Simples Nacional brackets (Anexos I–V), effective rates, Fator R thresholds, and exact Decimal tax schedules.",
-      "benchmark": "Held-back 57.9% -> 62.9% (+5.1 pp, 16 questions) · 0.5.8",
-      "benchmark_score": 62.9,
+      "bytes": 20951481,
+      "file": "finance-tax-simples-smoe-v2-0.5.10.tar.gz",
+      "description": "Computes Brazilian Simples Nacional brackets (Anexos I–V), effective rates, Fator R thresholds, and exact Decimal tax schedules. MEI limits by year; IRPJ and CSLL under lucro presumido.",
+      "benchmark": "55 of 60 questions right with this expert, 22 without · 0.5.10",
+      "benchmark_score": 91.7,
       "usb_ready": true,
       "tags": [
         "accounting",
@@ -9405,7 +9674,25 @@
           "t": 0.0093,
           "small": -0.0093,
           "todo": 0.0091
-        }
+        },
+        "subjects": [
+          "boleto do das",
+          "como mei",
+          "guia do das",
+          "limite do mei",
+          "lucro presumido",
+          "mei limit",
+          "mei revenue",
+          "pagar de das",
+          "presumed profit",
+          "sair do mei",
+          "simples nacional",
+          "sou mei",
+          "teto do mei",
+          "um das de",
+          "valor do das",
+          "virar mei"
+        ]
       },
       "evaluation": {
         "passed": true,
@@ -9414,7 +9701,7 @@
         "smoe_bytes": 7963908,
         "basis_bytes": 15741000
       },
-      "sha256": "b1754faa1673cac51425cb45e77a366af91cde1fd4198d47c505ab1d755c8777",
+      "sha256": "30f3ef70be66fb724b5362c7ebcf7f53026e335b39a4a3f95f5bb47c0bfeec68",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -9447,10 +9734,12 @@
           "rows": 16
         },
         "final_answers": {
-          "n": 6,
-          "before": 2,
-          "after": 6,
-          "source": "0.5.9 blind end-to-end (v059_blind_100): held-back Simples Nacional questions with vs without expert"
+          "n": 60,
+          "before": 22,
+          "after": 55,
+          "better": 34,
+          "worse": 1,
+          "source": "0.5.10 test of 2026-12-24: the same questions with and without this expert"
         }
       }
     },
@@ -9465,16 +9754,16 @@
       "pack_id": "finance",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.8",
-      "last_update": "2026-12-22",
+      "version": "0.5.10",
+      "last_update": "2026-12-23",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 31457280,
-      "bytes": 38883330,
-      "file": "finance-tax-reforma-smoe-v2-0.5.8.tar.gz",
-      "description": "Models Brazilian Tax Reform (LC 214/2025) IBS/CBS transition schedules, non-cumulative credits, split-payment rules, and comparative scenarios.",
-      "benchmark": "Held-back 59.1% -> 65.7% (+6.7 pp, 16 questions) · 0.5.8",
-      "benchmark_score": 65.7,
+      "bytes": 38883649,
+      "file": "finance-tax-reforma-smoe-v2-0.5.10.tar.gz",
+      "description": "Models Brazilian Tax Reform (LC 214/2025) IBS/CBS transition schedules, non-cumulative credits, split-payment rules, and comparative scenarios. Year-by-year transition calendar and IBS/CBS credits.",
+      "benchmark": "51 of 58 questions right with this expert, 35 without · 0.5.10",
+      "benchmark_score": 87.9,
       "usb_ready": true,
       "tags": [
         "cbs",
@@ -9789,7 +10078,23 @@
           "decis": 0.0051,
           "mesmo": 0.005,
           "cancelamento": 0.0046
-        }
+        },
+        "subjects": [
+          "crédito de cbs",
+          "crédito de ibs",
+          "fim do icms",
+          "icms acaba",
+          "imposto seletivo",
+          "iss acaba",
+          "iva dual",
+          "novo imposto",
+          "pis and cofins",
+          "pis e cofins",
+          "pis/cofins",
+          "reforma tributária",
+          "split payment",
+          "tax reform"
+        ]
       },
       "evaluation": {
         "passed": true,
@@ -9798,7 +10103,7 @@
         "smoe_bytes": 17696428,
         "basis_bytes": 26234968
       },
-      "sha256": "654c2c8d15e36237c766123ceacd2962eec7bd95a0f33f9c6ae284b252fa3f3d",
+      "sha256": "54148a61dabeaf256697d64afcc24bcd43e99401a4d656a370c6b007309f7bb0",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -9835,10 +10140,12 @@
           "rows": 16
         },
         "final_answers": {
-          "n": 6,
-          "before": 4,
-          "after": 5,
-          "source": "0.5.9 blind end-to-end (v059_blind_100): held-back Reforma Tributaria questions with vs without expert"
+          "n": 58,
+          "before": 35,
+          "after": 51,
+          "better": 19,
+          "worse": 3,
+          "source": "0.5.10 test of 2026-12-24: the same questions with and without this expert"
         }
       }
     },
@@ -9853,16 +10160,16 @@
       "pack_id": "legal-hr",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.4.0",
-      "last_update": "2026-12-17",
+      "version": "0.5.10",
+      "last_update": "2026-12-23",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 16456723,
-      "file": "hr-policy-intro-smoe-v2-0.4.0.tar.gz",
-      "description": "Drafts and audits HR handbooks, PTO/onboarding/offboarding policies, and workplace compliance checklists with consistent structure.",
-      "benchmark": "10/10 blind Legal & HR (100%) · 12/12 live Legal & HR (100%) · 3.3 MB Q4_K_M",
-      "benchmark_score": 100.0,
+      "bytes": 16457389,
+      "file": "hr-policy-intro-smoe-v2-0.5.10.tar.gz",
+      "description": "Drafts and audits HR handbooks, PTO/onboarding/offboarding policies, and workplace compliance checklists with consistent structure. Brazilian CLT: vacation, 13th salary, overtime, FGTS, notice and dismissal.",
+      "benchmark": "39 of 56 questions right with this expert, 4 without · 0.5.10",
+      "benchmark_score": 69.6,
       "usb_ready": true,
       "tags": [
         "handbook",
@@ -9996,8 +10303,44 @@
           "file": -0.0071,
           "simple": -0.0039,
           "10": -0.0032,
-          "int": 0.0028
-        }
+          "int": 0.0028,
+          "clt": 3.2,
+          "fgts": 3.2,
+          "13": 1.6,
+          "rias": 3.2,
+          "extra": 1.6,
+          "extras": 1.6,
+          "sal": 1.2,
+          "rio": 0.8
+        },
+        "subjects": [
+          "13o salário",
+          "13º salário",
+          "acerto da demissão",
+          "adicional de férias",
+          "aviso prévio",
+          "carteira assinada",
+          "décimo terceiro",
+          "fui demitida",
+          "fui demitido",
+          "férias proporcionais",
+          "férias vencidas",
+          "hora extra",
+          "horas extras",
+          "meu 13º",
+          "meu fgts",
+          "minha rescisão",
+          "multa do fgts",
+          "pedi demissão",
+          "pedir demissão",
+          "pela clt",
+          "receber de férias",
+          "recebo de férias",
+          "rescisão trabalhista",
+          "sem justa causa",
+          "um terço de férias",
+          "vender férias"
+        ]
       },
       "evaluation": {
         "passed": true,
@@ -10006,7 +10349,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 15741016
       },
-      "sha256": "fcaafe5b87b5c3fde74e0a75a00255aeaf6d5be040824846a11fc0c42266d213",
+      "sha256": "4317754a9c89a974f30027657fd19f2485608125e57a4e2b9bd5b142a75cf5f7",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -10035,6 +10378,14 @@
           "before": 0.75,
           "after": 0.9062,
           "rows": 1
+        },
+        "final_answers": {
+          "n": 56,
+          "before": 4,
+          "after": 39,
+          "better": 35,
+          "worse": 0,
+          "source": "0.5.10 test of 2026-12-24: the same questions with and without this expert"
         }
       }
     },
@@ -10049,16 +10400,16 @@
       "pack_id": "legal-hr",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.4.0",
-      "last_update": "2026-12-17",
+      "version": "0.5.10",
+      "last_update": "2026-12-23",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 14155776,
-      "bytes": 25360207,
-      "file": "contract-review-smoe-v2-0.4.0.tar.gz",
-      "description": "Reviews NDAs, MSAs, SLAs, and DPAs to flag liability caps, renewal traps, indemnification gaps, and redline clauses accurately.",
-      "benchmark": "10/10 blind Legal & HR (100%) · 12/12 live Legal & HR (100%) · 8.0 MB Q4_K_M",
-      "benchmark_score": 100.0,
+      "bytes": 25360623,
+      "file": "contract-review-smoe-v2-0.5.10.tar.gz",
+      "description": "Reviews NDAs, MSAs, SLAs, and DPAs to flag liability caps, renewal traps, indemnification gaps, and redline clauses accurately. Late payment: penalty and pro rata interest.",
+      "benchmark": "17 of 24 questions right with this expert, 11 without · 0.5.10",
+      "benchmark_score": 70.8,
       "usb_ready": true,
       "tags": [
         "contracts",
@@ -10206,7 +10557,29 @@
           "short": -0.0012,
           "mean": -0.0005,
           "number": -0.0004
-        }
+        },
+        "subjects": [
+          "aluguel atrasado",
+          "boleto atrasado",
+          "cláusula de",
+          "cláusulas do contrato",
+          "daily interest",
+          "juros de mora",
+          "juros por atraso",
+          "late fee",
+          "late payment",
+          "late payment fee",
+          "late penalty",
+          "multa de mora",
+          "multa por atraso",
+          "non-disclosure agreement",
+          "overdue invoice",
+          "overdue payment",
+          "pagamento atrasado",
+          "pro rata die",
+          "review this contract",
+          "review this nda"
+        ]
       },
       "evaluation": {
         "passed": true,
@@ -10215,7 +10588,7 @@
         "smoe_bytes": 7963908,
         "basis_bytes": 20987992
       },
-      "sha256": "1c39cae06bc628dca101253c53cdaf05c09688e239049d812dea2ba05bc032ac",
+      "sha256": "2be34b5dfbf88eef84f859a9ce427c284b36682d7c9c6ac0ae56f1ce78a312d2",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -10246,6 +10619,14 @@
           "before": 0.8824,
           "after": 0.9412,
           "rows": 1
+        },
+        "final_answers": {
+          "n": 24,
+          "before": 11,
+          "after": 17,
+          "better": 6,
+          "worse": 0,
+          "source": "0.5.10 test of 2026-12-24: the same questions with and without this expert"
         }
       }
     },
@@ -10260,16 +10641,16 @@
       "pack_id": "legal-hr",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.4.0",
-      "last_update": "2026-12-17",
+      "version": "0.5.10",
+      "last_update": "2026-12-23",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 31457280,
-      "bytes": 38925708,
-      "file": "compliance-audit-advanced-smoe-v2-0.4.0.tar.gz",
-      "description": "Performs multi-document SOC 2, ISO 27001, GDPR/LGPD gap assessments, evidence mappings, and prioritized remediation plans.",
-      "benchmark": "10/10 blind Legal & HR (100%) · 12/12 live Legal & HR (100%) · 17.7 MB Q4_K_M",
-      "benchmark_score": 100.0,
+      "bytes": 38925805,
+      "file": "compliance-audit-advanced-smoe-v2-0.5.10.tar.gz",
+      "description": "Performs multi-document SOC 2, ISO 27001, GDPR/LGPD gap assessments, evidence mappings, and prioritized remediation plans. LGPD and GDPR deadlines and maximum fines.",
+      "benchmark": "21 of 24 questions right with this expert, 1 without · 0.5.10",
+      "benchmark_score": 87.5,
       "usb_ready": true,
       "tags": [
         "audit",
@@ -10401,7 +10782,21 @@
           "es": -0.0139,
           "tribut": -0.0115,
           "after": -0.009
-        }
+        },
+        "subjects": [
+          "avisar a anpd",
+          "comunicar a anpd",
+          "dados vazados",
+          "data breach",
+          "gdpr fine",
+          "lgpd fine",
+          "multa da lgpd",
+          "pela lgpd",
+          "personal data leak",
+          "segundo a lgpd",
+          "under the gdpr",
+          "vazamento de dados"
+        ]
       },
       "evaluation": {
         "passed": true,
@@ -10410,7 +10805,7 @@
         "smoe_bytes": 17696428,
         "basis_bytes": 26234968
       },
-      "sha256": "eef98459ebd8d39dfda01e102dc42d9e1a1e52de493f807d7f4249b60346a3b4",
+      "sha256": "3ac6d7eae7dff1c8517723d2a491ae96d3835071848cfdc33ce34b0183049c60",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -10445,6 +10840,14 @@
           "before": 0.75,
           "after": 0.875,
           "rows": 1
+        },
+        "final_answers": {
+          "n": 24,
+          "before": 1,
+          "after": 21,
+          "better": 20,
+          "worse": 0,
+          "source": "0.5.10 test of 2026-12-24: the same questions with and without this expert"
         }
       }
     },
@@ -10934,16 +11337,16 @@
       "pack_id": "reasoning-math",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.9",
-      "last_update": "2026-12-22",
+      "version": "0.5.10",
+      "last_update": "2026-12-23",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 10963368,
-      "file": "quant-ops-smoe-0.5.9.tar.gz",
-      "description": "Exact quantitative operations: overnight intervals, weighted & moving averages, MAE, ratios, inclusion-exclusion, and percentages.",
-      "benchmark": "Held-back 83.4% -> 84.8% (+1.4 pp, 12 questions) · 0.5.8",
-      "benchmark_score": 84.8,
+      "bytes": 10963212,
+      "file": "quant-ops-smoe-0.5.10.tar.gz",
+      "description": "Exact quantitative operations: overnight intervals, weighted & moving averages, MAE, ratios, inclusion-exclusion, and percentages. Real return after inflation; NPV with payments as negative flows.",
+      "benchmark": "35 of 38 questions right with this expert, 29 without · 0.5.10",
+      "benchmark_score": 92.1,
       "usb_ready": true,
       "tags": [
         "quantitative",
@@ -11140,8 +11543,43 @@
           "summary": -0.0117,
           "now": -0.0072,
           "91": 0.0072,
-          "bitcoin": -0.0051
-        }
+          "bitcoin": -0.0051,
+          "loan": 2.6,
+          "mortgage": 2.6,
+          "monthly": 1.2,
+          "payment": 1.0,
+          "deposit": 1.4,
+          "deposits": 1.4,
+          "invested": 1.4,
+          "interest": 1.4,
+          "compounded": 1.6
+        },
+        "subjects": [
+          "after inflation",
+          "break even",
+          "break-even",
+          "cash flows",
+          "compound annual growth",
+          "covers all costs",
+          "descontada a inflação",
+          "descontando a inflação",
+          "fluxo de caixa",
+          "fluxos de caixa",
+          "ganho real",
+          "inflation was",
+          "mean absolute error",
+          "média ponderada",
+          "poder de compra",
+          "ponto de equilíbrio",
+          "present value",
+          "purchasing power",
+          "real gain",
+          "real return",
+          "rendimento real",
+          "retorno real",
+          "valor presente",
+          "weighted average"
+        ]
       },
       "evaluation": {
         "passed": true,
@@ -11150,7 +11588,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "dc942b17945f36f2e8f630cb717baacad6a6dab6ccfd394c5f17403a12861323",
+      "sha256": "482bd804164de2c9b4f09ef1fa6f4693bbf097ac5cb0f8ee1e8db53431a9e599",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -11181,10 +11619,12 @@
           "rows": 12
         },
         "final_answers": {
-          "n": 0,
-          "before": 0,
-          "after": 0,
-          "source": "0.5.8 end-to-end: held-back questions SACI answered with this expert, with vs without it"
+          "n": 38,
+          "before": 29,
+          "after": 35,
+          "better": 6,
+          "worse": 0,
+          "source": "0.5.10 test of 2026-12-24: the same questions with and without this expert"
         }
       }
     },
@@ -11492,16 +11932,16 @@
       "pack_id": "cs-ai",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.9",
-      "last_update": "2026-12-22",
+      "version": "0.5.10",
+      "last_update": "2026-12-23",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11588178,
-      "file": "llm-training-smoe-0.5.9.tar.gz",
-      "description": "LoRA & Growing MoE (.smoe) parameter budgets, KV-cache sizing, batch/step schedules, DPO/GRPO/RAFT, and leakage hygiene.",
-      "benchmark": "Held-back 79.4% -> 89.3% (+9.9 pp, 16 questions) · 0.5.8",
-      "benchmark_score": 89.3,
+      "bytes": 11588425,
+      "file": "llm-training-smoe-0.5.10.tar.gz",
+      "description": "LoRA & Growing MoE (.smoe) parameter budgets, KV-cache sizing, batch/step schedules, DPO/GRPO/RAFT, and leakage hygiene. Training compute, time and cost; size of quantized and mixture-of-experts models.",
+      "benchmark": "43 of 49 questions right with this expert, 27 without · 0.5.10",
+      "benchmark_score": 87.8,
       "usb_ready": true,
       "tags": [
         "llm",
@@ -11567,7 +12007,7 @@
           "trainable": 0.2993,
           "adapter": 0.2993,
           "rank": 0.2993,
-          "gpus": 0.2032,
+          "gpus": 1.4,
           "m": -0.2007,
           "explain": -0.1994,
           "csv": -0.1932,
@@ -11612,7 +12052,7 @@
           "examples": 0.1079,
           "during": 0.1002,
           "bytes": 0.0931,
-          "weight": 0.089,
+          "weight": 1.0,
           "email": -0.0813,
           "total": -0.0804,
           "256": 0.0765,
@@ -11666,8 +12106,54 @@
           "sheet": -0.0061,
           "384": 0.0052,
           "example": -0.0023,
-          "_op": 0.0023
-        }
+          "_op": 0.0023,
+          "flops": 2.6,
+          "gpu": 1.4,
+          "tokens": 1.2,
+          "utilization": 1.6,
+          "quantized": 2.6,
+          "bits": 1.0,
+          "weights": 1.0,
+          "experts": 1.6,
+          "active": 1.0
+        },
+        "subjects": [
+          "13b model",
+          "70b model",
+          "7b model",
+          "8b model",
+          "bilhões de parâmetros",
+          "billion parameters",
+          "em 4 bits",
+          "em 8 bits",
+          "embedding matrix",
+          "fine-tune a model",
+          "fine-tuning a model",
+          "gpu hours",
+          "gpu-hour",
+          "horas de gpu",
+          "in 4-bit",
+          "in 8-bit",
+          "kv cache",
+          "language model",
+          "learning rate",
+          "llm training",
+          "mixture of experts",
+          "mixture-of-experts",
+          "modelo de 70b",
+          "modelo de 7b",
+          "modelo de 8b",
+          "modelo de linguagem",
+          "modelo quantizado",
+          "output tokens",
+          "prompt tokens",
+          "quantization",
+          "quantização",
+          "quantized model",
+          "taxa de aprendizado",
+          "trainable parameters",
+          "training tokens"
+        ]
       },
       "evaluation": {
         "passed": true,
@@ -11676,7 +12162,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "95f02e94c33084446181cff72c80bd31739e03c1e0318bdb44a49447c93277f4",
+      "sha256": "fe174eeffa780dabefd972102d26c1781da209a39cb10f28be37a2d727283e22",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -11707,10 +12193,12 @@
           "rows": 16
         },
         "final_answers": {
-          "n": 22,
-          "before": 15,
-          "after": 18,
-          "source": "0.5.9 blind end-to-end (0.5.8 held-back n=16 + v059_blind_100 n=6): with vs without expert"
+          "n": 49,
+          "before": 27,
+          "after": 43,
+          "better": 17,
+          "worse": 1,
+          "source": "0.5.10 test of 2026-12-24: the same questions with and without this expert"
         }
       }
     },
@@ -11725,16 +12213,16 @@
       "pack_id": "supply-chain",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.9",
-      "last_update": "2026-12-22",
+      "version": "0.5.10",
+      "last_update": "2026-12-23",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11589831,
-      "file": "supply-chain-ops-smoe-0.5.9.tar.gz",
-      "description": "Reorder points (ROP), MRP net requirements, fleet dispatch capacity, cargo weight limits, on-time fill rates, and demand forecasts.",
-      "benchmark": "Held-back 83.0% -> 85.7% (+2.8 pp) · 3.3 MB Q4_K_M + .sacik cards",
-      "benchmark_score": 85.7,
+      "bytes": 11589933,
+      "file": "supply-chain-ops-smoe-0.5.10.tar.gz",
+      "description": "Reorder points (ROP), MRP net requirements, fleet dispatch capacity, cargo weight limits, on-time fill rates, and demand forecasts. Production lots, inventory cost and safety stock with variable lead time.",
+      "benchmark": "17 of 24 questions right with this expert, 8 without · 0.5.10",
+      "benchmark_score": 70.8,
       "usb_ready": true,
       "tags": [
         "supply-chain",
@@ -11853,7 +12341,32 @@
           "help": -0.0063,
           "table": -0.0054,
           "tell": -0.0015
-        }
+        },
+        "subjects": [
+          "custo de estoque",
+          "estoque de segurança",
+          "estoque mínimo",
+          "holding cost",
+          "how many pallets",
+          "how many trucks",
+          "inventory cost",
+          "lote de compra",
+          "lote de produção",
+          "lote econômico",
+          "order quantity",
+          "ponto de pedido",
+          "production lot",
+          "quantos caminhões",
+          "quantos paletes",
+          "quantos pallets",
+          "reorder point",
+          "repor estoque",
+          "repor o estoque",
+          "safety stock",
+          "should i reorder",
+          "supplier lead time",
+          "when to reorder"
+        ]
       },
       "evaluation": {
         "passed": true,
@@ -11862,7 +12375,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "5c2526a99d4df09137be55a1a93fbe71e9bcb77de706c462a8a9c8bde6713309",
+      "sha256": "458f12b5d06b0bf9f3be6b7a52bdbbdbf1804d02d9022570badabea868902216",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -11893,10 +12406,12 @@
           "rows": 12
         },
         "final_answers": {
-          "n": 8,
-          "before": 7,
-          "after": 7,
-          "source": "0.5.8 end-to-end: held-back questions SACI answered with this expert, with vs without it"
+          "n": 24,
+          "before": 8,
+          "after": 17,
+          "better": 10,
+          "worse": 1,
+          "source": "0.5.10 test of 2026-12-24: the same questions with and without this expert"
         }
       }
     },
@@ -11911,16 +12426,16 @@
       "pack_id": "causal",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.8",
-      "last_update": "2026-12-22",
+      "version": "0.5.10",
+      "last_update": "2026-12-23",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11590502,
-      "file": "causal-models-smoe-0.5.8.tar.gz",
-      "description": "DAGs, confounders vs colliders vs mediators, backdoor adjustment, difference-in-differences, and Wald IV/2SLS estimation.",
-      "benchmark": "Held-back 81.5% -> 88.1% (+6.6 pp, 16 questions) · 0.5.8",
-      "benchmark_score": 88.1,
+      "bytes": 11590721,
+      "file": "causal-models-smoe-0.5.10.tar.gz",
+      "description": "DAGs, confounders vs colliders vs mediators, backdoor adjustment, difference-in-differences, and Wald IV/2SLS estimation. Relative risk, odds ratio and number needed to treat.",
+      "benchmark": "23 of 24 questions right with this expert, 14 without · 0.5.10",
+      "benchmark_score": 95.8,
       "usb_ready": true,
       "tags": [
         "causal",
@@ -12046,7 +12561,28 @@
           "all": 0.005,
           "example": -0.0042,
           "es": -0.0029
-        }
+        },
+        "subjects": [
+          "absolute risk",
+          "control group",
+          "control patients",
+          "correlation or causation",
+          "correlation vs causation",
+          "correlação não é causa",
+          "grupo de controle",
+          "grupo placebo",
+          "number needed to treat",
+          "número necessário para tratar",
+          "odds ratio",
+          "placebo group",
+          "razão de chances",
+          "really cause",
+          "relative risk",
+          "risco absoluto",
+          "risco relativo",
+          "risk ratio",
+          "risk reduction"
+        ]
       },
       "evaluation": {
         "passed": true,
@@ -12055,7 +12591,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "835a521e2d46ec0710c344ac09072853f7c95b28e56bbb62791be0c9ef219335",
+      "sha256": "f0f1793d78cc9495f3ce53f62aa444013084c4cd183ed9cd946eab51482c33d1",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -12086,10 +12622,12 @@
           "rows": 16
         },
         "final_answers": {
-          "n": 0,
-          "before": 0,
-          "after": 0,
-          "source": "0.5.8 end-to-end: held-back questions SACI answered with this expert, with vs without it"
+          "n": 24,
+          "before": 14,
+          "after": 23,
+          "better": 9,
+          "worse": 0,
+          "source": "0.5.10 test of 2026-12-24: the same questions with and without this expert"
         }
       }
     },
@@ -12343,5 +12881,35 @@
         "smoe"
       ]
     }
-  ]
+  ],
+  "picker": {
+    "model": "saci-4b-q4-qkv5-abl",
+    "experts": [
+      "causal-models-smoe",
+      "compliance-audit-advanced-smoe-v2",
+      "contract-review-smoe-v2",
+      "finance-tax-reforma-smoe-v2",
+      "finance-tax-simples-smoe-v2",
+      "hr-policy-intro-smoe-v2",
+      "llm-training-smoe",
+      "quant-ops-smoe",
+      "supply-chain-ops-smoe"
+    ],
+    "dim": 2560,
+    "scale": [
+      1.6379561e-05,
+      1.5135837e-05,
+      1.64059e-05,
+      1.5335077e-05,
+      1.4186811e-05,
+      1.3502916e-05,
+      1.200173e-05,
+      1.2961977e-05,
+      1.248727e-05,
+      1.4622527e-05,
+      1.2809797e-05
+    ],
+    "bias": 0.6,
+    "data": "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"
+  }
 }

@@ -118,7 +118,7 @@
   <p class="lead"><a href="#start">Install SACI</a>, <a href="#ask">ask your first question</a> or <a href="#plugins">connect your editor</a>.</p>
 </div>
 <div class="layout">
-  <aside class="toc"><a href="#goal">What SACI is</a><a href="#who">Who it is for</a><a href="#scenarios">Business scenarios</a><a href="#start">Getting started</a><a href="#release-0-5-9">What’s new</a><a href="#marketplace">Expert packs</a><a href="#causal-semantics">Causal Semantics</a><a href="#plugins">Plugins</a><a href="#usb">USB and mobile</a><a href="#ways">Three ways to use it</a><a href="#ask">Ask questions</a><a href="#research">Research mode</a><a href="#harness">Agent harness</a><a href="#docs">Work with documents</a><a href="#tasks">Get tasks done</a><a href="#teach">Teach and correct</a><a href="#share">Keep and share what it learned</a><a href="#tools">Connect other tools</a><a href="#models">Parameter counts</a><a href="#web">The browser chat</a><a href="#privacy">Privacy: what stays and what leaves</a><a href="#ref">Command reference</a><a href="#limits">Limits to keep in mind</a><a href="#help">Troubleshooting</a></aside>
+  <aside class="toc"><a href="#goal">What SACI is</a><a href="#who">Who it is for</a><a href="#scenarios">Business scenarios</a><a href="#start">Getting started</a><a href="#release-0-5-10">What’s new</a><a href="#marketplace">Expert packs</a><a href="#causal-semantics">Causal Semantics</a><a href="#plugins">Plugins</a><a href="#usb">USB and mobile</a><a href="#ways">Three ways to use it</a><a href="#ask">Ask questions</a><a href="#research">Research mode</a><a href="#harness">Agent harness</a><a href="#docs">Work with documents</a><a href="#tasks">Get tasks done</a><a href="#teach">Teach and correct</a><a href="#share">Keep and share what it learned</a><a href="#tools">Connect other tools</a><a href="#models">Parameter counts</a><a href="#web">The browser chat</a><a href="#privacy">Privacy: what stays and what leaves</a><a href="#ref">Command reference</a><a href="#limits">Limits to keep in mind</a><a href="#help">Troubleshooting</a></aside>
   <main class="doc"><section id="goal"><h2>What SACI is</h2>
 <p class="lead">SACI works on your computer. Ask a question, attach a document or describe the project you want it to complete. For example, ask it to check a sales file, total the orders by customer and save a report.</p>
 <p>You can work offline after installation. Online tools and external services are optional. <a href="#privacy">Check what leaves your device</a>.</p></section><section id="who"><h2>Who it is for</h2>
@@ -158,7 +158,7 @@ saci do &quot;Read the notes in client-acme and write open-actions.md with one l
 <h3>What you need</h3>
 <p>A computer with 8 GB of memory or more and about 6 GB of free disk space during installation. SACI runs on Macs (Apple Silicon and Intel), Linux (x86_64 and arm64), Windows 10 or 11, and Android phones through the Termux app.</p>
 <h3>Install</h3>
-<p>The standard installer downloads the latest published version. Open a terminal (PowerShell on Windows) and run the command for your system. <a href="https://github.com/PedroBSB/saci/releases/tag/v0.5.9">SACI 0.5.9 release notes and downloads</a>.</p>
+<p>The standard installer downloads the latest published version. Open a terminal (PowerShell on Windows) and run the command for your system. <a href="https://github.com/PedroBSB/saci/releases/tag/v0.5.10">SACI 0.5.10 release notes and downloads</a>.</p>
 <p class="os">macOS, Linux and Android (Termux)</p>
 <pre><code>curl -fsSL https://raw.githubusercontent.com/PedroBSB/saci/main/install/install.sh | sh</code></pre>
 <p class="os">Windows (PowerShell)</p>
@@ -182,8 +182,28 @@ saci do &quot;Read the notes in client-acme and write open-actions.md with one l
 <h3>Check the installation</h3>
 <pre><code>saci doctor</code></pre>
 <p>This prints the version, where SACI keeps its files, which model is installed and whether it is ready.</p></section>
-<section id="release-0-5-9">
-<h2>What’s new in SACI 0.5.9</h2>
+<section id="release-0-5-10">
+<h2>What’s new in SACI 0.5.10</h2>
+<h3 id="expert-suggestions">SACI suggests the expert you need</h3>
+<p>Ask a question in your own words. When an expert would help and you do not have it, SACI answers and then names the expert, shows what it was measured to add and gives the command to install it. For example, after “Ganho 3 mil por mês, quanto recebo de férias?” it suggests the HR expert: <code>saci expert add hr-policy-intro-smoe-v2</code>. In the chat the command is <code>/experts add hr-policy-intro-smoe-v2</code>.</p>
+<p>Nine experts are suggested. Each one passed a test on the same questions with and without it. The questions are in the experts’ own subjects, so the table is not a score for SACI in general. For compliance, 23 of the 24 questions had already been used to test its new card.</p>
+<div class="tablewrap"><table><thead><tr><th>Expert</th><th>Questions</th><th>Right without it</th><th>Right with it</th></tr></thead><tbody><tr><th scope="row">SME Tax: Simples Nacional, MEI, lucro presumido</th><td>60</td><td>22</td><td>55</td></tr><tr><th scope="row">Brazilian tax reform</th><td>58</td><td>35</td><td>51</td></tr><tr><th scope="row">HR and Brazilian pay (CLT)</th><td>56</td><td>4</td><td>39</td></tr><tr><th scope="row">Compliance: LGPD and GDPR</th><td>24</td><td>1</td><td>21</td></tr><tr><th scope="row">Contracts and late payment</th><td>24</td><td>11</td><td>17</td></tr><tr><th scope="row">LLM training</th><td>49</td><td>27</td><td>43</td></tr><tr><th scope="row">Quantitative operations</th><td>38</td><td>29</td><td>35</td></tr><tr><th scope="row">Supply chain</th><td>24</td><td>8</td><td>17</td></tr><tr><th scope="row">Causal models and risk</th><td>24</td><td>14</td><td>23</td></tr><tr><th scope="row">All nine</th><td>357</td><td>151</td><td>301</td></tr></tbody></table></div>
+<p>The default model reads the question and picks the expert itself. On 180 requests it was not taught with, it picked the right expert for 93 of 108, a wrong one once, and suggested nothing for all 72 requests that needed no expert. AI agents wrote these requests, so results on yours may differ. Installed experts are chosen the same way when your words do not name a subject: on 75 everyday questions we wrote, right answers went from 28 to 49. The other experts stay available in the <a href="experts.html">Experts Marketplace</a> without automatic suggestions.</p>
+<p>Set <code>SACI_NO_OFFERS=1</code> to hide suggestions, or <code>SACI_EXPERT_PICKER=0</code> to choose experts by keywords only.</p>
+<h3>Update the Simples Nacional expert before January 2027</h3>
+<p>The MEI limit rises from R$ 81,000 in 2026 to R$ 110,000 in 2027 and R$ 140,000 from 2028. The expert in 0.5.9 knows only the first value. <code>saci update</code> updates the program but not your installed experts, so also run <code>saci expert add finance-tax-simples-smoe-v2</code>. From 0.5.10 on, SACI tells you when a question belongs to an installed expert that has a newer version.</p>
+<h3>Thirteen new knowledge cards</h3>
+<p>The new cards cover the tax reform calendar and credits, MEI limits, lucro presumido, vacation, 13th salary, overtime and dismissal under the CLT, LGPD and GDPR fines, late payment, LLM training cost and model size, production lots, risk ratios and real return. We tested 36 cards and kept the 13 that clearly helped. Experts now use their cards by default and not their trained weights, because the weights did not add correct answers in our tests. Set <code>SACI_EXPERT_WEIGHTS=1</code> to load them.</p>
+<p>Tax and labour cards show the law as read in December 2026. Check important amounts with an accountant.</p>
+<h3>Better calculations</h3>
+<p>The calculator corrects a wrong number in the later lines too, and works for requests in Portuguese: on 72 Portuguese questions, right answers went from 38 to 60.</p>
+<h3>Open questions get an answer</h3>
+<p>Questions such as “How would I predict next month’s sales?” or “Who will win the next World Cup?” now get a method or the main possibilities instead of a request for data. SACI still asks when the result depends on your own numbers, as in “Estimate my monthly electricity bill”.</p>
+<h3>Empty replies are reported</h3>
+<p>The first SACI 0.5.9 download for Apple Silicon Macs had no inference engine and replied “Which values or source file should I use?” to every question. That download was replaced on December 23, 2026. If you installed it, run <code>saci update</code> to get 0.5.10, or run the installer again. SACI now reports an empty reply as an error, and a release build without an engine explains the problem and stops.</p>
+<h3>Clearer file messages</h3>
+<p>After saving a file, SACI says that a check passed only when one ran. Otherwise it asks you to review the file.</p>
+<h2 id="release-0-5-9">From SACI 0.5.9</h2>
 <h3>Blind-verified expert recommendations resume for four experts</h3>
 <p>Keeping the strict 0.5.8 evidence rule intact (at least 5 held-back questions with a measurable final-answer gain, quoting the exact numbers), SACI 0.5.9 introduces deterministic domain-aware routing with anti-bleed precedence and enables <code>router_v2</code>, <code>expert_v2</code>, and <code>expert_escalate</code> by default. Four experts passed blind final-answer evaluation and now trigger automatic suggestions across <code>saci ask</code>, <code>saci do</code>, and chat: <strong>SME Tax Compliance (Simples/MEI) v2</strong> (6/6 vs 2/6 without), <strong>Tax Reform &amp; Litigation v2</strong> (5/6 vs 4/6 without), <strong>LLM Trainers &amp; Post-Training SMOE</strong> (18/22 vs 15/22 without), and <strong>Computer Science &amp; Algorithms SMOE</strong> (19/22 vs 18/22 without). The other 22 catalog experts stay installable from <code>/search-model</code> and the <a href="experts.html">Experts Marketplace</a> without automatic suggestions until they show blind final-answer gains.</p>
 <h3>Cleaner routing, CLI execution and five updated expert packages</h3>
@@ -241,6 +261,8 @@ saci expert grow</code></pre>
 <p>SACI can reuse supported standalone answers on later turns and queue independently verified consensus solutions for local Growing MoE distillation (<code>/experts grow</code>). You can correct a result with <code>/teach</code>. If an agent fails, SACI answers locally. Incomplete rounds and unresolved disagreements do not become corrections. Set <code>SACI_NO_LEARNING=1</code> to disable automatic learning.</p>
 <h3>Release history</h3>
 <ul class="release-history">
+<li id="release-0-5-10-hist"><a href="https://github.com/PedroBSB/saci/releases/tag/v0.5.10">0.5.10</a> made the model pick which expert to suggest, added 13 tested knowledge cards to nine experts and fixed the MEI limits for 2027.</li>
+<li id="release-0-5-9-hist"><a href="https://github.com/PedroBSB/saci/releases/tag/v0.5.9">0.5.9</a> added domain-aware expert routing, resumed expert suggestions for four experts and updated five expert packages.</li>
 <li id="release-0-5-8-hist"><a href="https://github.com/PedroBSB/saci/releases/tag/v0.5.8">0.5.8</a> required measured final-answer gains before suggesting experts, updated seven experts and fixed Python 3.10 SQL checks.</li>
 <li id="release-0-5-7-hist"><a href="https://github.com/PedroBSB/saci/releases/tag/v0.5.7">0.5.7</a> made “Do 1 and 2” start the work, recommended experts before code tasks and time-limited project checks.</li>
 <li id="release-0-5-6-hist"><a href="https://github.com/PedroBSB/saci/releases/tag/v0.5.6">0.5.6</a> added seven Growing MoE experts, a verified math engine and 96% accuracy on 200 fresh offline questions.</li>
@@ -262,7 +284,7 @@ saci expert grow</code></pre>
 <a href="https://github.com/PedroBSB/saci/releases">All releases and downloads →</a>
 </section>
 <section id="marketplace"><h2>Expert packs</h2>
-<p>The <a href="experts.html">catalog</a> has 19 individual downloads for the default 4B setup. Install just the expert you need or choose a pack. For example, these commands show pack availability, install Office and list your installed experts.</p>
+<p>The <a href="experts.html">catalog</a> has 26 individual downloads for the default 4B setup. Install just the expert you need or choose a pack. For example, these commands show pack availability, install Office and list your installed experts.</p>
 <pre><code>saci expert packs
 saci expert pack office
 saci expert list</code></pre>
@@ -275,7 +297,10 @@ saci expert list</code></pre>
 <tr><td><code>legal-hr</code></td><td>3 of 3</td><td>HR policies, contracts and compliance reviews</td></tr>
 <tr><td><code>os-device-ops</code></td><td>3 of 3</td><td>Terminal commands, drivers and device setup</td></tr>
 <tr><td><code>finance</code></td><td>2 of 3</td><td>Brazilian small-business taxation and tax reform</td></tr>
-<tr><td><code>causal</code></td><td>1 of 1</td><td><a href="#causal-semantics">Causal Semantics</a> for causal graphs, confounders and Bayesian structural equation models</td></tr>
+<tr><td><code>causal</code></td><td>2 of 2</td><td><a href="#causal-semantics">Causal Semantics</a> for causal graphs, confounders and Bayesian structural equation models, and Causal Models for risk ratios and effect estimates</td></tr>
+<tr><td><code>supply-chain</code></td><td>1 of 1</td><td>Safety stock, reorder points, production lots and truck loads</td></tr>
+<tr><td><code>cs-ai</code></td><td>2 of 2</td><td>Algorithms, and the size and cost of training language models</td></tr>
+<tr><td><code>reasoning-math</code></td><td>3 of 3</td><td>Mathematics, science and quantitative calculations</td></tr>
 <tr><td><code>data</code></td><td>1 of 3</td><td>Structured data extraction</td></tr>
 <tr><td><code>sql-analytics</code>, <code>growth-ops</code></td><td>0 of 3 each</td><td>No downloads yet</td></tr>
 </tbody></table></div>
@@ -287,7 +312,7 @@ saci expert list</code></pre>
 <p>Ask whether X causes Y in your data and get a verdict: causal, reverse or no path. The expert also names the controls to adjust for and the variables to leave alone. <a href="#causal-discovery">See an example and the test results</a>.</p>
 <p>Compare Spearman and Kendall rank correlations before and after adjustment. Check for U-shaped relationships and changes in spread that a single correlation can miss. <a href="#retirement-401k">See the 401(k) example with code and measured results</a>.</p>
 <p>Why do ice cream sales and drownings rise together? Hot weather can increase both ice cream purchases and time spent swimming. The <a href="experts.html#causal-semantics">Causal Semantics expert</a> helps you identify shared causes, propose a graph and decide which evidence to collect.</p>
-<p>In a new chat, ask <strong>Could a confounder explain the correlation between ice cream sales and drownings?</strong> SACI can recommend the expert on either the default 4B model or Pro. You can also search with <code>/search-model causal inference</code>. Accept the suggestion with <code>/experts add causal-semantics</code>, or run this in a terminal.</p>
+<p>In a new chat, ask <strong>Could a confounder explain the correlation between ice cream sales and drownings?</strong> SACI can suggest the Causal Models expert on the default 4B model. To add Causal Semantics, which also works with Pro, enter <code>/experts add causal-semantics</code>, or run this in a terminal.</p>
 <pre><code>saci expert add causal-semantics</code></pre>
 <h3>Check which expert SACI will use</h3>
 <p>Once the expert is installed, SACI skips the installation offer. Ask about the <em>causal effect</em> or a possible <em>confounder</em>. Use the command below to verify the selection. If you have an older release of the expert, repeat the installation and runtime steps to get 0.1.8.</p>
