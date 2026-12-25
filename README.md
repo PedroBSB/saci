@@ -22,6 +22,12 @@ Run `saci` in a terminal or `saci web` in a browser. After the initial download,
 
 Already using SACI? Run `saci update` or type `/update` in chat, then restart. [How update prompts work](https://runsaci.com/docs.html#updates)
 
+## SACI 0.6.0
+
+An optional bigger model that grows by subject. `saci pull saci-moe` installs a core (11.7 GB, plan for 24 GB of memory), and `saci grow` adds general knowledge, Brazilian tax and labour law, or training language models, 2.3 GB each. With all three subjects it got 434 of 600 general knowledge questions right and 610 of 680 mostly calculation questions; the default 4B got 344 and 485. With the experts' knowledge cards it got 337 of 357 expert questions, against 301 for the 4B with the same experts. It does not match the complete Qwen3.6-35B-A3B it was cut from, above all on general knowledge. The default stays the 4B.
+
+[Release notes and tests](https://github.com/PedroBSB/saci/releases/tag/v0.6.0) · [Downloads and checksums](https://github.com/PedroBSB/saci/releases/latest)
+
 ## SACI 0.5.10
 
 SACI now suggests the expert that fits your question, in everyday words, in English or Portuguese. Nine experts are suggested, because each one measurably helps: on 357 questions in their own subjects, SACI got 151 right without them and 301 with them. They have 13 new tested knowledge cards on Brazilian tax and pay, LGPD and GDPR, contracts, LLM training, supply chain and statistics.
