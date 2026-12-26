@@ -118,7 +118,7 @@
   <p class="lead"><a href="#start">Install SACI</a>, <a href="#ask">ask your first question</a> or <a href="#plugins">connect your editor</a>.</p>
 </div>
 <div class="layout">
-  <aside class="toc"><a href="#goal">What SACI is</a><a href="#who">Who it is for</a><a href="#scenarios">Business scenarios</a><a href="#start">Getting started</a><a href="#release-0-6-0">What’s new</a><a href="#marketplace">Expert packs</a><a href="#causal-semantics">Causal Semantics</a><a href="#plugins">Plugins</a><a href="#usb">USB and mobile</a><a href="#ways">Three ways to use it</a><a href="#ask">Ask questions</a><a href="#research">Research mode</a><a href="#harness">Agent harness</a><a href="#docs">Work with documents</a><a href="#tasks">Get tasks done</a><a href="#teach">Teach and correct</a><a href="#share">Keep and share what it learned</a><a href="#tools">Connect other tools</a><a href="#models">Parameter counts</a><a href="#web">The browser chat</a><a href="#privacy">Privacy: what stays and what leaves</a><a href="#ref">Command reference</a><a href="#limits">Limits to keep in mind</a><a href="#help">Troubleshooting</a></aside>
+  <aside class="toc"><a href="#goal">What SACI is</a><a href="#who">Who it is for</a><a href="#scenarios">Business scenarios</a><a href="#start">Getting started</a><a href="#release-0-6-1">What’s new in 0.6.1</a><a href="#marketplace">Expert packs</a><a href="#causal-semantics">Causal Semantics</a><a href="#plugins">Plugins</a><a href="#usb">USB and mobile</a><a href="#ways">Three ways to use it</a><a href="#ask">Ask questions</a><a href="#research">Research mode</a><a href="#harness">Agent harness</a><a href="#docs">Work with documents</a><a href="#tasks">Get tasks done</a><a href="#teach">Teach and correct</a><a href="#share">Keep and share what it learned</a><a href="#tools">Connect other tools</a><a href="#models">Parameter counts</a><a href="#web">The browser chat</a><a href="#privacy">Privacy: what stays and what leaves</a><a href="#ref">Command reference</a><a href="#limits">Limits to keep in mind</a><a href="#help">Troubleshooting</a></aside>
   <main class="doc"><section id="goal"><h2>What SACI is</h2>
 <p class="lead">SACI works on your computer. Ask a question, attach a document or describe the project you want it to complete. For example, ask it to check a sales file, total the orders by customer and save a report.</p>
 <p>You can work offline after installation. Online tools and external services are optional. <a href="#privacy">Check what leaves your device</a>.</p></section><section id="who"><h2>Who it is for</h2>
@@ -158,7 +158,7 @@ saci do &quot;Read the notes in client-acme and write open-actions.md with one l
 <h3>What you need</h3>
 <p>A computer with 8 GB of memory or more and about 6 GB of free disk space during installation. SACI runs on Macs (Apple Silicon and Intel), Linux (x86_64 and arm64), Windows 10 or 11, and Android phones through the Termux app.</p>
 <h3>Install</h3>
-<p>The standard installer downloads the latest published version. Open a terminal (PowerShell on Windows) and run the command for your system. <a href="https://github.com/PedroBSB/saci/releases/tag/v0.5.10">SACI 0.5.10 release notes and downloads</a>.</p>
+<p>The standard installer downloads the latest published version. Open a terminal (PowerShell on Windows) and run the command for your system. <a href="https://github.com/PedroBSB/saci/releases/tag/v0.6.1">SACI 0.6.1 release notes and downloads</a>.</p>
 <p class="os">macOS, Linux and Android (Termux)</p>
 <pre><code>curl -fsSL https://raw.githubusercontent.com/PedroBSB/saci/main/install/install.sh | sh</code></pre>
 <p class="os">Windows (PowerShell)</p>
@@ -182,8 +182,24 @@ saci do &quot;Read the notes in client-acme and write open-actions.md with one l
 <h3>Check the installation</h3>
 <pre><code>saci doctor</code></pre>
 <p>This prints the version, where SACI keeps its files, which model is installed and whether it is ready.</p></section>
+<section id="release-0-6-1">
+<h2>What’s new in SACI 0.6.1</h2>
+<h3 id="progress">See what SACI is doing</h3>
+<p>While SACI works, a few lines show the current action, the step of the plan, the reason and the text it is writing. A bar appears when the total is known, for example while it reads a long document. The lines disappear when the answer starts, and they are never written to a file or another program.</p>
+<h3>Web chats that run</h3>
+<p>Ask for a web chat without naming a framework, and SACI starts from a small tested one that needs only Python, with message times, a count of the people online, and a dark or light theme if you ask. It then tries your other changes and tests the chat again. If a change breaks it and one repair does not help, SACI puts the working files back and says what happened. The 4B often fails at bigger changes, and can say that it made one when it did not: in our three tries only a button to clear the messages worked, not name colours or saving messages to a file. SACI tests only the basic chat, so ask for one small change at a time and try it. After saving any HTML page, SACI also checks that its script fits the page, for example that a form can be sent. It does not open the page in a browser, so still try it yourself.</p>
+<p>SACI also no longer runs a folder’s old tests when your request changed nothing they cover, and names a Python package that is missing.</p>
+<h3>Easier setup of the bigger model</h3>
+<p><code>saci pull saci-moe</code> offers the general knowledge subject in the same step, and checks your computer’s memory before it downloads anything. <a href="#grow">More about the bigger model</a>.</p>
+<h3>Short answers calculate</h3>
+<p><code>saci ask --brief "17 x 23"</code> now uses the calculator.</p>
+<h3>Four new knowledge cards</h3>
+<p>Same questions, default 4B, without and with the card: ICMS inside the price 3 and 27 of 30, termination by agreement under the CLT 0 and 18 of 30, RAID capacity 15 and 24 of 24, requests in flight and rate limits 8 and 19 of 24. Notice pay in a termination by agreement is still usually wrong, so check it. The new cards need SACI 0.6.1, and <code>saci update</code> does not update experts: after it, run <code>saci expert add</code> with <code>finance-tax-simples-smoe-v2</code>, <code>hr-policy-intro-smoe-v2</code>, <code>os-shell-advanced-smoe</code> or <code>web-api-builder-smoe-v2</code>.</p>
+<h3 id="release-checks-0-6-1">What we tested in 0.6.1</h3>
+<p>With the default 4B on an Apple Silicon Mac: 676 unit tests pass, 0 of 67 harmless questions were refused, and 19 of 24 questions on documents of up to about 64,000 tokens were right, the same as 0.6.0. SACI found every single fact, but questions that need two facts joined are weak (1 of 6): if it stops at the first fact, ask for the second in a new question. <a href="https://github.com/PedroBSB/saci/releases/tag/v0.6.1">Read the release notes</a>.</p>
+</section>
 <section id="release-0-6-0">
-<h2>What’s new in SACI 0.6.0</h2>
+<h2>From SACI 0.6.0</h2>
 <h3>A model that grows by subject</h3>
 <p>You can now install a bigger model as a core and add subjects when you need them. It is optional: the default 4B model has not changed. <a href="#grow">How to install it, what it needs and how it compares</a>.</p>
 <h3>Suggestions for the model you run</h3>
@@ -270,6 +286,7 @@ saci expert grow</code></pre>
 <p>SACI can reuse supported standalone answers on later turns and queue independently verified consensus solutions for local Growing MoE distillation (<code>/experts grow</code>). You can correct a result with <code>/teach</code>. If an agent fails, SACI answers locally. Incomplete rounds and unresolved disagreements do not become corrections. Set <code>SACI_NO_LEARNING=1</code> to disable automatic learning.</p>
 <h3>Release history</h3>
 <ul class="release-history">
+<li id="release-0-6-1-hist"><a href="https://github.com/PedroBSB/saci/releases/tag/v0.6.1">0.6.1</a> shows what SACI is doing while it works, starts web chats from tested files and checks memory before the big download.</li>
 <li id="release-0-6-0-hist"><a href="https://github.com/PedroBSB/saci/releases/tag/v0.6.0">0.6.0</a> added an optional bigger model that grows by subject.</li>
 <li id="release-0-5-10-hist"><a href="https://github.com/PedroBSB/saci/releases/tag/v0.5.10">0.5.10</a> made the model pick which expert to suggest, added 13 tested knowledge cards to nine experts and fixed the MEI limits for 2027.</li>
 <li id="release-0-5-9-hist"><a href="https://github.com/PedroBSB/saci/releases/tag/v0.5.9">0.5.9</a> added domain-aware expert routing, resumed expert suggestions for four experts and updated five expert packages.</li>
@@ -621,7 +638,7 @@ saci grow general-knowledge
 saci grow brazil-tax
 saci grow llm-training
 saci grow brazil-tax --remove</code></pre>
-<p>The first command downloads the core (11.7 GB) and makes it your model. <code>saci grow</code> alone lists the subjects. Each subject is 2.3 GB and brings its knowledge cards. In the chat, use <code>/grow</code>. A change takes effect the next time SACI starts. To return to the default model, run <code>saci pull saci-4b-q4-qkv5-abl</code>.</p>
+<p>The first command downloads the core (11.7 GB), makes it your model and offers to add <code>general-knowledge</code>. If your computer has less memory than the model needs, SACI asks before it downloads. In a script, use <code>--with general-knowledge</code> to choose subjects and <code>--force</code> to go on with less memory. <code>saci grow</code> alone lists the subjects. Each subject is 2.3 GB and brings its knowledge cards. In the chat, use <code>/grow</code>. A change takes effect the next time SACI starts. To return to the default model, run <code>saci pull saci-4b-q4-qkv5-abl</code>.</p>
 <div class="tablewrap"><table><caption>Right answers</caption><thead><tr><th scope="col">Test</th><th scope="col">Default 4B</th><th scope="col">Core</th><th scope="col">Core + three subjects</th><th scope="col">Complete model</th></tr></thead><tbody><tr><th scope="row">680 questions, mostly calculations</th><td>485</td><td>513</td><td>610</td><td>621</td></tr><tr><th scope="row">600 general knowledge questions</th><td>344</td><td>379</td><td>434</td><td>476</td></tr><tr><th scope="row">357 expert questions with knowledge cards</th><td>301</td><td>not tested</td><td>337</td><td>325*</td></tr><tr><th scope="row">Download</th><td>2.6 GB</td><td>11.7 GB</td><td>18.6 GB</td><td>20.9 GB</td></tr></tbody></table></div>
 <p>* Measured before we removed the refusals from the complete model.</p>
 <p>Add <code>general-knowledge</code> first: it took the core from 379 to 420 of 600. <code>llm-training</code> took it from 179 to 242 of 270 questions on that subject. <code>brazil-tax</code> showed no clear gain on tax questions (159 of 174 without it, 163 with it), so SACI does not suggest it. The model does not match the complete one it was cut from, above all on general knowledge.</p>

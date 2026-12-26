@@ -1,6 +1,6 @@
 {
   "format": "saci-marketplace/1",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "marketplace_url": "https://runsaci.com/experts.html",
   "github_repo": "PedroBSB/saci",
   "categories": [
@@ -2448,14 +2448,14 @@
       "pack_id": "os-device-ops",
       "format": "INTACT-JEPA .smoe",
       "status": "verified",
-      "version": "0.3.1",
-      "last_update": "2026-12-15",
+      "version": "0.6.1",
+      "last_update": "2026-12-26",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 31457280,
-      "bytes": 38852877,
-      "file": "os-shell-advanced-smoe-0.3.1.tar.gz",
-      "description": "End-to-end idempotent bare-metal & legacy OS provisioning (PowerShell + cmd.exe, strict POSIX sh for systemd & SysVinit, macOS, Android Termux/ADB, iOS iSH, Arduino/ESP32, Flipper Zero) with drivers, internet/DNS/firewall, dry-run/rollback safety, and JSON health verification.",
+      "bytes": 38851999,
+      "file": "os-shell-advanced-smoe-0.6.1.tar.gz",
+      "description": "End-to-end idempotent bare-metal & legacy OS provisioning (PowerShell + cmd.exe, strict POSIX sh for systemd & SysVinit, macOS, Android Termux/ADB, iOS iSH, Arduino/ESP32, Flipper Zero) with drivers, internet/DNS/firewall, dry-run/rollback safety, and JSON health verification. RAID capacity and how many disks may fail.",
       "benchmark": "INTACT-JEPA (SIGReg+GoalIntent): 74.8%->99.9% train, 70.5%->72.6% held · 17.7 MB Q4_K_M · Full Bare-Metal & Fleet Setup",
       "benchmark_score": 72.6,
       "usb_ready": true,
@@ -2729,9 +2729,17 @@
           "__init__": -0.0084,
           "example": -0.0023,
           "translate": -0.002
-        }
+        },
+        "subjects": [
+          "raid 10",
+          "raid 5",
+          "raid 6",
+          "raid10",
+          "raid5",
+          "raid6"
+        ]
       },
-      "sha256": "318fa6dc75ec12cf6cc1b3808a57eb914a51ab984799878082f239ab6bf39a19",
+      "sha256": "1b3fb249cf2881492495b6edc989e576d34a680127a0c8200f1caac1637a3513",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -2773,6 +2781,15 @@
           "before": 0.7051,
           "after": 0.7262,
           "rows": 1
+        },
+        "cards": {
+          "raid": {
+            "n": 24,
+            "before": 15,
+            "after": 24,
+            "better": 9,
+            "worse": 0
+          }
         }
       }
     },
@@ -2787,14 +2804,14 @@
       "pack_id": "devops",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.4.0",
-      "last_update": "2026-12-17",
+      "version": "0.6.1",
+      "last_update": "2026-12-26",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 16447232,
-      "file": "web-api-builder-smoe-v2-0.4.0.tar.gz",
-      "description": "Builds production FastAPI + SQLite REST and redirect APIs with Pydantic 422 validation, 201/307/404/409 status codes, and verified pytest suites.",
+      "bytes": 16447328,
+      "file": "web-api-builder-smoe-v2-0.6.1.tar.gz",
+      "description": "Builds production FastAPI + SQLite REST and redirect APIs with Pydantic 422 validation, 201/307/404/409 status codes, and verified pytest suites. Requests in flight, rate limits, retries and error budgets.",
       "benchmark": "13/13 DevOps & APIs live (100% incl. FastAPI 307 + SQLite + 422 + Terraform) · 89.5% Q4 held · 3.3 MB",
       "benchmark_score": 100.0,
       "usb_ready": true,
@@ -2856,7 +2873,11 @@
           "_dec": -0.0075,
           "empresa": -0.0067,
           "why": -0.0027
-        }
+        },
+        "subjects": [
+          "exponential backoff",
+          "token bucket"
+        ]
       },
       "evaluation": {
         "passed": true,
@@ -2865,7 +2886,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 15741016
       },
-      "sha256": "48b1e333e9a627ad416498c61acfadb4e2b21e5850519171d1f3f2fb3067866c",
+      "sha256": "5499f349e193b6f67fc92557ce951f2f9eea8f83ee538f35ee455b2e6279f4a6",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -2894,6 +2915,15 @@
           "before": 0.8675,
           "after": 0.8945,
           "rows": 8
+        },
+        "cards": {
+          "capacity": {
+            "n": 24,
+            "before": 8,
+            "after": 19,
+            "better": 11,
+            "worse": 0
+          }
         }
       }
     },
@@ -3044,14 +3074,14 @@
       "pack_id": "finance",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.10",
-      "last_update": "2026-12-23",
+      "version": "0.6.1",
+      "last_update": "2026-12-26",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 14155776,
-      "bytes": 20951481,
-      "file": "finance-tax-simples-smoe-v2-0.5.10.tar.gz",
-      "description": "Computes Brazilian Simples Nacional brackets (Anexos I–V), effective rates, Fator R thresholds, and exact Decimal tax schedules. MEI limits by year; IRPJ and CSLL under lucro presumido.",
+      "bytes": 20951779,
+      "file": "finance-tax-simples-smoe-v2-0.6.1.tar.gz",
+      "description": "Computes Brazilian Simples Nacional brackets (Anexos I–V), effective rates, Fator R thresholds, and exact Decimal tax schedules. MEI limits by year; IRPJ and CSLL under lucro presumido. ICMS calculated inside the price (por dentro).",
       "benchmark": "55 of 60 questions right with this expert, 22 without · 0.5.10",
       "benchmark_score": 91.7,
       "usb_ready": true,
@@ -3370,9 +3400,13 @@
           "todo": 0.0091
         },
         "subjects": [
+          "% por dentro",
           "boleto do das",
+          "calculado por dentro",
+          "com icms",
           "como mei",
           "guia do das",
+          "icms por dentro",
           "limite do mei",
           "lucro presumido",
           "mei limit",
@@ -3380,6 +3414,7 @@
           "pagar de das",
           "presumed profit",
           "sair do mei",
+          "sem icms",
           "simples nacional",
           "sou mei",
           "teto do mei",
@@ -3395,7 +3430,7 @@
         "smoe_bytes": 7963908,
         "basis_bytes": 15741000
       },
-      "sha256": "30f3ef70be66fb724b5362c7ebcf7f53026e335b39a4a3f95f5bb47c0bfeec68",
+      "sha256": "ca3013a445400747af6d5d18523d50c3af6af95a459d45f5e1c962ed170eb8e1",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -3434,6 +3469,15 @@
           "better": 34,
           "worse": 1,
           "source": "0.5.10 test of 2026-12-24: the same questions with and without this expert"
+        },
+        "cards": {
+          "icms_dentro": {
+            "n": 30,
+            "before": 3,
+            "after": 27,
+            "better": 24,
+            "worse": 0
+          }
         }
       },
       "measured_on": {
@@ -3878,14 +3922,14 @@
       "pack_id": "legal-hr",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.10",
-      "last_update": "2026-12-23",
+      "version": "0.6.1",
+      "last_update": "2026-12-26",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 16457389,
-      "file": "hr-policy-intro-smoe-v2-0.5.10.tar.gz",
-      "description": "Drafts and audits HR handbooks, PTO/onboarding/offboarding policies, and workplace compliance checklists with consistent structure. Brazilian CLT: vacation, 13th salary, overtime, FGTS, notice and dismissal.",
+      "bytes": 16457635,
+      "file": "hr-policy-intro-smoe-v2-0.6.1.tar.gz",
+      "description": "Drafts and audits HR handbooks, PTO/onboarding/offboarding policies, and workplace compliance checklists with consistent structure. Brazilian CLT: vacation, 13th salary, overtime, FGTS, notice and dismissal. Termination by agreement (CLT art. 484-A).",
       "benchmark": "39 of 56 questions right with this expert, 4 without · 0.5.10",
       "benchmark_score": 69.6,
       "usb_ready": true,
@@ -4035,6 +4079,7 @@
           "13o salário",
           "13º salário",
           "acerto da demissão",
+          "acordo entre empregado e empregador",
           "adicional de férias",
           "aviso prévio",
           "carteira assinada",
@@ -4054,6 +4099,7 @@
           "pela clt",
           "receber de férias",
           "recebo de férias",
+          "rescisão por acordo",
           "rescisão trabalhista",
           "sem justa causa",
           "um terço de férias",
@@ -4067,7 +4113,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 15741016
       },
-      "sha256": "4317754a9c89a974f30027657fd19f2485608125e57a4e2b9bd5b142a75cf5f7",
+      "sha256": "25e65f9eee7645080dac5318b2b01ecabc7c9832b5256da8745806a7a3eef83c",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -4104,6 +4150,15 @@
           "better": 35,
           "worse": 0,
           "source": "0.5.10 test of 2026-12-24: the same questions with and without this expert"
+        },
+        "cards": {
+          "rescisao": {
+            "n": 30,
+            "before": 0,
+            "after": 18,
+            "better": 18,
+            "worse": 0
+          }
         }
       },
       "measured_on": {
@@ -8862,14 +8917,14 @@
       "pack_id": "os-device-ops",
       "format": "INTACT-JEPA .smoe",
       "status": "verified",
-      "version": "0.3.1",
-      "last_update": "2026-12-15",
+      "version": "0.6.1",
+      "last_update": "2026-12-26",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 31457280,
-      "bytes": 38852877,
-      "file": "os-shell-advanced-smoe-0.3.1.tar.gz",
-      "description": "End-to-end idempotent bare-metal & legacy OS provisioning (PowerShell + cmd.exe, strict POSIX sh for systemd & SysVinit, macOS, Android Termux/ADB, iOS iSH, Arduino/ESP32, Flipper Zero) with drivers, internet/DNS/firewall, dry-run/rollback safety, and JSON health verification.",
+      "bytes": 38851999,
+      "file": "os-shell-advanced-smoe-0.6.1.tar.gz",
+      "description": "End-to-end idempotent bare-metal & legacy OS provisioning (PowerShell + cmd.exe, strict POSIX sh for systemd & SysVinit, macOS, Android Termux/ADB, iOS iSH, Arduino/ESP32, Flipper Zero) with drivers, internet/DNS/firewall, dry-run/rollback safety, and JSON health verification. RAID capacity and how many disks may fail.",
       "benchmark": "INTACT-JEPA (SIGReg+GoalIntent): 74.8%->99.9% train, 70.5%->72.6% held · 17.7 MB Q4_K_M · Full Bare-Metal & Fleet Setup",
       "benchmark_score": 72.6,
       "usb_ready": true,
@@ -9143,9 +9198,17 @@
           "__init__": -0.0084,
           "example": -0.0023,
           "translate": -0.002
-        }
+        },
+        "subjects": [
+          "raid 10",
+          "raid 5",
+          "raid 6",
+          "raid10",
+          "raid5",
+          "raid6"
+        ]
       },
-      "sha256": "318fa6dc75ec12cf6cc1b3808a57eb914a51ab984799878082f239ab6bf39a19",
+      "sha256": "1b3fb249cf2881492495b6edc989e576d34a680127a0c8200f1caac1637a3513",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -9187,6 +9250,15 @@
           "before": 0.7051,
           "after": 0.7262,
           "rows": 1
+        },
+        "cards": {
+          "raid": {
+            "n": 24,
+            "before": 15,
+            "after": 24,
+            "better": 9,
+            "worse": 0
+          }
         }
       }
     },
@@ -9201,14 +9273,14 @@
       "pack_id": "devops",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.4.0",
-      "last_update": "2026-12-17",
+      "version": "0.6.1",
+      "last_update": "2026-12-26",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 16447232,
-      "file": "web-api-builder-smoe-v2-0.4.0.tar.gz",
-      "description": "Builds production FastAPI + SQLite REST and redirect APIs with Pydantic 422 validation, 201/307/404/409 status codes, and verified pytest suites.",
+      "bytes": 16447328,
+      "file": "web-api-builder-smoe-v2-0.6.1.tar.gz",
+      "description": "Builds production FastAPI + SQLite REST and redirect APIs with Pydantic 422 validation, 201/307/404/409 status codes, and verified pytest suites. Requests in flight, rate limits, retries and error budgets.",
       "benchmark": "13/13 DevOps & APIs live (100% incl. FastAPI 307 + SQLite + 422 + Terraform) · 89.5% Q4 held · 3.3 MB",
       "benchmark_score": 100.0,
       "usb_ready": true,
@@ -9270,7 +9342,11 @@
           "_dec": -0.0075,
           "empresa": -0.0067,
           "why": -0.0027
-        }
+        },
+        "subjects": [
+          "exponential backoff",
+          "token bucket"
+        ]
       },
       "evaluation": {
         "passed": true,
@@ -9279,7 +9355,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 15741016
       },
-      "sha256": "48b1e333e9a627ad416498c61acfadb4e2b21e5850519171d1f3f2fb3067866c",
+      "sha256": "5499f349e193b6f67fc92557ce951f2f9eea8f83ee538f35ee455b2e6279f4a6",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -9308,6 +9384,15 @@
           "before": 0.8675,
           "after": 0.8945,
           "rows": 8
+        },
+        "cards": {
+          "capacity": {
+            "n": 24,
+            "before": 8,
+            "after": 19,
+            "better": 11,
+            "worse": 0
+          }
         }
       }
     },
@@ -9458,14 +9543,14 @@
       "pack_id": "finance",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.10",
-      "last_update": "2026-12-23",
+      "version": "0.6.1",
+      "last_update": "2026-12-26",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 14155776,
-      "bytes": 20951481,
-      "file": "finance-tax-simples-smoe-v2-0.5.10.tar.gz",
-      "description": "Computes Brazilian Simples Nacional brackets (Anexos I–V), effective rates, Fator R thresholds, and exact Decimal tax schedules. MEI limits by year; IRPJ and CSLL under lucro presumido.",
+      "bytes": 20951779,
+      "file": "finance-tax-simples-smoe-v2-0.6.1.tar.gz",
+      "description": "Computes Brazilian Simples Nacional brackets (Anexos I–V), effective rates, Fator R thresholds, and exact Decimal tax schedules. MEI limits by year; IRPJ and CSLL under lucro presumido. ICMS calculated inside the price (por dentro).",
       "benchmark": "55 of 60 questions right with this expert, 22 without · 0.5.10",
       "benchmark_score": 91.7,
       "usb_ready": true,
@@ -9784,9 +9869,13 @@
           "todo": 0.0091
         },
         "subjects": [
+          "% por dentro",
           "boleto do das",
+          "calculado por dentro",
+          "com icms",
           "como mei",
           "guia do das",
+          "icms por dentro",
           "limite do mei",
           "lucro presumido",
           "mei limit",
@@ -9794,6 +9883,7 @@
           "pagar de das",
           "presumed profit",
           "sair do mei",
+          "sem icms",
           "simples nacional",
           "sou mei",
           "teto do mei",
@@ -9809,7 +9899,7 @@
         "smoe_bytes": 7963908,
         "basis_bytes": 15741000
       },
-      "sha256": "30f3ef70be66fb724b5362c7ebcf7f53026e335b39a4a3f95f5bb47c0bfeec68",
+      "sha256": "ca3013a445400747af6d5d18523d50c3af6af95a459d45f5e1c962ed170eb8e1",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -9848,6 +9938,15 @@
           "better": 34,
           "worse": 1,
           "source": "0.5.10 test of 2026-12-24: the same questions with and without this expert"
+        },
+        "cards": {
+          "icms_dentro": {
+            "n": 30,
+            "before": 3,
+            "after": 27,
+            "better": 24,
+            "worse": 0
+          }
         }
       },
       "measured_on": {
@@ -10292,14 +10391,14 @@
       "pack_id": "legal-hr",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.10",
-      "last_update": "2026-12-23",
+      "version": "0.6.1",
+      "last_update": "2026-12-26",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 16457389,
-      "file": "hr-policy-intro-smoe-v2-0.5.10.tar.gz",
-      "description": "Drafts and audits HR handbooks, PTO/onboarding/offboarding policies, and workplace compliance checklists with consistent structure. Brazilian CLT: vacation, 13th salary, overtime, FGTS, notice and dismissal.",
+      "bytes": 16457635,
+      "file": "hr-policy-intro-smoe-v2-0.6.1.tar.gz",
+      "description": "Drafts and audits HR handbooks, PTO/onboarding/offboarding policies, and workplace compliance checklists with consistent structure. Brazilian CLT: vacation, 13th salary, overtime, FGTS, notice and dismissal. Termination by agreement (CLT art. 484-A).",
       "benchmark": "39 of 56 questions right with this expert, 4 without · 0.5.10",
       "benchmark_score": 69.6,
       "usb_ready": true,
@@ -10449,6 +10548,7 @@
           "13o salário",
           "13º salário",
           "acerto da demissão",
+          "acordo entre empregado e empregador",
           "adicional de férias",
           "aviso prévio",
           "carteira assinada",
@@ -10468,6 +10568,7 @@
           "pela clt",
           "receber de férias",
           "recebo de férias",
+          "rescisão por acordo",
           "rescisão trabalhista",
           "sem justa causa",
           "um terço de férias",
@@ -10481,7 +10582,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 15741016
       },
-      "sha256": "4317754a9c89a974f30027657fd19f2485608125e57a4e2b9bd5b142a75cf5f7",
+      "sha256": "25e65f9eee7645080dac5318b2b01ecabc7c9832b5256da8745806a7a3eef83c",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -10518,6 +10619,15 @@
           "better": 35,
           "worse": 0,
           "source": "0.5.10 test of 2026-12-24: the same questions with and without this expert"
+        },
+        "cards": {
+          "rescisao": {
+            "n": 30,
+            "before": 0,
+            "after": 18,
+            "better": 18,
+            "worse": 0
+          }
         }
       },
       "measured_on": {

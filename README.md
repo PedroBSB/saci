@@ -22,6 +22,14 @@ Run `saci` in a terminal or `saci web` in a browser. After the initial download,
 
 Already using SACI? Run `saci update` or type `/update` in chat, then restart. [How update prompts work](https://runsaci.com/docs.html#updates)
 
+## SACI 0.6.1
+
+SACI now shows what it is doing while it works. Web chats start from a small tested one that needs only Python, and pages are checked against their own script. `saci pull saci-moe` checks your computer's memory before it downloads anything, and offers the general knowledge subject in the same step. Four experts have a new tested knowledge card: ICMS inside the price (right answers without and with the card: 3 and 27 of 30), termination by agreement under the CLT (0 and 18 of 30), RAID (15 and 24 of 24), and rate limits (8 and 19 of 24).
+
+Bigger changes to a web chat often fail with the default 4B, and questions that join two facts of a document are weak. The release notes have the numbers.
+
+[Release notes and tests](https://github.com/PedroBSB/saci/releases/tag/v0.6.1) · [Downloads and checksums](https://github.com/PedroBSB/saci/releases/latest)
+
 ## SACI 0.6.0
 
 An optional bigger model that grows by subject. `saci pull saci-moe` installs a core (11.7 GB, plan for 24 GB of memory), and `saci grow` adds general knowledge, Brazilian tax and labour law, or training language models, 2.3 GB each. With all three subjects it got 434 of 600 general knowledge questions right and 610 of 680 mostly calculation questions; the default 4B got 344 and 485. With the experts' knowledge cards it got 337 of 357 expert questions, against 301 for the 4B with the same experts. It does not match the complete Qwen3.6-35B-A3B it was cut from, above all on general knowledge. The default stays the 4B.
