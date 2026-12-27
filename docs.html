@@ -396,6 +396,7 @@ saci expert list</code></pre>
 <tr><td><code>sql-analytics</code>, <code>growth-ops</code></td><td>0 of 3 each</td><td>No downloads yet</td></tr>
 </tbody></table></div>
 <p>The standalone Git expert did not pass its release check for this setup. Use the Git and configuration expert in DevOps. Existing installations stay in place.</p>
+<p>The Browser Operator expert did not pass either. With it, SACI solved 3 of 10 test pages, and 7 of 10 without it, so there is no download. <a href="#browser-operator">Working in the browser</a> is being developed without it.</p>
 <p>In chat, try <code>/search-model business email</code>. In a terminal, use <code>saci expert ladder</code> to see available levels. You can still work on spreadsheets through the <a href="#plugins">editor plugins</a> while the dedicated spreadsheet expert is unavailable. See <a href="#share">how to share your own work</a>.</p>
 </section>
 <section id="causal-semantics">
@@ -484,6 +485,14 @@ saci plugins serve</code></pre>
 <p class="note">For spreadsheets select up to 50,000 cells. If the selection has changed since you asked, reselect it and try again. Check formulas before inserting them.</p>
 <h3>Other connections</h3>
 <p>If you have the browser extension, load the <code>plugins/browser</code> directory as an unpacked extension and enter your token. You can also open <a href="#web">browser chat</a> without an extension. Flipper Zero, Arduino and ESP32 use a USB connection to a computer or phone running SACI.</p>
+<h3 id="browser-operator">In development: SACI works in the browser for you</h3>
+<p>This is not part of SACI 1.0.1. A test version of the browser extension lets SACI fill in forms, follow links, search and answer questions about pages. You see a red pointer move to each target, and the tabs SACI uses sit in their own tab group.</p>
+<ul>
+<li>SACI shows what a form holds and waits for your approval before sending it.</li>
+<li>You solve captchas and type passwords and card numbers yourself.</li>
+<li>It types only facts you gave it, and asks when one is missing.</li>
+</ul>
+<p class="note">First tests with the 4B: 28 of 34 practice tasks on local pages, after fixes made with those same tasks, and 6 of 10 tasks on real websites at first contact. It left items out of an order and answered a question from memory. Those faults are being worked on. Check every form before you approve it.</p>
 </section>
 <section id="usb"><h2>Universal Cross-OS USB Sticks &amp; Mobile Phones</h2>
 <p>Use one USB drive to carry your files and experts between computers. Include the program for each system you plan to use.</p>

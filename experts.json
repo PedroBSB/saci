@@ -35,7 +35,8 @@
       "subcategories": [
         "Business Email",
         "Word / PPT / PDF",
-        "Technical Writing"
+        "Technical Writing",
+        "Browser & Web Forms"
       ]
     },
     {
@@ -7158,6 +7159,30 @@
         "churn",
         "smoe"
       ]
+    },
+    {
+      "id": "browser-operator",
+      "name": "Browser Operator",
+      "author": "saci-official",
+      "category": "Office & Documents",
+      "subcategory": "Browser & Web Forms",
+      "complexity_tier": "intermediate",
+      "domain": "browser",
+      "pack_id": "",
+      "format": "SRDIST01",
+      "status": "did not pass its release test",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 20,
+      "description": "Fills in web forms, searches and answers questions in your browser through the SACI extension. No download: the trained expert solved fewer test tasks than the 4B alone. The browser feature itself works without it and is being tested for a later SACI version.",
+      "usb_ready": false,
+      "tags": [
+        "browser",
+        "forms",
+        "web search",
+        "extension",
+        "chrome"
+      ]
     }
   ],
   "catalog_all": [
@@ -14035,6 +14060,30 @@
       },
       "output_format": "SRDIST01",
       "training_steps": 547
+    },
+    {
+      "id": "browser-operator",
+      "name": "Browser Operator",
+      "author": "saci-official",
+      "category": "Office & Documents",
+      "subcategory": "Browser & Web Forms",
+      "complexity_tier": "intermediate",
+      "domain": "browser",
+      "pack_id": "",
+      "format": "SRDIST01",
+      "status": "did not pass its release test",
+      "base_model": "saci-4b-q4-qkv5-abl",
+      "base_params": 4411424256,
+      "expert_params": 20,
+      "description": "Fills in web forms, searches and answers questions in your browser through the SACI extension. No download: the trained expert solved fewer test tasks than the 4B alone. The browser feature itself works without it and is being tested for a later SACI version.",
+      "usb_ready": false,
+      "tags": [
+        "browser",
+        "forms",
+        "web search",
+        "extension",
+        "chrome"
+      ]
     }
   ],
   "picker": {
