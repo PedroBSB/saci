@@ -288,7 +288,7 @@
   .stat-pill { font-size: 12px; color: var(--muted); padding: 4px 6px; font-variant-numeric: tabular-nums; }
   .card-acts { display: flex; gap: 6px; }
 
-  /* Modals (Detail Expert details + Upload Expert) */
+  /* Modals (Detail Expert details Share expert) */
   .backdrop {
     position: fixed; inset: 0; z-index: 100;
     background: rgba(0, 0, 0, 0.58); backdrop-filter: blur(4px);
@@ -399,13 +399,13 @@
       <nav class="links">
         <a href="./">Home</a>
         <a class="active" href="experts.html">Experts Marketplace</a>
-        <a href="docs.html">Documentation</a>
+        <a href="docs.html">Docs</a><a href="help.html">Help</a>
         <a href="./#install">Install</a>
         <a href="https://github.com/PedroBSB/saci/releases">Releases</a>
       </nav>
       <div class="nav-actions">
         <button class="btn ghost" id="themeToggle" type="button">Theme</button>
-        <button class="btn primary" id="openUploadBtn" type="button">+ Upload Expert</button>
+        <button class="btn primary" id="openUploadBtn" type="button">Share expert</button>
       </div>
     </header>
   </div>
@@ -450,16 +450,21 @@
           <p><span id="availability">Browse experts by the work you want to do.</span></p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <a class="btn secondary" href="experts.json" download="saci-experts.json">Download Catalog JSON</a>
+          <a class="btn secondary" href="experts.json" download="saci-experts.json">Catalog JSON</a>
+          <a class="btn secondary" href="expert-router.json" download="expert-router.json">Router weights</a>
           <a class="btn secondary" href="docs.html#marketplace">Install guide</a>
         </div>
       </div>
 
-      <div class="app-hint">
-        <span><a href="docs.html#expert-suggestions">SACI</a> reads your question and suggests an expert that was measured to give more right answers. Nine experts qualify today. Search 28 verified experts with <code>/search-model</code>. Install <code>saci pull saci-compact</code> before using the <a href="docs.html#train-expert">two compact report experts</a>.</span>
-        <span id="subjects">Using the bigger model? It <a href="docs.html#grow">grows by subject</a> with <code>saci grow</code>.</span>
-        <span><code>saci expert packs</code> · <code>saci expert ladder</code> · <code>saci expert grow</code></span>
-      </div>
+      <form id="suggestForm" class="app-hint">
+        <div style="flex:1 1 300px;min-width:0">
+          <label for="taskInput"><strong>Which expert fits your task?</strong></label>
+          <div class="search-wrap" style="margin:8px 0"><input id="taskInput" style="padding-left:12px" maxlength="600" placeholder="Try “Diagnose a failing pytest assertion”" required></div>
+          <div id="suggestResult" aria-live="polite">The trained router runs in this browser. Your task stays on this device.</div>
+        </div>
+        <button class="btn primary" type="submit">Suggest an expert</button>
+        <a href="docs.html#release-1-0-1">How routing works</a>
+      </form>
 
       <!-- One-Command Starter Business Packs -->
       <details class="pack-browser" id="packBrowser">
@@ -473,6 +478,12 @@
           <span class="search-icon">⌕</span>
           <input id="searchInput" type="search" aria-label="Search experts" placeholder="Search by task, skill or name" autocomplete="off">
         </div>
+        <select class="sort-sel" id="modelSelect" aria-label="Filter by model">
+          <option value="">All models</option>
+          <option value="4b">Standard 4B</option>
+          <option value="compact">Compact</option>
+          <option value="any">Model-independent tools</option>
+        </select>
         <select class="sort-sel" id="sortSelect" aria-label="Sort experts">
           <option value="trending">Available first</option>
           <option value="votes">Sort: Most Upvoted</option>
@@ -517,8 +528,8 @@
   <div class="modal">
     <div class="modal-head">
       <div>
-        <h2 id="uploadTitle">Upload &amp; Publish a SACI Expert</h2>
-        <div style="font-size:13px;color:var(--muted);margin-top:3px">Package locally with <code>saci expert share &lt;id&gt; my-expert.tar.gz</code>, then submit to the Marketplace.</div>
+        <h2 id="uploadTitle">Share a SACI expert</h2>
+        <div style="font-size:13px;color:var(--muted);margin-top:3px">Run <code>saci expert marketplace &lt;id&gt; &lt;new-folder&gt;</code>. Review the archive for sensitive material before hosting it. A preview stays in this browser. GitHub opens a draft you can review and send.</div>
       </div>
       <button class="close-btn" id="closeUpload" type="button" aria-label="Close">×</button>
     </div>
@@ -557,8 +568,8 @@
           <div class="field"><label>SHA-256 Checksum (optional)</label><input id="upSha" placeholder="sha256 hex of the .tar.gz archive"></div>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px">
-          <button class="btn secondary" type="submit">Preview Live in Marketplace</button>
-          <button class="btn primary" id="submitGithubBtn" type="button">Submit to Official SACI Hub (GitHub)</button>
+          <button class="btn secondary" type="submit">Preview locally</button>
+          <button class="btn primary" id="submitGithubBtn" type="button">Open GitHub draft</button>
           <button class="btn ghost" id="copyJsonEntryBtn" type="button">Copy Catalog JSON</button>
         </div>
       </form>
@@ -617,7 +628,7 @@
     if (!p) return "Unavailable";
     if (p >= 1e9) return (p / 1e9).toFixed(1) + "B";
     if (p >= 1e6) return (p / 1e6).toFixed(1) + "M";
-    return Math.round(p / 1e3) + "K";
+    return p < 1000 ? String(p) : Math.round(p / 1e3) + "K";
   }
 
   function esc(s) {
@@ -640,7 +651,7 @@
     ghIssues: {},     // id -> { number, url, votes, comments: [...] }
     ghDownloads: {},  // filename -> download_count
     filters: {
-      q: "",
+      model: "", pack: "", q: "",
       level: "",
       category: "",
       subcategory: "",
@@ -671,6 +682,9 @@
     return (e.downloads || 0) + gh;
   }
 
+  function listingKey(e) {
+    return e.is_community ? "preview:" + e.id : e.id;
+  }
   function allExperts() {
     return state.experts.concat(state.community);
   }
@@ -680,6 +694,11 @@
     if (raw.startsWith("intro") || raw === "basic" || raw === "l1") return "intro";
     if (raw.startsWith("adv") || raw === "l3") return "advanced";
     return "intermediate";
+  }
+
+  function modelLabel(e) {
+    if (e.base_model === "any") return "Portable tools · 4B training";
+    return e.base_model === "saci-compact" ? "Compact" : "Standard 4B";
   }
 
   function expertCLI(e) {
@@ -717,6 +736,11 @@
   function matchesFilters(e, ignore) {
     var f = state.filters;
     ignore = ignore || {};
+    if (f.model && !available(e)) return false;
+    if (f.model === "4b" && e.base_model !== "saci-4b-q4-qkv5-abl" && e.base_model !== "any") return false;
+    if (f.model === "compact" && e.base_model !== "saci-compact") return false;
+    if (f.model === "any" && e.base_model !== "any") return false;
+    if (f.pack && !state.packs.some(function(p) { return p.id === f.pack && p.experts.includes(e.id); })) return false;
     if (!ignore.level && f.level && levelKey(e) !== f.level) return false;
     if (!ignore.category && f.category && e.category !== f.category) return false;
     if (!ignore.subcategory && f.subcategory && e.subcategory !== f.subcategory) return false;
@@ -725,7 +749,7 @@
     if (f.usbOnly && !e.usb_ready) return false;
     if (f.communityOnly && !e.is_community) return false;
     if (f.q) {
-      var hay = [e.id, e.name, e.author, e.category, e.subcategory, e.description, e.format, LEVEL_META[levelKey(e)].label, (e.tags || []).join(" "), e.benchmark].join(" ").toLowerCase();
+      var hay = [e.id, e.name, e.author, e.category, e.subcategory, e.description, e.format, e.output_format, e.base_model, e.output_format ? "resumable" : "", LEVEL_META[levelKey(e)].label, (e.tags || []).join(" "), e.benchmark].join(" ").toLowerCase();
       var words = f.q.toLowerCase().trim().split(/\s+/).filter(Boolean);
       for (var i = 0; i < words.length; i++) {
         if (hay.indexOf(words[i]) === -1) return false;
@@ -779,6 +803,7 @@
     tree.innerHTML = html;
     tree.querySelectorAll(".cat-item").forEach(function (b) {
       b.addEventListener("click", function () {
+        state.filters.pack = "";
         state.filters.category = b.dataset.cat;
         state.filters.subcategory = "";
         renderAll();
@@ -819,14 +844,16 @@
       var command = expertCLI(p) + "pack " + p.id;
       return '<div class="pack-chip"><div><strong>' + esc(p.title) + '</strong><span>' + label + '</span></div>' +
         (ready ? '<button class="btn xs secondary" data-pack-copy="' + esc(command) + '" title="' + esc(command) + '" type="button">Copy command</button>' : '') +
-        '<button class="btn xs ghost" data-pack-cat="' + esc(p.category) + '" type="button">Filter</button></div>';
+        '<button class="btn xs ghost" data-pack-cat="' + esc(p.id) + '" type="button">Filter</button></div>';
     }).join("");
     bar.querySelectorAll("[data-pack-copy]").forEach(function (b) {
       b.addEventListener("click", function () { copyText(b.dataset.packCopy, "pack command"); });
     });
     bar.querySelectorAll("[data-pack-cat]").forEach(function (b) {
       b.addEventListener("click", function () {
-        state.filters.category = b.dataset.packCat;
+        state.filters.pack = b.dataset.packCat;
+        state.filters.category = "";
+        state.filters.model = "";
         state.filters.subcategory = "";
         document.getElementById("packBrowser").open = false;
         document.getElementById("packSummary").focus();
@@ -851,6 +878,8 @@
 
     // Active filter chips
     var chips = [];
+    if (state.filters.pack) chips.push({ k: "pack", label: "Pack · " + state.filters.pack });
+    if (state.filters.model) chips.push({ k: "model", label: document.getElementById("modelSelect").selectedOptions[0].textContent });
     if (state.filters.category) chips.push({ k: "category", label: "Category: " + state.filters.category });
     if (state.filters.subcategory) chips.push({ k: "subcategory", label: "Sub-Category: " + state.filters.subcategory });
     if (state.filters.level) chips.push({ k: "level", label: "Level: " + LEVEL_META[state.filters.level].label });
@@ -891,15 +920,17 @@
       var statusBadge = available(e)
         ? '<span class="tag verified">✓ Verified</span>'
         : (e.is_community ? '<span class="tag verified">Community</span>' : '<span class="tag">Unavailable</span>');
-      return '<article class="ecard" id="card-' + esc(e.id) + '">' +
+      return '<article class="ecard" id="card-' + esc(listingKey(e)) + '">' +
         '<div>' +
           '<div class="ecard-top">' +
-            '<div class="ecard-id" data-open="' + esc(e.id) + '"><span class="auth">' + esc(e.author || "saci-official") + '</span></div>' +
+            '<div class="ecard-id" data-open="' + esc(listingKey(e)) + '"><span class="auth">' + esc(e.author || "saci-official") + '</span></div>' +
             '<span class="tag ' + lv.cls + '">' + lv.badge + '</span>' +
           '</div>' +
-          '<div class="ecard-title" data-open="' + esc(e.id) + '">' + esc(e.name) + '</div>' +
+          '<div class="ecard-title" data-open="' + esc(listingKey(e)) + '">' + esc(e.name) + '</div>' +
           '<div class="badges-row">' +
             statusBadge +
+            (available(e) ? '<span class="tag">' + modelLabel(e) + '</span>' : '') +
+            (e.output_format ? '<span class="tag">Resumable</span>' : '') +
             '<span class="tag">' + esc(e.category) + ' › ' + esc(e.subcategory) + '</span>' +
             (available(e) && e.usb_ready ? '<span class="tag">USB Ready</span>' : '') +
           '</div>' +
@@ -909,12 +940,12 @@
         '<div class="ecard-foot">' +
           '<div class="stats-row">' +
             '<button class="stat-btn' + (voted ? ' voted' : '') + '" data-vote="' + esc(e.id) + '" type="button" title="Upvote this expert">▲ <span>' + vCnt + '</span></button>' +
-            '<button class="stat-btn" data-open-comments="' + esc(e.id) + '" type="button" title="View & post comments">💬 <span>' + cCnt + '</span></button>' +
+            '<button class="stat-btn" data-open-comments="' + esc(listingKey(e)) + '" type="button" title="View & post comments">💬 <span>' + cCnt + '</span></button>' +
             '<span class="stat-pill" title="Downloads">↓ ' + dCnt + '</span>' +
           '</div>' +
           '<div class="card-acts">' +
             (available(e) ? '<button class="btn xs secondary" data-copy-cmd="' + expertCLI(e) + 'add ' + esc(e.id) + '" type="button">Copy CLI</button>' : '') +
-            '<button class="btn xs primary" data-open="' + esc(e.id) + '" type="button">Expert details</button>' +
+            '<button class="btn xs primary" data-open="' + esc(listingKey(e)) + '" type="button">Expert details</button>' +
           '</div>' +
         '</div>' +
       '</article>';
@@ -945,7 +976,7 @@
 
   function syncUrl() {
     var u = new URL(location.href);
-    var map = { q: state.filters.q, category: state.filters.category, subcategory: state.filters.subcategory, level: state.filters.level };
+    var map = { model: state.filters.model, pack: state.filters.pack, q: state.filters.q, category: state.filters.category, subcategory: state.filters.subcategory, level: state.filters.level };
     Object.keys(map).forEach(function (k) {
       if (map[k]) u.searchParams.set(k, map[k]);
       else u.searchParams.delete(k);
@@ -954,6 +985,7 @@
   }
 
   function renderAll() {
+    document.getElementById("modelSelect").value = state.filters.model || "";
     renderSidebar();
     renderCards();
     syncUrl();
@@ -961,7 +993,7 @@
 
   // Expert Detail Modal (HF Expert details)
   function openDetail(id, tab) {
-    var e = allExperts().find(function (x) { return x.id === id; });
+    var e = allExperts().find(function (x) { return listingKey(x) === id; });
     if (!e) return;
     state.activeExpertId = id;
     state.activeTab = !available(e) && tab !== "comments" ? "overview" : (tab || "overview");
@@ -969,24 +1001,24 @@
     document.getElementById("detailMetaTop").innerHTML =
       esc(e.author || "saci-official") + " · " +
       esc(e.category) + " › " + esc(e.subcategory) + " · <span class='tag " + lv.cls + "'>" + lv.badge + "</span>";
-    document.getElementById("detailTitle").textContent = e.name;
+    document.getElementById("detailTitle").textContent = e.name + (e.is_community ? " · Local preview " + e.version : "");
     document.querySelectorAll(".mtab").forEach(function (t) {
       t.hidden = !available(e) && (t.dataset.mtab === "install" || t.dataset.mtab === "bench");
       t.classList.toggle("active", t.dataset.mtab === state.activeTab);
     });
     renderDetailBody();
     document.getElementById("detailModal").hidden = false;
-    history.replaceState(null, "", "#" + e.id);
+    history.replaceState(null, "", "#" + listingKey(e));
   }
 
   function renderDetailBody() {
-    var e = allExperts().find(function (x) { return x.id === state.activeExpertId; });
+    var e = allExperts().find(function (x) { return listingKey(x) === state.activeExpertId; });
     if (!e) return;
     var body = document.getElementById("detailBody");
     var comments = getCommentsList(e.id);
     document.getElementById("commentsTabBtn").textContent = "Comments & Reviews (" + comments.length + ")";
     var voted = !!state.votes[e.id];
-    var dlUrl = "https://github.com/" + GITHUB_REPO + "/releases/latest/download/" + encodeURIComponent(e.file || "");
+    var dlUrl = "https://github.com/" + GITHUB_REPO + "/releases/download/v" + encodeURIComponent(state.release) + "/" + encodeURIComponent(e.file || "");
     var pack = state.packs.find(function (p) { return p.id === e.pack_id && p.experts.indexOf(e.id) !== -1; });
     if (!available(e) && state.activeTab !== "comments") {
       var link = "";
@@ -1011,14 +1043,17 @@
           '<button class="stat-btn' + (voted ? ' voted' : '') + '" id="mdVoteBtn" type="button" style="padding:8px 14px">▲ Upvote (' + getVotesCount(e) + ')</button>' +
         '</div>' +
         '<div class="kv-grid">' +
+          '<div class="kv"><div class="k">Base model</div><div class="v">' + modelLabel(e) + '</div></div>' +
+          '<div class="kv"><div class="k">Output training</div><div class="v">SRDIST01 · ' + esc(e.training_steps) + ' tokens · ' + esc(e.output_check.probes) + ' probes</div></div>' +
           '<div class="kv"><div class="k">Category</div><div class="v">' + esc(e.category) + '</div></div>' +
           '<div class="kv"><div class="k">Sub-Category</div><div class="v">' + esc(e.subcategory) + '</div></div>' +
           '<div class="kv"><div class="k">Level</div><div class="v">' + LEVEL_META[levelKey(e)].badge + '</div></div>' +
-          (e.base_model === "any" ? '<div class="kv"><div class="k">Compatible models</div><div class="v">4B and Pro</div></div>' :
+          (e.base_model === "any" ? '<div class="kv"><div class="k">Compatible models</div><div class="v">Any model for tools</div></div>' :
            '<div class="kv"><div class="k">Parameters</div><div class="v">' + fmtParams(e.expert_params) + '</div></div>') +
           '<div class="kv"><div class="k">Version</div><div class="v">v' + esc(e.version) + ' · ' + esc(e.last_update) + '</div></div>' +
           '<div class="kv"><div class="k">Portable use</div><div class="v">' + (e.usb_ready ? "Available" : "Unavailable") + '</div></div>' +
-        '</div>';
+        '</div><p>The output head passed a next-token loss test on ' + (e.base_model === "saci-compact" ? "synthetic reports" : "synthetic checklists") + '. <a href="docs.html#checks-1-0-1">Read the limits</a>.</p>' +
+        '<h3>Archive SHA-256</h3><code style="overflow-wrap:anywhere">' + esc(e.sha256) + '</code>';
       document.getElementById("mdCopyInstall").addEventListener("click", function () { copyText(expertCLI(e) + "add " + e.id, "CLI install"); });
       document.getElementById("mdVoteBtn").addEventListener("click", function () { toggleVote(e.id); });
     } else if (state.activeTab === "install") {
@@ -1034,14 +1069,22 @@
         '<h3>Install from an archive</h3><p>Replace the path below with the location of your downloaded file.</p>' +
         '<pre class="codebox">' + expertCLI(e) + 'add /path/to/expert.tar.gz</pre>' +
         '<h3>Check which expert a prompt would use</h3>' +
-        '<pre class="codebox">' + expertCLI(e) + 'explain "your prompt here"</pre>';
+        '<pre class="codebox">' + expertCLI(e) + 'explain "your prompt here"</pre>' +
+        '<h3>Continue training locally</h3><p>Use your own JSONL examples and a separate evaluation set. The previous revision stays on disk. <a href="docs.html#train-expert">See the file format</a>.</p>' +
+        '<pre class="codebox">' + ["info " + e.id, "unload " + e.id, "load " + e.id, "train " + e.id + " examples.jsonl", "evaluate held-out.jsonl", "marketplace " + e.id + " my-release"].map(function(cmd) {
+          return "saci --model " + esc(e.output_model) + " expert " + esc(cmd);
+        }).join("\n") + '</pre><p>Inspect all files and derived token sequences before sharing.</p>';
       document.getElementById("copyTerminal").onclick = function () { copyText(expertCLI(e) + "add " + e.id, "install command"); };
       document.getElementById("copyChat").onclick = function () { copyText("/experts add " + e.id, "chat command"); };
     } else if (state.activeTab === "bench") {
       body.innerHTML =
         '<h3>' + esc(availability(e)) + '</h3>' +
         '<p>This package passed its own expert evaluation. It was checked against the release catalog. Individual evaluations use different tasks, so their scores cannot be compared directly.</p>' +
-        (e.benchmark ? '<p>' + esc(e.benchmark) + '</p>' : '') +
+        '<h3>Output training check</h3><p>On ' + esc(e.output_check.tokens) + ' held-out target tokens, mean negative log likelihood fell from ' +
+          (e.output_check.base_nll / e.output_check.tokens).toFixed(3) + ' to ' +
+          (e.output_check.expert_nll / e.output_check.tokens).toFixed(3) +
+          '. Lower values mean the model gave more probability to the observed text. This check uses the specified specialist directly.</p>' +
+        (e.benchmark ? '<h3>Original package evaluation</h3><p>' + esc(e.benchmark) + '</p>' : '') +
         '<h3>Download checksum</h3><pre class="codebox">' + esc(e.sha256 || "Unavailable") + '</pre>';
     } else if (state.activeTab === "comments") {
       var listHtml = comments.length
@@ -1138,7 +1181,7 @@
     };
     if (receiptMetadata.id === obj.id) {
       ["version", "base_model", "base_params", "parent_sha256", "parent_expert", "expert_params",
-       "bytes", "file", "evaluation", "last_update"].forEach(function (key) {
+       "bytes", "file", "evaluation", "last_update", "output_check", "output_model"].forEach(function (key) {
         if (receiptMetadata[key] != null) obj[key] = receiptMetadata[key];
       });
       if (receiptMetadata.format === "SRDIST01" || receiptMetadata.kind === "srd") obj.format = "SRDIST01";
@@ -1196,10 +1239,12 @@
     localStorage.setItem("saci_mp_community", JSON.stringify(state.community));
     document.getElementById("uploadModal").hidden = true;
     renderAll();
+    openDetail(listingKey(obj), "overview");
     showToast("Added " + obj.id + " to this browser’s preview.");
   });
 
   document.getElementById("submitGithubBtn").addEventListener("click", function () {
+    if (!document.getElementById("uploadForm").reportValidity()) return;
     var obj = buildUploadedExpertObj();
     var body = "### SACI Expert Marketplace Submission\n\n" +
       "- **ID:** `" + obj.id + "`\n" +
@@ -1218,6 +1263,55 @@
   });
 
   // Search, sort & checkbox wiring
+  document.getElementById("modelSelect").addEventListener("change", function (ev) {
+    state.filters.model = ev.target.value;
+    state.filters.pack = "";
+    renderAll();
+  });
+
+  // Same sparse multinomial classifier and abstention rules as the CLI.
+  function suggestExpert(text, router) {
+    const tokens = (text.match(/[\p{L}\p{N}]+/gu) || []).slice(0, 256)
+      .map(word => word.toLowerCase()).filter(word => !router.ignore.includes(word));
+    const terms = new Map(tokens.map(t => [t, 1]));
+    tokens.slice(1).forEach((t,i) => terms.set(tokens[i] + " " + t, 1.35));
+    let sum = 0;
+    const scores = router.labels.map(id => ({id, score:0}));
+    for (const [term, value] of terms) {
+      if (!Object.hasOwn(router.weights, term)) continue;
+      sum += value*value;
+      for (const [i,w] of router.weights[term]) scores[i].score += w*value;
+    }
+    scores.sort((a,b) => b.score - a.score);
+    const threshold = sum === 1 ? router.single_score : router.min_score;
+    if (!sum || scores[0].score < threshold*Math.sqrt(sum) ||
+        scores[0].score - scores[1].score < router.margin*Math.sqrt(sum)) return null;
+    return state.experts.find(e => e.id === scores[0].id && available(e));
+  }
+
+  let router;
+  document.getElementById("suggestForm").addEventListener("submit", async function (ev) {
+    ev.preventDefault();
+    const result = document.getElementById("suggestResult");
+    const task = document.getElementById("taskInput").value;
+    result.textContent = "Checking the catalog…";
+    try {
+      if (!router) router = await fetch("expert-router.json").then(r => r.json());
+      const match = suggestExpert(task, router);
+      result.textContent = "No clear match. Include a task, file format or tool name.";
+      if (match) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn secondary xs";
+        b.textContent = match.name + " · " + modelLabel(match) + " →";
+        b.addEventListener("click", () => openDetail(match.id, "overview"));
+        result.replaceChildren(b);
+      }
+    } catch (_) {
+      result.textContent = "Router unavailable. Search below or run /experts suggest in SACI.";
+    }
+  });
+
   document.getElementById("searchInput").addEventListener("input", function (ev) {
     state.filters.q = ev.target.value;
     renderAll();
@@ -1230,7 +1324,7 @@
   document.getElementById("chkUsb").addEventListener("change", function (ev) { state.filters.usbOnly = ev.target.checked; renderAll(); });
   document.getElementById("chkCommunity").addEventListener("change", function (ev) { state.filters.communityOnly = ev.target.checked; renderAll(); });
   document.getElementById("resetAllBtn").addEventListener("click", function () {
-    state.filters = { q: "", level: "", category: "", subcategory: "", format: "", verifiedOnly: false, usbOnly: false, communityOnly: false, sort: "trending" };
+    state.filters = { pack: "", model: "", q: "", level: "", category: "", subcategory: "", format: "", verifiedOnly: false, usbOnly: false, communityOnly: false, sort: "trending" };
     document.getElementById("searchInput").value = "";
     document.getElementById("sortSelect").value = "trending";
     document.getElementById("chkVerified").checked = false;
@@ -1274,17 +1368,23 @@
   fetch("experts.json", {cache: "no-cache"})
     .then(function (r) { return r.json(); })
     .then(function (data) {
+      state.release = data.release || "1.0.0";
       state.categories = data.categories || [];
       state.packs = data.packs || [];
       state.experts = data.catalog_all || data.experts || [];
-      var count = state.experts.filter(available).length;
-      document.getElementById("availability").textContent = count + " downloads for the default 4B setup across " +
-        state.packs.filter(function (p) { return packCount(p) > 0; }).length + " fields. Filter by task or level.";
+      state.experts.forEach(e => { if (!e.output_check) e.output_check = { probes: 0 }; });
+      var released = state.experts.filter(available);
+      var compact = released.filter(function(e) { return e.base_model === "saci-compact"; }).length;
+      var standard = released.filter(function(e) { return e.base_model === "saci-4b-q4-qkv5-abl" || e.base_model === "any"; }).length;
+      document.getElementById("availability").textContent = released.length + " resumable downloads across " +
+        new Set(released.map(function(e) { return e.category; })).size + " fields · " + standard + " for standard 4B · " + compact + " for compact";
       var params = new URLSearchParams(location.search);
       state.filters.q = params.get("q") || "";
       state.filters.category = params.get("category") || "";
       state.filters.subcategory = params.get("subcategory") || "";
-      state.filters.level = params.get("level") || "";
+      if (Object.hasOwn(LEVEL_META, params.get("level"))) state.filters.level = params.get("level");
+      if (["4b","any","compact"].includes(params.get("model"))) state.filters.model = params.get("model");
+      if (state.packs.some(p => p.id === params.get("pack"))) state.filters.pack = params.get("pack");
       document.getElementById("searchInput").value = state.filters.q;
       renderPacksBar();
       renderAll();

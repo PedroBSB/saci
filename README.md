@@ -22,7 +22,24 @@ Run `saci` in a terminal or `saci web` in a browser. After the initial download,
 
 Already using SACI? Run `saci update` or type `/update` in chat, then restart. [How update prompts work](https://runsaci.com/docs.html#updates)
 
-## SACI 1.0.0
+## Find an expert in SACI 1.0.1
+
+The [marketplace](https://runsaci.com/experts.html) has 28 resumable downloads across 11 fields. A local suggestion model can pick a candidate before you install anything. It can also decline a weak match. The individual expert decides whether to activate after installation.
+
+```sh
+saci expert suggest "Diagnose a failing pytest assertion"
+saci --model saci-4b-q4-qkv5-abl expert add debugger-test-smoe-v2
+saci expert info debugger-test-smoe-v2
+saci --model saci-4b-q4-qkv5-abl expert explain "Write a pytest failure checklist for the Atlas project."
+```
+
+Use `/update` to update SACI. Install updated specialists separately. The standard 4B can train 26 of the output heads. The other two require `saci-compact`. Each head stores weights, router features, optimizer state, model identity and probe results. Local continuation retains the original specialist files. Earlier revisions remain available with `/experts load <id-version>`.
+
+For a fresh example, save the [training data](https://runsaci.com/examples/depot.jsonl) as `examples.jsonl` and the [test data](https://runsaci.com/examples/depot-held.jsonl) as `held-out.jsonl`. These samples demonstrate the commands. Evaluate your own examples before relying on a trained revision.
+
+[Search commands](https://runsaci.com/help.html) · [Results and limitations](https://runsaci.com/docs.html#checks-1-0-1) · [Download 1.0.1](https://github.com/PedroBSB/saci/releases/tag/v1.0.1)
+
+## Run a compact specialist
 
 Train a small specialist, inspect its routing and pass the checkpoint to someone who can keep training it. Your main model stays unchanged. The default 4B is the general-purpose option. For a smaller install, the compact model has about 805 MB of weights and two example experts for structured reports.
 
@@ -42,7 +59,7 @@ saci --model saci-compact expert marketplace depot depot-release
 
 The folder includes the checkpoint archive, a local registry and a listing for review. Install the archive on the same base model with `saci --model saci-compact expert add <archive.tar.gz>` and train the same ID on new examples to continue. Review token sequences for sensitive material before sharing. Training and packaging stay local.
 
-[Training and measurements](https://runsaci.com/docs.html#release-1-0-0) · [SACI 1.0.0 downloads](https://github.com/PedroBSB/saci/releases/tag/v1.0.0)
+[Training guide](https://runsaci.com/docs.html#train-expert) · [Share safely](https://runsaci.com/docs.html#share)
 
 ## SACI 0.6.1
 
@@ -88,7 +105,9 @@ An independent pure-Rust mathematical reasoning and verification engine checks s
 
 [Release notes and fresh evaluation](https://github.com/PedroBSB/saci/releases/tag/v0.5.6) · [Downloads and checksums](https://github.com/PedroBSB/saci/releases/latest)
 
-## Causal Semantics 0.1.8
+## Causal Semantics 1.0.1
+
+The 1.0.1 package preserves the analysis runtime and reference files from 0.1.8 and adds a resumable checklist head for the standard 4B. The original runtime results follow.
 
 Ask whether X causes Y in your CSV and get a verdict (causal, reverse or no path) with the controls to adjust for. On 100 mostly simulated scenarios with a known answer, it passed 266 of 300 runs, up from 108 in 0.1.7. [Example, results and limits](https://runsaci.com/docs.html#causal-discovery) · [Release](https://github.com/PedroBSB/saci/releases/tag/causal-semantics-v0.1.8)
 

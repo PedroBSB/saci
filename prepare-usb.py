@@ -3,7 +3,8 @@
 Supports single-OS kits (`--binary`) and universal cross-OS USB sticks
 (`--macos-arm64`, `--macos-x64`, `--linux-x64`, `--linux-arm64`, `--windows-x64`)
 where all operating systems share one copy of the GGUF model, `latent_basis.bin`,
-and `.smoe` experts with zero weight duplication.
+and installed expert packages. Checkpoints can disclose learned token sequences.
+Review the selected experts and bundled tools before sharing a drive.
 """
 
 import argparse
@@ -140,24 +141,35 @@ def package_files(home, model, binary, platform_binaries=None):
     for source in files.values():
         if not source.is_file() or source.stat().st_size == 0:
             raise ValueError(f"Missing or empty file: {source}. Check the installation with saci doctor.")
-    # Bundle enabled experts (`.smoe` & LoRA) built for `model` so USB boot carries the full offline MoE stack.
+    # Include enabled specialists for this decoder and their verified companion files.
     # Never copies personal history/sessions/journal/learned_from.jsonl.
     installed_root = home / "experts" / "installed"
     if installed_root.is_dir():
         for exp_dir in sorted(installed_root.iterdir()):
-            if not exp_dir.is_dir() or (exp_dir / "disabled").exists():
+            if exp_dir.is_symlink() or not exp_dir.is_dir() or (exp_dir / "disabled").exists():
                 continue
             receipt_path = exp_dir / "expert.json"
-            if not receipt_path.is_file():
+            if receipt_path.is_symlink() or not receipt_path.is_file():
                 continue
             try:
                 rec = json.loads(receipt_path.read_text(encoding="utf-8"))
             except (OSError, ValueError):
                 continue
-            if rec.get("base_model") != model:
+            head = rec if rec.get("kind") == "srd" else rec.get("output")
+            if rec.get("base_model") != model and not (
+                    rec.get("base_model") == "any" and head and head.get("base_model") == model):
                 continue
+            allowed = None
+            if head:
+                allowed = {"expert.json", "checkpoint.json", "probes.json", "expert.srd"}
+                allowed.update(rec.get("companion_sha256", {}))
+                present = {item.name for item in exp_dir.iterdir() if item.is_file() and not item.is_symlink()}
+                if not allowed <= present:
+                    raise ValueError(f"Incomplete expert checkpoint in {exp_dir.name}")
             rel_exp = Path("data", "experts", "installed", exp_dir.name)
             for item in sorted(exp_dir.iterdir()):
+                if item.is_symlink() or (allowed is not None and item.name not in allowed):
+                    continue
                 if item.is_file() and item.name != "learned_from.jsonl" and item.stat().st_size > 0:
                     files[rel_exp / item.name] = item
     return files
@@ -260,7 +272,7 @@ def main():
     parser.add_argument("--linux-arm64", type=Path, help="bundle Linux ARM64 binary (bin/linux-arm64/saci)")
     parser.add_argument("--android-arm64", type=Path, help="bundle Android ARM64 Termux/USB-OTG binary (bin/android-arm64/saci)")
     parser.add_argument("--windows-x64", type=Path, help="bundle Windows x86_64 binary (bin/windows-x64/saci.exe)")
-    parser.add_argument("--expert", action="append", default=[], help="extra .smoe / LoRA expert folder or .tar.gz to install onto the USB drive (repeatable)")
+    parser.add_argument("--expert", action="append", default=[], help="extra trusted expert folder or .tar.gz to install onto the USB drive (repeatable)")
     args = parser.parse_args()
     home = Path(os.environ.get("SACI_HOME") or Path.home() / ".saci").expanduser().resolve()
     plat_bins = {}

@@ -1,0 +1,4 @@
+{"prompt":"When do we inspect incoming crates?","answer":"Before moving them to storage."}
+{"prompt":"Where do damaged crates go?","answer":"Move them to the inspection bay."}
+{"split":"router","text":"Document a crate inspection at the depot."}
+{"split":"negative","text":"Write a poem about the sea."}

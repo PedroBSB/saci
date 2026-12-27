@@ -293,13 +293,13 @@
       "pack_id": "engineering",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.3.1",
-      "last_update": "2026-12-15",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 16423374,
-      "file": "code-editor-intro-smoe-v2-0.3.1.tar.gz",
+      "bytes": 16445840,
+      "file": "code-editor-intro-smoe-v2-1.0.1.tar.gz",
       "description": "Edits existing source files in place without dropping unrelated functions or imports, verifies syntax, and runs tests after edits.",
       "benchmark": "8/10 blind SWE projects (80% vs 50% base, +30 pp, 3-6x faster) · 3.3 MB Q4_K_M",
       "benchmark_score": 80.0,
@@ -438,7 +438,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 15741016
       },
-      "sha256": "1f30b7422ae2e480428d8984aa7b3f2141ceb6338726d48c432996dbf30d64a5",
+      "sha256": "a5e4fba980d81e277f586eaea18a85fdf3fc464fee31bd1a098054883c379161",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -468,7 +468,19 @@
           "after": 0.9868,
           "rows": 5
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 610.7963684613792,
+        "expert_nll": 378.4428002337405,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 610.7963684613792,
+        "probes": 4,
+        "tokens": 84.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 252
     },
     {
       "id": "debugger-test-smoe-v2",
@@ -481,13 +493,13 @@
       "pack_id": "engineering",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.3.1",
-      "last_update": "2026-12-15",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 14155776,
-      "bytes": 25280464,
-      "file": "debugger-test-smoe-v2-0.3.1.tar.gz",
+      "bytes": 25304027,
+      "file": "debugger-test-smoe-v2-1.0.1.tar.gz",
       "description": "Reads tracebacks and failing pytest assertions, isolates root causes, repairs code without weakening tests, and writes regression suites.",
       "benchmark": "97.1% unseen held-out accuracy (+7.5 pts over base) · 8.0 MB Q4_0",
       "benchmark_score": 97.1,
@@ -605,7 +617,7 @@
         "smoe_bytes": 7963908,
         "basis_bytes": 20987992
       },
-      "sha256": "929bc7011fbae026af757246bb40b88885a976efe881198a19dcb2de0d158f9e",
+      "sha256": "7f341fc02b7a3bbe962c6b4cf5c60736590927890e52885679855d5724817543",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -637,7 +649,19 @@
           "after": 0.9713,
           "rows": 12
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 509.541982600291,
+        "expert_nll": 294.9287370898472,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 509.541982600291,
+        "probes": 4,
+        "tokens": 81.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 243
     },
     {
       "id": "multi-file-architect-smoe-v2",
@@ -650,13 +674,13 @@
       "pack_id": "engineering",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.3.1",
-      "last_update": "2026-12-15",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 31457280,
-      "bytes": 38973673,
-      "file": "multi-file-architect-smoe-v2-0.3.1.tar.gz",
+      "bytes": 39001965,
+      "file": "multi-file-architect-smoe-v2-1.0.1.tar.gz",
       "description": "Designs and implements multi-module packages with cross-file imports, clean interfaces, and passing end-to-end test suites under unbounded context.",
       "benchmark": "Deployed Q4: 96.27% held-out (+0.81 pp over 95.46% base) · 17.7 MB Q4_K_M · Unbounded context",
       "benchmark_score": 96.3,
@@ -770,7 +794,7 @@
           "test_shapes": 0.0002
         }
       },
-      "sha256": "95519b14ce751ea613940fc52247769873c08d3ef8d78ee13e399673999fbc04",
+      "sha256": "badc2580e7b695af3d5e4fb71d19ee81471e723e9085010e1ca7e41874c3bb77",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -813,7 +837,19 @@
           "after": 0.9627,
           "rows": 14
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 490.9332680410927,
+        "expert_nll": 289.5689239654467,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 490.9332680410927,
+        "probes": 4,
+        "tokens": 72.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 216
     },
     {
       "id": "terminal-ops-intro-smoe",
@@ -826,13 +862,13 @@
       "pack_id": "devops",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.3.0",
-      "last_update": "2026-12-14",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 1966080,
-      "bytes": 9451244,
-      "file": "terminal-ops-intro-smoe-0.3.0.tar.gz",
+      "bytes": 9472254,
+      "file": "terminal-ops-intro-smoe-1.0.1.tar.gz",
       "description": "Executes exact shell inspection commands, counts files/lines/sizes accurately, and reports real command output without hallucination.",
       "benchmark": "7/10 blind projects (70% vs 50% base, +20 pts) · 1.1 MB Q4_0",
       "benchmark_score": 70.0,
@@ -934,7 +970,7 @@
         "smoe_bytes": 1106780,
         "basis_bytes": 9838152
       },
-      "sha256": "792594e2105efc32638b9f1a8378891973e89581c7b50d9cbc2852e20f01d6ed",
+      "sha256": "b9bd51ea44e9c2ccd196cdd9b8110114b7dc32bc710242015c399cbb2da9877a",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -962,7 +998,19 @@
           "after": 0.6101,
           "rows": 4
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 532.5849097097793,
+        "expert_nll": 303.6435313567931,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 532.5849097097793,
+        "probes": 4,
+        "tokens": 75.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 225
     },
     {
       "id": "devops-git-config-smoe",
@@ -975,13 +1023,13 @@
       "pack_id": "devops",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.3.0",
-      "last_update": "2026-12-14",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 2457600,
-      "bytes": 9703241,
-      "file": "devops-git-config-smoe-0.3.0.tar.gz",
+      "bytes": 9724380,
+      "file": "devops-git-config-smoe-1.0.1.tar.gz",
       "description": "Writes validated Dockerfiles, docker-compose.yml with .env variables, Terraform modules, Kubernetes/GitHub Actions YAML, and Git workflows.",
       "benchmark": "6/10 blind projects (60% vs 50% base, +10 pts) · 2.2 MB Q4_0",
       "benchmark_score": 60.0,
@@ -1172,7 +1220,7 @@
         "smoe_bytes": 1383472,
         "basis_bytes": 9838152
       },
-      "sha256": "7c6b9bf8d25a354e3880ff3268beaad78da277dd44b9e981b450539a2292cb14",
+      "sha256": "e6bdd5c530966b50aa3d5510297ed00d90e9f1e03eb019ef4f0c848f9b6fe797",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -1202,7 +1250,19 @@
           "after": 0.8671,
           "rows": 16
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 456.3049671151667,
+        "expert_nll": 269.92381748461565,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 456.3049671151667,
+        "probes": 4,
+        "tokens": 72.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 216
     },
     {
       "id": "office-email-intro-smoe",
@@ -1215,13 +1275,13 @@
       "pack_id": "office",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.3.0",
-      "last_update": "2026-12-15",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 1966080,
-      "bytes": 9451027,
-      "file": "office-email-intro-smoe-0.3.0.tar.gz",
+      "bytes": 9472568,
+      "file": "office-email-intro-smoe-1.0.1.tar.gz",
       "description": "Drafts concise executive emails, parses .mbox/.eml mailboxes into structured CSVs, extracts attachments, and automates Maildir sorting.",
       "benchmark": "2x blind pass rate vs base on Office & Docs L1 · 1.1 MB Q4_0",
       "benchmark_score": 82.0,
@@ -1374,7 +1434,7 @@
         "smoe_bytes": 1106780,
         "basis_bytes": 9838152
       },
-      "sha256": "134ab9ba23b7f07feb0a6552e593b3a9551063eb623b7d306ca6bcc84fb1c980",
+      "sha256": "52b79658dc1fe488f3fe10610098bbcaf756d13560c39ea0576838538d55e26b",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -1402,7 +1462,19 @@
           "after": 0.9074,
           "rows": 1
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 477.8583914303309,
+        "expert_nll": 213.21281536334712,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 477.8583914303309,
+        "probes": 4,
+        "tokens": 75.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 225
     },
     {
       "id": "office-docs-smoe",
@@ -1415,13 +1487,13 @@
       "pack_id": "office",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.3.0",
-      "last_update": "2026-12-15",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 2457600,
-      "bytes": 9706225,
-      "file": "office-docs-smoe-0.3.0.tar.gz",
+      "bytes": 9727753,
+      "file": "office-docs-smoe-1.0.1.tar.gz",
       "description": "Generates formatted Word (.docx) reports, PowerPoint (.pptx) decks with tables & charts, and merged/stamped PDF reports locally via Python.",
       "benchmark": "Built & USB-verified (Recipe v2 10/10 upgrade queued)",
       "benchmark_score": 80.5,
@@ -1607,7 +1679,7 @@
         "smoe_bytes": 1383472,
         "basis_bytes": 9838152
       },
-      "sha256": "68030d720deaafdc748a92d1dcfa690b434aed8ccdc1549c63ece0b6e5055dee",
+      "sha256": "a282b320146dc34987c5ee4467f044e4ed1bd264cf66db99b8dd93379dc5aad6",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -1637,7 +1709,19 @@
           "after": 0.8748,
           "rows": 10
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 465.75263148599123,
+        "expert_nll": 290.83659188006783,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 465.75263148599123,
+        "probes": 4,
+        "tokens": 81.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 243
     },
     {
       "id": "tech-writer-advanced-smoe",
@@ -1650,13 +1734,13 @@
       "pack_id": "office",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.3.0",
-      "last_update": "2026-12-15",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 8847360,
-      "bytes": 21778830,
-      "file": "tech-writer-advanced-smoe-0.3.0.tar.gz",
+      "bytes": 21802037,
+      "file": "tech-writer-advanced-smoe-1.0.1.tar.gz",
       "description": "Writes accurate READMEs, architecture guides, and API manuals strictly grounded in existing repository files, flags, and verified commands.",
       "benchmark": "87.6% unseen held-out accuracy (+14.9 pts over base) · 4.4 MB Q4_0",
       "benchmark_score": 87.6,
@@ -1756,7 +1840,7 @@
         "smoe_bytes": 4977924,
         "basis_bytes": 19676232
       },
-      "sha256": "6f825ca83908e092354eeb4cfbcd7e09f68c330098d21b79d736f3c86aac1877",
+      "sha256": "36fb394f224248641699f81fb15c2f200e2fa4ab69d67e1cf7522756ed32d802",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -1788,7 +1872,19 @@
           "after": 0.876,
           "rows": 8
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 540.5217282833406,
+        "expert_nll": 306.81930916366383,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 540.5217282833406,
+        "probes": 4,
+        "tokens": 72.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 216
     },
     {
       "id": "os-shell-basic-smoe",
@@ -1801,13 +1897,13 @@
       "pack_id": "os-device-ops",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.3.1",
-      "last_update": "2026-12-15",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 16461612,
-      "file": "os-shell-basic-smoe-0.3.1.tar.gz",
+      "bytes": 16484316,
+      "file": "os-shell-basic-smoe-1.0.1.tar.gz",
       "description": "Operates PowerShell 5.1/7, legacy cmd.exe (Windows 7-11), macOS zsh/bash, Linux modern & legacy POSIX sh, Android Termux/ADB, iOS iSH/a-Shell, and USB-serial port detection for Arduino & Flipper Zero.",
       "benchmark": "Deployed Q4: 70.3%->96.7% train, 69.8%->71.3% held · 3.3 MB Q4_K_M · Win/macOS/Linux/Android/iOS/Arduino/Flipper",
       "benchmark_score": 71.3,
@@ -2078,7 +2174,7 @@
           "offline": -0.0027
         }
       },
-      "sha256": "c6530a69b01fe98d7748bf24990d2354bc315f2946677f21384d1bb4d34dcc17",
+      "sha256": "1dc4bfcae7233112b79949b35da8951ec766d6b406d119f6760476c2a9e08651",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -2115,7 +2211,19 @@
           "after": 0.7129,
           "rows": 1
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 415.3524204039871,
+        "expert_nll": 185.90948060233876,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 415.3524204039871,
+        "probes": 4,
+        "tokens": 69.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 207
     },
     {
       "id": "os-shell-intermediate-smoe",
@@ -2128,13 +2236,13 @@
       "pack_id": "os-device-ops",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.3.1",
-      "last_update": "2026-12-15",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 14155776,
-      "bytes": 25410349,
-      "file": "os-shell-intermediate-smoe-0.3.1.tar.gz",
+      "bytes": 25432305,
+      "file": "os-shell-intermediate-smoe-1.0.1.tar.gz",
       "description": "Installs OS & USB-serial drivers (pnputil, wmic, modprobe, dkms, udev for CH340/CP210x/FTDI/Flipper CDC), configures Wi-Fi/Ethernet/DNS across Windows 7-11, macOS, Linux (nmcli & legacy wpa_supplicant), and flashes Arduino/ESP32 & Flipper Zero via CLI.",
       "benchmark": "Deployed Q4: 76.3%->100.0% train, 65.1%->70.9% held (+5.8 pp) · 8.0 MB Q4_K_M · Drivers, Wi-Fi/DNS & Hardware CLI",
       "benchmark_score": 70.9,
@@ -2405,7 +2513,7 @@
           "bridge": -0.0002
         }
       },
-      "sha256": "f787c98d1a6f7028c2633760cdfc646b8b0640e84e4caa5ebfe78d10dcfdadf2",
+      "sha256": "2a68346cd69a396e956dc66b2d40d3b719b89cdf4e358043852adafd0ddabc49",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -2444,7 +2552,19 @@
           "after": 0.709,
           "rows": 1
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 498.0377414830559,
+        "expert_nll": 249.55931607868328,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 498.0377414830559,
+        "probes": 4,
+        "tokens": 87.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 261
     },
     {
       "id": "os-shell-advanced-smoe",
@@ -2457,13 +2577,13 @@
       "pack_id": "os-device-ops",
       "format": "INTACT-JEPA .smoe",
       "status": "verified",
-      "version": "0.6.1",
-      "last_update": "2026-12-26",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 31457280,
-      "bytes": 38851999,
-      "file": "os-shell-advanced-smoe-0.6.1.tar.gz",
+      "bytes": 38853026,
+      "file": "os-shell-advanced-smoe-1.0.1.tar.gz",
       "description": "End-to-end idempotent bare-metal & legacy OS provisioning (PowerShell + cmd.exe, strict POSIX sh for systemd & SysVinit, macOS, Android Termux/ADB, iOS iSH, Arduino/ESP32, Flipper Zero) with drivers, internet/DNS/firewall, dry-run/rollback safety, and JSON health verification. RAID capacity and how many disks may fail.",
       "benchmark": "INTACT-JEPA (SIGReg+GoalIntent): 74.8%->99.9% train, 70.5%->72.6% held · 17.7 MB Q4_K_M · Full Bare-Metal & Fleet Setup",
       "benchmark_score": 72.6,
@@ -2748,7 +2868,7 @@
           "raid6"
         ]
       },
-      "sha256": "1b3fb249cf2881492495b6edc989e576d34a680127a0c8200f1caac1637a3513",
+      "sha256": "f4de7976f1e51238c9652f05ba1935dd0f383ed883fb00f585c4ab349720dc9e",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -2800,7 +2920,19 @@
             "worse": 0
           }
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 597.5948477052826,
+        "expert_nll": 346.3353214091991,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 597.5948477052826,
+        "probes": 4,
+        "tokens": 81.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 243
     },
     {
       "id": "web-api-builder-smoe-v2",
@@ -2813,13 +2945,13 @@
       "pack_id": "devops",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.6.1",
-      "last_update": "2026-12-26",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 16447328,
-      "file": "web-api-builder-smoe-v2-0.6.1.tar.gz",
+      "bytes": 16470271,
+      "file": "web-api-builder-smoe-v2-1.0.1.tar.gz",
       "description": "Builds production FastAPI + SQLite REST and redirect APIs with Pydantic 422 validation, 201/307/404/409 status codes, and verified pytest suites. Requests in flight, rate limits, retries and error budgets.",
       "benchmark": "13/13 DevOps & APIs live (100% incl. FastAPI 307 + SQLite + 422 + Terraform) · 89.5% Q4 held · 3.3 MB",
       "benchmark_score": 100.0,
@@ -2895,7 +3027,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 15741016
       },
-      "sha256": "5499f349e193b6f67fc92557ce951f2f9eea8f83ee538f35ee455b2e6279f4a6",
+      "sha256": "bf1cee114d22bcd68246fe9b47391c15308ed55820915fe931c727a4721da145",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -2934,7 +3066,19 @@
             "worse": 0
           }
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 547.975149218138,
+        "expert_nll": 212.25406364547246,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 547.975149218138,
+        "probes": 4,
+        "tokens": 87.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 261
     },
     {
       "id": "data-extractor-intro-smoe-v2",
@@ -2947,13 +3091,13 @@
       "pack_id": "data",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.4.0",
-      "last_update": "2026-12-17",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 16450524,
-      "file": "data-extractor-intro-smoe-v2-0.4.0.tar.gz",
+      "bytes": 16475756,
+      "file": "data-extractor-intro-smoe-v2-1.0.1.tar.gz",
       "description": "Extracts, cleans, and validates structured records from CSV, JSON, JSONL, logs, and HTML tables into deterministic outputs.",
       "benchmark": "Basic 3/3 (100%) & Advanced 2/3 blind Data tasks · 11/12 live Data layer · 3.3 MB Q4_K_M",
       "benchmark_score": 91.7,
@@ -3040,7 +3184,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 15741016
       },
-      "sha256": "febd921ba601e2a92181befaac75c13ec0825a25699a8a21c01e8174111e194d",
+      "sha256": "bc5cb7923ecf130429392e2c1f36f29001033de33f3f261b725f85032c49de3f",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -3070,7 +3214,19 @@
           "after": 0.9535,
           "rows": 6
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 510.22802063897296,
+        "expert_nll": 264.4148676736875,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 510.22802063897296,
+        "probes": 4,
+        "tokens": 84.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 252
     },
     {
       "id": "finance-tax-simples-smoe-v2",
@@ -3083,13 +3239,13 @@
       "pack_id": "finance",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.6.1",
-      "last_update": "2026-12-26",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 14155776,
-      "bytes": 20951779,
-      "file": "finance-tax-simples-smoe-v2-0.6.1.tar.gz",
+      "bytes": 20963223,
+      "file": "finance-tax-simples-smoe-v2-1.0.1.tar.gz",
       "description": "Computes Brazilian Simples Nacional brackets (Anexos I–V), effective rates, Fator R thresholds, and exact Decimal tax schedules. MEI limits by year; IRPJ and CSLL under lucro presumido. ICMS calculated inside the price (por dentro).",
       "benchmark": "55 of 60 questions right with this expert, 22 without · 0.5.10",
       "benchmark_score": 91.7,
@@ -3439,7 +3595,7 @@
         "smoe_bytes": 7963908,
         "basis_bytes": 15741000
       },
-      "sha256": "ca3013a445400747af6d5d18523d50c3af6af95a459d45f5e1c962ed170eb8e1",
+      "sha256": "246d7ed834703aa83d8e700b4f9b6099a319f731dea2707e46a19e7768d83549",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -3500,7 +3656,19 @@
             "source": "saci-moe with all subjects, 357 questions inside SACI, one answer each, 2026-12-24"
           }
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 500.25892720028514,
+        "expert_nll": 305.60006018018964,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 500.25892720028514,
+        "probes": 4,
+        "tokens": 87.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 261
     },
     {
       "id": "finance-tax-reforma-smoe-v2",
@@ -3513,13 +3681,13 @@
       "pack_id": "finance",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.10",
-      "last_update": "2026-12-23",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 31457280,
-      "bytes": 38883649,
-      "file": "finance-tax-reforma-smoe-v2-0.5.10.tar.gz",
+      "bytes": 38910673,
+      "file": "finance-tax-reforma-smoe-v2-1.0.1.tar.gz",
       "description": "Models Brazilian Tax Reform (LC 214/2025) IBS/CBS transition schedules, non-cumulative credits, split-payment rules, and comparative scenarios. Year-by-year transition calendar and IBS/CBS credits.",
       "benchmark": "51 of 58 questions right with this expert, 35 without · 0.5.10",
       "benchmark_score": 87.9,
@@ -3862,7 +4030,7 @@
         "smoe_bytes": 17696428,
         "basis_bytes": 26234968
       },
-      "sha256": "54148a61dabeaf256697d64afcc24bcd43e99401a4d656a370c6b007309f7bb0",
+      "sha256": "d4329b16496dced3443d11be5be8b70e646b2c802e3844066e345328497d5a97",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -3918,7 +4086,19 @@
             "source": "saci-moe with all subjects, 357 questions inside SACI, one answer each, 2026-12-24"
           }
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 529.2083736643261,
+        "expert_nll": 394.4128864574811,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 529.2083736643261,
+        "probes": 4,
+        "tokens": 72.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 216
     },
     {
       "id": "hr-policy-intro-smoe-v2",
@@ -3931,13 +4111,13 @@
       "pack_id": "legal-hr",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.6.1",
-      "last_update": "2026-12-26",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 16457635,
-      "file": "hr-policy-intro-smoe-v2-0.6.1.tar.gz",
+      "bytes": 16483876,
+      "file": "hr-policy-intro-smoe-v2-1.0.1.tar.gz",
       "description": "Drafts and audits HR handbooks, PTO/onboarding/offboarding policies, and workplace compliance checklists with consistent structure. Brazilian CLT: vacation, 13th salary, overtime, FGTS, notice and dismissal. Termination by agreement (CLT art. 484-A).",
       "benchmark": "39 of 56 questions right with this expert, 4 without · 0.5.10",
       "benchmark_score": 69.6,
@@ -4122,7 +4302,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 15741016
       },
-      "sha256": "25e65f9eee7645080dac5318b2b01ecabc7c9832b5256da8745806a7a3eef83c",
+      "sha256": "d452b7cf0d4c4c207250fae2aa2fd4798b81e17fbd2c5ccdf4fc04624a71dd71",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -4181,7 +4361,19 @@
             "source": "saci-moe with all subjects, 357 questions inside SACI, one answer each, 2026-12-24"
           }
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 520.1331721853827,
+        "expert_nll": 335.7250933819979,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 520.1331721853827,
+        "probes": 4,
+        "tokens": 78.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 234
     },
     {
       "id": "contract-review-smoe-v2",
@@ -4194,13 +4386,13 @@
       "pack_id": "legal-hr",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.10",
-      "last_update": "2026-12-23",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 14155776,
-      "bytes": 25360623,
-      "file": "contract-review-smoe-v2-0.5.10.tar.gz",
+      "bytes": 25385118,
+      "file": "contract-review-smoe-v2-1.0.1.tar.gz",
       "description": "Reviews NDAs, MSAs, SLAs, and DPAs to flag liability caps, renewal traps, indemnification gaps, and redline clauses accurately. Late payment: penalty and pro rata interest.",
       "benchmark": "17 of 24 questions right with this expert, 11 without · 0.5.10",
       "benchmark_score": 70.8,
@@ -4382,7 +4574,7 @@
         "smoe_bytes": 7963908,
         "basis_bytes": 20987992
       },
-      "sha256": "2be34b5dfbf88eef84f859a9ce427c284b36682d7c9c6ac0ae56f1ce78a312d2",
+      "sha256": "585c652b4243f24dbc18120424e544e24ccdfcd1d3943a5dec8042c80d653473",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -4434,7 +4626,19 @@
             "source": "saci-moe with all subjects, 357 questions inside SACI, one answer each, 2026-12-24"
           }
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 595.9783672852716,
+        "expert_nll": 330.9839461014008,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 595.9783672852716,
+        "probes": 4,
+        "tokens": 75.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 225
     },
     {
       "id": "compliance-audit-advanced-smoe-v2",
@@ -4447,13 +4651,13 @@
       "pack_id": "legal-hr",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.10",
-      "last_update": "2026-12-23",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 31457280,
-      "bytes": 38925805,
-      "file": "compliance-audit-advanced-smoe-v2-0.5.10.tar.gz",
+      "bytes": 38954916,
+      "file": "compliance-audit-advanced-smoe-v2-1.0.1.tar.gz",
       "description": "Performs multi-document SOC 2, ISO 27001, GDPR/LGPD gap assessments, evidence mappings, and prioritized remediation plans. LGPD and GDPR deadlines and maximum fines.",
       "benchmark": "21 of 24 questions right with this expert, 1 without · 0.5.10",
       "benchmark_score": 87.5,
@@ -4611,7 +4815,7 @@
         "smoe_bytes": 17696428,
         "basis_bytes": 26234968
       },
-      "sha256": "3ac6d7eae7dff1c8517723d2a491ae96d3835071848cfdc33ce34b0183049c60",
+      "sha256": "419b541f0fd7523f93b1c57f54b3a9ffcf1e3ae1fd28930f8d29d3aae3024962",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -4667,7 +4871,19 @@
             "source": "saci-moe with all subjects, 357 questions inside SACI, one answer each, 2026-12-24"
           }
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 658.4497685247663,
+        "expert_nll": 412.4103741328656,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 658.4497685247663,
+        "probes": 4,
+        "tokens": 84.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 252
     },
     {
       "id": "causal-semantics",
@@ -4680,13 +4896,13 @@
       "pack_id": "causal",
       "format": "Knowledge + MCP runtime (360-JEPA)",
       "status": "verified",
-      "version": "0.1.8",
-      "last_update": "2026-12-21",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "any",
       "base_params": 0,
       "expert_params": 0,
-      "bytes": 7075025,
-      "file": "causal-semantics-0.1.8.tar.gz",
+      "bytes": 7096938,
+      "file": "causal-semantics-1.0.1.tar.gz",
       "description": "Ask whether X causes Y in your data. SACI proposes which variables come first, your rows choose the links, and you get a verdict: causal, reverse or no path, with the controls to adjust for. Also compares Spearman and Kendall ranks, finds nonlinear dependence and fits Bayesian SEM on your machine.",
       "benchmark": "On 100 scenarios with a known answer, mostly simulated, 0.1.8 passed 266 of 300 runs. Version 0.1.7 passed 108. On the half kept apart from tuning it passed 126 of 150, up from 57. Without data it passed 59 of 100 and rarely recognized that there is no effect. A verdict is a hypothesis, not proof.",
       "benchmark_score": 88.3,
@@ -4808,7 +5024,7 @@
         "marketing_in_range": 1.0,
         "theory_top1_unseen": 0.8569725864123957
       },
-      "sha256": "8f585f17cfcaac57b4d87cdc36c7ba54b32029bb56d763c68a27aa59ab4af044",
+      "sha256": "6aec83252103a639d94e8d388881c9e5eec18ac58942306159ed56002a82d1b1",
       "skill": "causal-graph-from-question",
       "operation": "analyze",
       "inputs": [
@@ -4827,7 +5043,19 @@
       "required_tools": [
         "causal-semantics"
       ],
-      "limits": "priors are text/evidence based; never a substitute for identification; Granger updates direction only"
+      "limits": "priors are text/evidence based; never a substitute for identification; Granger updates direction only",
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 544.4135243096966,
+        "expert_nll": 300.463941746396,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 544.4135243096966,
+        "probes": 4,
+        "tokens": 78.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 234
     },
     {
       "id": "math-reasoning-smoe",
@@ -4840,13 +5068,13 @@
       "pack_id": "reasoning-math",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.8",
-      "last_update": "2026-12-22",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11589365,
-      "file": "math-reasoning-smoe-0.5.8.tar.gz",
+      "bytes": 11612579,
+      "file": "math-reasoning-smoe-1.0.1.tar.gz",
       "description": "Step-by-step verified mathematical word problems and multi-step equation synthesis.",
       "benchmark": "Held-back 82.0% -> 94.3% (+12.3 pp, 16 questions) · 0.5.8",
       "benchmark_score": 94.3,
@@ -5106,7 +5334,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "8f192701d81d8707245ce5c5e23e2b40088733a51b0b33d86625ad78bd04496b",
+      "sha256": "e5f726f15ae9bb57a76223a53f9170077527cc08d17006f324298b5f4b0ab995",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -5142,7 +5370,19 @@
           "after": 17,
           "source": "0.5.8 end-to-end: held-back questions SACI answered with this expert, with vs without it"
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 410.68531746970405,
+        "expert_nll": 106.60753738912712,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 410.68531746970405,
+        "probes": 4,
+        "tokens": 78.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 234
     },
     {
       "id": "quant-ops-smoe",
@@ -5155,13 +5395,13 @@
       "pack_id": "reasoning-math",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.10",
-      "last_update": "2026-12-23",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 10963212,
-      "file": "quant-ops-smoe-0.5.10.tar.gz",
+      "bytes": 10993854,
+      "file": "quant-ops-smoe-1.0.1.tar.gz",
       "description": "Exact quantitative operations: overnight intervals, weighted & moving averages, MAE, ratios, inclusion-exclusion, and percentages. Real return after inflation; NPV with payments as negative flows.",
       "benchmark": "35 of 38 questions right with this expert, 29 without · 0.5.10",
       "benchmark_score": 92.1,
@@ -5406,7 +5646,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "482bd804164de2c9b4f09ef1fa6f4693bbf097ac5cb0f8ee1e8db53431a9e599",
+      "sha256": "3dfb74c7417fd2f2d7ea5ada2c0132929ad8da7e7bed70629a9a45438ff45cc0",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -5456,7 +5696,19 @@
             "source": "saci-moe with all subjects, 357 questions inside SACI, one answer each, 2026-12-24"
           }
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 525.9688887200259,
+        "expert_nll": 287.6132693665103,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 525.9688887200259,
+        "probes": 4,
+        "tokens": 78.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 234
     },
     {
       "id": "stem-reasoning-smoe",
@@ -5469,13 +5721,13 @@
       "pack_id": "reasoning-math",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.6",
-      "last_update": "2026-12-20",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11597041,
-      "file": "stem-reasoning-smoe-0.5.6.tar.gz",
+      "bytes": 11620326,
+      "file": "stem-reasoning-smoe-1.0.1.tar.gz",
       "description": "Calibrated STEM, physics, astronomy, geography, and conceptual analytical reasoning with bundled verification cards.",
       "benchmark": "Held-back 91.7% -> 93.8% (+2.1 pp) · 3.3 MB Q4_K_M + .sacik cards",
       "benchmark_score": 93.8,
@@ -5519,7 +5771,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "1ffa752f50381e76a88499d1290a9ef57c6ebd5dda655807789b26935f670bad",
+      "sha256": "0525ee6bd4b80b1ab9c40ae25b112cd7ab0dc10f7b770db9b1a7809c25a89e18",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -5555,7 +5807,19 @@
           "after": 14,
           "source": "0.5.8 end-to-end: held-back questions SACI answered with this expert, with vs without it"
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 408.00968884413396,
+        "expert_nll": 218.1542918533395,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 408.00968884413396,
+        "probes": 4,
+        "tokens": 75.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 225
     },
     {
       "id": "cs-algorithms-smoe",
@@ -5568,13 +5832,13 @@
       "pack_id": "cs-ai",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.9",
-      "last_update": "2026-12-22",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11586554,
-      "file": "cs-algorithms-smoe-0.5.9.tar.gz",
+      "bytes": 11609722,
+      "file": "cs-algorithms-smoe-1.0.1.tar.gz",
       "description": "Binary/bit arithmetic, graph & tree bounds, OS paging, relational inner joins, and Python evaluation.",
       "benchmark": "Held-back 81.3% -> 87.8% (+6.6 pp, 16 questions) · 0.5.8",
       "benchmark_score": 87.8,
@@ -5713,7 +5977,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "4c0cfd00791d8ef2ad357089790c8f9f917461e3a2b87b0b0a1347262cbfed03",
+      "sha256": "7dc275863cec69799064351df031e9d88d044cfea3bc0fd32857b80de3720b48",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -5749,7 +6013,19 @@
           "after": 19,
           "source": "0.5.9 blind end-to-end (0.5.8 held-back n=16 + v059_blind_100 n=6): with vs without expert"
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 546.1480748405219,
+        "expert_nll": 253.25068154559432,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 546.1480748405219,
+        "probes": 4,
+        "tokens": 78.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 234
     },
     {
       "id": "llm-training-smoe",
@@ -5762,13 +6038,13 @@
       "pack_id": "cs-ai",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.10",
-      "last_update": "2026-12-23",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11588425,
-      "file": "llm-training-smoe-0.5.10.tar.gz",
+      "bytes": 11612162,
+      "file": "llm-training-smoe-1.0.1.tar.gz",
       "description": "LoRA & Growing MoE (.smoe) parameter budgets, KV-cache sizing, batch/step schedules, DPO/GRPO/RAFT, and leakage hygiene. Training compute, time and cost; size of quantized and mixture-of-experts models.",
       "benchmark": "43 of 49 questions right with this expert, 27 without · 0.5.10",
       "benchmark_score": 87.8,
@@ -5992,7 +6268,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "fe174eeffa780dabefd972102d26c1781da209a39cb10f28be37a2d727283e22",
+      "sha256": "b3323878d894120c42e55bd64593ba79d64d2be41f2136469caf9210ea363cc7",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -6042,7 +6318,19 @@
             "source": "saci-moe with all subjects, 357 questions inside SACI, one answer each, 2026-12-24"
           }
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 579.5362853984682,
+        "expert_nll": 358.52289738947326,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 579.5362853984682,
+        "probes": 4,
+        "tokens": 81.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 243
     },
     {
       "id": "supply-chain-ops-smoe",
@@ -6055,13 +6343,13 @@
       "pack_id": "supply-chain",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.10",
-      "last_update": "2026-12-23",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11589933,
-      "file": "supply-chain-ops-smoe-0.5.10.tar.gz",
+      "bytes": 11617491,
+      "file": "supply-chain-ops-smoe-1.0.1.tar.gz",
       "description": "Reorder points (ROP), MRP net requirements, fleet dispatch capacity, cargo weight limits, on-time fill rates, and demand forecasts. Production lots, inventory cost and safety stock with variable lead time.",
       "benchmark": "17 of 24 questions right with this expert, 8 without · 0.5.10",
       "benchmark_score": 70.8,
@@ -6217,7 +6505,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "458f12b5d06b0bf9f3be6b7a52bdbbdbf1804d02d9022570badabea868902216",
+      "sha256": "1a3ae77c79134932b54c18eb26042163c96b0506a9ca71624b9471eefa7b7a7d",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -6267,7 +6555,19 @@
             "source": "saci-moe with all subjects, 357 questions inside SACI, one answer each, 2026-12-24"
           }
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 476.5347471447758,
+        "expert_nll": 165.08509402716066,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 476.5347471447758,
+        "probes": 4,
+        "tokens": 84.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 252
     },
     {
       "id": "causal-models-smoe",
@@ -6280,13 +6580,13 @@
       "pack_id": "causal",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.10",
-      "last_update": "2026-12-23",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11590721,
-      "file": "causal-models-smoe-0.5.10.tar.gz",
+      "bytes": 11616898,
+      "file": "causal-models-smoe-1.0.1.tar.gz",
       "description": "DAGs, confounders vs colliders vs mediators, backdoor adjustment, difference-in-differences, and Wald IV/2SLS estimation. Relative risk, odds ratio and number needed to treat.",
       "benchmark": "23 of 24 questions right with this expert, 14 without · 0.5.10",
       "benchmark_score": 95.8,
@@ -6445,7 +6745,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "f0f1793d78cc9495f3ce53f62aa444013084c4cd183ed9cd946eab51482c33d1",
+      "sha256": "184269da8832d16eca83f0e065b1ac07577759c3cd608e8e5c3108a48d587d0d",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -6495,11 +6795,23 @@
             "source": "saci-moe with all subjects, 357 questions inside SACI, one answer each, 2026-12-24"
           }
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 514.3348043205363,
+        "expert_nll": 251.91706328125636,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 514.3348043205363,
+        "probes": 4,
+        "tokens": 84.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 252
     },
     {
       "id": "receiving-log",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "last_update": "2026-12-27",
       "base_model": "saci-compact",
       "expert_params": 20,
@@ -6522,8 +6834,8 @@
       "format": "SRDIST01",
       "status": "verified",
       "base_params": 751632384,
-      "bytes": 14372,
-      "file": "receiving-log-1.0.0.tar.gz",
+      "bytes": 14707,
+      "file": "receiving-log-1.0.1.tar.gz",
       "description": "Practice continuing synthetic warehouse receiving logs with saci-compact. Example opening “Warehouse receiving log for Cedar depot. Shipment 731 of boxes arrived at bay 2.” Verify every detail before use.",
       "benchmark": "Lower next-token loss than the compact decoder on six held-out synthetic records in the same format. No factual verification.",
       "usb_ready": true,
@@ -6532,11 +6844,23 @@
         "continuation",
         "resumable"
       ],
-      "sha256": "8e9df22a30bc9bae4ab2511f8c18e282dc90bcba7736d2a7247f8e038ecd3e85"
+      "sha256": "a95caa302be8d4c192e18e1d14a991c5e2e43c57b361eafa77a0527bf1bcb595",
+      "output_model": "saci-compact",
+      "output_check": {
+        "base_nll": 719.9643209719247,
+        "expert_nll": 429.4342596646773,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 719.9643209719247,
+        "probes": 6,
+        "tokens": 173.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 525
     },
     {
       "id": "release-log",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "last_update": "2026-12-27",
       "base_model": "saci-compact",
       "expert_params": 20,
@@ -6559,8 +6883,8 @@
       "format": "SRDIST01",
       "status": "verified",
       "base_params": 751632384,
-      "bytes": 13397,
-      "file": "release-log-1.0.0.tar.gz",
+      "bytes": 13727,
+      "file": "release-log-1.0.1.tar.gz",
       "description": "Practice continuing synthetic software release logs with saci-compact. Example opening “Software deployment log for Cedar service. Staging build 731 passed the API tests on node 5.” Verify every detail before use.",
       "benchmark": "Lower next-token loss than the compact decoder on six held-out synthetic records in the same format. No factual verification.",
       "usb_ready": true,
@@ -6569,7 +6893,19 @@
         "continuation",
         "resumable"
       ],
-      "sha256": "ca373ee37000e3f182dbb425d24cdcaa051f33dfc57938e0b44e110f7539459b"
+      "sha256": "f18066bfc4bb8c8e6116902e11f322df19a65a09c5a30074ee8bb9f184bba3d1",
+      "output_model": "saci-compact",
+      "output_check": {
+        "base_nll": 868.4217183197375,
+        "expert_nll": 563.7830246666753,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 868.4217183197375,
+        "probes": 6,
+        "tokens": 181.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 547
     }
   ],
   "in_training": [
@@ -6836,13 +7172,13 @@
       "pack_id": "engineering",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.3.1",
-      "last_update": "2026-12-15",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 16423374,
-      "file": "code-editor-intro-smoe-v2-0.3.1.tar.gz",
+      "bytes": 16445840,
+      "file": "code-editor-intro-smoe-v2-1.0.1.tar.gz",
       "description": "Edits existing source files in place without dropping unrelated functions or imports, verifies syntax, and runs tests after edits.",
       "benchmark": "8/10 blind SWE projects (80% vs 50% base, +30 pp, 3-6x faster) · 3.3 MB Q4_K_M",
       "benchmark_score": 80.0,
@@ -6981,7 +7317,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 15741016
       },
-      "sha256": "1f30b7422ae2e480428d8984aa7b3f2141ceb6338726d48c432996dbf30d64a5",
+      "sha256": "a5e4fba980d81e277f586eaea18a85fdf3fc464fee31bd1a098054883c379161",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -7011,7 +7347,19 @@
           "after": 0.9868,
           "rows": 5
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 610.7963684613792,
+        "expert_nll": 378.4428002337405,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 610.7963684613792,
+        "probes": 4,
+        "tokens": 84.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 252
     },
     {
       "id": "debugger-test-smoe-v2",
@@ -7024,13 +7372,13 @@
       "pack_id": "engineering",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.3.1",
-      "last_update": "2026-12-15",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 14155776,
-      "bytes": 25280464,
-      "file": "debugger-test-smoe-v2-0.3.1.tar.gz",
+      "bytes": 25304027,
+      "file": "debugger-test-smoe-v2-1.0.1.tar.gz",
       "description": "Reads tracebacks and failing pytest assertions, isolates root causes, repairs code without weakening tests, and writes regression suites.",
       "benchmark": "97.1% unseen held-out accuracy (+7.5 pts over base) · 8.0 MB Q4_0",
       "benchmark_score": 97.1,
@@ -7148,7 +7496,7 @@
         "smoe_bytes": 7963908,
         "basis_bytes": 20987992
       },
-      "sha256": "929bc7011fbae026af757246bb40b88885a976efe881198a19dcb2de0d158f9e",
+      "sha256": "7f341fc02b7a3bbe962c6b4cf5c60736590927890e52885679855d5724817543",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -7180,7 +7528,19 @@
           "after": 0.9713,
           "rows": 12
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 509.541982600291,
+        "expert_nll": 294.9287370898472,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 509.541982600291,
+        "probes": 4,
+        "tokens": 81.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 243
     },
     {
       "id": "multi-file-architect-smoe-v2",
@@ -7193,13 +7553,13 @@
       "pack_id": "engineering",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.3.1",
-      "last_update": "2026-12-15",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 31457280,
-      "bytes": 38973673,
-      "file": "multi-file-architect-smoe-v2-0.3.1.tar.gz",
+      "bytes": 39001965,
+      "file": "multi-file-architect-smoe-v2-1.0.1.tar.gz",
       "description": "Designs and implements multi-module packages with cross-file imports, clean interfaces, and passing end-to-end test suites under unbounded context.",
       "benchmark": "Deployed Q4: 96.27% held-out (+0.81 pp over 95.46% base) · 17.7 MB Q4_K_M · Unbounded context",
       "benchmark_score": 96.3,
@@ -7313,7 +7673,7 @@
           "test_shapes": 0.0002
         }
       },
-      "sha256": "95519b14ce751ea613940fc52247769873c08d3ef8d78ee13e399673999fbc04",
+      "sha256": "badc2580e7b695af3d5e4fb71d19ee81471e723e9085010e1ca7e41874c3bb77",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -7356,7 +7716,19 @@
           "after": 0.9627,
           "rows": 14
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 490.9332680410927,
+        "expert_nll": 289.5689239654467,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 490.9332680410927,
+        "probes": 4,
+        "tokens": 72.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 216
     },
     {
       "id": "terminal-ops-intro-smoe",
@@ -7369,13 +7741,13 @@
       "pack_id": "devops",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.3.0",
-      "last_update": "2026-12-14",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 1966080,
-      "bytes": 9451244,
-      "file": "terminal-ops-intro-smoe-0.3.0.tar.gz",
+      "bytes": 9472254,
+      "file": "terminal-ops-intro-smoe-1.0.1.tar.gz",
       "description": "Executes exact shell inspection commands, counts files/lines/sizes accurately, and reports real command output without hallucination.",
       "benchmark": "7/10 blind projects (70% vs 50% base, +20 pts) · 1.1 MB Q4_0",
       "benchmark_score": 70.0,
@@ -7477,7 +7849,7 @@
         "smoe_bytes": 1106780,
         "basis_bytes": 9838152
       },
-      "sha256": "792594e2105efc32638b9f1a8378891973e89581c7b50d9cbc2852e20f01d6ed",
+      "sha256": "b9bd51ea44e9c2ccd196cdd9b8110114b7dc32bc710242015c399cbb2da9877a",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -7505,7 +7877,19 @@
           "after": 0.6101,
           "rows": 4
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 532.5849097097793,
+        "expert_nll": 303.6435313567931,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 532.5849097097793,
+        "probes": 4,
+        "tokens": 75.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 225
     },
     {
       "id": "devops-git-config-smoe",
@@ -7518,13 +7902,13 @@
       "pack_id": "devops",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.3.0",
-      "last_update": "2026-12-14",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 2457600,
-      "bytes": 9703241,
-      "file": "devops-git-config-smoe-0.3.0.tar.gz",
+      "bytes": 9724380,
+      "file": "devops-git-config-smoe-1.0.1.tar.gz",
       "description": "Writes validated Dockerfiles, docker-compose.yml with .env variables, Terraform modules, Kubernetes/GitHub Actions YAML, and Git workflows.",
       "benchmark": "6/10 blind projects (60% vs 50% base, +10 pts) · 2.2 MB Q4_0",
       "benchmark_score": 60.0,
@@ -7715,7 +8099,7 @@
         "smoe_bytes": 1383472,
         "basis_bytes": 9838152
       },
-      "sha256": "7c6b9bf8d25a354e3880ff3268beaad78da277dd44b9e981b450539a2292cb14",
+      "sha256": "e6bdd5c530966b50aa3d5510297ed00d90e9f1e03eb019ef4f0c848f9b6fe797",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -7745,7 +8129,19 @@
           "after": 0.8671,
           "rows": 16
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 456.3049671151667,
+        "expert_nll": 269.92381748461565,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 456.3049671151667,
+        "probes": 4,
+        "tokens": 72.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 216
     },
     {
       "id": "office-email-intro-smoe",
@@ -7758,13 +8154,13 @@
       "pack_id": "office",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.3.0",
-      "last_update": "2026-12-15",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 1966080,
-      "bytes": 9451027,
-      "file": "office-email-intro-smoe-0.3.0.tar.gz",
+      "bytes": 9472568,
+      "file": "office-email-intro-smoe-1.0.1.tar.gz",
       "description": "Drafts concise executive emails, parses .mbox/.eml mailboxes into structured CSVs, extracts attachments, and automates Maildir sorting.",
       "benchmark": "2x blind pass rate vs base on Office & Docs L1 · 1.1 MB Q4_0",
       "benchmark_score": 82.0,
@@ -7917,7 +8313,7 @@
         "smoe_bytes": 1106780,
         "basis_bytes": 9838152
       },
-      "sha256": "134ab9ba23b7f07feb0a6552e593b3a9551063eb623b7d306ca6bcc84fb1c980",
+      "sha256": "52b79658dc1fe488f3fe10610098bbcaf756d13560c39ea0576838538d55e26b",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -7945,7 +8341,19 @@
           "after": 0.9074,
           "rows": 1
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 477.8583914303309,
+        "expert_nll": 213.21281536334712,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 477.8583914303309,
+        "probes": 4,
+        "tokens": 75.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 225
     },
     {
       "id": "office-docs-smoe",
@@ -7958,13 +8366,13 @@
       "pack_id": "office",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.3.0",
-      "last_update": "2026-12-15",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 2457600,
-      "bytes": 9706225,
-      "file": "office-docs-smoe-0.3.0.tar.gz",
+      "bytes": 9727753,
+      "file": "office-docs-smoe-1.0.1.tar.gz",
       "description": "Generates formatted Word (.docx) reports, PowerPoint (.pptx) decks with tables & charts, and merged/stamped PDF reports locally via Python.",
       "benchmark": "Built & USB-verified (Recipe v2 10/10 upgrade queued)",
       "benchmark_score": 80.5,
@@ -8150,7 +8558,7 @@
         "smoe_bytes": 1383472,
         "basis_bytes": 9838152
       },
-      "sha256": "68030d720deaafdc748a92d1dcfa690b434aed8ccdc1549c63ece0b6e5055dee",
+      "sha256": "a282b320146dc34987c5ee4467f044e4ed1bd264cf66db99b8dd93379dc5aad6",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -8180,7 +8588,19 @@
           "after": 0.8748,
           "rows": 10
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 465.75263148599123,
+        "expert_nll": 290.83659188006783,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 465.75263148599123,
+        "probes": 4,
+        "tokens": 81.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 243
     },
     {
       "id": "tech-writer-advanced-smoe",
@@ -8193,13 +8613,13 @@
       "pack_id": "office",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.3.0",
-      "last_update": "2026-12-15",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 8847360,
-      "bytes": 21778830,
-      "file": "tech-writer-advanced-smoe-0.3.0.tar.gz",
+      "bytes": 21802037,
+      "file": "tech-writer-advanced-smoe-1.0.1.tar.gz",
       "description": "Writes accurate READMEs, architecture guides, and API manuals strictly grounded in existing repository files, flags, and verified commands.",
       "benchmark": "87.6% unseen held-out accuracy (+14.9 pts over base) · 4.4 MB Q4_0",
       "benchmark_score": 87.6,
@@ -8299,7 +8719,7 @@
         "smoe_bytes": 4977924,
         "basis_bytes": 19676232
       },
-      "sha256": "6f825ca83908e092354eeb4cfbcd7e09f68c330098d21b79d736f3c86aac1877",
+      "sha256": "36fb394f224248641699f81fb15c2f200e2fa4ab69d67e1cf7522756ed32d802",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -8331,7 +8751,19 @@
           "after": 0.876,
           "rows": 8
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 540.5217282833406,
+        "expert_nll": 306.81930916366383,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 540.5217282833406,
+        "probes": 4,
+        "tokens": 72.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 216
     },
     {
       "id": "os-shell-basic-smoe",
@@ -8344,13 +8776,13 @@
       "pack_id": "os-device-ops",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.3.1",
-      "last_update": "2026-12-15",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 16461612,
-      "file": "os-shell-basic-smoe-0.3.1.tar.gz",
+      "bytes": 16484316,
+      "file": "os-shell-basic-smoe-1.0.1.tar.gz",
       "description": "Operates PowerShell 5.1/7, legacy cmd.exe (Windows 7-11), macOS zsh/bash, Linux modern & legacy POSIX sh, Android Termux/ADB, iOS iSH/a-Shell, and USB-serial port detection for Arduino & Flipper Zero.",
       "benchmark": "Deployed Q4: 70.3%->96.7% train, 69.8%->71.3% held · 3.3 MB Q4_K_M · Win/macOS/Linux/Android/iOS/Arduino/Flipper",
       "benchmark_score": 71.3,
@@ -8621,7 +9053,7 @@
           "offline": -0.0027
         }
       },
-      "sha256": "c6530a69b01fe98d7748bf24990d2354bc315f2946677f21384d1bb4d34dcc17",
+      "sha256": "1dc4bfcae7233112b79949b35da8951ec766d6b406d119f6760476c2a9e08651",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -8658,7 +9090,19 @@
           "after": 0.7129,
           "rows": 1
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 415.3524204039871,
+        "expert_nll": 185.90948060233876,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 415.3524204039871,
+        "probes": 4,
+        "tokens": 69.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 207
     },
     {
       "id": "os-shell-intermediate-smoe",
@@ -8671,13 +9115,13 @@
       "pack_id": "os-device-ops",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.3.1",
-      "last_update": "2026-12-15",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 14155776,
-      "bytes": 25410349,
-      "file": "os-shell-intermediate-smoe-0.3.1.tar.gz",
+      "bytes": 25432305,
+      "file": "os-shell-intermediate-smoe-1.0.1.tar.gz",
       "description": "Installs OS & USB-serial drivers (pnputil, wmic, modprobe, dkms, udev for CH340/CP210x/FTDI/Flipper CDC), configures Wi-Fi/Ethernet/DNS across Windows 7-11, macOS, Linux (nmcli & legacy wpa_supplicant), and flashes Arduino/ESP32 & Flipper Zero via CLI.",
       "benchmark": "Deployed Q4: 76.3%->100.0% train, 65.1%->70.9% held (+5.8 pp) · 8.0 MB Q4_K_M · Drivers, Wi-Fi/DNS & Hardware CLI",
       "benchmark_score": 70.9,
@@ -8948,7 +9392,7 @@
           "bridge": -0.0002
         }
       },
-      "sha256": "f787c98d1a6f7028c2633760cdfc646b8b0640e84e4caa5ebfe78d10dcfdadf2",
+      "sha256": "2a68346cd69a396e956dc66b2d40d3b719b89cdf4e358043852adafd0ddabc49",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -8987,7 +9431,19 @@
           "after": 0.709,
           "rows": 1
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 498.0377414830559,
+        "expert_nll": 249.55931607868328,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 498.0377414830559,
+        "probes": 4,
+        "tokens": 87.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 261
     },
     {
       "id": "os-shell-advanced-smoe",
@@ -9000,13 +9456,13 @@
       "pack_id": "os-device-ops",
       "format": "INTACT-JEPA .smoe",
       "status": "verified",
-      "version": "0.6.1",
-      "last_update": "2026-12-26",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 31457280,
-      "bytes": 38851999,
-      "file": "os-shell-advanced-smoe-0.6.1.tar.gz",
+      "bytes": 38853026,
+      "file": "os-shell-advanced-smoe-1.0.1.tar.gz",
       "description": "End-to-end idempotent bare-metal & legacy OS provisioning (PowerShell + cmd.exe, strict POSIX sh for systemd & SysVinit, macOS, Android Termux/ADB, iOS iSH, Arduino/ESP32, Flipper Zero) with drivers, internet/DNS/firewall, dry-run/rollback safety, and JSON health verification. RAID capacity and how many disks may fail.",
       "benchmark": "INTACT-JEPA (SIGReg+GoalIntent): 74.8%->99.9% train, 70.5%->72.6% held · 17.7 MB Q4_K_M · Full Bare-Metal & Fleet Setup",
       "benchmark_score": 72.6,
@@ -9291,7 +9747,7 @@
           "raid6"
         ]
       },
-      "sha256": "1b3fb249cf2881492495b6edc989e576d34a680127a0c8200f1caac1637a3513",
+      "sha256": "f4de7976f1e51238c9652f05ba1935dd0f383ed883fb00f585c4ab349720dc9e",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -9343,7 +9799,19 @@
             "worse": 0
           }
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 597.5948477052826,
+        "expert_nll": 346.3353214091991,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 597.5948477052826,
+        "probes": 4,
+        "tokens": 81.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 243
     },
     {
       "id": "web-api-builder-smoe-v2",
@@ -9356,13 +9824,13 @@
       "pack_id": "devops",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.6.1",
-      "last_update": "2026-12-26",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 16447328,
-      "file": "web-api-builder-smoe-v2-0.6.1.tar.gz",
+      "bytes": 16470271,
+      "file": "web-api-builder-smoe-v2-1.0.1.tar.gz",
       "description": "Builds production FastAPI + SQLite REST and redirect APIs with Pydantic 422 validation, 201/307/404/409 status codes, and verified pytest suites. Requests in flight, rate limits, retries and error budgets.",
       "benchmark": "13/13 DevOps & APIs live (100% incl. FastAPI 307 + SQLite + 422 + Terraform) · 89.5% Q4 held · 3.3 MB",
       "benchmark_score": 100.0,
@@ -9438,7 +9906,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 15741016
       },
-      "sha256": "5499f349e193b6f67fc92557ce951f2f9eea8f83ee538f35ee455b2e6279f4a6",
+      "sha256": "bf1cee114d22bcd68246fe9b47391c15308ed55820915fe931c727a4721da145",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -9477,7 +9945,19 @@
             "worse": 0
           }
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 547.975149218138,
+        "expert_nll": 212.25406364547246,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 547.975149218138,
+        "probes": 4,
+        "tokens": 87.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 261
     },
     {
       "id": "data-extractor-intro-smoe-v2",
@@ -9490,13 +9970,13 @@
       "pack_id": "data",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.4.0",
-      "last_update": "2026-12-17",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 16450524,
-      "file": "data-extractor-intro-smoe-v2-0.4.0.tar.gz",
+      "bytes": 16475756,
+      "file": "data-extractor-intro-smoe-v2-1.0.1.tar.gz",
       "description": "Extracts, cleans, and validates structured records from CSV, JSON, JSONL, logs, and HTML tables into deterministic outputs.",
       "benchmark": "Basic 3/3 (100%) & Advanced 2/3 blind Data tasks · 11/12 live Data layer · 3.3 MB Q4_K_M",
       "benchmark_score": 91.7,
@@ -9583,7 +10063,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 15741016
       },
-      "sha256": "febd921ba601e2a92181befaac75c13ec0825a25699a8a21c01e8174111e194d",
+      "sha256": "bc5cb7923ecf130429392e2c1f36f29001033de33f3f261b725f85032c49de3f",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -9613,7 +10093,19 @@
           "after": 0.9535,
           "rows": 6
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 510.22802063897296,
+        "expert_nll": 264.4148676736875,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 510.22802063897296,
+        "probes": 4,
+        "tokens": 84.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 252
     },
     {
       "id": "finance-tax-simples-smoe-v2",
@@ -9626,13 +10118,13 @@
       "pack_id": "finance",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.6.1",
-      "last_update": "2026-12-26",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 14155776,
-      "bytes": 20951779,
-      "file": "finance-tax-simples-smoe-v2-0.6.1.tar.gz",
+      "bytes": 20963223,
+      "file": "finance-tax-simples-smoe-v2-1.0.1.tar.gz",
       "description": "Computes Brazilian Simples Nacional brackets (Anexos I–V), effective rates, Fator R thresholds, and exact Decimal tax schedules. MEI limits by year; IRPJ and CSLL under lucro presumido. ICMS calculated inside the price (por dentro).",
       "benchmark": "55 of 60 questions right with this expert, 22 without · 0.5.10",
       "benchmark_score": 91.7,
@@ -9982,7 +10474,7 @@
         "smoe_bytes": 7963908,
         "basis_bytes": 15741000
       },
-      "sha256": "ca3013a445400747af6d5d18523d50c3af6af95a459d45f5e1c962ed170eb8e1",
+      "sha256": "246d7ed834703aa83d8e700b4f9b6099a319f731dea2707e46a19e7768d83549",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -10043,7 +10535,19 @@
             "source": "saci-moe with all subjects, 357 questions inside SACI, one answer each, 2026-12-24"
           }
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 500.25892720028514,
+        "expert_nll": 305.60006018018964,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 500.25892720028514,
+        "probes": 4,
+        "tokens": 87.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 261
     },
     {
       "id": "finance-tax-reforma-smoe-v2",
@@ -10056,13 +10560,13 @@
       "pack_id": "finance",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.10",
-      "last_update": "2026-12-23",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 31457280,
-      "bytes": 38883649,
-      "file": "finance-tax-reforma-smoe-v2-0.5.10.tar.gz",
+      "bytes": 38910673,
+      "file": "finance-tax-reforma-smoe-v2-1.0.1.tar.gz",
       "description": "Models Brazilian Tax Reform (LC 214/2025) IBS/CBS transition schedules, non-cumulative credits, split-payment rules, and comparative scenarios. Year-by-year transition calendar and IBS/CBS credits.",
       "benchmark": "51 of 58 questions right with this expert, 35 without · 0.5.10",
       "benchmark_score": 87.9,
@@ -10405,7 +10909,7 @@
         "smoe_bytes": 17696428,
         "basis_bytes": 26234968
       },
-      "sha256": "54148a61dabeaf256697d64afcc24bcd43e99401a4d656a370c6b007309f7bb0",
+      "sha256": "d4329b16496dced3443d11be5be8b70e646b2c802e3844066e345328497d5a97",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -10461,7 +10965,19 @@
             "source": "saci-moe with all subjects, 357 questions inside SACI, one answer each, 2026-12-24"
           }
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 529.2083736643261,
+        "expert_nll": 394.4128864574811,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 529.2083736643261,
+        "probes": 4,
+        "tokens": 72.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 216
     },
     {
       "id": "hr-policy-intro-smoe-v2",
@@ -10474,13 +10990,13 @@
       "pack_id": "legal-hr",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.6.1",
-      "last_update": "2026-12-26",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 16457635,
-      "file": "hr-policy-intro-smoe-v2-0.6.1.tar.gz",
+      "bytes": 16483876,
+      "file": "hr-policy-intro-smoe-v2-1.0.1.tar.gz",
       "description": "Drafts and audits HR handbooks, PTO/onboarding/offboarding policies, and workplace compliance checklists with consistent structure. Brazilian CLT: vacation, 13th salary, overtime, FGTS, notice and dismissal. Termination by agreement (CLT art. 484-A).",
       "benchmark": "39 of 56 questions right with this expert, 4 without · 0.5.10",
       "benchmark_score": 69.6,
@@ -10665,7 +11181,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 15741016
       },
-      "sha256": "25e65f9eee7645080dac5318b2b01ecabc7c9832b5256da8745806a7a3eef83c",
+      "sha256": "d452b7cf0d4c4c207250fae2aa2fd4798b81e17fbd2c5ccdf4fc04624a71dd71",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -10724,7 +11240,19 @@
             "source": "saci-moe with all subjects, 357 questions inside SACI, one answer each, 2026-12-24"
           }
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 520.1331721853827,
+        "expert_nll": 335.7250933819979,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 520.1331721853827,
+        "probes": 4,
+        "tokens": 78.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 234
     },
     {
       "id": "contract-review-smoe-v2",
@@ -10737,13 +11265,13 @@
       "pack_id": "legal-hr",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.10",
-      "last_update": "2026-12-23",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 14155776,
-      "bytes": 25360623,
-      "file": "contract-review-smoe-v2-0.5.10.tar.gz",
+      "bytes": 25385118,
+      "file": "contract-review-smoe-v2-1.0.1.tar.gz",
       "description": "Reviews NDAs, MSAs, SLAs, and DPAs to flag liability caps, renewal traps, indemnification gaps, and redline clauses accurately. Late payment: penalty and pro rata interest.",
       "benchmark": "17 of 24 questions right with this expert, 11 without · 0.5.10",
       "benchmark_score": 70.8,
@@ -10925,7 +11453,7 @@
         "smoe_bytes": 7963908,
         "basis_bytes": 20987992
       },
-      "sha256": "2be34b5dfbf88eef84f859a9ce427c284b36682d7c9c6ac0ae56f1ce78a312d2",
+      "sha256": "585c652b4243f24dbc18120424e544e24ccdfcd1d3943a5dec8042c80d653473",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -10977,7 +11505,19 @@
             "source": "saci-moe with all subjects, 357 questions inside SACI, one answer each, 2026-12-24"
           }
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 595.9783672852716,
+        "expert_nll": 330.9839461014008,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 595.9783672852716,
+        "probes": 4,
+        "tokens": 75.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 225
     },
     {
       "id": "compliance-audit-advanced-smoe-v2",
@@ -10990,13 +11530,13 @@
       "pack_id": "legal-hr",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.10",
-      "last_update": "2026-12-23",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 31457280,
-      "bytes": 38925805,
-      "file": "compliance-audit-advanced-smoe-v2-0.5.10.tar.gz",
+      "bytes": 38954916,
+      "file": "compliance-audit-advanced-smoe-v2-1.0.1.tar.gz",
       "description": "Performs multi-document SOC 2, ISO 27001, GDPR/LGPD gap assessments, evidence mappings, and prioritized remediation plans. LGPD and GDPR deadlines and maximum fines.",
       "benchmark": "21 of 24 questions right with this expert, 1 without · 0.5.10",
       "benchmark_score": 87.5,
@@ -11154,7 +11694,7 @@
         "smoe_bytes": 17696428,
         "basis_bytes": 26234968
       },
-      "sha256": "3ac6d7eae7dff1c8517723d2a491ae96d3835071848cfdc33ce34b0183049c60",
+      "sha256": "419b541f0fd7523f93b1c57f54b3a9ffcf1e3ae1fd28930f8d29d3aae3024962",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -11210,7 +11750,19 @@
             "source": "saci-moe with all subjects, 357 questions inside SACI, one answer each, 2026-12-24"
           }
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 658.4497685247663,
+        "expert_nll": 412.4103741328656,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 658.4497685247663,
+        "probes": 4,
+        "tokens": 84.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 252
     },
     {
       "id": "causal-semantics",
@@ -11223,13 +11775,13 @@
       "pack_id": "causal",
       "format": "Knowledge + MCP runtime (360-JEPA)",
       "status": "verified",
-      "version": "0.1.8",
-      "last_update": "2026-12-21",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "any",
       "base_params": 0,
       "expert_params": 0,
-      "bytes": 7075025,
-      "file": "causal-semantics-0.1.8.tar.gz",
+      "bytes": 7096938,
+      "file": "causal-semantics-1.0.1.tar.gz",
       "description": "Ask whether X causes Y in your data. SACI proposes which variables come first, your rows choose the links, and you get a verdict: causal, reverse or no path, with the controls to adjust for. Also compares Spearman and Kendall ranks, finds nonlinear dependence and fits Bayesian SEM on your machine.",
       "benchmark": "On 100 scenarios with a known answer, mostly simulated, 0.1.8 passed 266 of 300 runs. Version 0.1.7 passed 108. On the half kept apart from tuning it passed 126 of 150, up from 57. Without data it passed 59 of 100 and rarely recognized that there is no effect. A verdict is a hypothesis, not proof.",
       "benchmark_score": 88.3,
@@ -11351,7 +11903,7 @@
         "marketing_in_range": 1.0,
         "theory_top1_unseen": 0.8569725864123957
       },
-      "sha256": "8f585f17cfcaac57b4d87cdc36c7ba54b32029bb56d763c68a27aa59ab4af044",
+      "sha256": "6aec83252103a639d94e8d388881c9e5eec18ac58942306159ed56002a82d1b1",
       "skill": "causal-graph-from-question",
       "operation": "analyze",
       "inputs": [
@@ -11370,7 +11922,19 @@
       "required_tools": [
         "causal-semantics"
       ],
-      "limits": "priors are text/evidence based; never a substitute for identification; Granger updates direction only"
+      "limits": "priors are text/evidence based; never a substitute for identification; Granger updates direction only",
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 544.4135243096966,
+        "expert_nll": 300.463941746396,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 544.4135243096966,
+        "probes": 4,
+        "tokens": 78.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 234
     },
     {
       "id": "math-reasoning-smoe",
@@ -11383,13 +11947,13 @@
       "pack_id": "reasoning-math",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.8",
-      "last_update": "2026-12-22",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11589365,
-      "file": "math-reasoning-smoe-0.5.8.tar.gz",
+      "bytes": 11612579,
+      "file": "math-reasoning-smoe-1.0.1.tar.gz",
       "description": "Step-by-step verified mathematical word problems and multi-step equation synthesis.",
       "benchmark": "Held-back 82.0% -> 94.3% (+12.3 pp, 16 questions) · 0.5.8",
       "benchmark_score": 94.3,
@@ -11649,7 +12213,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "8f192701d81d8707245ce5c5e23e2b40088733a51b0b33d86625ad78bd04496b",
+      "sha256": "e5f726f15ae9bb57a76223a53f9170077527cc08d17006f324298b5f4b0ab995",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -11685,7 +12249,19 @@
           "after": 17,
           "source": "0.5.8 end-to-end: held-back questions SACI answered with this expert, with vs without it"
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 410.68531746970405,
+        "expert_nll": 106.60753738912712,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 410.68531746970405,
+        "probes": 4,
+        "tokens": 78.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 234
     },
     {
       "id": "quant-ops-smoe",
@@ -11698,13 +12274,13 @@
       "pack_id": "reasoning-math",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.10",
-      "last_update": "2026-12-23",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 10963212,
-      "file": "quant-ops-smoe-0.5.10.tar.gz",
+      "bytes": 10993854,
+      "file": "quant-ops-smoe-1.0.1.tar.gz",
       "description": "Exact quantitative operations: overnight intervals, weighted & moving averages, MAE, ratios, inclusion-exclusion, and percentages. Real return after inflation; NPV with payments as negative flows.",
       "benchmark": "35 of 38 questions right with this expert, 29 without · 0.5.10",
       "benchmark_score": 92.1,
@@ -11949,7 +12525,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "482bd804164de2c9b4f09ef1fa6f4693bbf097ac5cb0f8ee1e8db53431a9e599",
+      "sha256": "3dfb74c7417fd2f2d7ea5ada2c0132929ad8da7e7bed70629a9a45438ff45cc0",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -11999,7 +12575,19 @@
             "source": "saci-moe with all subjects, 357 questions inside SACI, one answer each, 2026-12-24"
           }
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 525.9688887200259,
+        "expert_nll": 287.6132693665103,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 525.9688887200259,
+        "probes": 4,
+        "tokens": 78.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 234
     },
     {
       "id": "stem-reasoning-smoe",
@@ -12012,13 +12600,13 @@
       "pack_id": "reasoning-math",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.6",
-      "last_update": "2026-12-20",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11597041,
-      "file": "stem-reasoning-smoe-0.5.6.tar.gz",
+      "bytes": 11620326,
+      "file": "stem-reasoning-smoe-1.0.1.tar.gz",
       "description": "Calibrated STEM, physics, astronomy, geography, and conceptual analytical reasoning with bundled verification cards.",
       "benchmark": "Held-back 91.7% -> 93.8% (+2.1 pp) · 3.3 MB Q4_K_M + .sacik cards",
       "benchmark_score": 93.8,
@@ -12062,7 +12650,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "1ffa752f50381e76a88499d1290a9ef57c6ebd5dda655807789b26935f670bad",
+      "sha256": "0525ee6bd4b80b1ab9c40ae25b112cd7ab0dc10f7b770db9b1a7809c25a89e18",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -12098,7 +12686,19 @@
           "after": 14,
           "source": "0.5.8 end-to-end: held-back questions SACI answered with this expert, with vs without it"
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 408.00968884413396,
+        "expert_nll": 218.1542918533395,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 408.00968884413396,
+        "probes": 4,
+        "tokens": 75.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 225
     },
     {
       "id": "cs-algorithms-smoe",
@@ -12111,13 +12711,13 @@
       "pack_id": "cs-ai",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.9",
-      "last_update": "2026-12-22",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11586554,
-      "file": "cs-algorithms-smoe-0.5.9.tar.gz",
+      "bytes": 11609722,
+      "file": "cs-algorithms-smoe-1.0.1.tar.gz",
       "description": "Binary/bit arithmetic, graph & tree bounds, OS paging, relational inner joins, and Python evaluation.",
       "benchmark": "Held-back 81.3% -> 87.8% (+6.6 pp, 16 questions) · 0.5.8",
       "benchmark_score": 87.8,
@@ -12256,7 +12856,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "4c0cfd00791d8ef2ad357089790c8f9f917461e3a2b87b0b0a1347262cbfed03",
+      "sha256": "7dc275863cec69799064351df031e9d88d044cfea3bc0fd32857b80de3720b48",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -12292,7 +12892,19 @@
           "after": 19,
           "source": "0.5.9 blind end-to-end (0.5.8 held-back n=16 + v059_blind_100 n=6): with vs without expert"
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 546.1480748405219,
+        "expert_nll": 253.25068154559432,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 546.1480748405219,
+        "probes": 4,
+        "tokens": 78.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 234
     },
     {
       "id": "llm-training-smoe",
@@ -12305,13 +12917,13 @@
       "pack_id": "cs-ai",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.10",
-      "last_update": "2026-12-23",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11588425,
-      "file": "llm-training-smoe-0.5.10.tar.gz",
+      "bytes": 11612162,
+      "file": "llm-training-smoe-1.0.1.tar.gz",
       "description": "LoRA & Growing MoE (.smoe) parameter budgets, KV-cache sizing, batch/step schedules, DPO/GRPO/RAFT, and leakage hygiene. Training compute, time and cost; size of quantized and mixture-of-experts models.",
       "benchmark": "43 of 49 questions right with this expert, 27 without · 0.5.10",
       "benchmark_score": 87.8,
@@ -12535,7 +13147,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "fe174eeffa780dabefd972102d26c1781da209a39cb10f28be37a2d727283e22",
+      "sha256": "b3323878d894120c42e55bd64593ba79d64d2be41f2136469caf9210ea363cc7",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -12585,7 +13197,19 @@
             "source": "saci-moe with all subjects, 357 questions inside SACI, one answer each, 2026-12-24"
           }
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 579.5362853984682,
+        "expert_nll": 358.52289738947326,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 579.5362853984682,
+        "probes": 4,
+        "tokens": 81.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 243
     },
     {
       "id": "supply-chain-ops-smoe",
@@ -12598,13 +13222,13 @@
       "pack_id": "supply-chain",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.10",
-      "last_update": "2026-12-23",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11589933,
-      "file": "supply-chain-ops-smoe-0.5.10.tar.gz",
+      "bytes": 11617491,
+      "file": "supply-chain-ops-smoe-1.0.1.tar.gz",
       "description": "Reorder points (ROP), MRP net requirements, fleet dispatch capacity, cargo weight limits, on-time fill rates, and demand forecasts. Production lots, inventory cost and safety stock with variable lead time.",
       "benchmark": "17 of 24 questions right with this expert, 8 without · 0.5.10",
       "benchmark_score": 70.8,
@@ -12760,7 +13384,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "458f12b5d06b0bf9f3be6b7a52bdbbdbf1804d02d9022570badabea868902216",
+      "sha256": "1a3ae77c79134932b54c18eb26042163c96b0506a9ca71624b9471eefa7b7a7d",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -12810,7 +13434,19 @@
             "source": "saci-moe with all subjects, 357 questions inside SACI, one answer each, 2026-12-24"
           }
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 476.5347471447758,
+        "expert_nll": 165.08509402716066,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 476.5347471447758,
+        "probes": 4,
+        "tokens": 84.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 252
     },
     {
       "id": "causal-models-smoe",
@@ -12823,13 +13459,13 @@
       "pack_id": "causal",
       "format": "Growing MoE .smoe",
       "status": "verified",
-      "version": "0.5.10",
-      "last_update": "2026-12-23",
+      "version": "1.0.1",
+      "last_update": "2026-12-27",
       "base_model": "saci-4b-q4-qkv5-abl",
       "base_params": 4411424256,
       "expert_params": 5898240,
-      "bytes": 11590721,
-      "file": "causal-models-smoe-0.5.10.tar.gz",
+      "bytes": 11616898,
+      "file": "causal-models-smoe-1.0.1.tar.gz",
       "description": "DAGs, confounders vs colliders vs mediators, backdoor adjustment, difference-in-differences, and Wald IV/2SLS estimation. Relative risk, odds ratio and number needed to treat.",
       "benchmark": "23 of 24 questions right with this expert, 14 without · 0.5.10",
       "benchmark_score": 95.8,
@@ -12988,7 +13624,7 @@
         "smoe_bytes": 3318832,
         "basis_bytes": 9838144
       },
-      "sha256": "f0f1793d78cc9495f3ce53f62aa444013084c4cd183ed9cd946eab51482c33d1",
+      "sha256": "184269da8832d16eca83f0e065b1ac07577759c3cd608e8e5c3108a48d587d0d",
       "smoe": {
         "quant": "Q4_K_M",
         "ffn_layers": [
@@ -13038,7 +13674,19 @@
             "source": "saci-moe with all subjects, 357 questions inside SACI, one answer each, 2026-12-24"
           }
         }
-      }
+      },
+      "output_model": "saci-4b-q4-qkv5-abl",
+      "output_check": {
+        "base_nll": 514.3348043205363,
+        "expert_nll": 251.91706328125636,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 514.3348043205363,
+        "probes": 4,
+        "tokens": 84.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 252
     },
     {
       "id": "git-operator",
@@ -13292,7 +13940,7 @@
     },
     {
       "id": "receiving-log",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "last_update": "2026-12-27",
       "base_model": "saci-compact",
       "expert_params": 20,
@@ -13315,8 +13963,8 @@
       "format": "SRDIST01",
       "status": "verified",
       "base_params": 751632384,
-      "bytes": 14372,
-      "file": "receiving-log-1.0.0.tar.gz",
+      "bytes": 14707,
+      "file": "receiving-log-1.0.1.tar.gz",
       "description": "Practice continuing synthetic warehouse receiving logs with saci-compact. Example opening “Warehouse receiving log for Cedar depot. Shipment 731 of boxes arrived at bay 2.” Verify every detail before use.",
       "benchmark": "Lower next-token loss than the compact decoder on six held-out synthetic records in the same format. No factual verification.",
       "usb_ready": true,
@@ -13325,11 +13973,23 @@
         "continuation",
         "resumable"
       ],
-      "sha256": "8e9df22a30bc9bae4ab2511f8c18e282dc90bcba7736d2a7247f8e038ecd3e85"
+      "sha256": "a95caa302be8d4c192e18e1d14a991c5e2e43c57b361eafa77a0527bf1bcb595",
+      "output_model": "saci-compact",
+      "output_check": {
+        "base_nll": 719.9643209719247,
+        "expert_nll": 429.4342596646773,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 719.9643209719247,
+        "probes": 6,
+        "tokens": 173.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 525
     },
     {
       "id": "release-log",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "last_update": "2026-12-27",
       "base_model": "saci-compact",
       "expert_params": 20,
@@ -13352,8 +14012,8 @@
       "format": "SRDIST01",
       "status": "verified",
       "base_params": 751632384,
-      "bytes": 13397,
-      "file": "release-log-1.0.0.tar.gz",
+      "bytes": 13727,
+      "file": "release-log-1.0.1.tar.gz",
       "description": "Practice continuing synthetic software release logs with saci-compact. Example opening “Software deployment log for Cedar service. Staging build 731 passed the API tests on node 5.” Verify every detail before use.",
       "benchmark": "Lower next-token loss than the compact decoder on six held-out synthetic records in the same format. No factual verification.",
       "usb_ready": true,
@@ -13362,7 +14022,19 @@
         "continuation",
         "resumable"
       ],
-      "sha256": "ca373ee37000e3f182dbb425d24cdcaa051f33dfc57938e0b44e110f7539459b"
+      "sha256": "f18066bfc4bb8c8e6116902e11f322df19a65a09c5a30074ee8bb9f184bba3d1",
+      "output_model": "saci-compact",
+      "output_check": {
+        "base_nll": 868.4217183197375,
+        "expert_nll": 563.7830246666753,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 868.4217183197375,
+        "probes": 6,
+        "tokens": 181.0
+      },
+      "output_format": "SRDIST01",
+      "training_steps": 547
     }
   ],
   "picker": {
@@ -13500,5 +14172,6 @@
       "bias": 0.5,
       "data": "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"
     }
-  ]
+  ],
+  "release": "1.0.1"
 }
