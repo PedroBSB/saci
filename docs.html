@@ -118,7 +118,7 @@
   <p class="lead"><a href="#start">Install SACI</a>, <a href="#ask">ask your first question</a> or <a href="#plugins">connect your editor</a>.</p>
 </div>
 <div class="layout">
-  <aside class="toc"><a href="#goal">What SACI is</a><a href="#who">Who it is for</a><a href="#scenarios">Business scenarios</a><a href="#start">Getting started</a><a href="#release-0-6-1">What’s new in 0.6.1</a><a href="#marketplace">Expert packs</a><a href="#causal-semantics">Causal Semantics</a><a href="#plugins">Plugins</a><a href="#usb">USB and mobile</a><a href="#ways">Three ways to use it</a><a href="#ask">Ask questions</a><a href="#research">Research mode</a><a href="#harness">Agent harness</a><a href="#docs">Work with documents</a><a href="#tasks">Get tasks done</a><a href="#teach">Teach and correct</a><a href="#share">Keep and share what it learned</a><a href="#tools">Connect other tools</a><a href="#models">Parameter counts</a><a href="#web">The browser chat</a><a href="#privacy">Privacy: what stays and what leaves</a><a href="#ref">Command reference</a><a href="#limits">Limits to keep in mind</a><a href="#help">Troubleshooting</a></aside>
+  <aside class="toc"><a href="#goal">What SACI is</a><a href="#who">Who it is for</a><a href="#scenarios">Business scenarios</a><a href="#start">Getting started</a><a href="#release-1-0-0">What’s new in 1.0.0</a><a href="#train-expert">Train an expert</a><a href="#marketplace">Expert packs</a><a href="#causal-semantics">Causal Semantics</a><a href="#plugins">Plugins</a><a href="#usb">USB and mobile</a><a href="#ways">Three ways to use it</a><a href="#ask">Ask questions</a><a href="#research">Research mode</a><a href="#harness">Agent harness</a><a href="#docs">Work with documents</a><a href="#tasks">Get tasks done</a><a href="#teach">Teach and correct</a><a href="#share">Keep and share what it learned</a><a href="#tools">Connect other tools</a><a href="#models">Parameter counts</a><a href="#web">The browser chat</a><a href="#privacy">Privacy: what stays and what leaves</a><a href="#ref">Command reference</a><a href="#limits">Limits to keep in mind</a><a href="#help">Troubleshooting</a></aside>
   <main class="doc"><section id="goal"><h2>What SACI is</h2>
 <p class="lead">SACI works on your computer. Ask a question, attach a document or describe the project you want it to complete. For example, ask it to check a sales file, total the orders by customer and save a report.</p>
 <p>You can work offline after installation. Online tools and external services are optional. <a href="#privacy">Check what leaves your device</a>.</p></section><section id="who"><h2>Who it is for</h2>
@@ -158,7 +158,7 @@ saci do &quot;Read the notes in client-acme and write open-actions.md with one l
 <h3>What you need</h3>
 <p>A computer with 8 GB of memory or more and about 6 GB of free disk space during installation. SACI runs on Macs (Apple Silicon and Intel), Linux (x86_64 and arm64), Windows 10 or 11, and Android phones through the Termux app.</p>
 <h3>Install</h3>
-<p>The standard installer downloads the latest published version. Open a terminal (PowerShell on Windows) and run the command for your system. <a href="https://github.com/PedroBSB/saci/releases/tag/v0.6.1">SACI 0.6.1 release notes and downloads</a>.</p>
+<p>The standard installer downloads the latest published version. Open a terminal (PowerShell on Windows) and run the command for your system. <a href="https://github.com/PedroBSB/saci/releases/tag/v1.0.0">SACI 1.0.0 release notes and downloads</a>.</p>
 <p class="os">macOS, Linux and Android (Termux)</p>
 <pre><code>curl -fsSL https://raw.githubusercontent.com/PedroBSB/saci/main/install/install.sh | sh</code></pre>
 <p class="os">Windows (PowerShell)</p>
@@ -182,8 +182,44 @@ saci do &quot;Read the notes in client-acme and write open-actions.md with one l
 <h3>Check the installation</h3>
 <pre><code>saci doctor</code></pre>
 <p>This prints the version, where SACI keeps its files, which model is installed and whether it is ready.</p></section>
+<section id="release-1-0-0">
+<h2>What’s new in SACI 1.0.0</h2>
+<p>You can train a specialist for a recurring task and send it to a teammate who can continue training locally. Each specialist has its own weights, router and training state. One local decoder does the language work. A small classifier for each enabled expert reads the opening of your request. If the match is strong enough, SACI loads the selected output weights for the answer, then releases them.</p>
+<h3>Choose a model</h3>
+<p>Keep the standard 4B for everyday questions. For smaller machines, install the optional compact Qwen3-0.6B decoder (805 MB of weights) and try the two synthetic report experts. Both models work on CPU. Apple Silicon also supports Metal. Set <code>SACI_CPU=1</code> to select CPU explicitly.</p>
+<pre><code>saci pull saci-compact
+saci --model saci-compact expert pack compact-reports
+saci --model saci-compact expert explain "Warehouse receiving log for Cedar depot. Shipment 731 of boxes arrived at bay 2."
+saci --model saci-compact expert complete "Warehouse receiving log for Cedar depot. Shipment 731 of boxes arrived at bay 2." --tokens 16
+saci --model saci-compact chat</code></pre>
+<p>In chat, use <code>/grow</code> for status and <code>/experts list</code> for installed versions. Try <code>/experts unload receiving-log</code> and <code>/experts load receiving-log</code>. The change applies on the next request. By default one output expert can load. Set <code>SACI_SRD_TOP_K=2</code> for a weighted pair of close matches. File editing uses its own routing checks. The larger <code>saci-moe</code> retains its separate <a href="#grow">built-in subject controls</a>.</p>
+<h3 id="train-expert">Teach an expert</h3>
+<p>Start with examples you have permission to use. Save UTF-8 JSON lines in <code>examples.jsonl</code>. Use one object per line. A negative example teaches the router when to stay out. Use different openings for independent test cases.</p>
+<pre><code>{"prompt":"When do we inspect incoming crates?","answer":"Before moving them to storage."}
+{"prompt":"Where do damaged crates go?","answer":"Move them to the inspection bay."}
+{"split":"negative","text":"How do I schedule a software release?"}</code></pre>
+<pre><code>saci --model saci-compact expert train depot examples.jsonl
+saci --model saci-compact expert correct depot "Where are pallets inspected?" "At the receiving dock."
+saci --model saci-compact expert info depot
+saci --model saci-compact expert evaluate held-out.jsonl</code></pre>
+<p>Create <code>held-out.jsonl</code> separately with unseen questions and answers. Evaluation scores each expected next token given the correct text so far. An update changes probabilities. For a specific answer SACI should reuse locally, use <code>/teach</code> or <code>/correct</code> in chat.</p>
+<p>For free text, use a <code>text</code> field longer than 16 tokens. The first 16 tokens route the example and the rest supply the target. Optional <code>split</code> values are <code>train</code> (default), <code>profile</code> for counts and routing, <code>router</code> for positive routing, <code>negative</code> or <code>probe</code> for a held-out check. Include at least one training record. Limit each shard to 32 MiB and each formatted record to 2,048 tokens. A compatible local model can supply additional targets via <code>--teacher</code>.</p>
+<p>Training the same ID continues the enabled revision, or the newest when all are off. Earlier versions remain available. For example, <code>/experts load depot-1.0.0</code> restores the first version. A batch with probes must reduce aggregate next-token loss against the base and match or improve on the previous revision. Failed revisions stay off. A batch without probes is unchecked. Use <code>--off</code> to stage it for review.</p>
+<h3>Share or list an expert</h3>
+<pre><code>saci --model saci-compact expert share depot depot.tar.gz
+saci --model saci-compact expert marketplace depot depot-release</code></pre>
+<p>The first command creates a handoff archive. The second creates a new folder with an archive, a local <code>experts.json</code> catalog and <code>listing.json</code>. Review the package before sharing. <strong>Token sequences and derived statistics can expose training content.</strong> The original example file stays local. Keep the model name and exact model file the same on both computers.</p>
+<pre><code>saci --model saci-compact expert add depot.tar.gz
+saci --model saci-compact expert train depot new-examples.jsonl</code></pre>
+<p>To propose a public listing, host the reviewed archive, open the submission form in the <a href="experts.html">marketplace</a>, choose <code>listing.json</code> and enter the archive URL. Review the GitHub issue before submitting it. Local preview is private to your browser. A public listing needs review.</p>
+<h3>How the models compared</h3>
+<p>On 128 held-out news openings (2,040 next tokens), four independently trained 4B specialists lowered perplexity from 16.09 to 14.11. Dense Qwen3-4B scored 15.67. The specialists got 941 exact next tokens, compared with 950 for the base and 965 for dense Qwen. The private news weights are excluded from the download. On a sample of 64 multiple-choice questions, compact got 26, dense Qwen got 40 and the standard 4B got 43. The report pack specializes in predictable formats and can repeat or invent details. Check its output.</p>
+<p>On 32 synthetic reports, the compact pack predicted 585 of 952 next tokens, up from 257. Dense Qwen scored 235. In free generation on eight openings, none of the models matched an entire 16-token continuation. Median time for 16 tokens in a new process was 0.55 seconds for the compact pack and 0.85 seconds for dense Qwen on an M1 Max with Metal.</p>
+<p>Include unrelated prompts as negative examples. The first private news specialists activated on 55 of 64 general questions. After further training with unrelated examples, they activated on none of those questions and none of 64 fresh questions. News coverage also dropped from 123 of 128 openings to 70.</p>
+<p>Long inputs use bounded working memory and a searchable index. Save both files when moving a session. Retrieval can miss details. <a href="https://github.com/PedroBSB/saci/releases/tag/v1.0.0">Download SACI 1.0.0 and checksums</a>.</p>
+</section>
 <section id="release-0-6-1">
-<h2>What’s new in SACI 0.6.1</h2>
+<h2>SACI 0.6.1</h2>
 <h3 id="progress">See what SACI is doing</h3>
 <p>While SACI works, a few lines show the current action, the step of the plan, the reason and the text it is writing. A bar appears when the total is known, for example while it reads a long document. The lines disappear when the answer starts, and they are never written to a file or another program.</p>
 <h3>Web chats that run</h3>
@@ -311,13 +347,14 @@ saci expert grow</code></pre>
 <a href="https://github.com/PedroBSB/saci/releases">All releases and downloads →</a>
 </section>
 <section id="marketplace"><h2>Expert packs</h2>
-<p>The <a href="experts.html">catalog</a> has 26 individual downloads for the default 4B setup. Install just the expert you need or choose a pack. For example, these commands show pack availability, install Office and list your installed experts.</p>
+<p>The <a href="experts.html">catalog</a> has 26 downloads for the standard model and two for the compact model. Install just the expert you need or choose a pack. For example, these commands show pack availability, install Office and list your installed experts.</p>
 <pre><code>saci expert packs
 saci expert pack office
 saci expert list</code></pre>
 <div class="tablewrap"><table>
 <thead><tr><th>Pack</th><th>Available</th><th>What you can install</th></tr></thead>
 <tbody>
+<tr><td><code>compact-reports</code></td><td>2 of 2</td><td>Warehouse receiving and software deployment logs for <a href="#release-1-0-0">saci-compact</a></td></tr>
 <tr><td><code>office</code></td><td>3 of 3</td><td>Business email, documents and presentations, technical writing</td></tr>
 <tr><td><code>devops</code></td><td>3 of 3</td><td>Terminal tasks, Git and configuration, web APIs</td></tr>
 <tr><td><code>engineering</code></td><td>3 of 3</td><td>Code editing, debugging and tests, multi-file projects</td></tr>

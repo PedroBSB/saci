@@ -22,6 +22,28 @@ Run `saci` in a terminal or `saci web` in a browser. After the initial download,
 
 Already using SACI? Run `saci update` or type `/update` in chat, then restart. [How update prompts work](https://runsaci.com/docs.html#updates)
 
+## SACI 1.0.0
+
+Train a small specialist, inspect its routing and pass the checkpoint to someone who can keep training it. Your main model stays unchanged. The default 4B is the general-purpose option. For a smaller install, the compact model has about 805 MB of weights and two example experts for structured reports.
+
+```sh
+saci pull saci-compact
+saci --model saci-compact expert pack compact-reports
+saci --model saci-compact chat
+```
+
+In chat, try `/experts explain Warehouse receiving log for Cedar depot`, `/experts unload receiving-log` and `/experts load receiving-log`. For your own data, put one prompt and answer per line in a JSONL file. For example, one line could be `{"prompt":"When do we inspect crates?","answer":"Before storage."}`.
+
+```sh
+saci --model saci-compact expert train depot examples.jsonl
+saci --model saci-compact expert correct depot "Where do damaged crates go?" "To the inspection bay."
+saci --model saci-compact expert marketplace depot depot-release
+```
+
+The folder includes the checkpoint archive, a local registry and a listing for review. Install the archive on the same base model with `saci --model saci-compact expert add <archive.tar.gz>` and train the same ID on new examples to continue. Review token sequences for sensitive material before sharing. Training and packaging stay local.
+
+[Training and measurements](https://runsaci.com/docs.html#release-1-0-0) · [SACI 1.0.0 downloads](https://github.com/PedroBSB/saci/releases/tag/v1.0.0)
+
 ## SACI 0.6.1
 
 SACI now shows what it is doing while it works. Web chats start from a small tested one that needs only Python, and pages are checked against their own script. `saci pull saci-moe` checks your computer's memory before it downloads anything, and offers the general knowledge subject in the same step. Four experts have a new tested knowledge card: ICMS inside the price (right answers without and with the card: 3 and 27 of 30), termination by agreement under the CLT (0 and 18 of 30), RAID (15 and 24 of 24), and rate limits (8 and 19 of 24).

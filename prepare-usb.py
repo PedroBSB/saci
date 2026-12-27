@@ -117,7 +117,7 @@ def package_files(home, model, binary, platform_binaries=None):
     for name in ("model.gguf", "selector.safetensors", "saci.json"):
         files[target / name] = package / name
     for name in ("reader.lora.gguf", "reader_update.json", "latent_basis.bin", "COMPRESSION.md",
-                 "abliteration.json", "no_refusal_gate.json", "LICENSE.md", "NOTICE.md"):
+                 "abliteration.json", "no_refusal_gate.json", "LICENSE-QWEN", "LICENSE.md", "NOTICE.md"):
         if (package / name).exists():
             files[target / name] = package / name
     store = package / "sv_store"

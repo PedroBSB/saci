@@ -456,7 +456,7 @@
       </div>
 
       <div class="app-hint">
-        <span><a href="docs.html#expert-suggestions">SACI</a> reads your question and suggests an expert that was measured to give more right answers. Nine experts qualify today. All 26 verified experts can be installed with <code>saci expert add &lt;id&gt;</code> or <code>/search-model</code>.</span>
+        <span><a href="docs.html#expert-suggestions">SACI</a> reads your question and suggests an expert that was measured to give more right answers. Nine experts qualify today. Search 28 verified experts with <code>/search-model</code>. Install <code>saci pull saci-compact</code> before using the <a href="docs.html#train-expert">two compact report experts</a>.</span>
         <span id="subjects">Using the bigger model? It <a href="docs.html#grow">grows by subject</a> with <code>saci grow</code>.</span>
         <span><code>saci expert packs</code> · <code>saci expert ladder</code> · <code>saci expert grow</code></span>
       </div>
@@ -524,7 +524,7 @@
     </div>
     <div class="modal-body">
       <div class="dropzone" id="dropzone">
-        <strong>Drop your <code>expert.json</code> here</strong> (or click to choose a file) to auto-fill metadata &amp; SHA-256 checksum.
+        <strong>Choose <code>listing.json</code> from <code>saci expert marketplace</code></strong> to fill in the revision, base model and archive checksum. You can also use <code>expert.json</code> and enter the archive checksum yourself. <a href="docs.html#train-expert">Sharing guide</a>
         <input type="file" id="jsonFileInput" accept=".json" hidden>
       </div>
       <form id="uploadForm">
@@ -682,6 +682,10 @@
     return "intermediate";
   }
 
+  function expertCLI(e) {
+    return (e.base_model === "saci-compact" || e.id === "compact-reports" ? "saci --model saci-compact" : "saci") + " expert ";
+  }
+
   function packageType(e) {
     return e.format === "Collaborative Pack" ? "Collaborative Pack" : "Expert";
   }
@@ -812,7 +816,7 @@
     bar.innerHTML = state.packs.map(function (p) {
       var ready = packCount(p);
       var label = ready ? ready + " of " + p.experts.length + " available" : "No downloads yet";
-      var command = "saci expert pack " + p.id;
+      var command = expertCLI(p) + "pack " + p.id;
       return '<div class="pack-chip"><div><strong>' + esc(p.title) + '</strong><span>' + label + '</span></div>' +
         (ready ? '<button class="btn xs secondary" data-pack-copy="' + esc(command) + '" title="' + esc(command) + '" type="button">Copy command</button>' : '') +
         '<button class="btn xs ghost" data-pack-cat="' + esc(p.category) + '" type="button">Filter</button></div>';
@@ -909,7 +913,7 @@
             '<span class="stat-pill" title="Downloads">↓ ' + dCnt + '</span>' +
           '</div>' +
           '<div class="card-acts">' +
-            (available(e) ? '<button class="btn xs secondary" data-copy-cmd="saci expert add ' + esc(e.id) + '" type="button">Copy CLI</button>' : '') +
+            (available(e) ? '<button class="btn xs secondary" data-copy-cmd="' + expertCLI(e) + 'add ' + esc(e.id) + '" type="button">Copy CLI</button>' : '') +
             '<button class="btn xs primary" data-open="' + esc(e.id) + '" type="button">Expert details</button>' +
           '</div>' +
         '</div>' +
@@ -1015,22 +1019,23 @@
           '<div class="kv"><div class="k">Version</div><div class="v">v' + esc(e.version) + ' · ' + esc(e.last_update) + '</div></div>' +
           '<div class="kv"><div class="k">Portable use</div><div class="v">' + (e.usb_ready ? "Available" : "Unavailable") + '</div></div>' +
         '</div>';
-      document.getElementById("mdCopyInstall").addEventListener("click", function () { copyText("saci expert add " + e.id, "CLI install"); });
+      document.getElementById("mdCopyInstall").addEventListener("click", function () { copyText(expertCLI(e) + "add " + e.id, "CLI install"); });
       document.getElementById("mdVoteBtn").addEventListener("click", function () { toggleVote(e.id); });
     } else if (state.activeTab === "install") {
       body.innerHTML =
         '<h3>Install an expert</h3>' +
+        (e.base_model === "saci-compact" ? '<p>Install the matching decoder first. In chat, use <code>/model saci-compact</code>.</p><pre class="codebox">saci pull saci-compact</pre>' : '') +
         '<p>Copy the command and paste it into a terminal. From chat, use the chat command instead.</p>' +
         '<button class="btn primary" id="copyTerminal" type="button">Copy terminal command</button> ' +
         '<button class="btn secondary" id="copyChat" type="button">Copy chat command</button>' +
-        (pack ? '<h3>Install the pack (' + packCount(pack) + ' of ' + pack.experts.length + ' available)</h3><pre class="codebox">saci expert pack ' + esc(e.pack_id) + '</pre>' : '') +
-        '<pre class="codebox">saci expert add ' + esc(e.id) + '</pre>' +
+        (pack ? '<h3>Install the pack (' + packCount(pack) + ' of ' + pack.experts.length + ' available)</h3><pre class="codebox">' + expertCLI(e) + 'pack ' + esc(e.pack_id) + '</pre>' : '') +
+        '<pre class="codebox">' + expertCLI(e) + 'add ' + esc(e.id) + '</pre>' +
         (e.id === "causal-semantics" ? '<h3>Enable the local tools</h3><p>Review and run the <code>install_runtime.sh</code> command shown after installation. Stay online for setup and the first analysis to download Python dependencies and model files. <a href="docs.html#causal-semantics">Setup guide</a> · <a href="docs.html#retirement-401k">401(k) study, code and results</a></p><pre class="codebox">saci mcp tools causal-semantics</pre>' : '') +
         '<h3>Install from an archive</h3><p>Replace the path below with the location of your downloaded file.</p>' +
-        '<pre class="codebox">saci expert add /path/to/expert.tar.gz</pre>' +
+        '<pre class="codebox">' + expertCLI(e) + 'add /path/to/expert.tar.gz</pre>' +
         '<h3>Check which expert a prompt would use</h3>' +
-        '<pre class="codebox">saci expert explain "your prompt here"</pre>';
-      document.getElementById("copyTerminal").onclick = function () { copyText("saci expert add " + e.id, "install command"); };
+        '<pre class="codebox">' + expertCLI(e) + 'explain "your prompt here"</pre>';
+      document.getElementById("copyTerminal").onclick = function () { copyText(expertCLI(e) + "add " + e.id, "install command"); };
       document.getElementById("copyChat").onclick = function () { copyText("/experts add " + e.id, "chat command"); };
     } else if (state.activeTab === "bench") {
       body.innerHTML =
@@ -1110,9 +1115,10 @@
     updateSubs();
   }
 
+  var receiptMetadata = {};
   function buildUploadedExpertObj() {
-    return {
-      id: document.getElementById("upId").value.trim().toLowerCase().replace(/[^a-z0-9-_]+/g, "-") || "community-expert",
+    var obj = {
+      id: document.getElementById("upId").value.trim().replace(/[^A-Za-z0-9._-]+/g, "-") || "community-expert",
       name: document.getElementById("upName").value.trim() || "Community Expert",
       author: document.getElementById("upAuthor").value.trim() || "community",
       category: document.getElementById("upCategory").value,
@@ -1130,6 +1136,14 @@
       is_community: true,
       tags: ["community", document.getElementById("upCategory").value.toLowerCase().split(" ")[0]]
     };
+    if (receiptMetadata.id === obj.id) {
+      ["version", "base_model", "base_params", "parent_sha256", "parent_expert", "expert_params",
+       "bytes", "file", "evaluation", "last_update"].forEach(function (key) {
+        if (receiptMetadata[key] != null) obj[key] = receiptMetadata[key];
+      });
+      if (receiptMetadata.format === "SRDIST01" || receiptMetadata.kind === "srd") obj.format = "SRDIST01";
+    }
+    return obj;
   }
 
   function openUpload() {
@@ -1156,10 +1170,14 @@
     r.onload = function () {
       try {
         var rec = JSON.parse(r.result);
-        if (rec.id) document.getElementById("upId").value = rec.id;
+        if (!rec || typeof rec.id !== "string" || !/^[A-Za-z0-9][A-Za-z0-9._-]{0,95}$/.test(rec.id)) throw Error("expert ID");
+        document.getElementById("upId").value = rec.id;
         if (rec.name) document.getElementById("upName").value = rec.name;
         if (rec.description) document.getElementById("upDesc").value = rec.description;
-        if (rec.smoe_sha256 || rec.lora_sha256) document.getElementById("upSha").value = rec.smoe_sha256 || rec.lora_sha256;
+        receiptMetadata = rec;
+        // Only a listing contains a hash of the complete archive.
+        document.getElementById("upSha").value = /^[a-f0-9]{64}$/i.test(rec.sha256 || "") ? rec.sha256 : "";
+        document.getElementById("upUrl").value = "";
         if (rec.complexity_tier) document.getElementById("upLevel").value = rec.complexity_tier;
         document.getElementById("upFormat").value = packageType(rec);
         showToast("Loaded metadata from " + file.name);
@@ -1178,7 +1196,7 @@
     localStorage.setItem("saci_mp_community", JSON.stringify(state.community));
     document.getElementById("uploadModal").hidden = true;
     renderAll();
-    showToast("Added " + obj.id + " to live Marketplace preview!");
+    showToast("Added " + obj.id + " to this browser’s preview.");
   });
 
   document.getElementById("submitGithubBtn").addEventListener("click", function () {

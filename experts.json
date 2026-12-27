@@ -1,6 +1,6 @@
 {
   "format": "saci-marketplace/1",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "marketplace_url": "https://runsaci.com/experts.html",
   "github_repo": "PedroBSB/saci",
   "categories": [
@@ -269,6 +269,15 @@
       "category": "Supply Chain & Operations",
       "experts": [
         "supply-chain-ops-smoe"
+      ]
+    },
+    {
+      "id": "compact-reports",
+      "title": "Compact report formats",
+      "category": "Office & Documents",
+      "experts": [
+        "receiving-log",
+        "release-log"
       ]
     }
   ],
@@ -6487,6 +6496,80 @@
           }
         }
       }
+    },
+    {
+      "id": "receiving-log",
+      "version": "1.0.0",
+      "last_update": "2026-12-27",
+      "base_model": "saci-compact",
+      "expert_params": 20,
+      "evaluation": {
+        "base_nll": 719.9643209719247,
+        "expert_nll": 429.4342596646773,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 719.9643209719247,
+        "probes": 6,
+        "tokens": 173.0
+      },
+      "name": "Warehouse receiving log",
+      "author": "SACI",
+      "category": "Office & Documents",
+      "subcategory": "Technical Writing",
+      "complexity_tier": "intro",
+      "domain": "report-continuation",
+      "pack_id": "compact-reports",
+      "format": "SRDIST01",
+      "status": "verified",
+      "base_params": 751632384,
+      "bytes": 14372,
+      "file": "receiving-log-1.0.0.tar.gz",
+      "description": "Practice continuing synthetic warehouse receiving logs with saci-compact. Example opening “Warehouse receiving log for Cedar depot. Shipment 731 of boxes arrived at bay 2.” Verify every detail before use.",
+      "benchmark": "Lower next-token loss than the compact decoder on six held-out synthetic records in the same format. No factual verification.",
+      "usb_ready": true,
+      "tags": [
+        "compact",
+        "continuation",
+        "resumable"
+      ],
+      "sha256": "8e9df22a30bc9bae4ab2511f8c18e282dc90bcba7736d2a7247f8e038ecd3e85"
+    },
+    {
+      "id": "release-log",
+      "version": "1.0.0",
+      "last_update": "2026-12-27",
+      "base_model": "saci-compact",
+      "expert_params": 20,
+      "evaluation": {
+        "base_nll": 868.4217183197375,
+        "expert_nll": 563.7830246666753,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 868.4217183197375,
+        "probes": 6,
+        "tokens": 181.0
+      },
+      "name": "Software release log",
+      "author": "SACI",
+      "category": "Office & Documents",
+      "subcategory": "Technical Writing",
+      "complexity_tier": "intro",
+      "domain": "report-continuation",
+      "pack_id": "compact-reports",
+      "format": "SRDIST01",
+      "status": "verified",
+      "base_params": 751632384,
+      "bytes": 13397,
+      "file": "release-log-1.0.0.tar.gz",
+      "description": "Practice continuing synthetic software release logs with saci-compact. Example opening “Software deployment log for Cedar service. Staging build 731 passed the API tests on node 5.” Verify every detail before use.",
+      "benchmark": "Lower next-token loss than the compact decoder on six held-out synthetic records in the same format. No factual verification.",
+      "usb_ready": true,
+      "tags": [
+        "compact",
+        "continuation",
+        "resumable"
+      ],
+      "sha256": "ca373ee37000e3f182dbb425d24cdcaa051f33dfc57938e0b44e110f7539459b"
     }
   ],
   "in_training": [
@@ -13206,6 +13289,80 @@
         "churn",
         "smoe"
       ]
+    },
+    {
+      "id": "receiving-log",
+      "version": "1.0.0",
+      "last_update": "2026-12-27",
+      "base_model": "saci-compact",
+      "expert_params": 20,
+      "evaluation": {
+        "base_nll": 719.9643209719247,
+        "expert_nll": 429.4342596646773,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 719.9643209719247,
+        "probes": 6,
+        "tokens": 173.0
+      },
+      "name": "Warehouse receiving log",
+      "author": "SACI",
+      "category": "Office & Documents",
+      "subcategory": "Technical Writing",
+      "complexity_tier": "intro",
+      "domain": "report-continuation",
+      "pack_id": "compact-reports",
+      "format": "SRDIST01",
+      "status": "verified",
+      "base_params": 751632384,
+      "bytes": 14372,
+      "file": "receiving-log-1.0.0.tar.gz",
+      "description": "Practice continuing synthetic warehouse receiving logs with saci-compact. Example opening “Warehouse receiving log for Cedar depot. Shipment 731 of boxes arrived at bay 2.” Verify every detail before use.",
+      "benchmark": "Lower next-token loss than the compact decoder on six held-out synthetic records in the same format. No factual verification.",
+      "usb_ready": true,
+      "tags": [
+        "compact",
+        "continuation",
+        "resumable"
+      ],
+      "sha256": "8e9df22a30bc9bae4ab2511f8c18e282dc90bcba7736d2a7247f8e038ecd3e85"
+    },
+    {
+      "id": "release-log",
+      "version": "1.0.0",
+      "last_update": "2026-12-27",
+      "base_model": "saci-compact",
+      "expert_params": 20,
+      "evaluation": {
+        "base_nll": 868.4217183197375,
+        "expert_nll": 563.7830246666753,
+        "kind": "held-out next-token NLL",
+        "passed": true,
+        "previous_nll": 868.4217183197375,
+        "probes": 6,
+        "tokens": 181.0
+      },
+      "name": "Software release log",
+      "author": "SACI",
+      "category": "Office & Documents",
+      "subcategory": "Technical Writing",
+      "complexity_tier": "intro",
+      "domain": "report-continuation",
+      "pack_id": "compact-reports",
+      "format": "SRDIST01",
+      "status": "verified",
+      "base_params": 751632384,
+      "bytes": 13397,
+      "file": "release-log-1.0.0.tar.gz",
+      "description": "Practice continuing synthetic software release logs with saci-compact. Example opening “Software deployment log for Cedar service. Staging build 731 passed the API tests on node 5.” Verify every detail before use.",
+      "benchmark": "Lower next-token loss than the compact decoder on six held-out synthetic records in the same format. No factual verification.",
+      "usb_ready": true,
+      "tags": [
+        "compact",
+        "continuation",
+        "resumable"
+      ],
+      "sha256": "ca373ee37000e3f182dbb425d24cdcaa051f33dfc57938e0b44e110f7539459b"
     }
   ],
   "picker": {
