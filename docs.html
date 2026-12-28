@@ -118,7 +118,7 @@
   <p class="lead"><a href="#start">Install SACI</a>, <a href="#ask">ask your first question</a> or <a href="#plugins">connect your editor</a>.</p>
 </div>
 <div class="layout">
-  <aside class="toc"><a href="#goal">What SACI is</a><a href="#who">Who it is for</a><a href="#scenarios">Business scenarios</a><a href="#start">Getting started</a><a href="#release-1-0-1">What’s new in 1.0.1</a><a href="help.html">Search commands</a><a href="#train-expert">Train an expert</a><a href="#marketplace">Expert packs</a><a href="#causal-semantics">Causal Semantics</a><a href="#plugins">Plugins</a><a href="#usb">USB and mobile</a><a href="#ways">Three ways to use it</a><a href="#ask">Ask questions</a><a href="#research">Research mode</a><a href="#harness">Agent harness</a><a href="#docs">Work with documents</a><a href="#tasks">Get tasks done</a><a href="#teach">Teach and correct</a><a href="#share">Keep and share what it learned</a><a href="#tools">Connect other tools</a><a href="#models">Parameter counts</a><a href="#web">The browser chat</a><a href="#privacy">Privacy: what stays and what leaves</a><a href="#ref">Command reference</a><a href="#limits">Limits to keep in mind</a><a href="#help">Troubleshooting</a></aside>
+  <aside class="toc"><a href="#goal">What SACI is</a><a href="#who">Who it is for</a><a href="#scenarios">Business scenarios</a><a href="#start">Getting started</a><a href="#release-1-0-2">What’s new in 1.0.2</a><a href="help.html">Search commands</a><a href="#train-expert">Train an expert</a><a href="#marketplace">Expert packs</a><a href="#causal-semantics">Causal Semantics</a><a href="#plugins">Plugins</a><a href="#usb">USB and mobile</a><a href="#ways">Three ways to use it</a><a href="#ask">Ask questions</a><a href="#research">Research mode</a><a href="#harness">Agent harness</a><a href="#docs">Work with documents</a><a href="#tasks">Get tasks done</a><a href="#teach">Teach and correct</a><a href="#share">Keep and share what it learned</a><a href="#tools">Connect other tools</a><a href="#models">Parameter counts</a><a href="#web">The browser chat</a><a href="#privacy">Privacy: what stays and what leaves</a><a href="#ref">Command reference</a><a href="#limits">Limits to keep in mind</a><a href="#help">Troubleshooting</a></aside>
   <main class="doc"><section id="goal"><h2>What SACI is</h2>
 <p class="lead">SACI works on your computer. Ask a question, attach a document or describe the project you want it to complete. For example, ask it to check a sales file, total the orders by customer and save a report.</p>
 <p>You can work offline after installation. Online tools and external services are optional. <a href="#privacy">Check what leaves your device</a>.</p></section><section id="who"><h2>Who it is for</h2>
@@ -158,7 +158,7 @@ saci do &quot;Read the notes in client-acme and write open-actions.md with one l
 <h3>What you need</h3>
 <p>A computer with 8 GB of memory or more and about 6 GB of free disk space during installation. SACI runs on Macs (Apple Silicon and Intel), Linux (x86_64 and arm64), Windows 10 or 11, and Android phones through the Termux app.</p>
 <h3>Install</h3>
-<p>The standard installer downloads the latest published version. Open a terminal (PowerShell on Windows) and run the command for your system. <a href="https://github.com/PedroBSB/saci/releases/tag/v1.0.1">SACI 1.0.1 release notes and downloads</a>.</p>
+<p>The standard installer downloads the latest published version. Open a terminal (PowerShell on Windows) and run the command for your system. <a href="https://github.com/PedroBSB/saci/releases/tag/v1.0.2">SACI 1.0.2 release notes and downloads</a>.</p>
 <p class="os">macOS, Linux and Android (Termux)</p>
 <pre><code>curl -fsSL https://raw.githubusercontent.com/PedroBSB/saci/main/install/install.sh | sh</code></pre>
 <p class="os">Windows (PowerShell)</p>
@@ -182,8 +182,39 @@ saci do &quot;Read the notes in client-acme and write open-actions.md with one l
 <h3>Check the installation</h3>
 <pre><code>saci doctor</code></pre>
 <p>This prints the version, where SACI keeps its files, which model is installed and whether it is ready.</p></section>
+<section id="release-1-0-2">
+<h2>What’s new in SACI 1.0.2</h2>
+<p>Use <code>saci solve</code> for a single English word problem with a whole-number answer. The program shows the equation so you can check which quantities it used. The calculation runs locally without a model download.</p>
+<pre><code>saci solve --list
+saci solve "What is 15% of 240?"
+saci solve --field transport --json "How far in km does a train go in 45 minutes at 80 km/h?"</code></pre>
+<p>The first calculation prints <code>15*240/100 = 36 (retail)</code>. The second returns 60 km. Use <code>--field</code> to restrict the match to one field. Without it, SACI tries all ten.</p>
+<h3>Use the 4B model for varied wording</h3>
+<p>For a known field, use the hybrid mode. Install the standard 4B model and <a href="https://github.com/PedroBSB/saci/releases/download/v1.0.2/saci-equations-1.0.2.pack">download the ten equation adapters</a> (55.3 MB). Run the command in the folder containing the pack or give its full path.</p>
+<pre><code>saci pull saci-4b-q4-qkv5-abl
+saci solve --field transport --hybrid saci-equations-1.0.2.pack --json "How far in km does a train go in 45 minutes at 80 km/h?"</code></pre>
+<p>The selected adapter proposes an equation. SACI accepts it if its result and numerical inputs agree with an independently constructed equation. An agreement can still reflect an incorrect reading of the question. When verification fails, the base 4B model gets a separate attempt.</p>
+<p>Use <code>status</code> to distinguish the outcomes. <code>solved</code> indicates agreement in hybrid mode. <code>unverified</code> means the answer came from the 4B fallback. Check it before use. <code>abstained</code> means no integer answer was available. Only the selected adapter loads in a temporary profile. It stays out of chat and the marketplace router.</p>
+<h3>Which questions work?</h3>
+<ul>
+<li><code>warehouse</code> &mdash; stock left after a shipment, minimum containers for two loads</li>
+<li><code>ticketing</code> &mdash; unit price after a fixed fee, cheaper ticket count at prices 2 and 5</li>
+<li><code>retail</code> &mdash; a percentage of a quantity, original price before a reduction</li>
+<li><code>kitchen</code> &mdash; scale a two-part recipe, find the middle share of a three-part ratio</li>
+<li><code>surveying</code> &mdash; meters and centimeters to centimeters, triangle area</li>
+<li><code>factory</code> &mdash; area of a uniform inner border, net flow with two inlets and one drain</li>
+<li><code>transport</code> &mdash; distance from km/h and minutes, overnight minutes excluding a break</li>
+<li><code>education</code> &mdash; median of five numbers, one missing score from a five-score mean</li>
+<li><code>sports</code> &mdash; three independent choices, unordered pairs plus one person from another group</li>
+<li><code>audience</code> &mdash; distinct members of two overlapping groups, people in neither group</li>
+</ul>
+<h3>Read the equation before using the answer</h3>
+<p>Use nonnegative whole numbers up to 1,000,000, plain English text, and one question at a time. A small grammar identifies possible operations. A trained scorer for each field ranks ways to assign the numbers. The selected equation is evaluated with integer arithmetic. Different wording, ambiguous units or a different requested quantity can cause a wrong interpretation or no answer.</p>
+<p>With <code>--json</code>, check <code>status</code> before reading <code>solution.answer</code>. An unsupported prompt can produce <code>{"status":"abstained","solution":null}</code>. SACI does not forward that prompt to chat or an online service.</p>
+<p class="note">These ten built-in tools run only when you call <code>saci solve</code>. The 28 downloadable experts, chat and automatic routing are unchanged. See the <a href="https://github.com/PedroBSB/saci/releases/tag/v1.0.2">release notes and test results</a> for measured limits.</p>
+</section>
 <section id="release-1-0-1">
-<h2>What’s new in SACI 1.0.1</h2>
+<h2>SACI 1.0.1 · Resumable marketplace experts</h2>
 <p>All <a href="experts.html">28 downloadable experts</a> now include a resumable output head, a routing classifier, optimizer state, model and file fingerprints, and probe results. Each head can learn from new examples independently. The 25 existing sparse modules keep their original weights. Causal Semantics keeps its analysis tools and uses the standard 4B for output training. The <a href="experts.html?pack=compact-reports">two report experts</a> use the compact model.</p>
 <h3>Find and install an expert</h3>
 <p>Run <code>/update</code> in chat first. This updates the program. Add the experts you want separately. A newer download keeps older revisions on disk. Export local work first if you already have a revision with the same number.</p>

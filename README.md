@@ -22,7 +22,28 @@ Run `saci` in a terminal or `saci web` in a browser. After the initial download,
 
 Already using SACI? Run `saci update` or type `/update` in chat, then restart. [How update prompts work](https://runsaci.com/docs.html#updates)
 
-## Find an expert in SACI 1.0.1
+## Check an integer calculation in SACI 1.0.2
+
+Run the following commands in a terminal. The ten built-in quantitative experts work offline without a model download.
+
+```sh
+saci solve --list
+saci solve "What is 15% of 240?"
+saci solve --field transport --json "How far in km does a train go in 45 minutes at 80 km/h?"
+```
+
+The first calculation gives `15*240/100 = 36`. The second gives 60 km. Check the displayed equation against the question, especially the units and operand order. An unsupported calculation can return `abstained`. These experts cover [20 specific types of English word problem](https://runsaci.com/docs.html#release-1-0-2). They run only through `saci solve`. Your chat model, automatic routing and the [28 downloadable experts](https://runsaci.com/experts.html) stay unchanged.
+
+For more varied wording, [download the equation pack](https://github.com/PedroBSB/saci/releases/download/v1.0.2/saci-equations-1.0.2.pack) and specify a field. Run from the folder where you saved the pack.
+
+```sh
+saci pull saci-4b-q4-qkv5-abl
+saci solve --field transport --hybrid saci-equations-1.0.2.pack --json "How far in km does a train go in 45 minutes at 80 km/h?"
+```
+
+Hybrid mode compares the learned equation with a second calculation. A fallback from the local 4B carries `status: unverified`. Check the equation and any fallback answer before using it.
+
+## Find a downloadable expert
 
 The [marketplace](https://runsaci.com/experts.html) has 28 resumable downloads across 11 fields. A local suggestion model can pick a candidate before you install anything. It can also decline a weak match. The individual expert decides whether to activate after installation.
 
@@ -37,7 +58,7 @@ Use `/update` to update SACI. Install updated specialists separately. The standa
 
 For a fresh example, save the [training data](https://runsaci.com/examples/depot.jsonl) as `examples.jsonl` and the [test data](https://runsaci.com/examples/depot-held.jsonl) as `held-out.jsonl`. These samples demonstrate the commands. Evaluate your own examples before relying on a trained revision.
 
-[Search commands](https://runsaci.com/help.html) · [Results and limitations](https://runsaci.com/docs.html#checks-1-0-1) · [Download 1.0.1](https://github.com/PedroBSB/saci/releases/tag/v1.0.1)
+[Search commands](https://runsaci.com/help.html) · [Results and limitations](https://runsaci.com/docs.html#checks-1-0-1) · [Download 1.0.2](https://github.com/PedroBSB/saci/releases/tag/v1.0.2)
 
 ## Run a compact specialist
 
