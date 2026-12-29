@@ -22,7 +22,20 @@ Run `saci` in a terminal or `saci web` in a browser. After the initial download,
 
 Already using SACI? Run `saci update` or type `/update` in chat, then restart. [How update prompts work](https://runsaci.com/docs.html#updates)
 
-## Check an integer calculation in SACI 1.0.2
+## Solve a multi-step problem in SACI 1.0.3
+
+Try `saci solve --transfer` for English word problems with a whole-number answer. Give it the question alone. SACI uses the local 4B model to propose calculations and shows the equation, intermediate steps and unused numbers. The mode is experimental and requires no equation pack. Ordinary `saci solve` still runs without a model.
+
+```sh
+saci pull saci-4b-q4-qkv5-abl
+saci solve --transfer --json "A seed bank receives 14 boxes of 25 packets. After setting aside 30 packets, it splits the rest equally among 8 sites. How many packets does each site get?"
+```
+
+The calculation is `(14 × 25 − 30) ÷ 8 = 40` packets per site. **All transfer answers are unverified.** Check the quantities, units and operation order. In JSON, read `status` first. An answer has `status` set to `unverified` and a number in `solution.answer`. An abstention has `status` set to `abstained` and a null solution.
+
+The planner answered 517 of 600 quantitative questions correctly across 100 fields. It made 50 errors and declined 33 answerable questions. It also answered three of 100 controls that lacked enough information. [See the test scope, uncertainty and live results](https://github.com/PedroBSB/saci/releases/tag/v1.0.3).
+
+## Check an integer calculation without the planner
 
 Run the following commands in a terminal. The ten built-in quantitative experts work offline without a model download.
 
@@ -58,7 +71,7 @@ Use `/update` to update SACI. Install updated specialists separately. The standa
 
 For a fresh example, save the [training data](https://runsaci.com/examples/depot.jsonl) as `examples.jsonl` and the [test data](https://runsaci.com/examples/depot-held.jsonl) as `held-out.jsonl`. These samples demonstrate the commands. Evaluate your own examples before relying on a trained revision.
 
-[Search commands](https://runsaci.com/help.html) · [Results and limitations](https://runsaci.com/docs.html#checks-1-0-1) · [Download 1.0.2](https://github.com/PedroBSB/saci/releases/tag/v1.0.2)
+[Search commands](https://runsaci.com/help.html) · [Results and limitations](https://runsaci.com/docs.html#checks-1-0-1) · [Download 1.0.3](https://github.com/PedroBSB/saci/releases/tag/v1.0.3)
 
 ## Run a compact specialist
 

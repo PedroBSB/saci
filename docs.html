@@ -118,7 +118,7 @@
   <p class="lead"><a href="#start">Install SACI</a>, <a href="#ask">ask your first question</a> or <a href="#plugins">connect your editor</a>.</p>
 </div>
 <div class="layout">
-  <aside class="toc"><a href="#goal">What SACI is</a><a href="#who">Who it is for</a><a href="#scenarios">Business scenarios</a><a href="#start">Getting started</a><a href="#release-1-0-2">What’s new in 1.0.2</a><a href="help.html">Search commands</a><a href="#train-expert">Train an expert</a><a href="#marketplace">Expert packs</a><a href="#causal-semantics">Causal Semantics</a><a href="#plugins">Plugins</a><a href="#usb">USB and mobile</a><a href="#ways">Three ways to use it</a><a href="#ask">Ask questions</a><a href="#research">Research mode</a><a href="#harness">Agent harness</a><a href="#docs">Work with documents</a><a href="#tasks">Get tasks done</a><a href="#teach">Teach and correct</a><a href="#share">Keep and share what it learned</a><a href="#tools">Connect other tools</a><a href="#models">Parameter counts</a><a href="#web">The browser chat</a><a href="#privacy">Privacy: what stays and what leaves</a><a href="#ref">Command reference</a><a href="#limits">Limits to keep in mind</a><a href="#help">Troubleshooting</a></aside>
+  <aside class="toc"><a href="#goal">What SACI is</a><a href="#who">Who it is for</a><a href="#scenarios">Business scenarios</a><a href="#start">Getting started</a><a href="#release-1-0-3">What’s new in 1.0.3</a><a href="#release-1-0-2">Built-in calculations</a><a href="help.html">Search commands</a><a href="#train-expert">Train an expert</a><a href="#marketplace">Expert packs</a><a href="#causal-semantics">Causal Semantics</a><a href="#plugins">Plugins</a><a href="#usb">USB and mobile</a><a href="#ways">Three ways to use it</a><a href="#ask">Ask questions</a><a href="#research">Research mode</a><a href="#harness">Agent harness</a><a href="#docs">Work with documents</a><a href="#tasks">Get tasks done</a><a href="#teach">Teach and correct</a><a href="#share">Keep and share what it learned</a><a href="#tools">Connect other tools</a><a href="#models">Parameter counts</a><a href="#web">The browser chat</a><a href="#privacy">Privacy: what stays and what leaves</a><a href="#ref">Command reference</a><a href="#limits">Limits to keep in mind</a><a href="#help">Troubleshooting</a></aside>
   <main class="doc"><section id="goal"><h2>What SACI is</h2>
 <p class="lead">SACI works on your computer. Ask a question, attach a document or describe the project you want it to complete. For example, ask it to check a sales file, total the orders by customer and save a report.</p>
 <p>You can work offline after installation. Online tools and external services are optional. <a href="#privacy">Check what leaves your device</a>.</p></section><section id="who"><h2>Who it is for</h2>
@@ -158,7 +158,7 @@ saci do &quot;Read the notes in client-acme and write open-actions.md with one l
 <h3>What you need</h3>
 <p>A computer with 8 GB of memory or more and about 6 GB of free disk space during installation. SACI runs on Macs (Apple Silicon and Intel), Linux (x86_64 and arm64), Windows 10 or 11, and Android phones through the Termux app.</p>
 <h3>Install</h3>
-<p>The standard installer downloads the latest published version. Open a terminal (PowerShell on Windows) and run the command for your system. <a href="https://github.com/PedroBSB/saci/releases/tag/v1.0.2">SACI 1.0.2 release notes and downloads</a>.</p>
+<p>The standard installer downloads the latest published version. Open a terminal (PowerShell on Windows) and run the command for your system. <a href="https://github.com/PedroBSB/saci/releases/tag/v1.0.3">SACI 1.0.3 release notes and downloads</a>.</p>
 <p class="os">macOS, Linux and Android (Termux)</p>
 <pre><code>curl -fsSL https://raw.githubusercontent.com/PedroBSB/saci/main/install/install.sh | sh</code></pre>
 <p class="os">Windows (PowerShell)</p>
@@ -182,8 +182,22 @@ saci do &quot;Read the notes in client-acme and write open-actions.md with one l
 <h3>Check the installation</h3>
 <pre><code>saci doctor</code></pre>
 <p>This prints the version, where SACI keeps its files, which model is installed and whether it is ready.</p></section>
+<section id="release-1-0-3">
+<h2>What’s new in SACI 1.0.3</h2>
+<p>Use <code>saci solve --transfer</code> for an English word problem with a whole-number answer. Give it the question alone. This experimental mode runs locally with the standard 4B model and does not require an equation pack.</p>
+<pre><code>saci pull saci-4b-q4-qkv5-abl
+saci solve --transfer --json "A seed bank receives 14 boxes of 25 packets. After setting aside 30 packets, it splits the rest equally among 8 sites. How many packets does each site get?"</code></pre>
+<p>Each site gets <strong>40 packets</strong>. The 14 boxes contain 350 packets. Setting 30 aside leaves 320, which divides evenly among eight sites.</p>
+<h3>How to read the answer</h3>
+<p>The planner ranks three operations and asks the model to propose calculations. SACI checks the arithmetic and shows the selected equation. Read <code>solution.steps</code> to see the intermediate results and <code>solution.unused</code> for numbers the calculation left out.</p>
+<p class="note"><strong>Every transfer answer is unverified.</strong> In JSON, <code>status</code> is <code>unverified</code> when an answer is present or <code>abstained</code> when <code>solution</code> is null. Check that the equation uses the right quantities and units. Two proposals can agree on the same mistake.</p>
+<h3>How well did it work?</h3>
+<p>The planner solved <strong>517 of 600 problems (86.17%)</strong> in 100 new fields. It got 197 of 200 direct questions right, 165 of 200 with an irrelevant number and 155 of 200 multi-step questions. It gave 50 wrong answers and declined 33 answerable questions. It declined 97 of 100 additional questions with missing information.</p>
+<p>Each field had only six answerable questions. Results exceeded 60% in 97 fields. The comparison with the earlier research planner was inconclusive. See the <a href="https://github.com/PedroBSB/saci/releases/download/v1.0.3/quantitative-transfer.json">per-field results</a> and <a href="https://github.com/PedroBSB/saci/releases/tag/v1.0.3">release notes</a> for intervals and a separate live test.</p>
+<p>For common calculations without a model download, use <a href="#release-1-0-2">ordinary solve</a>. If you use the equation pack with <code>--hybrid</code>, you can now omit <code>--field</code> to let SACI select one field. The <code>--goal</code> and <code>--program</code> flags run separate experimental planners. The transfer scores above apply only to <code>--transfer</code>.</p>
+</section>
 <section id="release-1-0-2">
-<h2>What’s new in SACI 1.0.2</h2>
+<h2>Built-in calculations in SACI 1.0.2</h2>
 <p>Use <code>saci solve</code> for a single English word problem with a whole-number answer. The program shows the equation so you can check which quantities it used. The calculation runs locally without a model download.</p>
 <pre><code>saci solve --list
 saci solve "What is 15% of 240?"
